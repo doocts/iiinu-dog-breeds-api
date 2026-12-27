@@ -7,7 +7,7 @@
  * `export default { ... };` or `export const name = { ... };` and those literals contain
  * nothing but object literals with identifier/string keys, array literals, string /
  * no-substitution template / numeric literals, true, false, null and negative numbers.
- * String values of `slug` / `*Slug` / `*Slugs` properties must match ^[a-z0-9-]+$ and
+ * String values of `slug` / `*Slug` / `*Slugs` properties must be kebab-case (^[a-z0-9]+(?:-[a-z0-9]+)*$) and
  * `fciNumber` must match ^[0-9]{3}[a-z]?$ (an FCI number padded to three digits, with an optional variety letter);
  * `updatedAt` must be a YYYY-MM-DD date.
  *
@@ -30,8 +30,8 @@ const describeNode = (sourceFile, node) => {
   return `line ${line + 1}:${character + 1} ${ts.SyntaxKind[node.kind]}`;
 };
 
-const SLUG = /^[a-z0-9-]+$/;
-// FCI standard numbers, optionally with a variety letter ('015a', '059B').
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+// FCI standard numbers, optionally with a variety letter ('015a', '059b').
 const FCI_NUMBER = /^[0-9]{3}[a-z]?$/;
 
 const ISO_DATE = /^\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])$/;
