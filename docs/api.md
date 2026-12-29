@@ -164,7 +164,7 @@ query {
 
 `orderBy` takes a `field` and a `direction` (`ASC` by default):
 
-- `NAME` (the default): the alphabetical order of the language asked for, letter by letter as dictionaries order it: spaces, middle dots, hyphens, apostrophes and full stops are ignored (Bulldog comes before Bull Terrier), and decide only between names that are otherwise the same. In Japanese it is the order of the reading under the gojūon row headings (the long vowel mark ー reads as the vowel before it); breeds without a Japanese text, which return their English name, come after the Japanese ones.
+- `NAME` (the default): the alphabetical order of the language asked for, letter by letter as dictionaries order it: spaces, punctuation and symbols (middle dots, hyphens, apostrophes, full stops, brackets, equals signs …) are ignored (Bulldog comes before Bull Terrier, German Spitz Klein before German Spitz (Mittel)), and decide only between names that are otherwise the same. In Japanese it is the order of the reading under the gojūon row headings (the long vowel mark ー reads as the vowel before it); breeds without a Japanese text, which return their English name, come after the Japanese ones.
 - `UPDATED_AT`: the date `updatedAt` returns in the language asked for, breeds of the same date by slug.
 
 `DESC` is the exact reverse of `ASC`, ties included.

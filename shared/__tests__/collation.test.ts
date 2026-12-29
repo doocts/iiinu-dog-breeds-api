@@ -52,6 +52,11 @@ describe("assignSortOrders", () => {
       ["St. Bernard", "Staffordshire Bull Terrier", "Stabyhoun"],
       ["Stabyhoun", "Staffordshire Bull Terrier", "St. Bernard"],
     ],
+    [
+      "brackets and other marks",
+      ["German Spitz (Mittel)", "German Spitz Klein", "German Spitz = Wolfspitz"],
+      ["German Spitz Klein", "German Spitz (Mittel)", "German Spitz = Wolfspitz"],
+    ],
   ])(
     "in English reads names letter by letter, as dictionaries do, ignoring %s",
     (_label, keys, expected) => {
@@ -108,6 +113,11 @@ describe("assignSortOrders", () => {
       "a hyphen",
       ["ロット-ワイラー", "ロットワ", "ロデシアン"],
       ["ロットワ", "ロット-ワイラー", "ロデシアン"],
+    ],
+    [
+      "an equals sign, full or half width, and brackets",
+      ["サン=ウルサン", "サニン", "サン＝ウ", "サ（ン）ア"],
+      ["サニン", "サ（ン）ア", "サン＝ウ", "サン=ウルサン"],
     ],
   ])("in Japanese ignores %s, as dictionaries do", (_label, keys, expected) => {
     expect(ordered("ja", keys)).toEqual(expected);

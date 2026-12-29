@@ -165,11 +165,15 @@ const VOWEL_OF: ReadonlyMap<string, string> = new Map(
 );
 
 /**
- * What separates the words of a name: spaces, the middle dot (full and half width), hyphens and
- * dashes, apostrophes and full stops. Dictionaries (and JIS X 4061 for Japanese) read a name
- * letter by letter, ignoring them, and so do the order and the search here.
+ * What is not a letter or a digit of a name: spaces and every punctuation mark and symbol (the
+ * middle dot, hyphens and dashes, apostrophes, full stops, brackets, equals signs …), full or
+ * half width. Dictionaries (and JIS X 4061 for Japanese) read a name letter by letter, ignoring
+ * them, and so do the order and the search here. The long vowel mark ー is a letter (Lm).
  */
-const SEPARATOR = /^[\s\u30fb\uff65\-\u2010-\u2015'\u2019.]$/u;
+const SEPARATOR = /^[\s\p{P}\p{S}]$/u;
+
+/** The separators of words, which a search drops. */
+const WORD_SEPARATOR = /^[\s\u30fb\uff65\-\u2010-\u2015'\u2019.]$/u;
 
 /**
  * The key with what the headings ignore folded away: ガ → カ, ァ → ア, ぱ → ハ, Š → S, l → L,
@@ -226,7 +230,7 @@ export function headingRankOf(locale: string, heading: string): number {
 export function searchFolded(text: string): string {
   let katakana = "";
   for (const character of text.normalize("NFKC")) {
-    if (SEPARATOR.test(character)) continue;
+    if (WORD_SEPARATOR.test(character)) continue;
     const code = character.codePointAt(0) ?? 0;
     katakana +=
       code >= 0x3041 && code <= 0x3096

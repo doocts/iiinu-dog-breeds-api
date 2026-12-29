@@ -36,7 +36,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) an
 - `breedIds` returns global ids instead of numbers, and `breedIds` of countries and roles includes the values below unless `includeDescendants: false`.
 - Six attribute types are renamed to say what they hold: `Body` to `BodyShape`, `Coat` to `CoatType`, `Ear` to `EarType`, `Eye` to `EyeColor`, `Head` to `HeadShape`, `Leg` to `LegLength`, `Tail` to `TailType`. A breed's `role` is `roles`, a list.
 - A breed's colors, patterns, eye colors, ear types and tail types are lists instead of connections.
-- Each language's order goes by index heading, then by the reading or name letter by letter, as dictionaries order it: accents, case and voicing marks folded, and spaces, middle dots, hyphens, apostrophes and full stops ignored. In Japanese the long vowel mark reads as the vowel before it.
+- Each language's order goes by index heading, then by the reading or name letter by letter, as dictionaries order it: accents, case and voicing marks folded, and spaces, punctuation and symbols (middle dots, hyphens, apostrophes, full stops, brackets, equals signs …) ignored. In Japanese the long vowel mark reads as the vowel before it.
 - Life expectancy keeps its decimal: 66 breeds hold half a year, such as 13.5.
 - The database is rebuilt from `data/`: keys are slugs, one table holds every attribute kind, every translation is a row per language, and every reference is a foreign key. A data release records when it was published.
 
