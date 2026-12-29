@@ -15,7 +15,11 @@ DROP TABLE IF EXISTS "AustralianNationalKennelCouncil";
 DROP TABLE IF EXISTS "Body";
 DROP TABLE IF EXISTS "Breed";
 DROP TABLE IF EXISTS "BreedAlias";
+DROP TABLE IF EXISTS "BreedTranslation";
+DROP TABLE IF EXISTS "BreedAliasTranslation";
 DROP TABLE IF EXISTS "Disease";
+DROP TABLE IF EXISTS "DiseaseTranslation";
+DROP TABLE IF EXISTS "Translation";
 DROP TABLE IF EXISTS "BreedMedia";
 DROP TABLE IF EXISTS "CanadianKennelClub";
 DROP TABLE IF EXISTS "Coat";
@@ -147,6 +151,34 @@ CREATE TABLE "BreedAlias" (
 );
 
 -- CreateTable
+CREATE TABLE "BreedTranslation" (
+    "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    "breedSlug" TEXT NOT NULL,
+    "locale" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "description" TEXT,
+    "history" TEXT,
+    "features" TEXT,
+    "traits" TEXT,
+    "health" TEXT,
+    "notes" TEXT,
+    "origin" TEXT,
+    "reading" TEXT,
+    "sortOrder" INTEGER NOT NULL,
+    "indexHeading" TEXT NOT NULL,
+    CONSTRAINT "BreedTranslation_breedSlug_fkey" FOREIGN KEY ("breedSlug") REFERENCES "Breed" ("slug") ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+-- CreateTable
+CREATE TABLE "BreedAliasTranslation" (
+    "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    "aliasId" INTEGER NOT NULL,
+    "locale" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    CONSTRAINT "BreedAliasTranslation_aliasId_fkey" FOREIGN KEY ("aliasId") REFERENCES "BreedAlias" ("id") ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+-- CreateTable
 CREATE TABLE "Disease" (
     "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
     "nameEn" TEXT NOT NULL,
@@ -161,6 +193,35 @@ CREATE TABLE "Disease" (
     "sourceTitleJa" TEXT,
     "sourceSiteNameEn" TEXT,
     "sourceSiteNameJa" TEXT
+);
+
+-- CreateTable
+CREATE TABLE "DiseaseTranslation" (
+    "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    "diseaseSlug" TEXT NOT NULL,
+    "locale" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "description" TEXT,
+    "reading" TEXT,
+    "sortOrder" INTEGER NOT NULL,
+    "indexHeading" TEXT NOT NULL,
+    "sourceUrl" TEXT,
+    "sourceTitle" TEXT,
+    "sourceSiteName" TEXT,
+    CONSTRAINT "DiseaseTranslation_diseaseSlug_fkey" FOREIGN KEY ("diseaseSlug") REFERENCES "Disease" ("slug") ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+-- CreateTable
+CREATE TABLE "Translation" (
+    "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    "model" TEXT NOT NULL,
+    "slug" TEXT NOT NULL,
+    "locale" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "description" TEXT,
+    "reading" TEXT,
+    "sortOrder" INTEGER NOT NULL,
+    "indexHeading" TEXT NOT NULL
 );
 
 -- CreateTable
@@ -534,6 +595,15 @@ CREATE INDEX "Breed_federationCynologiqueInternationaleSlug_idx" ON "Breed"("fed
 CREATE INDEX "BreedAlias_breedSlug_idx" ON "BreedAlias"("breedSlug");
 
 -- CreateIndex
+CREATE INDEX "BreedTranslation_locale_sortOrder_idx" ON "BreedTranslation"("locale", "sortOrder");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "BreedTranslation_breedSlug_locale_key" ON "BreedTranslation"("breedSlug", "locale");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "BreedAliasTranslation_aliasId_locale_key" ON "BreedAliasTranslation"("aliasId", "locale");
+
+-- CreateIndex
 CREATE UNIQUE INDEX "Disease_nameEn_key" ON "Disease"("nameEn");
 
 -- CreateIndex
@@ -541,6 +611,18 @@ CREATE UNIQUE INDEX "Disease_nameJa_key" ON "Disease"("nameJa");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "Disease_slug_key" ON "Disease"("slug");
+
+-- CreateIndex
+CREATE INDEX "DiseaseTranslation_locale_sortOrder_idx" ON "DiseaseTranslation"("locale", "sortOrder");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "DiseaseTranslation_diseaseSlug_locale_key" ON "DiseaseTranslation"("diseaseSlug", "locale");
+
+-- CreateIndex
+CREATE INDEX "Translation_model_locale_idx" ON "Translation"("model", "locale");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "Translation_model_slug_locale_key" ON "Translation"("model", "slug", "locale");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "BreedMedia_breedSlug_type_order_key" ON "BreedMedia"("breedSlug", "type", "order");

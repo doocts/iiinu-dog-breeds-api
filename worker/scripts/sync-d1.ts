@@ -11,8 +11,8 @@
  *   tsx worker/scripts/sync-d1.ts                    # Sync the local D1
  *
  * Production releases always go through `pnpm worker:release` (sync, then deploy.ts).
- * The reset and the load run as one transaction (d1Sync.ts), so the running Worker never
- * reads, or caches, the emptied tables between them.
+ * The reset and the load go to D1 as one file (d1Sync.ts). D1 answers no queries until it is
+ * loaded, so the running Worker never reads, or caches, the emptied tables between them.
  */
 
 import { execSync } from "child_process";
@@ -91,7 +91,7 @@ async function main() {
   console.log("");
   console.log("Plan:");
   console.log("  [1/3] 0000_meta.sql  — ensure the meta table");
-  console.log("  [2/3] in one transaction:");
+  console.log("  [2/3] as one file, all or nothing (D1 answers no queries meanwhile):");
   console.log("        0001_init.sql  — recreate the schema (DROPs existing tables)");
   console.log("        0002_seed.sql  — load the data");
   console.log(`        replace dataVersion with ${localVersion} if breeds were loaded`);

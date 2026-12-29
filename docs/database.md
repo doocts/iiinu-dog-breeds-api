@@ -44,6 +44,7 @@ pnpm prisma:push
 3. Diseases
 4. Breeds, with their aliases and their links to colors, ears, eyes, patterns, tails and diseases
 5. Breed media, one row for each image file next to a breed
+6. Translations, built from the rows above (see [Translations](#translations))
 
 Each breed is a folder, `prisma/seeds/breeds/<slug>/index.ts`, whose default export holds the breed's data:
 
@@ -70,4 +71,23 @@ Breed
  └── BreedMedia[]   (one-to-many, type IMAGE or VIDEO)
 
 KennelClub   (one row per club, with its Country; no relation to Breed)
+
+BreedTranslation        one row per breed and language
+BreedAliasTranslation   one row per alias and language
+DiseaseTranslation      one row per disease and language
+Translation             one row per master or kennel club row and language, keyed by model and slug
 ```
+
+## Translations
+
+The four translation tables hold each language's text in rows rather than in columns, so a language can be added as data. The GraphQL resolvers don't read them yet: every field still comes from the `xxxEn` / `xxxJa` columns, which the seed files keep filling.
+
+The seed builds the tables last (`prisma/seeds/translation.ts`) from those columns, for every language in `shared/types/locales.ts`:
+
+- Every breed, disease, master row and kennel club has a row in every language. A value the language lacks is filled with the English one. A disease's source (URL, title and site name) is filled from English only when the language has none of the three.
+- An alias has a row in a language when it has a name in that language or in English.
+- `reading` is the Japanese `kana`; other languages have none yet.
+- `sortOrder` numbers the rows of one language and one table from 1. Japanese sorts by `kana` where the table has it and by the name otherwise, English by the name, both in code point order with missing values first, which is the order `breeds` returns. Other languages use their collation.
+- `indexHeading` is the heading an index lists the row under: the gojūon row in Japanese (ア, カ, サ …), the first letter A to Z in English, or `#`.
+
+`Translation` has no foreign key, since one table serves many models. The seed stops when a row in any table lacks a language, or when a `Translation` row has no row to translate. A new master needs nothing more: its rows are translated through its entry in `shared/types/masters.ts`.

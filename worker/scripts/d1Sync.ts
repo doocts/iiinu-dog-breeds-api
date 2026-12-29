@@ -4,7 +4,10 @@ import * as os from "os";
 import * as path from "path";
 import { MIGRATION_FILES } from "./migrations";
 
-/** One D1 database, as `wrangler d1 execute` reaches it: each file runs as one transaction. */
+/**
+ * One D1 database, as `wrangler d1 execute` reaches it. A file is imported as a whole: D1 answers
+ * no queries while it runs, and a file that fails leaves the database as it was.
+ */
 export type D1Client = {
   executeFile: (file: string) => void;
   /** The stored dataVersion, or null on a first run (see readDataVersion). */
@@ -19,9 +22,9 @@ const VERSION_PATTERN = /^[0-9a-f]+$/;
 /**
  * Recreates the schema, loads the data and records `version` as D1's dataVersion.
  *
- * The reset, the load and the version change go to D1 as one file, which D1 runs as one
- * transaction: readers see the old data or the new, never the emptied tables between them,
- * and a failed load leaves the old data and its version in place. Inside that transaction
+ * The reset, the load and the version change go to D1 as one file. No reader sees the emptied
+ * tables between them, since D1 answers no queries until the import ends (queries in that time
+ * fail), and a failed load leaves the old data and its version in place. Inside that file
  * the old version is removed and the new one is written only when the load left breeds
  * behind, so a load that empties D1 never keeps a version a later release would skip on.
  */
@@ -44,7 +47,9 @@ export function applySync(d1: D1Client, version: string, files: SyncFiles = MIGR
         "",
       ].join("\n"),
     );
-    console.log("[2/3] Recreating the schema and loading the data in one transaction...");
+    console.log(
+      "[2/3] Recreating the schema and loading the data, all or nothing (D1 answers no queries meanwhile)...",
+    );
     d1.executeFile(release);
   } finally {
     fs.rmSync(workDir, { recursive: true, force: true });
