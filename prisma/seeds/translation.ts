@@ -23,8 +23,15 @@ const columnSuffixOf = (locale: string): string =>
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join("");
 
-/** The value of `field` in `locale`'s column, or null when the row has none. */
+/**
+ * The value of `field` in `locale`'s column, or null when the row has none. A language may lack
+ * its column, but the English one must exist: the rows come untyped, so a misspelled or renamed
+ * field would otherwise read as NULL in every language.
+ */
 function valueIn(row: SourceRow, field: string, locale: string): string | null {
+  const englishColumn = `${field}${columnSuffixOf(FALLBACK_LOCALE)}`;
+  if (!(englishColumn in row))
+    throw new Error(`${String(row.slug ?? row.id)} has no column ${englishColumn} to translate`);
   const value = row[`${field}${columnSuffixOf(locale)}`];
   return typeof value === "string" ? value : null;
 }

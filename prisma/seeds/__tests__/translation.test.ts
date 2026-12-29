@@ -17,6 +17,11 @@ const breed = (id: number, nameEn: string, kana: string | null, rest: object = {
   descriptionJa: `${nameEn}の説明。`,
   historyEn: `History of ${nameEn}.`,
   historyJa: null,
+  featuresEn: null,
+  traitsEn: null,
+  healthEn: null,
+  notesEn: null,
+  originEn: null,
   ...rest,
 });
 
@@ -65,7 +70,7 @@ describe("breedTranslationRows", () => {
     });
   });
 
-  it("fills a Japanese value that is missing from English and keeps kana as the reading", () => {
+  it("fills a value Japanese lacks from English and keeps kana as the reading", () => {
     const [japanese] = breedTranslationRows([breed(1, "Akita", "アキタ")], ["ja"]);
     expect(japanese).toMatchObject({
       name: "Akita犬",
@@ -74,6 +79,12 @@ describe("breedTranslationRows", () => {
       reading: "アキタ",
       indexHeading: "ア",
     });
+  });
+
+  // A field name misspelled in the seed, or a column renamed later, must not turn into NULLs.
+  it("stops, naming the column, when a row has no English column for a field it translates", () => {
+    const { originEn: _originEn, ...withoutOrigin } = breed(1, "Akita", "アキタ");
+    expect(() => breedTranslationRows([withoutOrigin], ["ja"])).toThrow(/originEn/);
   });
 });
 
