@@ -1,0 +1,92 @@
+/**
+ * The largest documents a client realistically sends, built from the registry so that a new
+ * attribute kind, breed field or language makes them larger too. The operation limits must
+ * admit each of them with room to spare.
+ */
+import {
+  ATTRIBUTE_KINDS,
+  type AttributeKind,
+  type AttributeKindName,
+  attributeKindByName,
+  BREED_FIELDS,
+} from "../../registry/attributes";
+import { LOCALES } from "../../registry/locales";
+
+const EVERY_LOCALE = `[${LOCALES.map((locale) => locale.enumName).join(", ")}]`;
+
+const camelCase = (kind: string) =>
+  kind.replace(/-(.)/g, (_, letter: string) => letter.toUpperCase());
+
+/** Every field of an attribute value apart from its breeds and translations. */
+const attributeFields = (kind: AttributeKind) =>
+  [
+    "id slug name description position isFallback translatedLocales",
+    kind.hasReading ? "reading indexHeading" : "",
+    kind.columns.includes("hexCodes") ? "hexCodes" : "",
+    kind.columns.includes("isoCode") ? "isoCode" : "",
+    kind.columns.includes("countryKind") ? "kind" : "",
+    kind.isTree ? "parent { id slug name } ancestors { id slug name }" : "",
+  ].join(" ");
+
+const kindOfField = (kind: AttributeKindName) => attributeKindByName(kind);
+
+/** (a) One breed with every field, the values it points at with theirs, in every language. */
+export const WHOLE_BREED = `query WholeBreed($slug: String!) {
+  breed(slug: $slug, locale: JA) {
+    id slug name reading indexHeading
+    alternativeNames(locales: ${EVERY_LOCALE}) { name locale }
+    description history features traits health notes origin
+    ${BREED_FIELDS.map(({ field, kind }) => `${field} { ${attributeFields(kindOfField(kind))} }`).join("\n    ")}
+    diseases { id slug name description reading indexHeading sources { url title publisher } }
+    recognitions {
+      kennelClub { id slug abbreviation name websiteUrl country { slug name } }
+      group { id slug name description position parent { id slug name } }
+      status standardNumber
+    }
+    images { view url width height contentType alt }
+    image(view: SIDE) { view url width height contentType alt }
+    heightCm { min max } weightKg { min max } lifeExpectancyYears
+    isHumanReviewed updatedAt translatedLocales isFallback
+    translations(locales: ${EVERY_LOCALE}) {
+      locale isFallback name reading indexHeading
+      description history features traits health notes origin
+      isHumanReviewed updatedAt
+    }
+  }
+}`;
+
+/** (b) Every breed on one page with what a list of breeds shows and filters by. */
+export const FULL_BREED_LIST = `query FullBreedList {
+  breeds(first: 2000, locale: JA) {
+    totalCount
+    pageInfo { hasNextPage endCursor }
+    nodes {
+      id slug name reading indexHeading isFallback isHumanReviewed updatedAt
+      size { slug name } country { slug name } breedType { slug }
+      image { url width height alt }
+    }
+  }
+}`;
+
+const groupFields = "id slug name position breedIds breedCount";
+
+/** (c) Every attribute list, the diseases and the kennel clubs with their groups and breed ids. */
+export const EVERY_LIST = `query EveryList {
+  ${ATTRIBUTE_KINDS.map(
+    (kind) => `${camelCase(kind.kind)}(locale: JA) {
+    ${attributeFields(kind)}
+    breedIds breedCount
+  }`,
+  ).join("\n  ")}
+  diseases(locale: JA) {
+    id slug name reading indexHeading breedIds breedCount sources { url title publisher }
+  }
+  kennelClubs(locale: JA) {
+    id slug abbreviation name country { slug }
+    breeds(first: 0) { totalCount }
+    groups {
+      ${groupFields}
+      children { ${groupFields} children { ${groupFields} } }
+    }
+  }
+}`;

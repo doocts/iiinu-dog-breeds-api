@@ -88,6 +88,20 @@ describe("Node GraphQL app", () => {
     expect(json.errors[0]?.extensions?.code).toBe("OPERATION_TOO_LARGE");
   });
 
+  // The app's Prisma client is empty here, so a document that ran would fail differently.
+  it("rejects a document over the cost limit before it runs", async () => {
+    const query = `query ($size: Int) { ${Array.from(
+      { length: 20 },
+      (_, i) => `a${i}: breeds(first: $size) { nodes { slug name size { name } } }`,
+    ).join(" ")} }`;
+    const res = await post(JSON.stringify({ query, variables: { size: 2000 } }));
+    const json = (await res.json()) as {
+      errors: { message: string; extensions?: { code?: string } }[];
+    };
+    expect(json.errors[0]?.message).toMatch(/cost/);
+    expect(json.errors[0]?.extensions?.code).toBe("OPERATION_TOO_LARGE");
+  });
+
   it("rejects a query deeper than the depth limit without a 5xx", async () => {
     // The innermost field sits at depth 8 (top-level fields are depth 0). The rule counts the
     // document's nesting, so fields the schema lacks still show it.

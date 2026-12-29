@@ -22,7 +22,7 @@ import { frozenMap } from "./valueCache";
 
 /** The most breeds one page returns, and the page size when none is asked for. */
 export const MAX_PAGE_SIZE = 2000;
-const DEFAULT_PAGE_SIZE = 100;
+export const DEFAULT_PAGE_SIZE = 100;
 
 /** A breed as the list orders, filters and searches it in one language. */
 export type BreedListEntry = Readonly<{

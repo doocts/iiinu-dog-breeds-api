@@ -5,18 +5,17 @@
  *
  * The depth limit alone admits documents that repeat or alias a cheap field thousands
  * of times; graphql's built-in validation rules are quadratic in such documents and
- * execution multiplies with every alias. These limits run before those rules.
+ * execution multiplies with every alias. These limits run before those rules. The cost
+ * limit runs last, before execution: it is what bounds pages of breeds, aliased or nested.
  *
- * Measured on the largest real client documents (fields with fragment spreads
- * expanded / aliases / lexical tokens, rounded up):
- *   - the site's breed discovery index query: 133 / 0 / ~240
- *   - the site's breed detail query: 107 / 0 / ~215
- *   - the site's dynamic attribute and kennel-club queries: <= 10 / 0 / <= 50
- *   - every example in docs/api.md: <= 76 / 0 / <= 155
- *   - graphql's full introspection query (codegen, GraphiQL): 230 / 0 / ~190
- * The field limit leaves 3.7x headroom over the largest data query and 2.2x over
- * introspection; tokens have 8x headroom. No known client uses aliases, and none
- * repeats a field name more than twice where graphql merges fields.
+ * Measured on the largest documents a client realistically sends
+ * (shared/http/__tests__/clientDocuments.ts; fields with fragment spreads expanded /
+ * aliases / lexical tokens):
+ *   - one breed with every field, in every language: 239 / 0 / 346
+ *   - every attribute list with breed ids, the diseases and the kennel clubs: 212 / 0 / 353
+ *   - both lists and every breed on one page in one document: 239 / 0 / 400
+ *   - graphql's full introspection query (codegen, GraphiQL): 229 / 0 / 183
+ * The field limit leaves 2x headroom over the largest; tokens have 5x headroom.
  *
  * The field limit alone does not bound validation: OverlappingFieldsCanBeMerged
  * compares fields that share a response name pairwise, so 220 copies of
@@ -27,7 +26,17 @@
  */
 
 import type { Plugin } from "@envelop/core";
-import type { DocumentNode, FieldNode, GraphQLError, SelectionSetNode } from "graphql";
+import type {
+  DocumentNode,
+  FieldNode,
+  FragmentDefinitionNode,
+  GraphQLError,
+  GraphQLSchema,
+  OperationDefinitionNode,
+  SelectionSetNode,
+  ValueNode,
+} from "graphql";
+import { DEFAULT_PAGE_SIZE, MAX_PAGE_SIZE } from "../schema/breedList";
 
 /** Maximum lexical tokens per document, enforced by graphql's parser. */
 const GRAPHQL_MAX_TOKENS = 2_000;
@@ -44,6 +53,25 @@ export const GRAPHQL_MAX_ALIASES = 20;
  * that share a response name.
  */
 export const GRAPHQL_MAX_REPEATED_FIELDS = 20;
+
+/**
+ * Maximum estimated cost of the operation that runs (see estimateCost). One unit is about one
+ * field the server resolves. Measured on the largest documents a client realistically sends
+ * (shared/http/__tests__/clientDocuments.ts): every breed on one page with what a list shows,
+ * about 52,000; that page with every attribute list and the kennel clubs in one document,
+ * about 58,000; one breed with every field, about 800. The limit leaves 3.4x headroom over the
+ * largest and rejects 20 aliases of that page, or a page of breeds that lists the breeds of
+ * each breed's values. Every field of every breed takes pages of up to about 240 breeds.
+ */
+export const GRAPHQL_MAX_COST = 200_000;
+
+/**
+ * How many items the cost estimate assumes a list without a page size returns: a breed's
+ * colors, a value's children, the attribute lists. A breed holds a handful of each; the root
+ * lists hold up to a few hundred values, but what each value selects is cheap unless it nests
+ * a connection, and then this factor is what makes nesting cost more than not nesting.
+ */
+export const GRAPHQL_LIST_SIZE_ESTIMATE = 5;
 
 export const OPERATION_LIMIT_ERROR_CODE = "OPERATION_TOO_LARGE";
 
@@ -205,14 +233,145 @@ const operationLimitViolation = ({
   return null;
 };
 
+type CostInput = {
+  schema: Pick<GraphQLSchema, "getType">;
+  document: DocumentNode;
+  operationName?: string | null | undefined;
+  variableValues?: Readonly<Record<string, unknown>> | null | undefined;
+};
+
+/**
+ * An upper estimate of the work an operation asks for, in the manner of the common
+ * complexity analyses (graphql-query-complexity's simple estimator, GitHub's node limit):
+ * every field costs 1 plus what it selects, a field with `first`/`last` (a connection)
+ * multiplies what it selects by its page size, `first` or `last` or the default page size,
+ * and a list of objects that has no page size multiplies by GRAPHQL_LIST_SIZE_ESTIMATE.
+ * The `edges` and `nodes` of a connection are already counted by its page size. So nesting
+ * connections multiplies their page sizes, as it multiplies the rows the server returns.
+ *
+ * It runs on a validated document with its variables: a page size given as a variable is
+ * that variable's value. Both branches of `@skip`/`@include` count, and so does every type
+ * condition, which errs on the side of rejecting. Introspection fields cost 1 each: what they
+ * return is bounded by the schema, not by the data.
+ */
+export const estimateCost = ({
+  schema,
+  document,
+  operationName,
+  variableValues,
+}: CostInput): number => {
+  const fragments = new Map<string, FragmentDefinitionNode>();
+  const operations: OperationDefinitionNode[] = [];
+  for (const definition of document.definitions) {
+    if (definition.kind === "FragmentDefinition") fragments.set(definition.name.value, definition);
+    else if (definition.kind === "OperationDefinition") operations.push(definition);
+  }
+  const operation = operationName
+    ? operations.find((candidate) => candidate.name?.value === operationName)
+    : operations[0];
+  if (!operation) return 0;
+  const variables = variableValues ?? {};
+  const variableDefaults = new Map<string, ValueNode>();
+  for (const definition of operation.variableDefinitions ?? []) {
+    if (definition.defaultValue)
+      variableDefaults.set(definition.variable.name.value, definition.defaultValue);
+  }
+
+  const intOf = (value: ValueNode | undefined): number | undefined => {
+    if (!value) return undefined;
+    if (value.kind === "IntValue") return Number.parseInt(value.value, 10);
+    if (value.kind !== "Variable") return undefined;
+    const given = variables[value.name.value];
+    if (typeof given === "number") return given;
+    if (given === undefined) return intOf(variableDefaults.get(value.name.value));
+    return undefined;
+  };
+
+  const pageSize = (field: FieldNode): number => {
+    const argument = (name: string) =>
+      intOf(field.arguments?.find((candidate) => candidate.name.value === name)?.value);
+    const first = argument("first");
+    const last = argument("last");
+    const size =
+      first === undefined && last === undefined
+        ? DEFAULT_PAGE_SIZE
+        : Math.max(first ?? 0, last ?? 0);
+    // A size outside the range fails in the resolver with a clearer message.
+    return Math.min(Math.max(size, 0), MAX_PAGE_SIZE);
+  };
+
+  // Type names, not graphql's own type guards: each runtime builds the schema with its own copy
+  // of graphql, and the guards only recognise types of the copy that defines them.
+  const fieldsOf = (typeName: string) => {
+    const type = schema.getType(typeName);
+    return type && "getInterfaces" in type ? type.getFields() : undefined;
+  };
+  // Relay names every connection type "…Connection".
+  const isConnectionType = (typeName: string) => typeName.endsWith("Connection");
+
+  const selectionSetCost = (
+    set: SelectionSetNode,
+    typeName: string,
+    expanding: Set<string>,
+  ): number => {
+    let cost = 0;
+    for (const selection of set.selections) {
+      if (selection.kind === "InlineFragment") {
+        cost += selectionSetCost(
+          selection.selectionSet,
+          selection.typeCondition?.name.value ?? typeName,
+          expanding,
+        );
+        continue;
+      }
+      if (selection.kind === "FragmentSpread") {
+        const name = selection.name.value;
+        const fragment = fragments.get(name);
+        if (!fragment || expanding.has(name)) continue;
+        expanding.add(name);
+        cost += selectionSetCost(
+          fragment.selectionSet,
+          fragment.typeCondition.name.value,
+          expanding,
+        );
+        expanding.delete(name);
+        continue;
+      }
+      cost += 1;
+      const name = selection.name.value;
+      const definition = name.startsWith("__") ? undefined : fieldsOf(typeName)?.[name];
+      if (!definition || !selection.selectionSet) continue;
+      const typeText = String(definition.type);
+      const childType = typeText.replace(/[[\]!]/g, "");
+      const childCost = selectionSetCost(selection.selectionSet, childType, expanding);
+      let multiplier = 1;
+      if (definition.args.some((argument) => argument.name === "first" || argument.name === "last"))
+        multiplier = pageSize(selection);
+      else if (typeText.startsWith("[") && !isConnectionType(typeName))
+        multiplier = GRAPHQL_LIST_SIZE_ESTIMATE;
+      cost += multiplier * childCost;
+    }
+    return cost;
+  };
+
+  const rootType =
+    operation.operation === "query"
+      ? "Query"
+      : operation.operation === "mutation"
+        ? "Mutation"
+        : "Subscription";
+  return selectionSetCost(operation.selectionSet, rootType, new Set());
+};
+
 type GraphQLErrorClass = new (
   message: string,
   options?: { extensions?: Record<string, unknown> },
 ) => GraphQLError;
 
 /**
- * Envelop plugin that caps tokens at parse time and field/alias counts before the
- * built-in validation rules run. Pass the runtime's own `GraphQLError` class.
+ * Envelop plugin that caps tokens at parse time, field/alias counts before the built-in
+ * validation rules run, and the estimated cost before execution, once the variables are
+ * known. Pass the runtime's own `GraphQLError` class.
  */
 export const useOperationLimits = (GraphQLErrorCtor: GraphQLErrorClass): Plugin => ({
   onParse({ parseFn, setParseFn }) {
@@ -231,5 +390,17 @@ export const useOperationLimits = (GraphQLErrorCtor: GraphQLErrorClass): Plugin 
           extensions: { code: OPERATION_LIMIT_ERROR_CODE },
         }),
       ]);
+  },
+  onExecute({ args, setResultAndStopExecution }) {
+    const cost = estimateCost(args);
+    if (cost > GRAPHQL_MAX_COST)
+      setResultAndStopExecution({
+        errors: [
+          new GraphQLErrorCtor(
+            `Query may cost ${cost}; the limit is ${GRAPHQL_MAX_COST}. Ask for smaller pages (\`first\`, \`last\`) or nest fewer lists of breeds.`,
+            { extensions: { code: OPERATION_LIMIT_ERROR_CODE, cost, limit: GRAPHQL_MAX_COST } },
+          ),
+        ],
+      });
   },
 });
