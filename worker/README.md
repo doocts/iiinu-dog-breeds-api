@@ -21,6 +21,8 @@ The response cache key includes `CACHE_VERSION`, so deploying after the sync orp
 
 Any change to the data, the schema, the resolvers or the Worker's HTTP layer changes the version, so a release never serves responses cached by an older build.
 
+Between the two steps, the Worker that is still running keeps the values it cached from the old data, such as each language's breed list, for the life of its isolate. When a release removes a breed, a page of breeds that would hold it fails in that window (`Unexpected error.`), because the breed's rows are read from the new data and are gone; other pages, and the same page after the deploy, answer as usual. The Worker does not skip such a breed, because that would read a breed table for every page before building it, even for pages that ask for nothing but slugs.
+
 ## Compatibility date
 
 `compatibility_date` in `wrangler.toml` must not be newer than the workerd under `@cloudflare/vitest-plugin` supports (the Worker tests fail at start-up otherwise), so the tests run with the same runtime flags as production. graphql-yoga 5.24 and later need `FinalizationRegistry`, so the date must stay on or after 2025-05-05 (`enable_weak_ref`). When you raise it, review the [compatibility flags](https://developers.cloudflare.com/workers/configuration/compatibility-flags/) that turn on in between, run `pnpm test:worker` and a `wrangler dev` smoke test, and check the error rate right after the deploy.

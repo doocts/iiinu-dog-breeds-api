@@ -100,12 +100,11 @@ The local D1 database lives in `worker/.wrangler/`, which Git ignores. You don't
 │   ├── dev.db               # Local SQLite database (ignored by Git)
 │   └── seeds/               # Seed entry point and the rows it builds
 ├── shared/                  # Code both runtimes use
+│   ├── collation.ts         # The order of names in each language
 │   ├── data/                # Reads and checks the YAML data
 │   ├── http/                # GraphQL server, query limits, cache rules
 │   ├── registry/            # Languages, attribute kinds and breed fields
-│   └── schema/
-│       ├── typeDefs.ts      # GraphQL type definitions
-│       └── resolvers/       # GraphQL resolvers
+│   └── schema/              # GraphQL types and resolvers, one module per part
 ├── src/                     # Node.js runtime (local development)
 │   ├── main.ts              # Server entry point
 │   ├── app.ts               # Hono app
@@ -121,7 +120,8 @@ The local D1 database lives in `worker/.wrangler/`, which Git ignores. You don't
 
 ## Next steps
 
-- [API reference](./api.md): every type and query, with examples
+- [API guide](./api.md): how the API behaves, with examples
+- [Migrating to v2](./migrating-to-v2.md): the previous contract mapped to this one
 - [Database](./database.md): reset the local database
 - [Data guide](../data/README.md): add or correct a breed
 - [Contributing](../CONTRIBUTING.md): workflow and checks
