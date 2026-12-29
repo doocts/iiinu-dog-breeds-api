@@ -53,7 +53,7 @@ recognitions:
   - kennelClub: fci
     group: section-9-continental-toy-spaniel-and-russian-toy
     status: recognized
-    standardNumber: 077b
+    standardNumber: "077b"
   - kennelClub: jkc
     group: group-9-companion-and-toy-dogs
     status: recognized

@@ -57,7 +57,7 @@ recognitions:
   - kennelClub: fci
     group: group-4-dachshunds
     status: recognized
-    standardNumber: 148b
+    standardNumber: "148b"
   - kennelClub: jkc
     group: group-4-dachshunds
     status: recognized

@@ -33,7 +33,7 @@ recognitions:
   - kennelClub: fci
     group: section-1-scent-hounds
     status: recognized
-    standardNumber: 059d
+    standardNumber: "059d"
   - kennelClub: ukc
     group: scenthound
     status: recognized

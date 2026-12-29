@@ -2,7 +2,7 @@
 
 This folder holds the API's data as YAML: every breed, the attribute values that describe breeds (sizes, colors, countries …), the diseases and the kennel clubs, in English and Japanese. `pnpm lint:data` checks every file, and `pnpm lint` runs it too.
 
-> **Status: not yet read by the running API.** The API that runs today is still built from the TypeScript seed files in [`prisma/seeds/`](../prisma/seeds/). This folder holds the same values and becomes the source of the new database in a later release; the TypeScript seed files are removed then. Until that release, a change made only here does not appear in the API, and a change made only in `prisma/seeds/` is lost when those files go. If you are not sure where a correction belongs, open an issue first.
+> **Where to edit today.** Corrections go here: this folder is the source for the next database. The running API is still built from the TypeScript seed files in [`prisma/seeds/`](../prisma/seeds/), which are frozen while the API moves; only maintainers change them, for urgent fixes. A correction made here reaches the API when the new database replaces the old one, and the TypeScript seed files are removed then.
 
 ## Folders
 
@@ -89,8 +89,8 @@ updatedAt: "2026-12-22"
 - `heightCm` and `weightKg` are left out when neither end is known; when only one end is known, write only that one.
 - `unknown` is a value, meaning "looked into, not known". It is different from leaving the key out, which means "not recorded".
 - Every slug must exist: attribute slugs in `attributes/<kind>/values.yaml`, diseases in `diseases/values.yaml`, a recognition's `group` in that club's `groups.yaml`.
-- `recognitions` follow the order of `kennel-clubs/values.yaml`, one per club. `status` is `recognized`, `provisional`, `foundation-stock` or `miscellaneous`. `standardNumber` is the club's standard number (FCI) and is always a quoted string, so `"015"` keeps its zero.
-- `updatedAt` is the day the breed's data last changed, as a quoted `"YYYY-MM-DD"`.
+- `recognitions` follow the order of `kennel-clubs/values.yaml`, one per club. `status` is `recognized`, `provisional`, `foundation-stock` or `miscellaneous`. `standardNumber` is the club's standard number (FCI) and is always written in double quotes, so `"015"` keeps its zero; `lint:data` reports one that is not.
+- `updatedAt` is the day the breed's data last changed, written in double quotes as `"YYYY-MM-DD"` (here and in the language files).
 
 ### `breeds/<slug>/<tag>.yaml`
 
@@ -142,7 +142,7 @@ black:
 ```
 
 - Roles and countries form trees: a value may name its `parent`, another slug in the same file.
-- Countries carry `isoCode` (ISO 3166, such as `JP` or `GB-SCT`) and `countryKind` (`continent`, `region`, `country` or `subdivision`). Colors and eye colors carry `hexCodes`, left out when the name stands for no single color.
+- Countries carry `isoCode` (ISO 3166-1, such as `JP`; a subdivision would use its ISO 3166-2 code, such as `GB-SCT`, though the data has none yet) and `countryKind` (`continent`, `region`, `country` or `subdivision`). Colors and eye colors carry `hexCodes`, left out when the name stands for no single color.
 - The English file lists every slug of `values.yaml` and no other; keep the order of `values.yaml`.
 - `reading` exists for roles, coat types, countries, colors and patterns, in Japanese. `description` is left out when there is none.
 

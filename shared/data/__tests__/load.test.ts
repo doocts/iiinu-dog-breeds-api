@@ -66,6 +66,24 @@ describe("loadSeedData", () => {
     expect(problemsOf(root)).toContainEqual(problem(file, "quotes", lineOf(root, file, "NO")));
   });
 
+  it("reports a standard number or a date that is not in double quotes, even when YAML reads it as a string", () => {
+    const root = copyFixture();
+    const breedFile = "breeds/shiba-inu/breed.yaml";
+    const localeFile = "breeds/shiba-inu/ja.yaml";
+    replaceIn(root, breedFile, 'standardNumber: "257"', "standardNumber: 015a");
+    replaceIn(root, breedFile, 'updatedAt: "2026-12-22"', "updatedAt: '2026-12-22'");
+    replaceIn(root, localeFile, 'updatedAt: "2026-12-22"', "updatedAt: '2026-12-22'");
+    const problems = problemsOf(root);
+    expect(problems).toHaveLength(3);
+    expect(problems).toEqual(
+      expect.arrayContaining([
+        problem(breedFile, "double quotes", lineOf(root, breedFile, "standardNumber")),
+        problem(breedFile, "double quotes", lineOf(root, breedFile, "updatedAt")),
+        problem(localeFile, "double quotes", lineOf(root, localeFile, "updatedAt")),
+      ]),
+    );
+  });
+
   it("reports a standard number written as a number, which drops its leading zero", () => {
     const root = copyFixture();
     const file = "breeds/shiba-inu/breed.yaml";

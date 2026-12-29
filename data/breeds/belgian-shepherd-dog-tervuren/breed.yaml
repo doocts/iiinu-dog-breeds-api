@@ -46,7 +46,7 @@ recognitions:
   - kennelClub: fci
     group: section-1-sheepdogs
     status: recognized
-    standardNumber: 015d
+    standardNumber: "015d"
   - kennelClub: jkc
     group: group-1-sheepdogs-and-cattle-dogs
     status: recognized

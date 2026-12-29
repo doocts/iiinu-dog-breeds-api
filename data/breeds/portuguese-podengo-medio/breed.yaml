@@ -38,7 +38,7 @@ recognitions:
   - kennelClub: fci
     group: section-7-primitive-type-hunting-dogs
     status: recognized
-    standardNumber: 094b
+    standardNumber: "094b"
   - kennelClub: nzkc
     group: hounds
     status: recognized

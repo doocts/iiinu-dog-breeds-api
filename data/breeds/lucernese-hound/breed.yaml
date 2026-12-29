@@ -31,5 +31,5 @@ recognitions:
   - kennelClub: fci
     group: section-1-scent-hounds
     status: recognized
-    standardNumber: 059c
+    standardNumber: "059c"
 updatedAt: "2026-12-17"

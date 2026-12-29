@@ -28,7 +28,7 @@ recognitions:
   - kennelClub: fci
     group: section-4-european-spitz
     status: recognized
-    standardNumber: 097b
+    standardNumber: "097b"
   - kennelClub: jkc
     group: group-5-spitz-and-primitive-types
     status: recognized

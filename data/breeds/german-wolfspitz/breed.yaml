@@ -50,7 +50,7 @@ recognitions:
   - kennelClub: fci
     group: section-4-european-spitz
     status: recognized
-    standardNumber: 097a
+    standardNumber: "097a"
   - kennelClub: jkc
     group: group-5-spitz-and-primitive-types
     status: recognized

@@ -55,7 +55,7 @@ recognitions:
   - kennelClub: fci
     group: section-2-poodle
     status: recognized
-    standardNumber: 172c
+    standardNumber: "172c"
   - kennelClub: jkc
     group: group-9-companion-and-toy-dogs
     status: recognized

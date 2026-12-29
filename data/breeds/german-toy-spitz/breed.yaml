@@ -34,5 +34,5 @@ recognitions:
   - kennelClub: fci
     group: section-4-european-spitz
     status: recognized
-    standardNumber: 097e
+    standardNumber: "097e"
 updatedAt: "2026-12-20"

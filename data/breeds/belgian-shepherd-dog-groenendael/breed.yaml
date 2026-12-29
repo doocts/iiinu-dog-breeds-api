@@ -42,7 +42,7 @@ recognitions:
   - kennelClub: fci
     group: section-1-sheepdogs
     status: recognized
-    standardNumber: 015a
+    standardNumber: "015a"
   - kennelClub: jkc
     group: group-1-sheepdogs-and-cattle-dogs
     status: recognized

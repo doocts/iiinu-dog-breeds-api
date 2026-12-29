@@ -114,12 +114,18 @@ export function loadSeedData(root: string): SeedData {
     return undefined;
   };
 
-  const readChecked = <T>(file: string, schema: z.ZodType<T>, required: boolean) => {
+  const readChecked = <T>(
+    file: string,
+    schema: z.ZodType<T>,
+    required: boolean,
+    quotedPaths: (value: unknown) => DataPath[] = () => [],
+  ) => {
     const parsed = read(file);
     if (!parsed) {
       if (required) report(file, "this file is missing");
       return undefined;
     }
+    if (!parsed.hasSyntaxErrors) checkDoubleQuoted(parsed, file, quotedPaths(parsed.value));
     const value = check(parsed, file, schema);
     return value === undefined ? undefined : { value, parsed };
   };
@@ -144,6 +150,7 @@ export function loadSeedData(root: string): SeedData {
     folder: string,
     schemaFor: (locale: Locale) => z.ZodType<T>,
     blockPaths: (value: unknown) => DataPath[],
+    quotedPaths: DataPath[] = [],
   ) => {
     const files: LocaleFile<T>[] = [];
     for (const locale of LOCALES) {
@@ -153,7 +160,10 @@ export function loadSeedData(root: string): SeedData {
         if (locale === defaultLocale) report(file, "this file is missing");
         continue;
       }
-      if (!parsed.hasSyntaxErrors) checkBlockTexts(parsed, file, blockPaths(parsed.value));
+      if (!parsed.hasSyntaxErrors) {
+        checkBlockTexts(parsed, file, blockPaths(parsed.value));
+        checkDoubleQuoted(parsed, file, quotedPaths);
+      }
       const value = check(parsed, file, schemaFor(locale));
       if (value !== undefined) files.push({ locale, file, value, parsed });
     }
@@ -223,6 +233,23 @@ export function loadSeedData(root: string): SeedData {
           ...positionArguments(parsed, path),
         );
       }
+    }
+  }
+
+  /**
+   * Standard numbers and dates are strings that look like numbers or dates. Quoting only the
+   * ones a reader would misread lets the rest drift to plain scalars, and the next edit that
+   * writes `015` or a YAML 1.1 date then changes the value; one rule for all of them is safer.
+   */
+  function checkDoubleQuoted(parsed: ParsedDataFile, file: string, paths: DataPath[]) {
+    for (const path of paths) {
+      const style = parsed.scalarStyleOf(path);
+      if (style === undefined || style === "QUOTE_DOUBLE") continue;
+      report(
+        file,
+        `write '${path.join(".")}' in double quotes`,
+        ...positionArguments(parsed, path),
+      );
     }
   }
 
@@ -387,7 +414,15 @@ export function loadSeedData(root: string): SeedData {
   for (const folderName of foldersIn("breeds")) {
     const folder = `breeds/${folderName}`;
     checkFolderEntries(folder, ["breed.yaml", "images"]);
-    const breedFile = readChecked(`${folder}/breed.yaml`, breedFileSchema, true);
+    const breedFile = readChecked(`${folder}/breed.yaml`, breedFileSchema, true, (value) => {
+      const recognitions = isRecord(value) ? value.recognitions : undefined;
+      return [
+        ["updatedAt"],
+        ...(Array.isArray(recognitions)
+          ? recognitions.map((_, index) => ["recognitions", index, "standardNumber"])
+          : []),
+      ];
+    });
     if (breedFile && breedFile.value.slug !== folderName) {
       report(
         `${folder}/breed.yaml`,
@@ -399,6 +434,7 @@ export function loadSeedData(root: string): SeedData {
       folder,
       (locale) => breedLocaleSchema(locale.code),
       breedTextPaths,
+      [["updatedAt"]],
     );
     checkComplete(locales);
     if (breedFile) {
