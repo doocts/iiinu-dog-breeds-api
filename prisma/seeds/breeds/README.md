@@ -4,7 +4,7 @@ Each breed lives in `prisma/seeds/breeds/<slug>/index.ts` and exports a single o
 
 Fields not marked as required may be omitted. A single-value `*Slug` field set to `null` (or left out) creates no relation. Array fields default to `[]` in [`breed.ts`](../breed.ts) when omitted. The loader reads only the fields listed below (and an alias only `nameJa` and `nameEn`); a file with any other key, such as `id` or `media`, stops the seed with the file's name.
 
-Images go in `<slug>/images/side.png` and `<slug>/images/front.png`; no other file names are used. At seed time [`../breed-media.ts`](../breed-media.ts) creates a `BreedMedia` row for each file that exists, pointing at `https://images.iiinu.io/breeds/<slug>/<view>.png`. Maintainers upload the files to the image host separately.
+Images go in `data/breeds/<slug>/images/side.png` and `data/breeds/<slug>/images/front.png`, beside the breed's YAML data; no other file names are used. At seed time [`../breed-media.ts`](../breed-media.ts) creates a `BreedMedia` row for each file that exists, pointing at `https://images.iiinu.io/breeds/<slug>/<view>.png`. Maintainers upload the files to the image host separately.
 
 Breed files are executed by the seed loader, so they must contain plain data only. [`script/validate_seed_literal.mjs`](../../../script/validate_seed_literal.mjs) enforces this, and `prisma/seeds/__tests__/seed-integrity.test.ts` runs it over every committed breed.
 

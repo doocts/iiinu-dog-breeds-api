@@ -1,7 +1,7 @@
 import * as fs from "fs";
 import * as path from "path";
 import { describe, expect, it } from "vitest";
-import { BREED_IMAGE_VIEWS, breedImageMedia } from "../breed-media";
+import { BREED_DATA_DIRECTORY, BREED_IMAGE_VIEWS, breedImageMedia } from "../breed-media";
 
 const breed = { slug: "akita", nameJa: "秋田犬", nameEn: "Akita" };
 
@@ -37,7 +37,8 @@ describe("breedImageMedia", () => {
 
 describe("breed image files", () => {
   it("are named after a known view and belong to a breed with data", () => {
-    const breedsDir = path.join(__dirname, "..", "breeds");
+    const breedsDir = BREED_DATA_DIRECTORY;
+    const seedsDir = path.join(__dirname, "..", "breeds");
     const stray = fs
       .readdirSync(breedsDir)
       .filter((d) => fs.existsSync(path.join(breedsDir, d, "images")))
@@ -46,7 +47,7 @@ describe("breed image files", () => {
           .readdirSync(path.join(breedsDir, d, "images"))
           .filter(
             (file) =>
-              !fs.existsSync(path.join(breedsDir, d, "index.ts")) ||
+              !fs.existsSync(path.join(seedsDir, d, "index.ts")) ||
               !(BREED_IMAGE_VIEWS as readonly string[]).some((view) => file === `${view}.png`),
           )
           .map((file) => `${d}/images/${file}`),

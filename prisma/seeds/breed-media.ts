@@ -2,12 +2,13 @@ import * as fs from "fs";
 import * as path from "path";
 import { prisma } from "./client";
 
-// Image files live next to each breed (breeds/<slug>/images/<view>.png) and are served from
-// R2 under the same key, so the media rows can be derived from the files alone. Seeding them
-// here keeps them in every reset and in the generated D1 seed; uploading only has to put the
-// files in R2.
+// Image files live next to each breed's data (data/breeds/<slug>/images/<view>.png) and are
+// served from R2 under breeds/<slug>/<view>.png, so the media rows can be derived from the
+// files alone. Seeding them here keeps them in every reset and in the generated D1 seed;
+// uploading only has to put the files in R2.
 export const IMAGES_PUBLIC_BASE = "https://images.iiinu.io";
 export const BREED_IMAGE_VIEWS = ["side", "front"] as const;
+export const BREED_DATA_DIRECTORY = path.join(__dirname, "..", "..", "data", "breeds");
 
 type BreedImageView = (typeof BREED_IMAGE_VIEWS)[number];
 type BreedNames = {
@@ -36,7 +37,7 @@ export function breedImageMedia(breed: BreedNames, hasImage: (view: BreedImageVi
 }
 
 export async function seedBreedMedia() {
-  const breedsDirectory = path.join(__dirname, "breeds");
+  const breedsDirectory = BREED_DATA_DIRECTORY;
   const breeds = await prisma.breed.findMany({
     select: { slug: true, nameJa: true, nameEn: true },
     orderBy: { slug: "asc" },
