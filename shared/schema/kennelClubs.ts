@@ -63,14 +63,30 @@ const kennelClubTypeDefs = /* GraphQL */ `
     translatedLocales: [Locale!]!
     "True when the name returned is the English one, because the club has none in the language asked for."
     isFallback: Boolean!
+    "The club's name in each language named, in that order, or in every language when none is named."
+    translations("The languages to return, in the order to return them." locales: [Locale!]): [KennelClubTranslation!]!
     "The country the club belongs to, or null for an international club such as FCI."
     country: Country
     "The club's website, or null when the data does not have it."
     websiteUrl: URL
     "The club's top-level groups, in the order of its data file. Each lists the groups below it in \`children\`."
     groups: [KennelClubGroup!]!
+    "How many breeds the club recognizes, at any status and filed in a group or not."
+    breedCount: Int!
+    "The ids of the breeds the club recognizes, at any status and filed in a group or not, in slug order."
+    breedIds: [ID!]!
     "The breeds the club recognizes, at any status and filed in a group or not, a page at a time, in the language asked for."
     breeds(${BREED_CONNECTION_ARGUMENTS}): BreedConnection!
+  }
+
+  "The name of a kennel club in one language."
+  type KennelClubTranslation {
+    "The language of the name."
+    locale: Locale!
+    "True when the club has no name in this language and this is the English one."
+    isFallback: Boolean!
+    "The club's name in this language."
+    name: String!
   }
 
   "A group, section or class a kennel club files breeds in. Groups can hold groups."
@@ -147,6 +163,14 @@ const kennelClubTypeDefs = /* GraphQL */ `
     kennelClubs(${LOCALE_ARGUMENT}): [KennelClub!]!
     "The kennel club with this slug, or null when there is none."
     kennelClub("The slug of the club." slug: String!, ${LOCALE_ARGUMENT}): KennelClub
+    "The group, section or class of this club with this slug, at any depth, or null when the club has none."
+    kennelClubGroup(
+      "The slug of the club."
+      kennelClub: String!
+      "The slug of the group within the club."
+      slug: String!
+      ${LOCALE_ARGUMENT}
+    ): KennelClubGroup
   }
 `;
 
@@ -214,6 +238,9 @@ const groupResolvers = {
     ),
 };
 
+const clubBreedSlugs = async ({ entry }: ClubView, { reader }: GraphqlContext) =>
+  (await reader.recognitionBreeds()).byClub.get(entry.slug) ?? [];
+
 const clubResolvers = {
   id: ({ entry }: ClubView) => encodeId(CLUB_TYPE, entry.slug),
   slug: ({ entry }: ClubView) => entry.slug,
@@ -230,23 +257,36 @@ const clubResolvers = {
       ({ code }) => code,
     );
   },
+  translations: async (
+    { entry }: ClubView,
+    { locales }: { locales?: readonly LocaleCode[] | null },
+    { reader }: GraphqlContext,
+  ) => {
+    const wanted = [...new Set(locales ?? LOCALES.map(({ code }) => code))];
+    const entries = await Promise.all(
+      wanted.map(async (code) =>
+        (await reader.reference(code).kennelClubs()).bySlug.get(entry.slug),
+      ),
+    );
+    return wanted.flatMap((locale, index) => {
+      const translated = entries[index];
+      return translated
+        ? [{ locale, isFallback: translated.isFallback, name: translated.name }]
+        : [];
+    });
+  },
+  breedIds: async (view: ClubView, _args: unknown, context: GraphqlContext) =>
+    (await clubBreedSlugs(view, context)).map((slug) => encodeId("Breed", slug)),
+  breedCount: async (view: ClubView, _args: unknown, context: GraphqlContext) =>
+    (await clubBreedSlugs(view, context)).length,
   websiteUrl: ({ entry }: ClubView) => entry.websiteUrl,
   country: async ({ entry, reference }: ClubView) => {
     if (entry.countrySlug === null) return null;
     const country = (await kindIndex(reference, "countries")).bySlug.get(entry.countrySlug);
     return country ? attributeView(COUNTRY_KIND, country, reference) : null;
   },
-  breeds: async (
-    { entry, reference }: ClubView,
-    args: BreedConnectionArgs,
-    context: GraphqlContext,
-  ) =>
-    breedConnection(
-      context,
-      reference,
-      { slugs: (await context.reader.recognitionBreeds()).byClub.get(entry.slug) ?? [] },
-      args,
-    ),
+  breeds: async (view: ClubView, args: BreedConnectionArgs, context: GraphqlContext) =>
+    breedConnection(context, view.reference, { slugs: await clubBreedSlugs(view, context) }, args),
   groups: async ({ entry, reference }: ClubView) =>
     ((await clubGroups(reference, entry.slug))?.topLevel ?? []).map((group) =>
       groupView(group, reference),
@@ -296,7 +336,7 @@ const groupNodeLoader: NodeLoader = async (key, locale, { reader }) => {
   return entry ? groupView(entry, reference) : null;
 };
 
-type RootArgs = { locale: LocaleCode; slug?: string };
+type RootArgs = { locale: LocaleCode; slug?: string; kennelClub?: string };
 
 export const kennelClubsModule: SchemaModule = {
   typeDefs: kennelClubTypeDefs,
@@ -312,6 +352,15 @@ export const kennelClubsModule: SchemaModule = {
       },
       kennelClub: (_root: unknown, { locale, slug }: RootArgs, { reader }: GraphqlContext) =>
         findClub(reader.reference(locale), slug ?? ""),
+      kennelClubGroup: async (
+        _root: unknown,
+        { locale, kennelClub, slug }: RootArgs,
+        { reader }: GraphqlContext,
+      ) => {
+        const reference = reader.reference(locale);
+        const entry = await findGroup(reference, kennelClub ?? "", slug ?? "");
+        return entry ? groupView(entry, reference) : null;
+      },
     },
   },
   nodeLoaders: { [CLUB_TYPE]: clubNodeLoader, [GROUP_TYPE]: groupNodeLoader },

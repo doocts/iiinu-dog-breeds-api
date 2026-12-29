@@ -396,10 +396,24 @@ type Query {
     """The language to answer in. Every field below this one answers in it."""
     locale: Locale = EN
   ): KennelClub
+
+  """
+  The group, section or class of this club with this slug, at any depth, or null when the club has none.
+  """
+  kennelClubGroup(
+    """The slug of the club."""
+    kennelClub: String!
+
+    """The slug of the group within the club."""
+    slug: String!
+
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+  ): KennelClubGroup
 }
 
 """
-A value of an attribute kind, such as one size or one color. Every kind has an `unknown`
+A value of an attribute kind, such as one size or one color. A kind can have an `unknown`
 value: a breed with it was looked into and the value is not known. A breed with no value
 at all has not been recorded yet.
 """
@@ -2303,23 +2317,27 @@ input BreedFilter {
   includeDescendantCountries: Boolean = true
 
   """
-  Breeds whose `roles` is one of these Role values, by slug. The values below each one count too.
+  Breeds whose `roles` includes one of these Role values, by slug. The values below each one count too.
   """
   roles: [String!]
 
-  """Breeds whose `colors` is one of these Color values, by slug."""
+  """Breeds whose `colors` includes one of these Color values, by slug."""
   colors: [String!]
 
-  """Breeds whose `patterns` is one of these Pattern values, by slug."""
+  """Breeds whose `patterns` includes one of these Pattern values, by slug."""
   patterns: [String!]
 
-  """Breeds whose `eyeColors` is one of these EyeColor values, by slug."""
+  """
+  Breeds whose `eyeColors` includes one of these EyeColor values, by slug.
+  """
   eyeColors: [String!]
 
-  """Breeds whose `earTypes` is one of these EarType values, by slug."""
+  """Breeds whose `earTypes` includes one of these EarType values, by slug."""
   earTypes: [String!]
 
-  """Breeds whose `tailTypes` is one of these TailType values, by slug."""
+  """
+  Breeds whose `tailTypes` includes one of these TailType values, by slug.
+  """
   tailTypes: [String!]
 
   """Breeds prone to any of these diseases, by slug."""
@@ -2379,6 +2397,14 @@ type KennelClub implements Node {
   isFallback: Boolean!
 
   """
+  The club's name in each language named, in that order, or in every language when none is named.
+  """
+  translations(
+    """The languages to return, in the order to return them."""
+    locales: [Locale!]
+  ): [KennelClubTranslation!]!
+
+  """
   The country the club belongs to, or null for an international club such as FCI.
   """
   country: Country
@@ -2390,6 +2416,16 @@ type KennelClub implements Node {
   The club's top-level groups, in the order of its data file. Each lists the groups below it in `children`.
   """
   groups: [KennelClubGroup!]!
+
+  """
+  How many breeds the club recognizes, at any status and filed in a group or not.
+  """
+  breedCount: Int!
+
+  """
+  The ids of the breeds the club recognizes, at any status and filed in a group or not, in slug order.
+  """
+  breedIds: [ID!]!
 
   """
   The breeds the club recognizes, at any status and filed in a group or not, a page at a time, in the language asked for.
@@ -2416,6 +2452,20 @@ type KennelClub implements Node {
     """
     orderBy: BreedOrder
   ): BreedConnection!
+}
+
+"""The name of a kennel club in one language."""
+type KennelClubTranslation {
+  """The language of the name."""
+  locale: Locale!
+
+  """
+  True when the club has no name in this language and this is the English one.
+  """
+  isFallback: Boolean!
+
+  """The club's name in this language."""
+  name: String!
 }
 
 """

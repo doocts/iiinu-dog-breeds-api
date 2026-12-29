@@ -103,6 +103,28 @@ describe("kennel club names", () => {
       fci: { name: "国際畜犬連盟", isFallback: false, translatedLocales: ["EN", "JA"] },
     });
   });
+
+  it("counts every breed a club recognizes, filed in a group or not, and gives each language's name", async () => {
+    // FCI files akita in no group.
+    expect(
+      await executeQuery(`{
+        fci: kennelClub(slug: "fci", locale: JA) {
+          breedCount breedIds translations(locales: [JA, EN]) { locale isFallback name }
+        }
+        jkc: kennelClub(slug: "jkc") { translations(locales: [JA]) { locale isFallback name } }
+      }`),
+    ).toEqual({
+      fci: {
+        breedCount: 3,
+        breedIds: breedIds("akita", "norwegian-elkhound", "shiba-inu"),
+        translations: [
+          { locale: "JA", isFallback: false, name: "国際畜犬連盟" },
+          { locale: "EN", isFallback: false, name: "Fédération Cynologique Internationale" },
+        ],
+      },
+      jkc: { translations: [{ locale: "JA", isFallback: true, name: "Japan Kennel Club" }] },
+    });
+  });
 });
 
 describe("kennel club groups", () => {
@@ -195,6 +217,25 @@ describe("kennel club groups", () => {
           },
         ],
       },
+    });
+  });
+
+  it("finds a group at any depth by its club and slug, and none in a club without it", async () => {
+    expect(
+      await executeQuery(`{
+        section: kennelClubGroup(kennelClub: "fci", slug: "${SECTION_5}", locale: JA) {
+          id name parent { slug } kennelClub { slug }
+        }
+        otherClub: kennelClubGroup(kennelClub: "akc", slug: "${GROUP_5}") { id }
+      }`),
+    ).toEqual({
+      section: {
+        id: encodeId("KennelClubGroup", ["fci", SECTION_5]),
+        name: "セクション5：アジアのスピッツと近縁の犬種",
+        parent: { slug: GROUP_5 },
+        kennelClub: { slug: "fci" },
+      },
+      otherClub: null,
     });
   });
 

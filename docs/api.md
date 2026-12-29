@@ -299,7 +299,7 @@ query {
 
 ## Kennel clubs and recognitions
 
-`kennelClubs` lists the clubs in the order of the data file, and `kennelClub(slug:)` finds one. A club has its `abbreviation`, `name`, `country` (null for an international club such as the FCI), `websiteUrl`, `groups` (its top-level groups) and `breeds` (the breeds it recognizes).
+`kennelClubs` lists the clubs in the order of the data file, and `kennelClub(slug:)` finds one. A club has its `abbreviation`, `name`, `translations(locales:)`, `country` (null for an international club such as the FCI), `websiteUrl`, `groups` (its top-level groups), and `breedIds`, `breedCount` and `breeds` (the breeds it recognizes, at any status and filed in a group or not). `kennelClubGroup(kennelClub:, slug:)` finds a group, section or class at any depth.
 
 A group has `name`, `description`, `position` (its place in the club's file, from 0), `kennelClub`, `parent` and `children` (sections and classes), and `breedIds`, `breedCount` and `breeds`, which include the groups below it.
 

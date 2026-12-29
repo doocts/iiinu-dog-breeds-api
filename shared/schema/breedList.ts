@@ -98,6 +98,7 @@ const camelCase = (kind: string) =>
 const ATTRIBUTE_FILTERS = BREED_FIELDS.filter((field) => field.listsBreeds).map((field) => ({
   key: camelCase(field.kind),
   field: field.field,
+  cardinality: field.cardinality,
   kindName: field.kind as AttributeKindName,
   kind: attributeKindByName(field.kind),
 }));
@@ -129,7 +130,7 @@ const filterTypeDefs = /* GraphQL */ `
   is not a value matches no breed; \`unknown\` is a value like any other.
   """
   input BreedFilter {
-    ${ATTRIBUTE_FILTERS.map(({ key, field, kind }) => {
+    ${ATTRIBUTE_FILTERS.map(({ key, field, cardinality, kind }) => {
       const flag = DESCENDANT_FLAGS[kind.kind as AttributeKindName];
       const below = !kind.isTree
         ? ""
@@ -142,7 +143,7 @@ const filterTypeDefs = /* GraphQL */ `
     ${flag}: Boolean = true`
         : "";
       return `
-    "Breeds whose \`${field}\` is one of these ${kind.typeName} values, by slug.${below}"
+    "Breeds whose \`${field}\` ${cardinality === "one" ? "is" : "includes"} one of these ${kind.typeName} values, by slug.${below}"
     ${key}: [String!]${flagField}`;
     }).join("")}
     "Breeds prone to any of these diseases, by slug."

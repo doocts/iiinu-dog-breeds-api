@@ -102,7 +102,7 @@ export const readingFieldTypeDefs = `
 
 const attributeInterfaceTypeDefs = /* GraphQL */ `
   """
-  A value of an attribute kind, such as one size or one color. Every kind has an \`unknown\`
+  A value of an attribute kind, such as one size or one color. A kind can have an \`unknown\`
   value: a breed with it was looked into and the value is not known. A breed with no value
   at all has not been recorded yet.
   """
