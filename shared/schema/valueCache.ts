@@ -18,11 +18,13 @@ export type ValueCache = Readonly<{
 
 /**
  * Freezes every array and object reachable from `value`, through maps too, so that no request
- * can change what the next one reads. Maps themselves must be frozenMap (their methods ignore
- * Object.freeze).
+ * can change what the next one reads. Maps must be frozenMap, and there must be no Set: their
+ * methods ignore Object.freeze, so a plain one throws here rather than stay writable.
  */
 export const deepFreeze = (value: unknown, seen = new Set<unknown>()): void => {
   if (typeof value !== "object" || value === null || seen.has(value)) return;
+  if (value instanceof Set || (value instanceof Map && !(value instanceof FrozenMap)))
+    throw new TypeError("A cached value holds a plain Map or Set: build it with frozenMap");
   seen.add(value);
   const children = value instanceof Map ? value.values() : Object.values(value);
   for (const child of children) deepFreeze(child, seen);
