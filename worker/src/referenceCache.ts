@@ -1,4 +1,5 @@
 import { Prisma } from "@prisma/client";
+import { deepFreeze } from "../../shared/schema/valueCache";
 
 /**
  * Keeps the reference tables (the attributes, diseases and kennel clubs, their translations,
@@ -47,15 +48,6 @@ let current: { version: string; cache: ReferenceCache } | null = null;
 export function referenceCacheFor(version: string): ReferenceCache {
   if (current?.version !== version) current = { version, cache: createReferenceCache() };
   return current.cache;
-}
-
-/** Freezes a value and everything in it, so that no reader can change what others share. */
-function deepFreeze<T>(value: T): T {
-  if (typeof value === "object" && value !== null && !Object.isFrozen(value)) {
-    Object.freeze(value);
-    for (const inner of Object.values(value)) deepFreeze(inner);
-  }
-  return value;
 }
 
 /**

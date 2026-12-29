@@ -21,7 +21,7 @@ export type ValueCache = Readonly<{
  * can change what the next one reads. Maps themselves must be frozenMap (their methods ignore
  * Object.freeze).
  */
-const deepFreeze = (value: unknown, seen = new Set<unknown>()): void => {
+export const deepFreeze = (value: unknown, seen = new Set<unknown>()): void => {
   if (typeof value !== "object" || value === null || seen.has(value)) return;
   seen.add(value);
   const children = value instanceof Map ? value.values() : Object.values(value);
