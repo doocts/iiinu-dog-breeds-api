@@ -15,7 +15,7 @@ import type { bodyLimit } from "hono/body-limit";
 import type { cors } from "hono/cors";
 import type { HTTPException } from "hono/http-exception";
 import type { secureHeaders } from "hono/secure-headers";
-import { createContext } from "../schema/context";
+import { createContext, type GraphqlContext } from "../schema/context";
 import { createResolvers } from "../schema/resolvers";
 import type { ScalarResolvers } from "../schema/scalars";
 import { loadSnapshot, type ReadTables } from "../schema/snapshot";
@@ -97,8 +97,11 @@ export const createGraphqlApp = <Bindings extends object>({
     plugins: [
       // Token, field and alias limits run before the built-in validation rules.
       useOperationLimits(libraries.GraphQLError),
-      // Bounds the bytes a document can build, whatever the cost estimate made of it.
-      useResponseBudget(libraries.GraphQLError),
+      // Bounds the bytes and the time a document can take, whatever the cost estimate made of
+      // it; the time from when the data is loaded.
+      useResponseBudget(libraries.GraphQLError, {
+        startsWhen: (context) => (context as GraphqlContext).snapshot(),
+      }),
       libraries.useValidationRule(libraries.depthLimit(GRAPHQL_DEPTH_LIMIT)),
     ],
   });

@@ -197,6 +197,12 @@ const wrapSchema = (schema: GraphQLSchema): void => {
 type BudgetOptions = {
   /** The clock, in milliseconds; tests pass their own. */
   now?: () => number;
+  /**
+   * What the operation waits for before the deadline starts, given its context: the data's load,
+   * which D1's overload retries can stretch past the deadline. Its failure is the resolvers' to
+   * report, so it is ignored here.
+   */
+  startsWhen?: (context: object) => Promise<unknown>;
 };
 
 /**
@@ -206,7 +212,7 @@ type BudgetOptions = {
  */
 export const useResponseBudget = (
   GraphQLErrorCtor: GraphQLErrorClass,
-  { now = Date.now }: BudgetOptions = {},
+  { now = () => Date.now(), startsWhen }: BudgetOptions = {},
 ): Plugin => {
   const errors = {
     bytes: {
@@ -225,23 +231,31 @@ export const useResponseBudget = (
     onExecute({ args }) {
       const context = args.contextValue;
       if (typeof context !== "object" || context === null) return;
-      const budget: Budget = {
-        bytes: 0,
-        exceeded: null,
-        stop: new BudgetExceeded("The operation passed its budget."),
-        now,
-        deadline: now() + EXECUTION_DEADLINE_MS,
+      const start = () => {
+        const budget: Budget = {
+          bytes: 0,
+          exceeded: null,
+          stop: new BudgetExceeded("The operation passed its budget."),
+          now,
+          deadline: now() + EXECUTION_DEADLINE_MS,
+        };
+        budgets.set(context, budget);
+        return {
+          onExecuteDone({
+            setResult,
+          }: {
+            setResult: (result: { errors: GraphQLError[] }) => void;
+          }) {
+            budgets.delete(context);
+            if (budget.exceeded) {
+              const { message, extensions } = errors[budget.exceeded];
+              setResult({ errors: [new GraphQLErrorCtor(message, { extensions })] });
+            }
+          },
+        };
       };
-      budgets.set(context, budget);
-      return {
-        onExecuteDone({ setResult }) {
-          budgets.delete(context);
-          if (budget.exceeded) {
-            const { message, extensions } = errors[budget.exceeded];
-            setResult({ errors: [new GraphQLErrorCtor(message, { extensions })] });
-          }
-        },
-      };
+      const ready = startsWhen?.(context);
+      return ready ? ready.then(start, start) : start();
     },
   };
 };

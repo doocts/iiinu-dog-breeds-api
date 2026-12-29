@@ -1,8 +1,9 @@
 import { serve } from "@hono/node-server";
 import type { PrismaClient } from "@prisma/client";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { ABUSIVE_DOCUMENTS } from "../../shared/http/__tests__/abusiveDocuments";
 import { GRAPHQL_MAX_BODY_BYTES } from "../../shared/http/graphqlServer";
+import { EXECUTION_DEADLINE_MS } from "../../shared/http/responseBudget";
 import { createTestDatabase, REAL_DATA } from "../../shared/schema/__tests__/testDatabase";
 import { createApp } from "../app";
 
@@ -158,6 +159,34 @@ describe("database failures", () => {
     expect(json.data).toBeNull();
     expect(json.errors[0]?.message).toBe("Unexpected error.");
     expect((await send()).headers.get("X-Cache")).not.toBe("HIT");
+  });
+});
+
+describe("a slow load of the data", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it("does not count against the execution deadline", async () => {
+    const database = createTestDatabase();
+    // A load that outlasts the deadline, as D1's overload retries can.
+    let clock = 0;
+    vi.spyOn(Date, "now").mockImplementation(() => clock);
+    const slow = {
+      $queryRawUnsafe: (sql: string) => database.prisma.$queryRawUnsafe(sql),
+      $transaction: async (reads: Parameters<PrismaClient["$transaction"]>[0]) => {
+        clock += EXECUTION_DEADLINE_MS + 1_000;
+        return database.prisma.$transaction(reads as never);
+      },
+    } as unknown as PrismaClient;
+    try {
+      const res = await createApp(slow).request("/graphql", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query: '{ breed(slug: "shiba-inu") { slug } }' }),
+      });
+      expect(await res.json()).toEqual({ data: { breed: { slug: "shiba-inu" } } });
+    } finally {
+      await database.close();
+    }
   });
 });
 
