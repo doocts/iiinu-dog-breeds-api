@@ -15,22 +15,15 @@ import { buildD1SqlFile, MIGRATION_FILES } from "./migrations";
 
 const ROOT = path.join(__dirname, "../..");
 
-// Derive DROP statements directly from the generated CREATE TABLE statements so
-// the list never gets out of sync when Prisma schema tables change.
-// PRAGMA foreign_keys = OFF means order doesn't matter, but we drop implicit
-// Many-to-many junction tables first (prefixed "_") as a convention.
-function buildDropStatements(createSql: string): string[] {
-  const tableNames = [...createSql.matchAll(/^CREATE TABLE "([^"]+)"/gm)].flatMap(
-    (m) => m[1] ?? [],
-  );
-  // Junction tables first, then regular tables (mirrors a safe foreign-key-aware order
-  // even though foreign key enforcement is off during the reset).
-  const sorted = [
-    ...tableNames.filter((t) => t.startsWith("_")),
-    ...tableNames.filter((t) => !t.startsWith("_")),
-  ];
-  return sorted.map((t) => `DROP TABLE IF EXISTS "${t}";`);
-}
+/**
+ * Tables the release scripts own (0000_meta.sql). Prisma models them so the API can read them,
+ * but the init file must neither drop nor create them: a reset keeps the recorded data version.
+ */
+const RELEASE_TABLES: ReadonlySet<string> = new Set(["_meta"]);
+
+/** The table a generated statement creates or indexes. */
+const tableOf = (statement: string): string | undefined =>
+  statement.match(/^CREATE TABLE "([^"]+)"/m)?.[1] ?? statement.match(/ ON "([^"]+)"/)?.[1];
 
 function main() {
   const createSql = execSync(
@@ -38,14 +31,25 @@ function main() {
     { cwd: ROOT, encoding: "utf-8" },
   );
 
+  // Prisma separates its statements, each under a comment line, by a blank line.
+  const statements = createSql
+    .trim()
+    .split(/\n\s*\n/)
+    .filter((statement) => !RELEASE_TABLES.has(tableOf(statement) ?? ""));
+  // The DROP statements come from the CREATE statements so they never fall out of step with
+  // the schema. Foreign key checks are deferred while the file loads, so their order is free.
+  const tableNames = statements.flatMap((statement) =>
+    /^CREATE TABLE /m.test(statement) ? [tableOf(statement) as string] : [],
+  );
+
   const sql = buildD1SqlFile({
     kind: "init file",
     body: [
       "-- Drop existing tables",
-      ...buildDropStatements(createSql),
+      ...tableNames.map((table) => `DROP TABLE IF EXISTS "${table}";`),
       "",
       "-- Recreate schema",
-      createSql.trim(),
+      statements.join("\n\n"),
       "",
     ],
   });

@@ -2,6 +2,8 @@
 
 The Iiinu Dog Breeds API serves data on more than 1,000 dog breeds in English and Japanese.
 
+> This reference describes the API on a branch that is [being rebuilt](../README.md#this-branch-is-being-rebuilt): only the `locales` and `meta` queries below. Until the rebuilt API is released, `https://api.iiinu.io/graphql` serves the previous one, whose schema is in its playground.
+
 ---
 
 ## Overview
@@ -48,14 +50,10 @@ The API has no rate limit. Cloudflare serves it and caches the responses.
 A query can nest at most 7 levels deep. A deeper query returns a GraphQL validation error.
 
 ```graphql
-# depth = 4 — fine
+# depth = 1 — fine
 query {
-  breeds {           # 1
-    colors {         # 2
-      edges {        # 3
-        node { name } # 4
-      }
-    }
+  meta {        # 1
+    dataVersion
   }
 }
 ```
@@ -96,7 +94,7 @@ When a query is malformed or fails validation, the server returns an `errors` ar
 {
   "errors": [
     {
-      "message": "Cannot query field \"nonexistent\" on type \"Breed\". Did you mean \"notesEn\"?",
+      "message": "Cannot query field \"nonexistent\" on type \"Meta\". Did you mean \"dataVersion\"?",
       "locations": [{ "line": 3, "column": 5 }],
       "extensions": { "code": "GRAPHQL_VALIDATION_FAILED" }
     }
@@ -104,729 +102,44 @@ When a query is malformed or fails validation, the server returns an `errors` ar
 }
 ```
 
-A resource that doesn't exist returns `null` in `data`. This isn't an error:
-
-```json
-{ "data": { "breed": null } }
-```
-
 A server-side failure, such as a database error, returns an error with a generic message. It never returns empty data. The server doesn't cache responses that contain `errors`.
 
 ```json
-{ "errors": [{ "message": "Unexpected error.", "path": ["breeds"] }], "data": null }
+{ "errors": [{ "message": "Unexpected error.", "path": ["meta", "dataVersion"] }], "data": null }
 ```
 
 ---
-
-## Locale
-
-All queries accept a `locale` argument. The `locales` query lists the values it takes:
-
-```graphql
-query { locales { code tag name } }
-# [{ "code": "ja", "tag": "ja", "name": "日本語" }, { "code": "en", "tag": "en", "name": "English" }]
-```
-
-- The locale-aware fields (`name`, `description`, a breed's `history` and the other texts, `reading`, `sortOrder`, `indexHeading`, a disease's `sourceUrl`, an alias's `name`, an image's `alt`) return the language of `locale`.
-- With no `locale`, they return English.
-- A `locale` the API holds no data in is an error, not English. The field that got it resolves to `null`, and the response carries an error with `extensions.code` `BAD_USER_INPUT` whose message lists the valid codes. On a query that is the whole query; on a nested field, such as `size(slug: "small") { breeds(locale: "fr") { totalCount } }`, the rest of the response still comes back (`{ "data": { "size": null } }` here, since `breeds` cannot be null). The same goes for `translations(locales:)`.
-- A row the language has no text for returns the English text. A text English lacks too returns `""` from `name`, `description` and a breed's texts, and `null` from the other fields.
-- A nested field without its own `locale` follows the row it hangs from: `breed(locale: "ja") { country { name } }` names the country in Japanese.
-- `breeds` sorts by the language's reading order (`sortOrder`): the gojūon order of the katakana reading in Japanese, and the alphabetical order of the name in English. `sort: "desc"` reverses it. The other list queries return rows in the order they were added and don't sort.
-
-```graphql
-query {
-  breeds(locale: "ja") {
-    name         # 柴犬
-    reading      # シバイヌ
-    indexHeading # サ
-  }
-}
-```
-
-### Every language at once
-
-`translations` returns a row's texts in every language the API holds, in the order of `locales`. Pass `locales` to choose the languages and their order; `locales: []` returns an empty list. Breeds return `BreedTranslation`, diseases `DiseaseTranslation`, and attribute rows, kennel club groups and kennel clubs `Translation`.
-
-```graphql
-query {
-  breed(slug: "shiba-inu") {
-    translations(locales: ["en", "ja"]) { locale name reading }
-  }
-}
-```
-
-Select only the texts you need: a breed's long texts (`history`, `features` and the others) are read from the database only when the query asks for them.
-
-### Deprecated fields
-
-The fields with a language suffix (`nameEn`, `nameJa`, `descriptionEn`, `historyJa` and the others), `kana`, `altEn` / `altJa`, a disease's `sourceUrlEn` and the other suffixed source fields, and an alias's `nameEn` / `nameJa` are deprecated and will be removed in a later release. Each one's deprecation reason names the field to use instead: the locale-aware field, or `translations` for another language. Until then they return their own language whatever the `locale`, as they always have, and keep `null` where that language has no text.
-
----
-
-## ID Resolution
-
-Every single-item query accepts a numeric `id` or a readable `slug`. Give one of them:
-
-- `id` must be a decimal integer string such as `"1"` or `"42"` (no sign, spaces, leading zeros or decimals) and only matches by id. Anything else returns `null`.
-- `slug` must match the stored slug exactly (lowercase, hyphenated, e.g. `"golden-retriever"`). It is never interpreted as an id, so `slug: "1"` does not return the row with id 1.
-- If both are given, `id` is used.
-
-```graphql
-# Each of the following is a separate query:
-query { breed(id: "1", locale: "en") { name } }
-query { breed(slug: "golden-retriever", locale: "en") { name } }
-query { size(slug: "large") { name breeds { edges { node { name } } } } }
-query { disease(slug: "hip-dysplasia") { name breeds { edges { node { name } } } } }
-```
-
-If neither `id` nor `slug` is provided, the query returns `null`.
-
----
-
-## Data Model
-
-### Breed
-
-The central type of the API.
-
-#### Identity
-
-| Field | Type | Description |
-|---|---|---|
-| `id` | `ID!` | Numeric ID |
-| `slug` | `String` | URL-safe slug (e.g. `golden-retriever`) |
-| `locale` | `String` | Locale used for computed fields in this response |
-| `name` | `String` | Breed name in the locale |
-| `reading` | `String` | What the name is read as in the locale, to search and sort by: katakana in Japanese, `null` in English |
-| `sortOrder` | `Int!` | The breed's place in the order of the locale, from 1; `breeds` returns this order |
-| `indexHeading` | `String!` | The heading an index of the locale lists the breed under: the gojūon row in Japanese (ア, カ, サ …), the first letter A to Z in English, or `#` |
-| `translations(locales: [String!])` | `[BreedTranslation!]!` | The breed's texts in each language (see [Every language at once](#every-language-at-once)) |
-| `nameEn` / `nameJa` | `String` | Deprecated: English and Japanese name |
-| `kana` | `String` | Deprecated: katakana reading of `nameJa` |
-| `isHumanReviewed` | `Boolean` | `true` once a person has checked the entry |
-| `updatedAt` | `String` | Day the content last changed (`YYYY-MM-DD`) |
-
-#### Text content (bilingual pairs)
-
-Each text returns the language of `locale`. The deprecated `En` and `Ja` variants return their own language.
-
-| Field | Deprecated `En` variant | Deprecated `Ja` variant | Description |
-|---|---|---|---|
-| `description` | `descriptionEn` | `descriptionJa` | General overview |
-| `history` | `historyEn` | `historyJa` | Breed history |
-| `features` | `featuresEn` | `featuresJa` | Physical characteristics |
-| `traits` | `traitsEn` | `traitsJa` | Temperament and personality |
-| `health` | `healthEn` | `healthJa` | Health notes |
-| `notes` | `notesEn` | `notesJa` | Miscellaneous notes |
-| `origin` | `originEn` | `originJa` | Country / region of origin description |
-
-A breed may not have every text yet. A text the locale lacks returns the English one; a text English lacks too returns an empty string. The `En` and `Ja` fields return `null` where their language has no text.
-
-`BreedTranslation` has `locale`, `name`, `reading` and the seven texts above, each in that language.
-
-#### Physical measurements
-
-| Field | Type | Description |
-|---|---|---|
-| `minHeight` | `Float` | Minimum height (cm) |
-| `maxHeight` | `Float` | Maximum height (cm) |
-| `minWeight` | `Float` | Minimum weight (kg) |
-| `maxWeight` | `Float` | Maximum weight (kg) |
-| `lifeExpectancy` | `Float` | Typical life span (years) |
-
-#### Attribute relations (many-to-one)
-
-| Field | Type | Description |
-|---|---|---|
-| `size` | `Size` | Body size category, from the weight |
-| `kennelClubSize` | `Size` | Size the American Kennel Club gives, or else The Royal Kennel Club; null when neither lists the breed |
-| `country` | `Country` | Country of origin |
-| `role` | `Role` | Breed purpose / working role |
-| `coat` | `Coat` | Coat type |
-| `body` | `Body` | Body type |
-| `head` | `Head` | Head shape |
-| `leg` | `Leg` | Leg type |
-| `status` | `Status` | Whether the breed exists today: existent, rare, endangered, extinct, unidentified, or legendary for dogs of myth and folklore |
-| `breedType` | `BreedType` | Purebred, landrace or designer cross. `null` for legendary dogs |
-
-#### Many-to-many relations
-
-| Field | Type | Description |
-|---|---|---|
-| `colors(locale: String)` | `ColorConnection!` | Coat colors |
-| `eyes(locale: String)` | `EyeConnection!` | Eye colors |
-| `patterns(locale: String)` | `PatternConnection!` | Coat patterns |
-| `ears(locale: String)` | `EarConnection!` | Ear shapes |
-| `tails(locale: String)` | `TailConnection!` | Tail shapes |
-| `diseases(locale: String)` | `DiseaseConnection!` | Associated health conditions |
-| `aliases` | `[BreedAlias!]!` | Alternative names for this breed |
-
-#### Kennel club registrations (many-to-one)
-
-| Field | Type | Description |
-|---|---|---|
-| `americanKennelClub` | `AmericanKennelClub` | AKC group |
-| `australianNationalKennelCouncil` | `AustralianNationalKennelCouncil` | ANKC group |
-| `canadianKennelClub` | `CanadianKennelClub` | CKC group |
-| `federationCynologiqueInternationale` | `FederationCynologiqueInternationale` | FCI group |
-| `japanKennelClub` | `JapanKennelClub` | JKC group |
-| `newZealandKennelClub` | `NewZealandKennelClub` | NZKC group |
-| `theKennelClub` | `TheKennelClub` | KC (UK) group |
-| `unitedKennelClub` | `UnitedKennelClub` | UKC group |
-
-#### Media
-
-| Field | Type | Description |
-|---|---|---|
-| `media` | `[BreedMedia!]!` | Images and videos for this breed |
-
----
-
-### BreedMedia
-
-| Field | Type | Description |
-|---|---|---|
-| `id` | `ID!` | Numeric ID |
-| `type` | `String!` | `"IMAGE"` or `"VIDEO"` |
-| `url` | `String!` | Absolute URL to the asset (served from Cloudflare R2) |
-| `order` | `Int!` | Display order (0 = primary image: side view, 1 = front view) |
-| `alt` | `String` | The breed's name in the locale |
-| `altEn` | `String` | Deprecated: English alt text |
-| `altJa` | `String` | Deprecated: Japanese alt text |
-
----
-
-### Disease
-
-Represents a health condition associated with one or more breeds.
-
-| Field | Type | Description |
-|---|---|---|
-| `id` | `ID!` | Numeric ID |
-| `slug` | `String` | URL-safe identifier (e.g. `hip-dysplasia`) |
-| `name` | `String` | Name in the locale |
-| `description` | `String` | Description in the locale |
-| `reading` / `sortOrder` / `indexHeading` | | As on `Breed` |
-| `sourceUrl` | `String` | The page the description draws on, in the locale |
-| `sourceTitle` | `String` | Title of that page, as the page gives it |
-| `sourceSiteName` | `String` | Name of the site or publication that page belongs to |
-| `translations(locales: [String!])` | `[DiseaseTranslation!]!` | The disease's texts and source in each language |
-| `nameEn` / `nameJa`, `descriptionEn` / `descriptionJa` | `String` | Deprecated: name and description in each language |
-| `kana` | `String` | Deprecated: katakana reading of `nameJa` |
-| `sourceUrlEn` / `sourceUrlJa`, `sourceTitleEn` / `sourceTitleJa`, `sourceSiteNameEn` / `sourceSiteNameJa` | `String` | Deprecated: the source in each language |
-| `breeds(locale: String)` | `BreedConnection!` | Breeds associated with this disease |
-| `breedIds` | `[Int!]!` | IDs of associated breeds (for client-side filtering) |
-
-The three source fields come as one: the locale's own source when it has any part of one, or else the English source. A language never gets an English title next to its own URL.
-
----
-
-### KennelClub
-
-A kennel club itself, one row per club. The groups each club recognizes stay on their own types (`AmericanKennelClub`, `TheKennelClub`, …). The `slug` is the club's short key: `akc`, `ankc`, `ckc`, `fci`, `jkc`, `nzkc`, `kc`, `ukc`.
-
-| Field | Type | Description |
-|---|---|---|
-| `id` | `ID!` | Numeric ID |
-| `slug` | `String` | Club key (e.g. `akc`) |
-| `abbreviation` | `String!` | Common abbreviation (e.g. `AKC`) |
-| `name` | `String` | Name in the locale |
-| `description` | `String` | Description in the locale |
-| `translations(locales: [String!])` | `[Translation!]!` | The club's name and description in each language |
-| `nameEn` / `nameJa`, `descriptionEn` / `descriptionJa` | `String` | Deprecated: name and description in each language |
-| `country(locale: String)` | `Country` | Country the club belongs to; `null` for an international federation such as the FCI |
-
-```graphql
-query {
-  kennelClubList(locale: "en") {
-    slug
-    abbreviation
-    name
-    country { slug name }
-  }
-}
-```
-
----
-
-### BreedAlias
-
-Alternative names for a breed.
-
-| Field | Type | Description |
-|---|---|---|
-| `id` | `ID!` | Numeric ID |
-| `name` | `String` | The alias in the locale, or in English when the locale has none; `null` when it has neither |
-| `nameEn` | `String` | Deprecated: English alias |
-| `nameJa` | `String` | Deprecated: Japanese alias |
-
-Access via `breed(locale: "ja") { aliases { name } }`.
-
----
-
-### Connection Types
-
-Many-to-many relations return a connection type, so cursor pagination can be added later.
-
-```graphql
-# All connection types share this structure:
-type XxxConnection {
-  edges: [XxxEdge!]!   # items
-  totalCount: Int!      # total count (unaffected by future pagination)
-}
-type XxxEdge {
-  node: Xxx!            # data payload
-  cursor: String!       # opaque cursor — reserved for future pagination
-}
-```
-
-Available connection types: `BreedConnection`, `ColorConnection`, `DiseaseConnection`, `EarConnection`, `EyeConnection`, `PatternConnection`, `TailConnection`.
-
-Read the items from `edges[].node`. The API doesn't paginate yet, so a connection always returns every match. `cursor` is there for later use.
-
----
-
-### Localized Interface
-
-The attribute types (Size, Color, Country and the others), the kennel club group types, `Disease` and `KennelClub` implement the `Localized` interface:
-
-| Field | Type | Description |
-|---|---|---|
-| `id` | `ID!` | Numeric ID |
-| `name` | `String` | Name in the locale |
-| `description` | `String` | Description in the locale |
-| `nameEn` / `nameJa` | `String` | Deprecated: name in each language |
-| `descriptionEn` / `descriptionJa` | `String` | Deprecated: description in each language |
-
-The attribute types and kennel club group types also have these fields:
-
-| Field | Type | Description |
-|---|---|---|
-| `slug` | `String` | URL-safe slug |
-| `translations(locales: [String!])` | `[Translation!]!` | The row's name, description and reading in each language |
-| `breeds(locale: String)` | `BreedConnection!` | Breeds filed under this row |
-| `breedIds` | `[Int!]!` | IDs of the breeds filed under this row |
-
-Kennel club group types don't have `breedIds`. It's on the attribute types: Body, Coat, Color, Country, Ear, Eye, Head, Leg, Pattern, Role, Size, Status, BreedType and Tail. Use it to filter breeds on the client. See [BreedsDiscoveryIndex](#breedsdiscoveryindex).
-
-`Color` also has `hexCodes: [String!]!`, the colors its name lists as `#rrggbb` in the order of the name, to draw a swatch with: Black And Tan has two, Black White And Tan three. `hexCode: String` is the first of them. Both are empty (`[]` and `null`) for `unknown` and `other`.
-
-`Eye` has the same `hexCodes` and `hexCode`, for the color of the eye. Heterochromia has two, blue and brown. Both are empty for `unknown` and `other`.
-
-`Country` also has `isoCode: String`, its ISO 3166-1 alpha-2 code in upper case (`JP`, `GB`), to draw a flag with or to join other country data. It is `null` for `unknown`, the continents, the regions, and places that have no code of their own, such as Tibet.
-
-`Country`, `Role`, `Color`, `Pattern`, `Coat` and `Disease` also have `reading`, `sortOrder` and `indexHeading`, as on `Breed`. Sort Japanese names by `sortOrder` or `reading`: a name such as 日本 (ニホン) or 牧羊犬 (ボクヨウケン) does not sort by its characters. A name with another in brackets, such as レトリバー（回収犬）, reads as the name before the brackets. Their deprecated `kana` is the katakana reading of `nameJa`.
-
-Some attribute types have an additional `parentId: ID` for hierarchical data:
-
-| Type | `parentId` meaning |
-|---|---|
-| `Country` | Parent country (e.g. England → United Kingdom) |
-| `Role` | Parent role category |
-| `FederationCynologiqueInternationale` | Parent FCI group |
-
-On `Country` and `Role`, `breedIds(includeDescendants: true)` also returns the breeds filed under every row below, so a continent lists the breeds of its regions and countries: `country(slug: "asia-continent") { breedIds(includeDescendants: true) }`. Without the argument, `breedIds` keeps to the breeds filed under the row itself, which for a continent or a region is usually none.
-
----
-
-### BreedsDiscoveryIndex
-
-The `breedsDiscoveryIndex` query returns this type. It holds everything a breed filter UI needs, in one request.
-
-```graphql
-type BreedsDiscoveryIndex {
-  breeds: [Breed!]!                          # All (or filtered) breeds
-  kennelClubs: BreedsDiscoveryKennelIndex!   # Each club's breed groups with breedIds
-  attributes: BreedsDiscoveryAttributes!     # All attribute groups with breedIds
-}
-
-type BreedsDiscoveryKennelIndex {
-  americanKennelClubs:                [BreedsDiscoveryKennelClub!]!
-  australianNationalKennelCouncils:   [BreedsDiscoveryKennelClub!]!
-  canadianKennelClubs:                [BreedsDiscoveryKennelClub!]!
-  federationCynologiqueInternationales: [BreedsDiscoveryKennelClub!]!
-  japanKennelClubs:                   [BreedsDiscoveryKennelClub!]!
-  newZealandKennelClubs:              [BreedsDiscoveryKennelClub!]!
-  theKennelClubs:                     [BreedsDiscoveryKennelClub!]!
-  unitedKennelClubs:                  [BreedsDiscoveryKennelClub!]!
-}
-
-type BreedsDiscoveryKennelClub {
-  id: ID!
-  slug: String
-  name: String     # in the locale
-  nameEn: String   # deprecated
-  nameJa: String   # deprecated
-  breedIds: [Int!]!
-}
-
-type BreedsDiscoveryAttributes {
-  bodies:     [BreedsDiscoveryAttribute!]!
-  coats:      [BreedsDiscoveryAttribute!]!
-  colors:     [BreedsDiscoveryAttribute!]!
-  countries:  [BreedsDiscoveryAttribute!]!
-  ears:       [BreedsDiscoveryAttribute!]!
-  eyes:       [BreedsDiscoveryAttribute!]!
-  heads:      [BreedsDiscoveryAttribute!]!
-  legs:       [BreedsDiscoveryAttribute!]!
-  patterns:   [BreedsDiscoveryAttribute!]!
-  roles:      [BreedsDiscoveryAttribute!]!
-  sizes:      [BreedsDiscoveryAttribute!]!
-  statuses:   [BreedsDiscoveryAttribute!]!
-  breedTypes: [BreedsDiscoveryAttribute!]!
-  tails:      [BreedsDiscoveryAttribute!]!
-}
-
-type BreedsDiscoveryAttribute {
-  id: ID!
-  slug: String
-  name: String         # in the locale
-  nameEn: String       # deprecated
-  nameJa: String       # deprecated
-  description: String  # in the locale
-  descriptionEn: String # deprecated
-  descriptionJa: String # deprecated
-  breedIds: [Int!]!
-}
-```
-
-Fetch `breedsDiscoveryIndex` once when the page loads, and keep `breeds` and the `breedIds` lists in local state. When the user picks a filter, such as the medium size, intersect the breed IDs on the client. You don't need another request.
 
 ---
 
 ## Queries
 
-### Quick Reference
+### locales
 
-| Query | Returns | Description |
-|---|---|---|
-| `locales` | `[Locale!]!` | The languages the API holds data in: `code` (the value `locale` takes), `tag` (BCP 47) and `name` (in that language) |
-| `breedsDiscoveryIndex(locale!, filter)` | `BreedsDiscoveryIndex!` | All breeds + full attribute/kennel club index in one request |
-| `breeds(locale, sort, filter)` | `[Breed!]!` | List of all breeds |
-| `breed(id, slug, locale)` | `Breed` | Single breed by numeric ID or slug |
-| `diseases(locale)` | `[Disease!]!` | All diseases |
-| `disease(id, slug, locale)` | `Disease` | Single disease by ID or slug |
-| `kennelClubList(locale)` | `[KennelClub!]!` | All kennel clubs, each with its country |
-| `kennelClub(id, slug, locale)` | `KennelClub` | Single kennel club by ID or slug (e.g. `akc`) |
-| `sizes(locale)` | `[Size!]!` | All size categories |
-| `size(id, slug, locale)` | `Size` | Single size by ID or slug |
-| `countries(locale)` | `[Country!]!` | All countries |
-| `country(id, slug, locale)` | `Country` | Single country by ID or slug |
-| `roles(locale)` | `[Role!]!` | All roles |
-| `role(id, slug, locale)` | `Role` | Single role by ID or slug |
-| `coats(locale)` | `[Coat!]!` | All coat types |
-| `coat(id, slug, locale)` | `Coat` | Single coat type by ID or slug |
-| `colors(locale)` | `[Color!]!` | All colors |
-| `color(id, slug, locale)` | `Color` | Single color by ID or slug |
-| `eyes(locale)` | `[Eye!]!` | All eye colors |
-| `eye(id, slug, locale)` | `Eye` | Single eye color by ID or slug |
-| `patterns(locale)` | `[Pattern!]!` | All coat patterns |
-| `pattern(id, slug, locale)` | `Pattern` | Single pattern by ID or slug |
-| `ears(locale)` | `[Ear!]!` | All ear shapes |
-| `ear(id, slug, locale)` | `Ear` | Single ear shape by ID or slug |
-| `tails(locale)` | `[Tail!]!` | All tail shapes |
-| `tail(id, slug, locale)` | `Tail` | Single tail shape by ID or slug |
-| `bodies(locale)` | `[Body!]!` | All body types |
-| `body(id, slug, locale)` | `Body` | Single body type by ID or slug |
-| `heads(locale)` | `[Head!]!` | All head shapes |
-| `head(id, slug, locale)` | `Head` | Single head shape by ID or slug |
-| `legs(locale)` | `[Leg!]!` | All leg types |
-| `leg(id, slug, locale)` | `Leg` | Single leg type by ID or slug |
-| `statuses(locale)` | `[Status!]!` | All status values (`unknown`, `extinct`, `existent`, `endangered`, `rare`, `unidentified`, `legendary`) |
-| `status(id, slug, locale)` | `Status` | Single status by ID or slug |
-| `breedTypes(locale)` | `[BreedType!]!` | All breed types (`unknown`, `purebred`, `landrace`, `designer-cross`) |
-| `breedType(id, slug, locale)` | `BreedType` | Single breed type by ID or slug |
-| `americanKennelClubs(locale)` | `[AmericanKennelClub!]!` | All AKC groups |
-| `americanKennelClub(id, slug, locale)` | `AmericanKennelClub` | Single AKC group by ID or slug |
-| `australianNationalKennelCouncils(locale)` | `[AustralianNationalKennelCouncil!]!` | All ANKC groups |
-| `australianNationalKennelCouncil(id, slug, locale)` | `AustralianNationalKennelCouncil` | Single ANKC group |
-| `canadianKennelClubs(locale)` | `[CanadianKennelClub!]!` | All CKC groups |
-| `canadianKennelClub(id, slug, locale)` | `CanadianKennelClub` | Single CKC group |
-| `federationCynologiqueInternationales(locale)` | `[FederationCynologiqueInternationale!]!` | All FCI groups |
-| `federationCynologiqueInternationale(id, slug, locale)` | `FederationCynologiqueInternationale` | Single FCI group |
-| `japanKennelClubs(locale)` | `[JapanKennelClub!]!` | All JKC groups |
-| `japanKennelClub(id, slug, locale)` | `JapanKennelClub` | Single JKC group |
-| `newZealandKennelClubs(locale)` | `[NewZealandKennelClub!]!` | All NZKC groups |
-| `newZealandKennelClub(id, slug, locale)` | `NewZealandKennelClub` | Single NZKC group |
-| `theKennelClubs(locale)` | `[TheKennelClub!]!` | All KC (UK) groups |
-| `theKennelClub(id, slug, locale)` | `TheKennelClub` | Single KC group |
-| `unitedKennelClubs(locale)` | `[UnitedKennelClub!]!` | All UKC groups |
-| `unitedKennelClub(id, slug, locale)` | `UnitedKennelClub` | Single UKC group |
-
-### breeds / breed
+The languages the data is written in, in a stable order. `code` is the value of the `Locale` enum; `tag` is the BCP 47 language tag.
 
 ```graphql
 query {
-  breeds(
-    locale: String   # a code from `locales`; "en" when left out
-    sort:   String   # "asc" (default) | "desc"
-    filter: String   # keyword search — see below
-  ): [Breed!]!
-}
-
-query {
-  breed(
-    id:     ID       # numeric ID ("42") — provide id OR slug
-    slug:   String   # human-readable slug ("shiba-inu")
-    locale: String
-  ): Breed           # null if not found; null if neither id nor slug provided
+  locales {
+    code
+    tag
+  }
 }
 ```
 
-`filter` matches a substring of the breed's name, description or reading in the requested language, or of its English name, so a Japanese search finds a breed by the English name too. Nothing else matches: the name and description of another language do not, so `breeds(locale: "en", filter: "秋田")` finds no breed. The server trims it and uses its first 100 characters. The match ignores case for ASCII letters only.
+```json
+{ "data": { "locales": [{ "code": "EN", "tag": "en" }, { "code": "JA", "tag": "ja" }] } }
+```
 
-### breedsDiscoveryIndex
+### meta
+
+`dataVersion` changes with every release of the data. A client that caches answers can keep them until it changes.
 
 ```graphql
 query {
-  breedsDiscoveryIndex(
-    locale: String!  # required — a code from `locales`
-    filter: String   # optional keyword filter (same as breeds.filter)
-  ): BreedsDiscoveryIndex!
-}
-```
-
-### Master data (attribute types)
-
-```graphql
-# List
-query { sizes(locale: String):    [Size!]!    }
-query { countries(locale: String): [Country!]! }
-query { roles(locale: String):    [Role!]!    }
-query { coats(locale: String):    [Coat!]!    }
-query { colors(locale: String):   [Color!]!   }
-query { eyes(locale: String):     [Eye!]!     }
-query { patterns(locale: String): [Pattern!]! }
-query { ears(locale: String):     [Ear!]!     }
-query { tails(locale: String):    [Tail!]!    }
-query { bodies(locale: String):   [Body!]!    }
-query { heads(locale: String):    [Head!]!    }
-query { legs(locale: String):     [Leg!]!     }
-query { statuses(locale: String): [Status!]!  }
-query { breedTypes(locale: String): [BreedType!]!  }
-
-# Single item — provide id OR slug
-query { size(id: ID, slug: String, locale: String):    Size    }
-query { country(id: ID, slug: String, locale: String): Country }
-# ... same pattern for all types above
-```
-
-### Kennel club queries
-
-```graphql
-# List
-query { americanKennelClubs(locale: String):                [AmericanKennelClub!]!                }
-query { australianNationalKennelCouncils(locale: String):   [AustralianNationalKennelCouncil!]!   }
-query { canadianKennelClubs(locale: String):                [CanadianKennelClub!]!                }
-query { federationCynologiqueInternationales(locale: String): [FederationCynologiqueInternationale!]! }
-query { japanKennelClubs(locale: String):                   [JapanKennelClub!]!                  }
-query { newZealandKennelClubs(locale: String):              [NewZealandKennelClub!]!              }
-query { theKennelClubs(locale: String):                     [TheKennelClub!]!                    }
-query { unitedKennelClubs(locale: String):                  [UnitedKennelClub!]!                 }
-
-# Single item — provide id OR slug
-query { americanKennelClub(id: ID, slug: String, locale: String):                AmericanKennelClub                }
-query { australianNationalKennelCouncil(id: ID, slug: String, locale: String):   AustralianNationalKennelCouncil   }
-query { canadianKennelClub(id: ID, slug: String, locale: String):                CanadianKennelClub                }
-query { federationCynologiqueInternationale(id: ID, slug: String, locale: String): FederationCynologiqueInternationale }
-query { japanKennelClub(id: ID, slug: String, locale: String):                   JapanKennelClub                  }
-query { newZealandKennelClub(id: ID, slug: String, locale: String):              NewZealandKennelClub              }
-query { theKennelClub(id: ID, slug: String, locale: String):                     TheKennelClub                    }
-query { unitedKennelClub(id: ID, slug: String, locale: String):                  UnitedKennelClub                 }
-```
-
----
-
-## Query Examples
-
-### Breed list page
-
-```graphql
-query BreedList($locale: String) {
-  breeds(locale: $locale) {
-    id
-    slug
-    name
-    description
-    minWeight
-    maxWeight
-    minHeight
-    maxHeight
-    size { name slug }
-    country { name slug }
-    role { name slug }
-    colors {
-      edges { node { name slug } }
-    }
-    media { url type order }
+  meta {
+    dataVersion
   }
-}
-```
-
-### Breed detail page
-
-```graphql
-query BreedDetail($id: ID!, $locale: String) {
-  breed(id: $id, locale: $locale) {
-    id
-    slug
-    isHumanReviewed
-    updatedAt
-    name
-    reading
-    translations(locales: ["en"]) { name }
-    description
-    history
-    features
-    traits
-    health
-    notes
-    minWeight
-    maxWeight
-    minHeight
-    maxHeight
-    size { name }
-    country { name slug }
-    role { name }
-    coat { name }
-    ears { edges { node { name } } }
-    tails { edges { node { name } } }
-    body { name }
-    head { name }
-    leg { name }
-    status { name slug }
-    colors {
-      edges { node { name slug } }
-      totalCount
-    }
-    eyes {
-      edges { node { name slug } }
-      totalCount
-    }
-    patterns {
-      edges { node { name slug } }
-      totalCount
-    }
-    americanKennelClub { name slug }
-    federationCynologiqueInternationale { name slug }
-    japanKennelClub { name slug }
-    theKennelClub { name slug }
-    media { id url type order alt }
-  }
-}
-```
-
-### Breed search
-
-```graphql
-query SearchBreeds($filter: String, $locale: String) {
-  breeds(filter: $filter, locale: $locale) {
-    id
-    slug
-    name
-  }
-}
-```
-
-### Breed discovery page (filter UI)
-
-This query fetches everything a filterable breed list needs, in one request:
-
-```graphql
-query BreedsDiscovery($locale: String!) {
-  breedsDiscoveryIndex(locale: $locale) {
-    breeds {
-      id
-      slug
-      name
-      media { url order }
-    }
-    attributes {
-      sizes    { id slug name breedIds }
-      roles    { id slug name breedIds }
-      coats    { id slug name breedIds }
-      colors   { id slug name breedIds }
-      countries { id slug name breedIds }
-    }
-    kennelClubs {
-      americanKennelClubs  { id slug name breedIds }
-      japanKennelClubs     { id slug name breedIds }
-    }
-  }
-}
-```
-
-When the user picks a filter, intersect the `breedIds` lists, then filter the local `breeds` array. You don't need another request.
-
-### Reverse lookup: breeds by attribute
-
-```graphql
-# All breeds with a specific color
-query BreedsByColor($colorId: ID!, $locale: String) {
-  color(id: $colorId, locale: $locale) {
-    name
-    breeds(locale: $locale) {
-      edges { node { id slug name } }
-      totalCount
-    }
-  }
-}
-
-# All breeds in Japanese reading order, with the index headings
-query BreedsByReading {
-  breeds(locale: "ja", sort: "asc") {
-    id
-    name
-    reading
-    indexHeading
-  }
-}
-```
-
-### Disease lookup
-
-```graphql
-# All diseases
-query { diseases(locale: "en") { name slug } }
-
-# Single disease by slug
-query {
-  disease(slug: "hip-dysplasia", locale: "ja") {
-    name
-    description
-    sourceUrl
-    sourceTitle
-    sourceSiteName
-    breeds {
-      edges { node { id slug name } }
-      totalCount
-    }
-  }
-}
-
-# Breed diseases and aliases
-query {
-  breed(slug: "golden-retriever", locale: "ja") {
-    name
-    diseases {
-      edges { node { name slug } }
-    }
-    aliases { name }
-  }
-}
-```
-
-### Fetch master data (for filter dropdowns)
-
-```graphql
-query MasterData($locale: String) {
-  sizes(locale: $locale)    { id name slug }
-  countries(locale: $locale) { id name slug }
-  roles(locale: $locale)    { id name slug }
-  coats(locale: $locale)    { id name slug }
-  colors(locale: $locale)   { id name slug }
-  patterns(locale: $locale) { id name slug }
 }
 ```
 
@@ -842,42 +155,10 @@ const response = await fetch('https://api.iiinu.io/graphql', {
   headers: {
     'Content-Type': 'application/json',
   },
-  body: JSON.stringify({
-    query: `
-      query BreedDetail($locale: String) {
-        breed(slug: "golden-retriever", locale: $locale) {
-          id
-          slug
-          name
-        }
-      }
-    `,
-    variables: { locale: 'en' },
-  }),
+  body: JSON.stringify({ query: '{ locales { code tag } }' }),
 });
 
 const { data, errors } = await response.json();
-```
-
-### Next.js App Router example
-
-```typescript
-// app/breeds/page.tsx
-async function getBreeds(locale: string) {
-  const res = await fetch('https://api.iiinu.io/graphql', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      query: `query($locale: String) { breeds(locale: $locale) { id slug name } }`,
-      variables: { locale },
-    }),
-    next: { revalidate: 3600 },
-  });
-  const { data } = await res.json();
-  return data.breeds;
-}
 ```
 
 ---
@@ -887,16 +168,8 @@ async function getBreeds(locale: string) {
 The endpoint supports standard GraphQL introspection. Use it to read the schema from code or to generate TypeScript types.
 
 ```graphql
-# Fetch all type names
 query {
-  __schema {
-    types { name kind }
-  }
-}
-
-# Inspect a specific type
-query {
-  __type(name: "Breed") {
+  __type(name: "LocaleInfo") {
     fields { name type { name kind } }
   }
 }
@@ -907,13 +180,3 @@ With a tool like [GraphQL Code Generator](https://the-guild.dev/graphql/codegen)
 ```bash
 npx graphql-code-generator --schema https://api.iiinu.io/graphql
 ```
-
----
-
-## Notes
-
-- **CORS**: Browsers can send GraphQL requests from any origin.
-- **Pagination**: Every list query returns all its rows. Narrow the results on the server with `filter`, or fetch `breedsDiscoveryIndex` and filter by `breedIds` on the client.
-- **Missing values**: Many fields can be `null`. A breed may not have every text or measurement yet.
-- **Data quality**: AI wrote some of the data, and people are reviewing it. `isHumanReviewed` on `Breed` is `true` once a person has checked the entry.
-- **Update date**: `updatedAt` on `Breed` is the day the content last changed, as an ISO 8601 date (`YYYY-MM-DD`).

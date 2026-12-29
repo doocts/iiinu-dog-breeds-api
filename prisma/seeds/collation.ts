@@ -2,7 +2,7 @@
  * How each language orders its rows and which heading an index groups them under. The seed
  * writes both into the translation tables, so readers only sort by a number.
  */
-import { LOCALES } from "../../shared/types/locales";
+import { LOCALES } from "../../shared/registry/locales";
 
 type NamedRow = { reading: string | null; name: string };
 

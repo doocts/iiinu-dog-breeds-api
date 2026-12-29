@@ -28,7 +28,7 @@ describe("listCodeInputs", () => {
     for (const file of [
       "shared/schema/typeDefs.ts",
       "shared/schema/resolvers/index.ts",
-      "shared/schema/resolvers/helpers/breed.ts",
+      "shared/registry/locales.ts",
       "shared/http/graphqlServer.ts",
       "worker/src/index.ts",
       "worker/src/middleware/responseCache.ts",

@@ -29,15 +29,15 @@ describe("Worker GraphQL app", () => {
   });
 
   it("rejects a query deeper than the depth limit without a 5xx", async () => {
-    // The innermost `edges` sits at depth 8 (top-level fields are depth 0).
+    // The innermost field sits at depth 8 (top-level fields are depth 0). The rule counts the
+    // document's nesting, so fields the schema lacks still show it.
     const res = await post(
-      JSON.stringify({
-        query:
-          "{ breeds { diseases { edges { node { breeds { edges { node { diseases { edges { cursor } } } } } } } } } }",
-      }),
+      JSON.stringify({ query: "{ meta { a { b { c { d { e { f { g { h } } } } } } } } }" }),
     );
     expect(res.status).toBeLessThan(500);
     const json = (await res.json()) as { errors: { message: string }[] };
-    expect(json.errors[0]?.message).toMatch(/exceeds maximum operation depth/);
+    expect(json.errors.map((error) => error.message)).toContainEqual(
+      expect.stringMatching(/exceeds maximum operation depth/),
+    );
   });
 });

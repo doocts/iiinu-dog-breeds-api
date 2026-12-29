@@ -42,7 +42,7 @@ pnpm prisma:push       # Create the tables from the schema
 pnpm prisma:seed       # Load the seed data
 ```
 
-The seed loads every breed in `prisma/seeds/breeds/` and takes about half a minute.
+On this branch the seed loads nothing yet (see the [README](../README.md#this-branch-is-being-rebuilt)).
 
 ## Start the server
 
@@ -54,9 +54,9 @@ The server listens on `http://localhost:3000` and restarts when you change a fil
 
 ```graphql
 query {
-  breeds(locale: "en", filter: "Shiba") {
-    name
-    description
+  locales {
+    code
+    tag
   }
 }
 ```
@@ -96,20 +96,18 @@ The local D1 database lives in `worker/.wrangler/`, which Git ignores. You don't
 
 ```
 .
-├── data/                    # Seed data as YAML, for the new database (data/README.md)
+├── data/                    # Seed data as YAML (data/README.md)
 ├── prisma/
 │   ├── schema.prisma        # Database schema
 │   ├── dev.db               # Local SQLite database (ignored by Git)
-│   └── seeds/
-│       ├── seed.ts          # Seed entry point
-│       └── breeds/          # One folder per breed (builds the current database)
+│   └── seeds/               # Seed entry point and the collation it uses
 ├── shared/                  # Code both runtimes use
+│   ├── data/                # Reads and checks the YAML data
 │   ├── http/                # GraphQL server, query limits, cache rules
-│   ├── schema/
-│   │   ├── typeDefs.ts      # GraphQL type definitions
-│   │   └── resolvers/       # GraphQL resolvers
-│   ├── types/               # Domain types and the master table registry
-│   └── utils/               # Locale and field selection helpers
+│   ├── registry/            # Languages, attribute kinds and breed fields
+│   └── schema/
+│       ├── typeDefs.ts      # GraphQL type definitions
+│       └── resolvers/       # GraphQL resolvers
 ├── src/                     # Node.js runtime (local development)
 │   ├── main.ts              # Server entry point
 │   ├── app.ts               # Hono app
@@ -120,11 +118,12 @@ The local D1 database lives in `worker/.wrangler/`, which Git ignores. You don't
 │   ├── src/                 # Worker entry point, D1 client, monitoring
 │   ├── scripts/             # SQL generation, D1 sync, deploy
 │   └── migrations/          # Generated schema and seed SQL
-└── script/                  # Seed validation and documentation helpers
+└── script/                  # Data checks and JSON Schema generation
 ```
 
 ## Next steps
 
 - [API reference](./api.md): every type and query, with examples
-- [Database](./database.md): reset the local database and add seed data
+- [Database](./database.md): reset the local database
+- [Data guide](../data/README.md): add or correct a breed
 - [Contributing](../CONTRIBUTING.md): workflow and checks

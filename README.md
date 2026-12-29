@@ -15,6 +15,10 @@
 
 </div>
 
+## This branch is being rebuilt
+
+This branch rebuilds the API with a new GraphQL contract and a new database built from the YAML files in [`data/`](./data/README.md). It is done in steps: for now it serves only the `locales` and `meta` queries, and the database has no breed tables yet. The API that `https://api.iiinu.io/graphql` serves today is built from the `main` branch, which keeps running until the rebuilt API replaces it.
+
 ## Overview
 
 The Iiinu Dog Breeds API serves structured data on more than 1,000 dog breeds, with every text in both English and Japanese.
@@ -34,22 +38,7 @@ Open the endpoint in a browser for a playground where you can browse the schema 
 ```bash
 curl https://api.iiinu.io/graphql \
   -H 'content-type: application/json' \
-  -d '{"query":"{ breed(slug: \"shiba-inu\", locale: \"en\") { name country { name } } }"}'
-```
-
-### Example query
-
-```graphql
-query {
-  breed(slug: "shiba-inu", locale: "en") {
-    name
-    translations(locales: ["ja"]) { name }
-    description
-    country { name }
-    colors { edges { node { name } } }
-    isHumanReviewed
-  }
-}
+  -d '{"query":"{ locales { code tag } }"}'
 ```
 
 For every type, query and limit, see the [API reference](./docs/api.md).
@@ -64,7 +53,7 @@ Each breed has its names, description, history, features, temperament and health
 - Its group in eight kennel clubs, including the FCI, the AKC, The Kennel Club and the Japan Kennel Club
 - Pictures
 
-Part of the data was written with the help of AI. A person has checked the breeds whose `isHumanReviewed` is `true`; treat the rest with care. If you find a mistake, please [open an issue](https://github.com/doocts/iiinu-dog-breeds-api/issues/new) or send a pull request that edits [`data/`](./data/README.md). The running API is still built from [`prisma/seeds/`](./prisma/seeds/), which is frozen while the API moves to a new database built from `data/`; a correction in `data/` reaches the API with that database.
+Part of the data was written with the help of AI. A person has checked the breeds whose `isHumanReviewed` is `true`; treat the rest with care. If you find a mistake, please [open an issue](https://github.com/doocts/iiinu-dog-breeds-api/issues/new) or send a pull request that edits [`data/`](./data/README.md).
 
 ## Run it locally
 
@@ -87,7 +76,7 @@ Then open the playground at `http://localhost:3000/graphql`. For the full setup,
 pnpm start:dev          # Start the local server and restart it on changes
 pnpm prisma:generate    # Generate the Prisma client
 pnpm prisma:push        # Apply the schema to the local database
-pnpm prisma:seed        # Load the seed data
+pnpm prisma:seed        # Load the seed data (nothing yet on this branch)
 pnpm prisma:reset       # Delete the local database, then push and seed again
 pnpm lint               # ESLint and biome check
 pnpm typecheck          # Type-check the Node side and the Worker
@@ -111,6 +100,7 @@ pnpm test:worker        # Vitest in workerd with a local D1
 | [API reference](./docs/api.md) | GraphQL types, queries and examples |
 | [Getting started](./docs/getting-started.md) | Run the API and the Worker on your machine |
 | [Database](./docs/database.md) | Reset and seed the local database |
+| [Data guide](./data/README.md) | Add or correct a breed in `data/` |
 | [Contributing](./CONTRIBUTING.md) | Workflow, checks and code standards |
 
 ## License

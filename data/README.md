@@ -2,7 +2,7 @@
 
 This folder holds the API's data as YAML: every breed, the attribute values that describe breeds (sizes, colors, countries …), the diseases and the kennel clubs, in English and Japanese. `pnpm lint:data` checks every file, and `pnpm lint` runs it too.
 
-> **Where to edit today.** Corrections go here: this folder is the source for the next database. The running API is still built from the TypeScript seed files in [`prisma/seeds/`](../prisma/seeds/), which are frozen while the API moves; only maintainers change them, for urgent fixes. A correction made here reaches the API when the new database replaces the old one, and the TypeScript seed files are removed then.
+> **Where to edit today.** Corrections go here: this folder is the source of the database the API is [being rebuilt](../README.md#this-branch-is-being-rebuilt) on. A correction made here reaches the API when the rebuilt API is released.
 
 ## Folders
 

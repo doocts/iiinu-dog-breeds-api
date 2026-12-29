@@ -49,9 +49,6 @@ prisma/seeds/breeds/_pose/
 prisma/seeds/breeds_draft/
 script/*
 !script/README.md
-!script/validate_seed_literal.mjs
-!script/validate_seed_literal.d.mts
-!script/gen-country-readme-table.ts
 !script/lint-data.ts
 !script/generate-data-schemas.ts
 !script/__tests__/
