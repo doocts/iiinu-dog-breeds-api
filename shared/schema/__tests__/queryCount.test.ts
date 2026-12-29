@@ -103,21 +103,44 @@ describe("values kept across requests", () => {
     expect(again).toEqual([]);
   });
 
-  it("keeps each language's values apart", async () => {
-    const document = (locale: string) => `{
-      color(slug: "black", locale: ${locale}) { name }
-      disease(slug: "hip-dysplasia", locale: ${locale}) { name sources { publisher } }
-      kennelClub(slug: "fci", locale: ${locale}) { name groups { name } }
-      breeds(first: 2, locale: ${locale}) { nodes { slug } }
-    }`;
-    const english = await shared.executeQuery(document("EN"));
-    expect(await shared.executeQuery(document("JA"))).toEqual({
+  // Each language's cached values (the attribute, disease, club and group indexes and the breed
+  // list keys) would answer the other language if their cache keys left out the language.
+  const LANGUAGE_DOCUMENT = (locale: string) => `{
+    color(slug: "black", locale: ${locale}) { name }
+    disease(slug: "hip-dysplasia", locale: ${locale}) { name sources { publisher } }
+    kennelClub(slug: "fci", locale: ${locale}) { name groups { name } }
+    breeds(first: 2, locale: ${locale}) { nodes { slug } }
+  }`;
+  const ANSWERS = {
+    EN: {
+      color: { name: "Black" },
+      disease: { name: "Hip Dysplasia", sources: [{ publisher: "Example Veterinary College" }] },
+      kennelClub: {
+        name: "Fédération Cynologique Internationale",
+        groups: [{ name: "Group 5 - Spitz and primitive types" }],
+      },
+      breeds: { nodes: [{ slug: "affenpinscher" }, { slug: "akita" }] },
+    },
+    JA: {
       color: { name: "ブラック" },
       disease: { name: "股関節形成不全", sources: [{ publisher: "例の動物病院" }] },
       kennelClub: { name: "国際畜犬連盟", groups: [{ name: "グループ5：スピッツ・原始的な犬" }] },
       breeds: { nodes: [{ slug: "affenpinscher" }, { slug: "shiba-inu" }] },
-    });
-    expect(await shared.executeQuery(document("EN"))).toEqual(english);
+    },
+  };
+
+  it.each([
+    ["EN", "JA"],
+    ["JA", "EN"],
+  ] as const)("keeps each language's values apart, %s cached first", async (first, second) => {
+    const fresh = createTestDatabase({ valueCache: new Map() });
+    try {
+      expect(await fresh.executeQuery(LANGUAGE_DOCUMENT(first))).toEqual(ANSWERS[first]);
+      expect(await fresh.executeQuery(LANGUAGE_DOCUMENT(second))).toEqual(ANSWERS[second]);
+      expect(await fresh.executeQuery(LANGUAGE_DOCUMENT(first))).toEqual(ANSWERS[first]);
+    } finally {
+      await fresh.close();
+    }
   });
 
   it("hands out values no request can change for the next", async () => {
