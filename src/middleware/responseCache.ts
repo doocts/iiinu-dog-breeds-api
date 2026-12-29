@@ -4,6 +4,7 @@ import {
   CACHE_STATUS,
   CACHE_STATUS_HEADER,
   isCacheableResponseBody,
+  isWithinCachedResponseSize,
   readCacheKey,
 } from "../../shared/http/cacheGuard";
 
@@ -115,7 +116,8 @@ export const responseCache = ({
     await next();
 
     const upstreamResponse = c.res;
-    if (upstreamResponse.status !== 200) return;
+    if (upstreamResponse.status !== 200 || !isWithinCachedResponseSize(upstreamResponse.headers))
+      return;
     // Copy headers before reading the body: on @hono/node-server, cloning the response
     // or setting a header drops headers that outer middleware (CORS) merged into it.
     const clientResponseHeaders = new Headers(upstreamResponse.headers);

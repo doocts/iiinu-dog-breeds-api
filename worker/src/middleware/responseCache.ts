@@ -3,6 +3,7 @@ import {
   CACHE_STATUS,
   CACHE_STATUS_HEADER,
   isCacheableResponseBody,
+  isWithinCachedResponseSize,
   readCacheKey,
 } from "../../../shared/http/cacheGuard";
 
@@ -64,7 +65,7 @@ export const responseCache = (): MiddlewareHandler<{ Bindings: CacheBindings }> 
     await next();
 
     const response = c.res;
-    if (cfCache && response.status === 200) {
+    if (cfCache && response.status === 200 && isWithinCachedResponseSize(response.headers)) {
       const responseBody = await response.clone().text();
       // Results with errors (e.g. a failed database query) must not live for days.
       if (!isCacheableResponseBody(response.headers.get("Content-Type"), responseBody)) return;

@@ -4,6 +4,7 @@ import {
   isCacheableResponseBody,
   isCanonicalJsonRequest,
   isMutation,
+  isWithinCachedResponseSize,
   MAX_CACHED_RESPONSE_LENGTH,
   readCacheKey,
 } from "../cacheGuard";
@@ -85,6 +86,17 @@ describe("isCacheableResponseBody", () => {
     expect(
       isCacheableResponseBody("application/json", resultOf(MAX_CACHED_RESPONSE_LENGTH + 1)),
     ).toBe(false);
+  });
+});
+
+describe("isWithinCachedResponseSize", () => {
+  it("lets a response whose Content-Length is over the size limit go unread, and reads the others", () => {
+    const withLength = (length?: number) =>
+      new Headers(length === undefined ? {} : { "Content-Length": String(length) });
+    expect(isWithinCachedResponseSize(withLength(MAX_CACHED_RESPONSE_LENGTH))).toBe(true);
+    expect(isWithinCachedResponseSize(withLength(MAX_CACHED_RESPONSE_LENGTH + 1))).toBe(false);
+    // Without the header only the body can tell, and isCacheableResponseBody checks it.
+    expect(isWithinCachedResponseSize(withLength())).toBe(true);
   });
 });
 
