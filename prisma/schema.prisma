@@ -104,7 +104,7 @@ model Breed {
   federationCynologiqueInternationaleSlug   String?
   fciNumber                                 String?
   fciProvisional                            String?
-  lifeExpectancy                            Int?
+  lifeExpectancy                            Float?
   isHumanReviewed                           Boolean                              @default(false)
   /// ISO 8601 date (YYYY-MM-DD) from the breed file. Not @updatedAt: each seed run rewrites every row.
   updatedAt                                 String?

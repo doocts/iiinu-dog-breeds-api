@@ -1,3 +1,4 @@
+import { Prisma } from "@prisma/client";
 import * as fs from "fs";
 import * as path from "path";
 import { describe, expect, it } from "vitest";
@@ -141,6 +142,20 @@ describe("breed seed files", async () => {
   it("set breedTypeSlug, except for legendary dogs, which are no kind of breed", () => {
     for (const { dir, data } of breeds)
       expect((data.breedTypeSlug ?? null) === null, dir).toBe(data.statusSlug === "legendary");
+  });
+
+  it("hold whole numbers in the columns the database stores as integers", () => {
+    const integerColumns = Prisma.dmmf.datamodel.models
+      .find((model) => model.name === "Breed")
+      ?.fields.filter((field) => field.type === "Int")
+      .map((field) => field.name);
+    expect(integerColumns).toContain("id");
+    const truncated = breeds.flatMap(({ dir, data }) =>
+      (integerColumns ?? [])
+        .filter((column) => typeof data[column] === "number" && !Number.isInteger(data[column]))
+        .map((column) => `${dir}: ${column} ${data[column]}`),
+    );
+    expect(truncated).toEqual([]);
   });
 
   it("set updatedAt", () => {

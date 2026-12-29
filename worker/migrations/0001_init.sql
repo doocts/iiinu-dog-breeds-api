@@ -118,7 +118,7 @@ CREATE TABLE "Breed" (
     "federationCynologiqueInternationaleSlug" TEXT,
     "fciNumber" TEXT,
     "fciProvisional" TEXT,
-    "lifeExpectancy" INTEGER,
+    "lifeExpectancy" REAL,
     "isHumanReviewed" BOOLEAN NOT NULL DEFAULT false,
     "updatedAt" TEXT,
     CONSTRAINT "Breed_sizeSlug_fkey" FOREIGN KEY ("sizeSlug") REFERENCES "Size" ("slug") ON DELETE SET NULL ON UPDATE CASCADE,
