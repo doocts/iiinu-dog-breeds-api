@@ -205,3 +205,26 @@ export function headingRankOf(locale: string, heading: string): number {
     own.length + (latinIndex >= 0 && heading.length === 1 ? latinIndex : LATIN_HEADINGS.length)
   );
 }
+
+/**
+ * Text as a search compares it: Unicode compatibility forms unified (half-width kana and
+ * full-width Latin as their usual forms), hiragana as katakana, accents dropped from Latin
+ * letters, and lower case. Kana keep their voicing marks: シバ and シハ are different words,
+ * while Ä is only a way to write A. Every character stays itself otherwise, so `%` and `_`
+ * match only themselves.
+ */
+export function searchFolded(text: string): string {
+  let katakana = "";
+  for (const character of text.normalize("NFKC")) {
+    const code = character.codePointAt(0) ?? 0;
+    katakana +=
+      code >= 0x3041 && code <= 0x3096
+        ? String.fromCodePoint(code + HIRAGANA_TO_KATAKANA)
+        : character;
+  }
+  return katakana
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .normalize("NFC")
+    .toLowerCase();
+}

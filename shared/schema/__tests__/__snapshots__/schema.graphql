@@ -322,7 +322,7 @@ type Query {
   """Breeds a page at a time, searched, filtered and ordered."""
   breeds(
     """
-    Breeds whose name, reading or other names in the language asked for, or English name, contain this text, in any case. Blank: no search.
+    Breeds whose name, reading or other names in the language asked for, or English name, contain this text. Both sides are compared folded: full-width and half-width forms alike, hiragana as katakana, Latin letters without accents and in any case (kana keep their voicing marks). Every other character, % and _ included, matches only itself. Blank: no search.
     """
     search: String
 

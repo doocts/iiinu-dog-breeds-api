@@ -374,6 +374,53 @@ describe("search", () => {
     expect(await allSlugs(`search: ${term}, locale: ${locale}`)).toEqual(expected);
   });
 
+  describe("folding", () => {
+    const withNames = (data: SeedData) => {
+      const template = breedIn(data, "norwegian-elkhound");
+      const { en, ja } = template.translations;
+      if (!ja) throw new Error("The fixture's norwegian-elkhound has no Japanese text");
+      data.breeds.push(
+        {
+          ...template,
+          slug: "kromfohrlander",
+          formerSlugs: [],
+          translations: { en: { ...en, name: "Kromfohrländer", alternativeNames: [] } },
+        } as SeedBreed,
+        {
+          ...template,
+          slug: "yorkshire-terrier",
+          formerSlugs: [],
+          translations: {
+            en: { ...en, name: "Yorkshire Terrier", alternativeNames: [] },
+            ja: {
+              ...ja,
+              name: "ヨークシャー・テリア",
+              reading: "ヨークシャーテリア",
+              alternativeNames: [],
+            },
+          },
+        } as SeedBreed,
+      );
+    };
+    const named = createTestDatabase({ change: withNames });
+    afterAll(() => named.close());
+
+    it.each([
+      ["hiragana as katakana", "てりあ", "JA", ["yorkshire-terrier"]],
+      ["half-width kana as full-width", "ｼﾊﾞ", "JA", ["shiba-inu"]],
+      ["full-width Latin letters as ASCII", "ＳＨＩＢＡ", "EN", ["shiba-inu"]],
+      ["letters without their accents", "kromfohrlander", "EN", ["kromfohrlander"]],
+      ["any mix of cases, accented letters too", "kROMFOHRLÄnder", "EN", ["kromfohrlander"]],
+      // Voicing marks tell kana apart (シバ is not シハ), unlike accents on Latin letters.
+      ["kana without their voicing marks as different kana", "シハ", "JA", []],
+    ])("matches %s", async (_case, term, locale, expected) => {
+      const data = await named.executeQuery(
+        `{ breeds(search: ${JSON.stringify(term)}, locale: ${locale}) { nodes { slug } } }`,
+      );
+      expect(slugsOf(data.breeds as Connection)).toEqual(expected);
+    });
+  });
+
   it("combines with a filter, and counts what both match", async () => {
     const page = await breeds(`search: "a", filter: { sizes: ["large"] }, first: 1`);
     expect(slugsOf(page)).toEqual(["akita"]);

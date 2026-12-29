@@ -9,7 +9,7 @@
  * (breedRows.ts), with a fixed number of statements, however large the filter or the page.
  */
 
-import { type CollationKey, collationComparator, collationKeyOf } from "../collation";
+import { type CollationKey, collationComparator, collationKeyOf, searchFolded } from "../collation";
 import { type AttributeKindName, attributeKindByName, BREED_FIELDS } from "../registry/attributes";
 import { LOCALES, type LocaleCode } from "../registry/locales";
 import { attributeKey, type BreedSlugsByValue, groupKey } from "./breedLinks";
@@ -34,7 +34,7 @@ export type BreedListEntry = Readonly<{
   /** What Breed.updatedAt returns in the language. */
   updatedAt: string;
   isHumanReviewed: boolean;
-  /** The names a search matches, in lower case. */
+  /** The names a search matches, folded as a search folds them (searchFolded). */
   searchTexts: readonly string[];
 }>;
 
@@ -57,7 +57,7 @@ const entryOf = (locale: LocaleCode, row: BreedListRow): BreedListEntry => {
     updatedAt: breedUpdatedAt(row.breed, { updatedAt: row.textUpdatedAt }),
     isHumanReviewed: row.isHumanReviewed,
     searchTexts: Object.freeze([
-      ...new Set(texts.filter((text) => text !== null).map((text) => text.toLowerCase())),
+      ...new Set(texts.filter((text) => text !== null).map(searchFolded)),
     ]),
   });
 };
@@ -374,7 +374,7 @@ export const breedConnection = async (
     scope.filter ? allowedBreeds(scope.filter, reference, context) : null,
   ]);
   const inScope = scope.slugs ? new Set(scope.slugs) : null;
-  const term = scope.search?.trim().toLowerCase() ?? "";
+  const term = searchFolded(scope.search ?? "").trim();
   const wantsReviewed = scope.filter?.isHumanReviewed;
   const ascending = order.field === "NAME" ? index.byName : index.byUpdatedAt;
   const matched = ascending.filter(
@@ -506,7 +506,7 @@ const connectionTypeDefs = /* GraphQL */ `
   extend type Query {
     "Breeds a page at a time, searched, filtered and ordered."
     breeds(
-      "Breeds whose name, reading or other names in the language asked for, or English name, contain this text, in any case. Blank: no search."
+      "Breeds whose name, reading or other names in the language asked for, or English name, contain this text. Both sides are compared folded: full-width and half-width forms alike, hiragana as katakana, Latin letters without accents and in any case (kana keep their voicing marks). Every other character, % and _ included, matches only itself. Blank: no search."
       search: String
       "Which breeds to return."
       filter: BreedFilter
