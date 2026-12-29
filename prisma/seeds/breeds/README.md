@@ -1,5 +1,7 @@
 # Breed Seed Files
 
+> **These files still build the current API.** The same breeds also exist as YAML in [`data/breeds/`](../../../data/README.md), which becomes the source of the new database in a later release. These TypeScript files are removed in that release; until then the running API is built from them, and a change made only in `data/` does not reach it.
+
 Each breed lives in `prisma/seeds/breeds/<slug>/index.ts` and exports a single object with **`export default`**. The directory name must equal the breed's `slug` (the tests check this). Directories whose names start with `_` (such as [`_example`](./_example/index.ts)) are skipped by the loader, [`../breed.ts`](../breed.ts).
 
 Fields not marked as required may be omitted. A single-value `*Slug` field set to `null` (or left out) creates no relation. Array fields default to `[]` in [`breed.ts`](../breed.ts) when omitted. The loader reads only the fields listed below (and an alias only `nameJa` and `nameEn`); a file with any other key, such as `id` or `media`, stops the seed with the file's name.

@@ -14,6 +14,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) an
 
 ### Added
 
+- The seed data as YAML in `data/`: breeds, attribute values, diseases and kennel clubs, one file per language, with JSON Schemas for editors in `data/schemas/`. `pnpm lint:data` checks every file and reports each problem with its file, line and column. The API is still built from the TypeScript seed files until the new database replaces them; the breed images moved to `data/breeds/<slug>/images/`.
 - `locales` query: the languages the API holds data in, with each one's code, BCP 47 tag and name.
 - `translations(locales:)` on `Breed`, `Disease`, every attribute type, every kennel club group type and `KennelClub`: a row's texts in every language, or in the languages named.
 - `reading`, `sortOrder` and `indexHeading` on `Breed`, `Disease`, `Country`, `Role`, `Coat`, `Color` and `Pattern`.

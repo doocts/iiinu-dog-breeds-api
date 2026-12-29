@@ -96,12 +96,13 @@ The local D1 database lives in `worker/.wrangler/`, which Git ignores. You don't
 
 ```
 .
+├── data/                    # Seed data as YAML, for the new database (data/README.md)
 ├── prisma/
 │   ├── schema.prisma        # Database schema
 │   ├── dev.db               # Local SQLite database (ignored by Git)
 │   └── seeds/
 │       ├── seed.ts          # Seed entry point
-│       └── breeds/          # One folder per breed
+│       └── breeds/          # One folder per breed (builds the current database)
 ├── shared/                  # Code both runtimes use
 │   ├── http/                # GraphQL server, query limits, cache rules
 │   ├── schema/

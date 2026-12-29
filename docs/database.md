@@ -43,7 +43,7 @@ pnpm prisma:push
 2. Kennel club groups: AKC, ANKC, CKC, FCI, NZKC, KC, UKC and JKC
 3. Diseases
 4. Breeds, with their aliases and their links to colors, ears, eyes, patterns, tails and diseases
-5. Breed media, one row for each image file next to a breed
+5. Breed media, one row for each image file in `data/breeds/<slug>/images/`
 6. Translations, built from the rows above (see [Translations](#translations))
 
 Each breed is a folder, `prisma/seeds/breeds/<slug>/index.ts`, whose default export holds the breed's data:
@@ -59,6 +59,12 @@ export default {
 ```
 
 The loader skips folders whose names start with `_`, such as `_example`. To add or edit a breed, follow the [breed seed guide](../prisma/seeds/breeds/README.md).
+
+## YAML data
+
+`data/` holds the same data as YAML: breeds, attribute values, diseases and kennel clubs, one file per language beside the files of values that do not depend on the language, and each breed's images. It is not read by the seed above yet: the current database, and the D1 SQL that `pnpm worker:generate` writes, still come from the TypeScript seed files. The YAML becomes the source of the new database in a later release, and the TypeScript seed files are removed then.
+
+`shared/data/load.ts` reads the whole tree into memory (`loadSeedData`) and checks it against the definitions in `shared/data/schema.ts`; it does not touch the database. `pnpm lint:data` runs the check and `pnpm data:schemas` writes the JSON Schemas editors use. The files and their rules are described in [data/README.md](../data/README.md).
 
 ## Data model
 
