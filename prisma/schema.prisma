@@ -116,6 +116,7 @@ model Breed {
   media                                     BreedMedia[]
   aliases                                   BreedAlias[]
   diseases                                  Disease[]
+  translations                              BreedTranslation[]
 
   @@index([sizeSlug])
   @@index([kennelClubSizeSlug])
@@ -143,8 +144,45 @@ model BreedAlias {
   nameEn    String?
   breedSlug String
   breed     Breed   @relation(fields: [breedSlug], references: [slug])
+  translations BreedAliasTranslation[]
 
   @@index([breedSlug])
+}
+
+/// One breed's text in one language. The seed fills a value the language lacks with the English one.
+model BreedTranslation {
+  id           Int     @id @default(autoincrement())
+  breedSlug    String
+  breed        Breed   @relation(fields: [breedSlug], references: [slug], onDelete: Cascade)
+  locale       String
+  name         String
+  description  String?
+  history      String?
+  features     String?
+  traits       String?
+  health       String?
+  notes        String?
+  origin       String?
+  /// What the name is read as, to search and sort by: katakana in Japanese, pinyin in Chinese.
+  reading      String?
+  /// The breed's place in this language's order, from 1.
+  sortOrder    Int
+  /// The heading an index lists the breed under in this language, such as カ, K or ㄱ.
+  indexHeading String
+
+  @@unique([breedSlug, locale])
+  @@index([locale, sortOrder])
+}
+
+/// One breed alias in one language. No row when the alias has no name in that language or in English.
+model BreedAliasTranslation {
+  id      Int        @id @default(autoincrement())
+  aliasId Int
+  alias   BreedAlias @relation(fields: [aliasId], references: [id], onDelete: Cascade)
+  locale  String
+  name    String
+
+  @@unique([aliasId, locale])
 }
 
 model Disease {
@@ -165,6 +203,44 @@ model Disease {
   sourceSiteNameEn String?
   sourceSiteNameJa String?
   breeds           Breed[]
+  translations     DiseaseTranslation[]
+}
+
+/// One disease's text in one language. The source is filled from English only when the language has none of its three fields.
+model DiseaseTranslation {
+  id             Int     @id @default(autoincrement())
+  diseaseSlug    String
+  disease        Disease @relation(fields: [diseaseSlug], references: [slug], onDelete: Cascade)
+  locale         String
+  name           String
+  description    String?
+  reading        String?
+  sortOrder      Int
+  indexHeading   String
+  sourceUrl      String?
+  sourceTitle    String?
+  sourceSiteName String?
+
+  @@unique([diseaseSlug, locale])
+  @@index([locale, sortOrder])
+}
+
+/// The name and description in one language of a row of a table that has only those: the
+/// masters, KennelClub. `model` is the Prisma model and `slug` the row's slug; there is no
+/// foreign key, so the seed checks that every row has a target and every target its rows.
+model Translation {
+  id           Int     @id @default(autoincrement())
+  model        String
+  slug         String
+  locale       String
+  name         String
+  description  String?
+  reading      String?
+  sortOrder    Int
+  indexHeading String
+
+  @@unique([model, slug, locale])
+  @@index([model, locale])
 }
 
 model BreedMedia {

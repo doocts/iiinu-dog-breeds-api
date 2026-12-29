@@ -1,20 +1,26 @@
 import { Prisma } from "@prisma/client";
 
 /**
- * Keeps the reference tables (every model but Breed: the masters, kennel clubs, diseases and
- * their joins) in the isolate's memory. A breeds discovery index reads more than twenty of them
- * at once, so right after a release empties the edge cache, a handful of requests could exceed
+ * Keeps the reference tables (the masters, kennel clubs, diseases, their translations and their
+ * joins) in the isolate's memory. A breeds discovery index reads more than twenty of them at
+ * once, so right after a release empties the edge cache, a handful of requests could exceed
  * D1's per-database limit; with this, each isolate reads each table about once.
  *
  * The rows are kept per CACHE_VERSION, the data version the edge cache is keyed by, so both
  * caches let go of old data at the same moment: a release that changes the data deploys a new
  * version. Breed is left out: its queries carry search filters and selections without bound.
+ * The breed and alias translations are left out with it: they are read the way breeds are, and
+ * the breed texts, once per language, run to megabytes.
  */
 
 /** Distinct reads kept; the API asks the reference tables in a few dozen shapes in all. */
 const MAX_ENTRIES = 500;
 
-const UNCACHED_MODELS: ReadonlySet<string> = new Set(["Breed"]);
+const UNCACHED_MODELS: ReadonlySet<string> = new Set([
+  "Breed",
+  "BreedTranslation",
+  "BreedAliasTranslation",
+]);
 
 /**
  * Finished rows only. Concurrent misses each read D1: a promise must not cross requests on
