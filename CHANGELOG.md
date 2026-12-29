@@ -12,29 +12,40 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) an
 
 ## [Unreleased]
 
-This branch rebuilds the API (see the README). The entries describe the branch as it stands, not the API that `api.iiinu.io` serves today.
+**A breaking release.** The GraphQL contract is replaced by a new one, and every client has to change its queries. [docs/migrating-to-v2.md](./docs/migrating-to-v2.md) maps each old type, query and field to the new one. Slugs do not change: every breed, attribute value, disease, kennel club and group keeps its slug. Until this release is deployed, `api.iiinu.io` serves the previous contract.
 
 ### Added
 
-- The seed data as YAML in `data/`: breeds, attribute values, diseases and kennel clubs, one file per language, with JSON Schemas for editors in `data/schemas/`. `pnpm lint:data` checks every file and reports each problem with its file, line and column. The breed images moved to `data/breeds/<slug>/images/`.
-- `locales` query: the languages the API holds data in, with each one's code, BCP 47 tag and name in itself (`endonym`).
-- `meta { dataVersion releasedAt }`: the data release the API serves. Both are null in a database no release has loaded.
-- `node(id:)` and opaque global ids that encode the type and the slug, so they stay the same across data releases unless the slug changes (a breed's former slug still resolves).
-- The `Date`, `DateTime`, `URL` and `HexColorCode` scalars, from graphql-scalars.
-- One type per attribute kind, generated from the registry (`Size`, `BreedType`, `Status`, `Role`, `CoatType`, `BodyShape`, `HeadShape`, `LegLength`, `Country`, `Color`, `Pattern`, `EyeColor`, `EarType`, `TailType`), each with a list and a lookup by slug, behind the `Attribute` interface: `position`, `breedIds`, `breedCount`, `translatedLocales`, `isFallback` and `translations(locales:)`. Colors and eye colors have `hexCodes`; countries have `isoCode` and `kind`; countries and roles have `parent`, `children` and `ancestors`, and count the breeds below them unless `includeDescendants: false`.
-- `diseases` and `disease(slug:)`, with each language's own `sources`.
-- `breed(slug:)`, which also finds a breed by a former slug, and `Breed` with its texts, `alternativeNames(locales:)` (each language's own), one field per attribute field from the registry, `diseases`, `images` and `image(view:)` with their size and alt text, `heightCm` and `weightKg` as ranges, `lifeExpectancyYears`, `isHumanReviewed` of the texts in the language asked for, and `updatedAt`, the later of the day the breed's own values changed and the day those texts changed.
-- `kennelClubs` and `kennelClub(slug:)`: `KennelClub` with its country, top-level groups, `translatedLocales` and `isFallback`, `KennelClubGroup` (a tree per club, keyed by club and slug) with `breedIds` and `breedCount` that include the groups below, and `Breed.recognitions(kennelClubs:)` with the group, a `RecognitionStatus` and the standard number. One set of types replaces the per-club types.
-
-- `breeds(search:, filter:, orderBy:, first:, after:, last:, before:)`: breeds a page at a time as a Relay connection with `totalCount`, cursors that survive a data release, a search over the names, readings and other names, a typed `BreedFilter` (one key per attribute kind, diseases, recognizing clubs, a club's group) and an order by name or by update date. Every attribute value, disease, kennel club and group has a `breeds` connection too.
+- `node(id:)` and opaque global ids made from the type and the slug, so they stay the same across data releases unless the slug changes. A breed's former slug still finds it, by `breed(slug:)` and by `node(id:)`.
+- `locales { code tag endonym }`: the languages the data is written in.
+- `meta { dataVersion releasedAt }`: the data release the API serves, so a client can tell when cached answers are stale.
+- The `Locale` enum (`EN`, `JA`) for every `locale` argument, and the `Date`, `DateTime`, `URL` and `HexColorCode` scalars.
+- `isFallback` and `translatedLocales` on breeds, attribute values, diseases, kennel clubs and groups, and `isFallback` on each entry of `translations(locales:)`.
+- One type per attribute kind behind the `Attribute` interface, each with a list and a lookup by slug: `position`, `breedIds`, `breedCount`, `breeds` and `translations(locales:)`. Countries and roles have `parent`, `children` and `ancestors`; countries have `kind`.
+- `breeds(search:, filter:, orderBy:, first:, after:, last:, before:)` as a Relay connection with `nodes`, `edges`, `pageInfo` and `totalCount`: pages of up to 2,000 breeds, cursors that keep their place across data releases, a search that folds kana, width, accents and case, a typed `BreedFilter` and an order by name or by update date. Every attribute value, disease, kennel club and group has a `breeds` connection with the same paging and ordering arguments.
+- `kennelClubs` and `kennelClub(slug:)` with `KennelClubGroup` trees, and `Breed.recognitions(kennelClubs:)` with the group, a `RecognitionStatus` and the standard number.
+- On `Breed`: `alternativeNames(locales:)`, `images` and `image(view:)` with their size, content type and alt text, `heightCm` and `weightKg` as ranges, `lifeExpectancyYears`, and `isHumanReviewed` and `updatedAt` of the texts in the language asked for.
+- `Disease.sources`: the sources each language's own text cites.
+- A cost limit of 200,000 next to the depth, token, field and alias limits, so a document that asks for pages of breeds inside pages of breeds is rejected before it runs.
+- The data as YAML in `data/`, one file per language, with JSON Schemas for editors in `data/schemas/`. `pnpm lint:data` checks every file and reports each problem with its file, line and column.
 
 ### Changed
 
-- The database is rebuilt from `data/` (`pnpm prisma:seed`): keys are slugs instead of numeric ids, one `Attribute` table holds every attribute kind, the kennel clubs and diseases have tables of their own, every translation is a row per language with `isFallback`, and every reference is a foreign key. The TypeScript seed files are gone.
-- Each language's order goes by index heading first, then by the reading or name with accents, case and voicing marks folded, so walking a list in order never returns to a heading.
-- `0001_init.sql` drops tables children first and `0002_seed.sql` inserts tables parents first, so both load where D1 enforces foreign keys, including on a database that already holds data.
+- Every `locale` argument takes a `Locale` value, and a value outside it is a validation error. Nested fields have no `locale` of their own and follow their root field.
+- Absent texts are null instead of `""`.
+- `breedIds` returns global ids instead of numbers, and `breedIds` of countries and roles includes the values below unless `includeDescendants: false`.
+- Six attribute types are renamed to say what they hold: `Body` to `BodyShape`, `Coat` to `CoatType`, `Ear` to `EarType`, `Eye` to `EyeColor`, `Head` to `HeadShape`, `Leg` to `LegLength`, `Tail` to `TailType`. A breed's `role` is `roles`, a list.
+- A breed's colors, patterns, eye colors, ear types and tail types are lists instead of connections.
+- Each language's order goes by index heading, then by the reading or name with accents, case and voicing marks folded. In Japanese the long vowel mark reads as the vowel before it.
 - Life expectancy keeps its decimal: 66 breeds hold half a year, such as 13.5.
+- The database is rebuilt from `data/`: keys are slugs, one table holds every attribute kind, every translation is a row per language, and every reference is a foreign key. A data release records when it was published.
 
 ### Removed
 
-- The previous GraphQL contract (breeds, attributes, diseases, kennel clubs and their fields). The new contract over the rebuilt database replaces it, part by part.
+- Numeric ids and the `id` argument of the lookups. Use the slug, or `node(id:)`.
+- Every deprecated `xxxEn` and `xxxJa` field, and `kana`. Use the field with `locale`, or `translations(locales:)`, and `reading`.
+- `sortOrder`. Lists come in `position` order; `breeds` takes `orderBy`.
+- `breedsDiscoveryIndex`. Ask for the attribute lists with `breedIds` and for `breeds`.
+- The per-club types and queries (`americanKennelClubs`, `federationCynologiqueInternationale` and the rest), `kennelClubList` and the per-club fields on `Breed`. Use `kennelClubs`, `kennelClub(slug:)` and `Breed.recognitions`.
+- `Breed.media`, `aliases`, `minHeight`, `maxHeight`, `minWeight`, `maxWeight`, `lifeExpectancy` and `locale`, the `parentId` fields, `Color.hexCode`, and the disease's `sourceUrl`, `sourceTitle` and `sourceSiteName`. Their replacements are in the migration guide.
+- The TypeScript seed files.

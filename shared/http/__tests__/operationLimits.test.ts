@@ -78,7 +78,7 @@ const run = async (source: string, variables?: Record<string, unknown>): Promise
 const costOf = (source: string, variables?: Record<string, unknown>) =>
   estimateCost({ schema, document: graphql.parse(source), variableValues: variables });
 
-/** Executable examples in the README and docs/ (SDL and signature blocks are skipped). */
+/** The graphql blocks of the README and docs/, each a document a client could send. */
 const docExamples = (): string[] => {
   const root = join(__dirname, "../../..");
   const files = [
@@ -88,20 +88,9 @@ const docExamples = (): string[] => {
       .map((name) => join(root, "docs", name)),
   ];
   const markdown = files.map((file) => readFileSync(file, "utf8")).join("\n");
-  return [...markdown.matchAll(/```graphql\n([\s\S]*?)```/g)]
-    .map((m) => m[1] ?? "")
-    .flatMap((source) => {
-      let doc;
-      try {
-        doc = graphql.parse(source);
-      } catch {
-        return [];
-      }
-      const operations = doc.definitions.filter((d) => d.kind === "OperationDefinition");
-      if (operations.length !== doc.definitions.length) return [];
-      // Blocks listing several separate anonymous queries are sent one at a time.
-      return operations.map((d) => graphql.print(d));
-    });
+  // Every graphql block is a document to send: one that does not parse fails the test
+  // rather than being skipped, so a typo in an example cannot hide.
+  return [...markdown.matchAll(/```graphql\n([\s\S]*?)```/g)].map((m) => m[1] ?? "");
 };
 
 /** Distinct (unknown) field names, so only the total field count can trip a limit. */
@@ -210,7 +199,7 @@ describe("useOperationLimits", () => {
 
   it("admits and runs every query example in the README and docs/", async () => {
     const examples = docExamples();
-    expect(examples.length).toBeGreaterThan(0);
+    expect(examples.length).toBeGreaterThanOrEqual(20);
     for (const source of examples) {
       const { errors } = await run(source);
       expect({ source, errors }).toEqual({ source, errors: undefined });

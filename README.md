@@ -17,7 +17,7 @@
 
 ## This branch is being rebuilt
 
-This branch rebuilds the API with a new GraphQL contract and a new database built from the YAML files in [`data/`](./data/README.md). It is done in steps: for now it serves `locales`, `meta`, `node`, the attribute values, the diseases, the kennel clubs, one breed by slug and the breed list with its search and filter, though its new database tables are already filled from `data/`. The API that `https://api.iiinu.io/graphql` serves today is built from the `main` branch, which keeps running until the rebuilt API replaces it.
+This branch rebuilds the API with a new GraphQL contract and a new database built from the YAML files in [`data/`](./data/README.md). The new contract breaks the previous one; [docs/migrating-to-v2.md](./docs/migrating-to-v2.md) maps one to the other. The API that `https://api.iiinu.io/graphql` serves today is built from the `main` branch, which keeps running until the rebuilt API replaces it.
 
 ## Overview
 
@@ -41,7 +41,61 @@ curl https://api.iiinu.io/graphql \
   -d '{"query":"{ locales { code tag } }"}'
 ```
 
-For every type, query and limit, see the [API reference](./docs/api.md).
+## Examples
+
+One breed, in Japanese:
+
+```graphql
+query {
+  breed(slug: "shiba-inu", locale: JA) {
+    name
+    reading
+    size { name }
+    country { name }
+    colors { name hexCodes }
+    heightCm { min max }
+    image { url alt }
+  }
+}
+```
+
+A page of breeds, searched and filtered, with a cursor for the next page:
+
+```graphql
+query {
+  breeds(search: "terrier", filter: { sizes: ["small"], countries: ["united-kingdom"] }, first: 10) {
+    totalCount
+    nodes { slug name country { name } }
+    pageInfo { hasNextPage endCursor }
+  }
+}
+```
+
+Every value of two attributes, with the breeds that have each, to filter on the client:
+
+```graphql
+query {
+  sizes(locale: JA) { slug name breedIds }
+  coatTypes(locale: JA) { slug name breedCount }
+}
+```
+
+A breed's place in each kennel club:
+
+```graphql
+query {
+  breed(slug: "akita") {
+    recognitions {
+      kennelClub { abbreviation }
+      group { name }
+      status
+      standardNumber
+    }
+  }
+}
+```
+
+The [API guide](./docs/api.md) explains ids, languages, paging, filters, kennel clubs, images, errors, limits and caching. The schema itself, with a description of every field, is in the playground.
 
 ## The data
 
@@ -76,7 +130,7 @@ Then open the playground at `http://localhost:3000/graphql`. For the full setup,
 pnpm start:dev          # Start the local server and restart it on changes
 pnpm prisma:generate    # Generate the Prisma client
 pnpm prisma:push        # Apply the schema to the local database
-pnpm prisma:seed        # Load the seed data (nothing yet on this branch)
+pnpm prisma:seed        # Load the data in data/ into the local database
 pnpm prisma:reset       # Delete the local database, then push and seed again
 pnpm lint               # ESLint and biome check
 pnpm typecheck          # Type-check the Node side and the Worker
@@ -97,11 +151,13 @@ pnpm test:worker        # Vitest in workerd with a local D1
 
 | Document | Description |
 |---|---|
-| [API reference](./docs/api.md) | GraphQL types, queries and examples |
+| [API guide](./docs/api.md) | How the API behaves: ids, languages, the breed list, attributes, kennel clubs, errors, limits |
+| [Migrating to v2](./docs/migrating-to-v2.md) | The previous contract mapped to this one |
 | [Getting started](./docs/getting-started.md) | Run the API and the Worker on your machine |
 | [Database](./docs/database.md) | Reset and seed the local database |
 | [Data guide](./data/README.md) | Add or correct a breed in `data/` |
-| [Contributing](./CONTRIBUTING.md) | Workflow, checks and code standards |
+| [Contributing](./CONTRIBUTING.md) | Workflow, checks, code standards and how to extend the data |
+| [Changelog](./CHANGELOG.md) | Changes to the contract |
 
 ## License
 

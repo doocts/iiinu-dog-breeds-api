@@ -1,8 +1,8 @@
-# Iiinu Dog Breeds API reference
+# Iiinu Dog Breeds API guide
 
-The Iiinu Dog Breeds API serves data on more than 1,000 dog breeds in English and Japanese.
+The Iiinu Dog Breeds API serves data on more than 1,000 dog breeds in English and Japanese, over GraphQL. This guide explains how the API behaves. The schema, with a description on every type, field and argument, is in the playground and in [`shared/schema/__tests__/__snapshots__/schema.graphql`](../shared/schema/__tests__/__snapshots__/schema.graphql).
 
-> This reference describes the API on a branch that is [being rebuilt](../README.md#this-branch-is-being-rebuilt): only the queries below. Until the rebuilt API is released, `https://api.iiinu.io/graphql` serves the previous one, whose schema is in its playground.
+> This guide describes the API on a branch that is [being rebuilt](../README.md#this-branch-is-being-rebuilt). Until the rebuilt API is released, `https://api.iiinu.io/graphql` serves the previous one; [migrating-to-v2.md](./migrating-to-v2.md) maps the previous contract to this one.
 
 ---
 
@@ -12,171 +12,88 @@ The Iiinu Dog Breeds API serves data on more than 1,000 dog breeds in English an
 |---|---|
 | Endpoint | `https://api.iiinu.io/graphql` |
 | Protocol | GraphQL over HTTP (POST, or GET for queries) |
+| Authentication | None |
 | CORS | All origins (`*`) |
-| Query depth limit | 7 |
-| Request body limit | 64 KiB |
-| Query size limits | 2,000 tokens, 500 fields, 20 aliases, 20 repeats of one field name |
+| Languages | English (`EN`) and Japanese (`JA`) |
+| Limits | See [Limits](#limits) |
 
 You fetch all data with GraphQL queries. There are no REST endpoints for data. `GET /health` returns `{"ok":true}` for uptime checks and doesn't read the database.
 
----
-
-## Playground
-
-The endpoint also serves an interactive GraphQL playground:
-
-```
-https://api.iiinu.io/graphql
-```
-
-Open it in a browser to browse the schema, run queries and read the generated documentation.
+Open the endpoint in a browser for a playground where you can browse the schema and run queries.
 
 ---
 
-## Authentication
+## Making requests
 
-The API is public. You don't need a key or a token.
+Send a query with HTTP POST and a JSON body, or with GET and a `query` URL parameter.
 
----
-
-## Limits
-
-### Rate Limiting
-
-The API has no rate limit. Cloudflare serves it and caches the responses.
-
-### Query Depth Limit
-
-A query can nest at most 7 levels deep. A deeper query returns a GraphQL validation error.
-
-```graphql
-# depth = 1 — fine
-query {
-  meta {        # 1
-    dataVersion
-  }
-}
+```typescript
+const response = await fetch("https://api.iiinu.io/graphql", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ query: "{ locales { code tag endonym } }" }),
+});
+const { data, errors } = await response.json();
 ```
 
-### Request Body Size
+The endpoint supports introspection, so tools such as [GraphQL Code Generator](https://the-guild.dev/graphql/codegen) can generate types from it:
 
-The server rejects a request body larger than 64 KiB with `413 Payload Too Large` before it parses the query.
-
-### Query Size Limits
-
-The server checks every document against these limits before it validates or runs it:
-
-| Limit | Value | How it is counted |
-|---|---|---|
-| Tokens | 2,000 | Lexical tokens in the whole document |
-| Fields | 500 | Field selections, counting a fragment's fields once per spread (and once if nothing spreads it) |
-| Aliases | 20 | Aliased fields, counted the same way |
-| Repeated fields | 20 | Fields with the same response name in one selection set, including those its fragments add and those merged from same-named parent fields |
-
-The server also rejects a fragment that spreads itself, directly or through other fragments, and a document that defines two fragments with the same name. A document over a limit returns a GraphQL error with `extensions.code` set to `OPERATION_TOO_LARGE`. Over the token limit, you get a syntax error. Every query in this reference fits within these limits, and so does the full introspection query.
-
----
-
-## Error Handling
-
-### HTTP Errors
-
-| Status | Condition | Response body |
-|---|---|---|
-| `404 Not Found` | Path other than `/`, `/health` and `/graphql` | `{ "error": "Not Found" }` |
-| `413 Payload Too Large` | Request body over 64 KiB | `{ "error": "Payload Too Large" }` |
-
-### GraphQL Errors
-
-When a query is malformed or fails validation, the server returns an `errors` array. The status is HTTP 200 by default. It is 400 when the request sends `Accept: application/graphql-response+json`.
-
-```json
-{
-  "errors": [
-    {
-      "message": "Cannot query field \"nonexistent\" on type \"Meta\". Did you mean \"dataVersion\"?",
-      "locations": [{ "line": 3, "column": 5 }],
-      "extensions": { "code": "GRAPHQL_VALIDATION_FAILED" }
-    }
-  ]
-}
-```
-
-A server-side failure, such as a database error, returns an error with a generic message. It never returns empty data. The server doesn't cache responses that contain `errors`.
-
-```json
-{ "errors": [{ "message": "Unexpected error.", "path": ["meta", "dataVersion"] }], "data": null }
+```bash
+npx graphql-code-generator --schema https://api.iiinu.io/graphql
 ```
 
 ---
 
----
+## Ids and `node`
 
-## Queries
+Everything is keyed by its slug (`shiba-inu`, `black`, `fci`). A lookup by slug is the usual way in: `breed(slug:)`, `size(slug:)`, `country(slug:)`, `kennelClub(slug:)` and so on.
 
-### locales
+Every object that implements `Node` also has an `id`: an opaque string made from its type and slug. `black` is both a color and an eye color, so the two have different ids. A kennel club group's id holds its club too, since two clubs can have groups with the same slug. Treat ids as opaque; they stay the same across data releases unless the slug they are made from changes.
 
-The languages the data is written in, in a stable order. `code` is the value of the `Locale` enum, `tag` the BCP 47 language tag and `endonym` the language's name in itself.
+`node(id:)` returns the object with that id. An id the API did not make, or one whose object no longer exists, returns null rather than an error.
 
 ```graphql
 query {
-  locales {
-    code
-    tag
-    endonym
+  node(id: "QnJlZWQ6c2hpYmEtaW51", locale: JA) {
+    id
+    ... on Breed { slug name }
   }
 }
 ```
 
-```json
-{
-  "data": {
-    "locales": [
-      { "code": "EN", "tag": "en", "endonym": "English" },
-      { "code": "JA", "tag": "ja", "endonym": "日本語" }
-    ]
-  }
-}
-```
+A breed whose slug changed is still found by its former slug, both by `breed(slug:)` and by `node(id:)` with an id made from the former slug. Either way it returns the current `slug` and `id`.
 
-### meta
+---
 
-`dataVersion` changes with every release of the data. A client that caches answers can keep them until it changes. `releasedAt` is when the release was published. Both are null in a database no release has loaded.
+## Languages and fallback
+
+`locales` lists the languages the data is written in, in a stable order: `code` (the value of the `Locale` enum), `tag` (the BCP 47 tag) and `endonym` (the language's name in itself, for a language switcher).
 
 ```graphql
 query {
-  meta {
-    dataVersion
-    releasedAt
-  }
+  locales { code tag endonym }
 }
 ```
 
-### Attributes
+Every root field that returns text takes `locale` (default `EN`). Nested fields have no `locale` of their own: everything below a root field is in that field's language, so two aliased root fields in two languages never mix. A value that is not a `Locale` is a validation error.
 
-Each attribute kind has a list and a lookup by slug: `sizes` and `size(slug:)`, `breedTypes`, `statuses`, `roles`, `coatTypes`, `bodyShapes`, `headShapes`, `legLengths`, `countries`, `colors`, `patterns`, `eyeColors`, `earTypes` and `tailTypes`. A list comes in the order of the data file (`position`). Every value has a `name` and a `description` in the language asked for, `breedIds` and `breedCount`, and `translatedLocales`, `isFallback` and `translations(locales:)`. A value without a text in the language returns the English one with `isFallback: true`. Colors and eye colors have `hexCodes`; countries have `isoCode` and `kind`. Countries and roles form a tree with `parent`, `children` and `ancestors`, and their `breedIds` and `breedCount` include the breeds of every value below unless you pass `includeDescendants: false`. Every kind has an `unknown` value, which means the breed was looked into and the value is not known.
+A row that has no text in the language asked for returns the English text, and says so:
 
-```graphql
-query {
-  countries(locale: JA) {
-    slug
-    name
-    kind
-    children { slug }
-    breedCount
-  }
-}
-```
+- `isFallback` is true when the texts returned are the English ones.
+- `translatedLocales` lists the languages that have their own text.
+- `translations(locales:)` returns the texts of each language asked for (every language when left out), each with its own `isFallback`.
 
-### breed
+Breeds, attribute values, diseases and kennel club groups have all three; kennel clubs have `isFallback` and `translatedLocales`. A translation is all or nothing: a language either has its own text for a row or uses the English one, never a mix of the two.
 
-`breed(slug:)` returns one breed, or null. A breed whose slug changed is still found by its former slug and returns its current `slug` and `id`. Texts (`name`, `description`, `history` …) are in the language asked for; one the breed does not have is null, never an empty text. A breed without texts in the language returns the English ones with `isFallback: true`, and `isHumanReviewed` is that of the texts returned. `updatedAt` is the later of the day the breed's values that do not depend on the language changed and the day the texts returned changed; `translations(locales:)` gives each language's texts with their own date. `translatedLocales` lists the languages with texts of their own, and `translations(locales:)` returns each language's texts with its own marks.
+Two things are never filled in from English: a breed's `alternativeNames` (the names the breed goes by in a language) and a disease's `sources` (the sources that language's text cites). A language without its own returns `[]`.
 
-- `alternativeNames(locales:)` returns the names of the language asked for by default. A language without names of its own returns none, never the English ones.
-- The attribute fields hold the values as an attribute list returns them: a single-valued field (`size`, `country` …) is null when it has not been recorded, and a multi-valued field (`colors`, `roles` …) and `diseases` are lists in the data's order.
-- `images` lists the pictures side view first; `image(view:)` returns one view (`SIDE` by default), or null when the breed has no picture from it. Each has its `url`, `width`, `height`, `contentType` and an `alt` text in the language asked for.
-- `recognitions(kennelClubs:)` lists the breed's place in each kennel club, in the clubs' order: the `kennelClub`, the `group` (null when the club files the breed in none), the `status` (`RECOGNIZED`, `PROVISIONAL`, `FOUNDATION_STOCK` or `MISCELLANEOUS`) and the `standardNumber`, which breeds can share. Pass club slugs to return only those clubs.
-- `heightCm` and `weightKg` are ranges whose ends can be null on their own; the range is null when neither end is known. `lifeExpectancyYears` is a typical value.
+A text that is absent is null, never an empty string. A list with nothing in it is `[]`.
+
+---
+
+## Breeds
+
+`breed(slug:)` returns one breed, or null.
 
 ```graphql
 query {
@@ -184,44 +101,206 @@ query {
     name
     reading
     alternativeNames { name locale }
+    description
     size { slug name }
-    colors { slug name }
-    image { url width height alt }
+    country { slug name ancestors { name } }
+    colors { slug name hexCodes }
     heightCm { min max }
-    isFallback
+    weightKg { min max }
+    lifeExpectancyYears
+    isHumanReviewed
+    updatedAt
   }
 }
 ```
 
-### breeds
+- **Names.** `name` is the breed's name in the language; `reading` is how it reads where the language writes one (katakana in Japanese, null in English); `indexHeading` is the heading an index lists it under (such as カ or K). `alternativeNames(locales:)` returns other names, in the language asked for by default.
+- **Texts.** `description`, `history`, `features`, `traits`, `health`, `notes` and `origin`.
+- **Attributes.** One field per attribute field: `size`, `kennelClubSize` (the size kennel clubs give, next to `size` from the weight), `breedType`, `status`, `coatType`, `bodyShape`, `headShape`, `legLength` and `country` hold one value or null; `roles`, `colors`, `patterns`, `eyeColors`, `earTypes` and `tailTypes` hold lists in the data's order. `diseases` lists the diseases the breed is prone to.
+- **Measurements.** `heightCm` and `weightKg` are ranges whose ends can each be null; the range is null when neither end is known. `lifeExpectancyYears` is a typical value.
+- **Review and dates.** `isHumanReviewed` is true when a person has read the breed's texts in the language asked for. Part of the data was written with the help of AI, so treat unreviewed texts with care. `updatedAt` is the later of the day the breed's values changed and the day its texts in the language changed; `translations(locales:)` gives each language's texts with their own date and review mark.
+- **Recognitions.** `recognitions(kennelClubs:)`: see [Kennel clubs](#kennel-clubs-and-recognitions).
+- **Images.** `images` and `image(view:)`: see [Images](#images).
 
-`breeds` returns breeds a page at a time as a Relay connection: `edges` (each with its `node` and `cursor`), `nodes`, `pageInfo` and `totalCount`, the number of breeds that match on every page. Page forward with `first` and `after` or backward with `last` and `before`; `first` defaults to 100, and `first` and `last` go up to 2,000. `orderBy` takes `NAME` (the alphabetical order of the language asked for, the default) or `UPDATED_AT` (the date `updatedAt` returns, ties by slug), each `ASC` or `DESC`. A cursor is opaque, works only with the order and language it was made with, and still points between the same breeds after a data release. Passing `first` and `last` together, a size outside 0 to 2,000 or a cursor the API did not make is an error with the code `BAD_USER_INPUT`.
+### `unknown` and null
 
-- `search` matches part of the breed's name, reading or other names in the language asked for, or of its English name. Both sides are folded first: full-width and half-width forms alike, hiragana as katakana, Latin letters without accents and in any case; kana keep their voicing marks. A blank search matches every breed.
-- `filter` has one key per attribute kind (`sizes`, `countries`, `roles` …) plus `diseases`, `recognizedBy` (kennel club slugs), `kennelClubGroup` (`{ kennelClub, slug }`, which includes the groups below) and `isHumanReviewed`. A breed must match every key and any slug of a key. A key that is left out or empty does not narrow the breeds; a slug that is not a value matches none. `countries` includes the countries below each one unless `includeDescendantCountries` is false; `roles` always includes the roles below.
+Every attribute kind has a value with the slug `unknown`. The two mean different things:
 
-Every attribute value, disease, kennel club and group has a `breeds` connection too, with the same paging and order: the breeds `breedIds` lists, in the language of the root field. For a kennel club, the breeds it recognizes.
+- `unknown` means the breed was looked into and the value is not known, as for the breed type of a breed whose records were lost.
+- null (or a value missing from a list) means the value has not been recorded yet.
+
+`unknown` is an ordinary value: it has a name, it appears in the attribute lists, and you can filter by it.
+
+---
+
+## The breed list
+
+`breeds` returns breeds a page at a time as a [Relay connection](https://relay.dev/graphql/connections.htm): `edges` (each with its `node` and `cursor`), `nodes` (the same breeds without cursors), `pageInfo` and `totalCount`, the number of breeds that match on every page.
 
 ```graphql
 query {
-  breeds(search: "spitz", filter: { sizes: ["small"], countries: ["asia-continent"] }, first: 20, locale: JA) {
+  breeds(
+    search: "spitz"
+    filter: { sizes: ["small", "medium"], countries: ["asia-continent"] }
+    orderBy: { field: NAME, direction: ASC }
+    first: 20
+    locale: JA
+  ) {
     totalCount
     nodes { slug name size { name } }
     pageInfo { hasNextPage endCursor }
   }
-  size(slug: "large") {
-    breeds(first: 5, orderBy: { field: UPDATED_AT, direction: DESC }) { nodes { name updatedAt } }
+}
+```
+
+### Paging
+
+- Page forward with `first` and `after`, or backward with `last` and `before`. `after` and `before` together return the breeds between the two cursors.
+- `first` defaults to 100 when neither `first` nor `last` is given. Both go up to 2,000, so one page can hold every breed.
+- `first` and `last` together, a size outside 0 to 2,000, or a cursor the API did not make is an error with the code `BAD_USER_INPUT`.
+- `hasNextPage` and `hasPreviousPage` are exact in both directions. `first: 0` returns no breeds, null cursors and the full `totalCount`.
+
+### Order
+
+`orderBy` takes a `field` and a `direction` (`ASC` by default):
+
+- `NAME` (the default): the alphabetical order of the language asked for. In Japanese it is the order of the reading under the gojūon row headings, as a dictionary orders it (the long vowel mark ー reads as the vowel before it); breeds without a Japanese text, which return their English name, come after the Japanese ones.
+- `UPDATED_AT`: the date `updatedAt` returns in the language asked for, breeds of the same date by slug.
+
+`DESC` is the exact reverse of `ASC`, ties included.
+
+### Cursors
+
+A cursor is opaque. It works only with the order, direction and language it was made with; using it with another is a `BAD_USER_INPUT` error. A cursor holds the breed's place in the order, not an offset, so after a data release it still points between the same breeds, even when its own breed has been removed.
+
+### Search
+
+`search` matches part of the breed's name, reading or other names in the language asked for, or of its English name, so a Japanese search also finds a breed by its English name. Both sides are folded first: full-width and half-width forms alike, hiragana as katakana, Latin letters without accents and in any case. Kana keep their voicing marks (シバ is not シハ). Every other character, `%` and `_` included, matches only itself. A blank search matches every breed. Descriptions are not searched.
+
+```graphql
+query {
+  breeds(search: "しば", locale: JA) {
+    nodes { slug name reading }
   }
 }
 ```
 
-### Kennel clubs
+### Filter
 
-`kennelClubs` lists the clubs in the order of the data file, and `kennelClub(slug:)` finds one. A club has its `abbreviation`, `name` (with `translatedLocales` and `isFallback`), `country` (null for an international club) and `websiteUrl`, and `groups`, its top-level groups. A group has `children` and `parent`, a `description`, and `breedIds` and `breedCount`, which include the breeds of every group below it. A group's slug is unique within its club only, so its `id` holds both. Groups have `translatedLocales`, `isFallback` and `translations(locales:)` like attribute values.
+`filter` takes slugs:
+
+- one key per attribute kind: `sizes`, `breedTypes`, `statuses`, `roles`, `coatTypes`, `bodyShapes`, `headShapes`, `legLengths`, `countries`, `colors`, `patterns`, `eyeColors`, `earTypes`, `tailTypes`;
+- `diseases`;
+- `recognizedBy`: kennel club slugs;
+- `kennelClubGroup`: `{ kennelClub, slug }`, a club's group together with the groups below it;
+- `isHumanReviewed`: the review mark of the texts in the language asked for.
+
+A breed must match every key given (AND), and any slug within a key (OR). A key that is left out, null or an empty list does not narrow the breeds, so a form can send `[]` for a facet where nothing is checked. A slug that is not a value matches no breed. `countries` includes the countries below each one unless `includeDescendantCountries` is false; `roles` always includes the roles below each one. `sizes` filters by `size`, not by `kennelClubSize`.
+
+```graphql
+query {
+  breeds(filter: { kennelClubGroup: { kennelClub: "fci", slug: "group-5-spitz-and-primitive-types" } }, first: 5) {
+    totalCount
+    nodes { slug name }
+  }
+}
+```
+
+### The breeds of a value
+
+Every attribute value, disease, kennel club and kennel club group has a `breeds` connection with the same paging and ordering arguments as the root `breeds` (`first`, `after`, `last`, `before`, `orderBy`), in the language of the root field. For a value it lists the breeds `breedIds` lists; for a kennel club, the breeds it recognizes at any status; for a group, the breeds in it and in the groups below it. Countries and roles also take `includeDescendants` (true by default).
+
+```graphql
+query {
+  size(slug: "large") {
+    breeds(first: 5, orderBy: { field: UPDATED_AT, direction: DESC }) {
+      nodes { name updatedAt }
+    }
+  }
+}
+```
+
+---
+
+## Attributes
+
+Each attribute kind has a list and a lookup by slug:
+
+| Kind | Type | List | Lookup | Breed field |
+|---|---|---|---|---|
+| Sizes | `Size` | `sizes` | `size` | `size`, `kennelClubSize` |
+| Breed types | `BreedType` | `breedTypes` | `breedType` | `breedType` |
+| Statuses | `Status` | `statuses` | `status` | `status` |
+| Roles | `Role` | `roles` | `role` | `roles` |
+| Coat types | `CoatType` | `coatTypes` | `coatType` | `coatType` |
+| Body shapes | `BodyShape` | `bodyShapes` | `bodyShape` | `bodyShape` |
+| Head shapes | `HeadShape` | `headShapes` | `headShape` | `headShape` |
+| Leg lengths | `LegLength` | `legLengths` | `legLength` | `legLength` |
+| Countries | `Country` | `countries` | `country` | `country` |
+| Colors | `Color` | `colors` | `color` | `colors` |
+| Patterns | `Pattern` | `patterns` | `pattern` | `patterns` |
+| Eye colors | `EyeColor` | `eyeColors` | `eyeColor` | `eyeColors` |
+| Ear types | `EarType` | `earTypes` | `earType` | `earTypes` |
+| Tail types | `TailType` | `tailTypes` | `tailType` | `tailTypes` |
+
+Every type implements the `Attribute` interface: `id`, `slug`, `name`, `description`, `position` (the place in the data file, from 0; a list comes in this order), `breedIds` and `breedCount` (the breeds with the value; `breedIds` are the breeds' `id`s, in slug order), `breeds`, `translatedLocales`, `isFallback` and `translations(locales:)`. Some kinds add their own fields:
+
+- `Color` and `EyeColor`: `hexCodes`, the colors the name lists as `#rrggbb`, to draw a swatch with (`[]` for a value that stands for no single color, such as `unknown` and `other`).
+- `Country`: `isoCode` (the ISO 3166 code: a country code such as `JP`, or a subdivision code such as `JP-13`; null for continents, regions and `unknown`) and `kind` (`CONTINENT`, `REGION`, `COUNTRY` or `SUBDIVISION`; null for `unknown`).
+- `Country`, `Role`, `Color`, `Pattern` and `CoatType`: `reading` and `indexHeading`, for a Japanese index.
+
+`breedIds` on every list in one request is a good way to filter breeds on the client: the API answers it with a fixed number of database reads, however many values and breeds there are.
+
+```graphql
+query {
+  sizes { slug name breedIds }
+  colors(locale: JA) { slug name hexCodes breedCount }
+}
+```
+
+### Trees
+
+Countries and roles form trees: `parent`, `children` (in `position` order) and `ancestors` (from the top of the tree down to the parent). Their `breedIds`, `breedCount` and `breeds` include the breeds of every value below unless you pass `includeDescendants: false`, so a continent lists the breeds of its countries.
+
+```graphql
+query {
+  country(slug: "asia-continent", locale: JA) {
+    name
+    kind
+    breedCount
+    own: breedCount(includeDescendants: false)
+    children { slug name kind breedCount }
+  }
+}
+```
+
+### Diseases
+
+`diseases` and `disease(slug:)` return the `Attribute` fields plus `reading`, `indexHeading` and `sources` (`url`, `title`, `publisher`): the sources the language's own text cites, or `[]`.
+
+```graphql
+query {
+  disease(slug: "hip-dysplasia", locale: JA) {
+    name
+    reading
+    breedCount
+    sources { url title publisher }
+  }
+}
+```
+
+---
+
+## Kennel clubs and recognitions
+
+`kennelClubs` lists the clubs in the order of the data file, and `kennelClub(slug:)` finds one. A club has its `abbreviation`, `name`, `country` (null for an international club such as the FCI), `websiteUrl`, `groups` (its top-level groups) and `breeds` (the breeds it recognizes).
+
+A group has `name`, `description`, `position` (its place in the club's file, from 0), `kennelClub`, `parent` and `children` (sections and classes), and `breedIds`, `breedCount` and `breeds`, which include the groups below it.
 
 ```graphql
 query {
   kennelClub(slug: "fci", locale: JA) {
+    abbreviation
     name
     groups {
       slug
@@ -233,48 +312,114 @@ query {
 }
 ```
 
-### Diseases
+A breed's `recognitions(kennelClubs:)` lists its place in each club, in the clubs' order: the `kennelClub`, the `group` (null when the club files the breed in no group), the `status` and the `standardNumber`. Pass club slugs to return only those clubs.
 
-`diseases` and `disease(slug:)` return the same fields as an attribute, plus `reading`, `indexHeading` and `sources`: the sources the language cites itself. A language that cites none, or shows the English text, returns `[]`.
-
-### node
-
-`node(id:)` finds any object by the `id` it returned. An id is opaque and made from the type and the slug, so it stays the same across data releases unless the slug changes; an id made from a breed's former slug still finds the breed. An id the API did not make, or one whose object is gone, returns null rather than an error.
-
----
-
-## Making Requests
-
-Send a query with HTTP POST and a JSON body. A query also works with GET and a `query` URL parameter. The server caches successful results for both methods until the data changes and marks an answer from the cache with `X-Cache: HIT`. Other URL parameters, such as a cache buster, don't change the cache key. The `Accept` header does, because it decides whether the response is `application/json` or `application/graphql-response+json`.
-
-```typescript
-const response = await fetch('https://api.iiinu.io/graphql', {
-  method: 'POST',
-  headers: {
-    'Content-Type': 'application/json',
-  },
-  body: JSON.stringify({ query: '{ locales { code tag } }' }),
-});
-
-const { data, errors } = await response.json();
-```
-
----
-
-## Schema Introspection
-
-The endpoint supports standard GraphQL introspection. Use it to read the schema from code or to generate TypeScript types.
+- `status` is `RECOGNIZED`, `PROVISIONAL` (such as the FCI's provisional acceptance), `FOUNDATION_STOCK` (the AKC's Foundation Stock Service) or `MISCELLANEOUS` (the AKC's Miscellaneous Class). The AKC files those two as groups as well.
+- `standardNumber` is the number of the breed standard, such as the FCI's `"257"` or `"097a"`. Several breeds can share one standard, so it is not unique.
 
 ```graphql
 query {
-  __type(name: "LocaleInfo") {
-    fields { name type { name kind } }
+  breed(slug: "shiba-inu") {
+    recognitions(kennelClubs: ["fci", "akc"]) {
+      kennelClub { abbreviation }
+      group { name parent { name } }
+      status
+      standardNumber
+    }
   }
 }
 ```
 
-With a tool like [GraphQL Code Generator](https://the-guild.dev/graphql/codegen):
+---
 
-```bash
-npx graphql-code-generator --schema https://api.iiinu.io/graphql
+## Images
+
+`images` lists a breed's pictures, side view first; `image(view:)` returns one view (`SIDE` by default), or null when the breed has no picture from that side (a few breeds have a front view only). Each picture has its `view`, `url`, `width` and `height` in pixels, `contentType` and an `alt` text in the language asked for, made from the breed's name and the view.
+
+```graphql
+query {
+  breed(slug: "akita", locale: JA) {
+    image { url width height alt }
+    images { view url }
+  }
+}
 ```
+
+---
+
+## Release information and caching
+
+`meta { dataVersion releasedAt }` says which data release the API serves. `dataVersion` changes with every release, so a client that caches answers can keep them until it changes; `releasedAt` is when the release was published. Both are null in a database no release has loaded.
+
+```graphql
+query {
+  meta { dataVersion releasedAt }
+}
+```
+
+The server caches successful results of POST and GET queries until the data or the code changes, and marks an answer from the cache with `X-Cache: HIT`. Other URL parameters, such as a cache buster, don't change the cache key. The `Accept` header does, because it decides whether the response is `application/json` or `application/graphql-response+json`. Responses with `errors` are not cached.
+
+---
+
+## Errors
+
+| Situation | Result |
+|---|---|
+| A slug, or an id, that names nothing | The field is null; no error |
+| A malformed document, an unknown field, a value outside an enum (such as a `Locale` the API does not have) | A validation error, code `GRAPHQL_VALIDATION_FAILED` |
+| `first` with `last`, a page size outside 0 to 2,000, a cursor the API did not make or made for another order or language | An error with code `BAD_USER_INPUT`, with a message saying what to change |
+| A document over a [limit](#limits) | An error with code `OPERATION_TOO_LARGE`, before anything runs (over the token limit, a syntax error) |
+| A server-side failure, such as a database error | An error with the message `Unexpected error.`, never empty data presented as complete |
+| A path other than `/`, `/health` and `/graphql` | HTTP 404, `{ "error": "Not Found" }` |
+| A request body over 64 KiB | HTTP 413, `{ "error": "Payload Too Large" }` |
+
+GraphQL errors come back with HTTP 200 by default, and with 400 when the request sends `Accept: application/graphql-response+json`.
+
+```json
+{
+  "errors": [
+    {
+      "message": "`first` must be from 0 to 2000, not 5000.",
+      "path": ["breeds"],
+      "extensions": { "code": "BAD_USER_INPUT" }
+    }
+  ],
+  "data": null
+}
+```
+
+---
+
+## Limits
+
+The API has no rate limit and no key; Cloudflare serves and caches it. Instead, every document is checked before it runs:
+
+| Limit | Value | How it is counted |
+|---|---|---|
+| Request body | 64 KiB | Bytes; larger requests get HTTP 413 |
+| Depth | 7 | Levels of nested fields; root fields are level 0 |
+| Tokens | 2,000 | Lexical tokens in the whole document |
+| Fields | 500 | Field selections, counting a fragment's fields once per spread (and once if nothing spreads it) |
+| Aliases | 20 | Aliased fields, counted the same way |
+| Repeated fields | 20 | Fields with the same response name in one selection set, including those its fragments add and those merged from same-named parent fields |
+| Cost | 200,000 | See below |
+
+The server also rejects a fragment that spreads itself and a document that defines two fragments with the same name.
+
+**Cost** estimates how much work a document asks for, in the common way (as graphql-query-complexity's simple estimator and GitHub's node limit do): every field costs 1 plus what it selects; a `breeds` connection multiplies what it selects by its page size (`first` or `last`, or 100 when neither is given), and a list without a page size (a breed's colors, a value's children, the attribute lists) multiplies by 5. A page size passed as a variable counts with its value. So nesting connections multiplies their page sizes, as it multiplies what the server returns. For scale:
+
+| Document | Cost |
+|---|---|
+| One breed with every field, in every language | about 800 |
+| Every attribute list with `breedIds`, the diseases, and the kennel clubs with their groups | about 6,000 |
+| Every breed on one page (`first: 2000`) with a dozen fields | about 52,000 |
+| The same page with every field of every breed | about 1,600,000: page by about 200 instead |
+| A page of breeds that lists the breeds of each breed's country | millions: ask for the countries' `breedIds` once instead |
+
+Every example in this guide fits within the limits, and so does the full introspection query.
+
+---
+
+## Changes to the contract
+
+Changes to the schema are listed in the [CHANGELOG](../CHANGELOG.md). Breaking changes are marked as such and come with a migration note, as [migrating-to-v2.md](./migrating-to-v2.md) does for this release.
