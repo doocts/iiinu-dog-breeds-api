@@ -33,6 +33,7 @@ const foundationTypeDefs = /* GraphQL */ `
     id: ID!
   }
 
+  "The entry points of the API. Each field that answers in a language takes its own \`locale\`."
   type Query {
     "The object with this id, or null when the id is not one this API made or names nothing."
     node(

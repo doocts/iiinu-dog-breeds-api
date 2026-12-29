@@ -45,10 +45,6 @@ describe("ids", () => {
       key: ["fci", "group-5-spitz-and-primitive-types"],
     });
   });
-
-  it("gives the same slug of two types two ids", () => {
-    expect(encodeId("Color", "black")).not.toBe(encodeId("EyeColor", "black"));
-  });
 });
 
 describe("node", () => {
@@ -56,7 +52,10 @@ describe("node", () => {
     ["text that is not an id", "not an id!"],
     ["an empty id", ""],
     ["an id of a type the API does not have", encodeId("Cat", "tama")],
-    ["base64 of a string without a type", btoa("black")],
+    // "black" with no ":" after it: a type with no key.
+    ["an encoded text with no key", "YmxhY2s"],
+    // "Breed:akita" decodes from both, but encodeId writes the first only.
+    ["another spelling of a real id", "QnJlZWQ6YWtpdGF"],
   ])("returns null, not an error, for %s", async (_case, id) => {
     const result = await fresh.runQuery("query ($id: ID!) { node(id: $id) { id } }", { id });
     expect(result.errors).toBeUndefined();

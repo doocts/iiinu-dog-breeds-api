@@ -17,17 +17,12 @@ export type ScalarResolvers = {
   URLResolver: typeof URLResolver;
 };
 
+// No descriptions here: the schema takes each scalar's description from its graphql-scalars
+// resolver, which would replace one written in the SDL.
 export const scalarTypeDefs = /* GraphQL */ `
-  "A calendar day, as YYYY-MM-DD."
   scalar Date
-
-  "A moment in time, as an ISO 8601 date and time in UTC."
   scalar DateTime
-
-  "An absolute URL."
   scalar URL
-
-  "A color as a hexadecimal code, such as #1f1c1b."
   scalar HexColorCode
 `;
 
