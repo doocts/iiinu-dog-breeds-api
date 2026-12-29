@@ -91,7 +91,7 @@ async function main() {
   console.log("");
   console.log("Plan:");
   console.log("  [1/3] 0000_meta.sql  — ensure the meta table");
-  console.log("  [2/3] in one transaction:");
+  console.log("  [2/3] as one file, all or nothing (D1 answers no queries meanwhile):");
   console.log("        0001_init.sql  — recreate the schema (DROPs existing tables)");
   console.log("        0002_seed.sql  — load the data");
   console.log(`        replace dataVersion with ${localVersion} if breeds were loaded`);

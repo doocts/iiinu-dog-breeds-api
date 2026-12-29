@@ -28,8 +28,8 @@ export function buildD1SqlFile({ kind, notes = [], body }: D1SqlFile): string {
     ...notes,
     "",
     "PRAGMA foreign_keys = OFF;",
-    // D1 runs a file in one transaction, where foreign_keys = OFF is ignored. Deferring
-    // the checks to commit lets tables drop and rows load in any order.
+    // D1 loads a file all or nothing, and foreign_keys = OFF is ignored while it does. Deferring
+    // the checks to the end of the load lets tables drop and rows load in any order.
     "PRAGMA defer_foreign_keys = ON;",
     "",
     ...body,

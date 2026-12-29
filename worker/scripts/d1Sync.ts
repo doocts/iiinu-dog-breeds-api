@@ -47,7 +47,9 @@ export function applySync(d1: D1Client, version: string, files: SyncFiles = MIGR
         "",
       ].join("\n"),
     );
-    console.log("[2/3] Recreating the schema and loading the data in one transaction...");
+    console.log(
+      "[2/3] Recreating the schema and loading the data, all or nothing (D1 answers no queries meanwhile)...",
+    );
     d1.executeFile(release);
   } finally {
     fs.rmSync(workDir, { recursive: true, force: true });

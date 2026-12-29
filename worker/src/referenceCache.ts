@@ -1,10 +1,11 @@
 import { Prisma } from "@prisma/client";
 
 /**
- * Keeps the reference tables (the masters, kennel clubs, diseases, their translations and their
- * joins) in the isolate's memory. A breeds discovery index reads more than twenty of them at
- * once, so right after a release empties the edge cache, a handful of requests could exceed
- * D1's per-database limit; with this, each isolate reads each table about once.
+ * Keeps the reference tables (every model but Breed, BreedTranslation and BreedAliasTranslation:
+ * the masters, kennel clubs, diseases, their translations and their joins) in the isolate's
+ * memory. A breeds discovery index reads more than twenty of them at once, so right after a
+ * release empties the edge cache, a handful of requests could exceed D1's per-database limit;
+ * with this, each isolate reads each table about once.
  *
  * The rows are kept per CACHE_VERSION, the data version the edge cache is keyed by, so both
  * caches let go of old data at the same moment: a release that changes the data deploys a new

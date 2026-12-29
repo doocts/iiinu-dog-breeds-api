@@ -8,8 +8,8 @@ import { MIGRATION_FILES } from "../migrations";
 import { readDataVersion } from "../releaseVersion";
 
 /**
- * A D1 stand-in over SQLite. Like wrangler's `d1 execute --file`, each file runs in one
- * transaction, and only what it commits is visible to readers.
+ * A D1 stand-in over SQLite. Like wrangler's `d1 execute --file`, each file loads all or
+ * nothing, and readers never see a file half loaded.
  */
 const createLocalD1 = () => {
   const db = new Database(":memory:");
