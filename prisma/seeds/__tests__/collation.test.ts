@@ -1,39 +1,90 @@
 import { describe, expect, it } from "vitest";
-import { assignSortOrders, compareInLocale, indexHeadingOf } from "../collation";
+import { assignSortOrders, headingRankOf, indexHeadingOf } from "../collation";
 
-const orderOf = (locale: string, keys: Array<string | null>) => {
-  const rows = keys.map((key, index) => ({ id: index + 1, key }));
-  const orders = assignSortOrders(locale, rows, (row) => row.key);
-  return [...rows].sort((a, b) => (orders.get(a) ?? 0) - (orders.get(b) ?? 0)).map((r) => r.id);
+/** The names (or readings, in Japanese) in the order assignSortOrders numbers them. */
+const ordered = (locale: string, keys: string[]) => {
+  const rows = keys.map((key) =>
+    locale === "ja" && /^[\u30a0-\u30ff]/.test(key)
+      ? { name: "名前", reading: key }
+      : { name: key, reading: null },
+  );
+  const orders = assignSortOrders(locale, rows, (row) => row);
+  return [...rows]
+    .sort((a, b) => (orders.get(a) ?? 0) - (orders.get(b) ?? 0))
+    .map((row) => row.reading ?? row.name);
 };
 
 describe("assignSortOrders", () => {
-  it.each(["ja", "en"])(
-    "in %s orders like SQLite's ORDER BY: missing values first, ties in the order given",
-    (locale) => {
-      // ids:            1       2     3       4     5
-      expect(orderOf(locale, ["ブル", null, "アキタ", null, "アキタ"])).toEqual([2, 4, 3, 5, 1]);
-    },
-  );
-
-  it.each(["ja", "en"])("in %s orders by code point, not by the language's collation", (locale) => {
-    // Upper case before lower, voiced kana after the plain one, hiragana before katakana,
-    // and a character outside the BMP after U+FF21 (UTF-16 code units would put it first).
-    expect(
-      orderOf(locale, ["affen", "Zwerg", "ガ", "カキ", "ア", "あ", "\u{1F415}", "Ａ"]),
-    ).toEqual([2, 1, 6, 5, 4, 3, 8, 7]);
+  it.each([
+    [
+      "an accented first letter among its base letter",
+      ["Eurasier", "Épagneul Écossais", "English Setter"],
+      ["English Setter", "Épagneul Écossais", "Eurasier"],
+    ],
+    [
+      "a háček among its base letter",
+      ["Shiba Inu", "Šarplaninac", "Saluki"],
+      ["Saluki", "Šarplaninac", "Shiba Inu"],
+    ],
+    [
+      "a lower-case first letter among the upper-case ones",
+      ["Lundehund", "low-tsu", "Lhasa Apso"],
+      ["Lhasa Apso", "low-tsu", "Lundehund"],
+    ],
+    [
+      "accents inside a name as their base letters",
+      ["Chihuahua", "Cão de Castro Laboreiro", "Collie"],
+      ["Cão de Castro Laboreiro", "Chihuahua", "Collie"],
+    ],
+  ])("in English sorts %s, as its heading does", (_label, keys, expected) => {
+    expect(ordered("en", keys)).toEqual(expected);
   });
 
-  it("numbers the rows from 1 without gaps", () => {
-    const rows = ["b", "a", "c"];
+  it("in Japanese sorts a reading that starts with ヴ in the ア row, where its heading puts it", () => {
+    expect(ordered("ja", ["カイ", "ヴァリス・シープドッグ", "アキタ", "イングリッシュ"])).toEqual([
+      "アキタ",
+      "イングリッシュ",
+      "ヴァリス・シープドッグ",
+      "カイ",
+    ]);
+  });
+
+  it("in Japanese puts a voiced kana after the same plain kana and before the next one", () => {
+    expect(ordered("ja", ["キシュウ", "ガスコン", "カイ"])).toEqual([
+      "カイ",
+      "ガスコン",
+      "キシュウ",
+    ]);
+  });
+
+  it("in Japanese puts names without a reading, such as English fallback names, after the kana rows", () => {
+    expect(ordered("ja", ["Akita", "ワイマラナー", "アキタ", "Basenji"])).toEqual([
+      "アキタ",
+      "ワイマラナー",
+      "Akita",
+      "Basenji",
+    ]);
+  });
+
+  it("numbers the rows from 1 without gaps, keeping the given order for equal names", () => {
+    const rows = [
+      { name: "b", reading: null },
+      { name: "a", reading: null },
+      { name: "a", reading: null },
+    ];
     const orders = assignSortOrders("en", rows, (row) => row);
-    expect(rows.map((row) => orders.get(row))).toEqual([2, 1, 3]);
+    expect(rows.map((row) => orders.get(row))).toEqual([3, 1, 2]);
   });
 });
 
-describe("compareInLocale", () => {
-  it("uses the language's collation for languages other than Japanese and English", () => {
-    expect(["Zwerg", "affen"].sort(compareInLocale("ko"))).toEqual(["affen", "Zwerg"]);
+describe("headingRankOf", () => {
+  it("ranks the headings of an index in the order a reader walks them", () => {
+    const rank = (locale: string, headings: string[]) =>
+      headings.map((heading) => headingRankOf(locale, heading));
+    const isIncreasing = (ranks: number[]) =>
+      ranks.every((rank, i) => i === 0 || rank > (ranks[i - 1] ?? 0));
+    expect(isIncreasing(rank("en", ["A", "B", "Z", "#"]))).toBe(true);
+    expect(isIncreasing(rank("ja", ["ア", "カ", "ワ", "A", "Z", "#"]))).toBe(true);
   });
 });
 

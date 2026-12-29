@@ -6,7 +6,7 @@ import type { Prisma } from "@prisma/client";
 import type { SeedData, Translations } from "../../shared/data/load";
 import { ATTRIBUTE_KINDS, BREED_FIELDS } from "../../shared/registry/attributes";
 import { DEFAULT_LOCALE, LOCALES, type LocaleCode } from "../../shared/registry/locales";
-import { assignSortOrders, indexHeadingOf, sortKeyOf } from "./collation";
+import { assignSortOrders, indexHeadingOf } from "./collation";
 
 /** Every column spelled out, so that a column the seed forgets fails to compile. */
 type Row<T> = Required<T>;
@@ -73,7 +73,7 @@ function collate<T>(
   for (const { code } of LOCALES) {
     orders.set(
       code,
-      assignSortOrders(code, rows, (row) => sortKeyOf(named(textIn(row, code)))),
+      assignSortOrders(code, rows, (row) => named(textIn(row, code))),
     );
   }
   return (row, locale) => ({

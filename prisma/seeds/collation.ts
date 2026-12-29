@@ -31,36 +31,37 @@ const tagOf = (locale: string): string =>
   LOCALES.find((entry) => entry.code === locale)?.tag ?? locale;
 
 /**
- * A comparator of sort keys for `locale`, with missing keys first. Japanese and English keep
- * the code point order the API has always sorted them in (by reading and by English name)
- * rather than a collation, so their order stays the same; other languages use their
- * collation.
- */
-export function compareInLocale(locale: string): (a: string | null, b: string | null) => number {
-  const compare =
-    locale === "ja" || locale === "en"
-      ? compareCodePoints
-      : new Intl.Collator(tagOf(locale)).compare;
-  return (a, b) => {
-    if (a === null || b === null) return (a === null ? 0 : 1) - (b === null ? 0 : 1);
-    return compare(a, b);
-  };
-}
-
-/**
- * Numbers `rows` from 1 in `locale`'s order of their keys. Rows with equal keys keep the
- * order they were given in.
+ * Numbers `rows` from 1 in `locale`'s order. Rows go by heading first, in the order an index
+ * lists its headings (headingRankOf), so walking the numbers never returns to a heading. Within
+ * a heading, Japanese and English compare a folded key (accents, case, voicing marks and small
+ * kana folded, as the heading folds them) by code point, then the key as written; other
+ * languages use their collation. Rows with equal keys keep the order they were given in.
  */
 export function assignSortOrders<T>(
   locale: string,
   rows: readonly T[],
-  keyOf: (row: T) => string | null,
+  namedOf: (row: T) => NamedRow,
 ): Map<T, number> {
-  const compare = compareInLocale(locale);
-  const sorted = rows
-    .map((row) => ({ row, key: keyOf(row) }))
-    .sort((left, right) => compare(left.key, right.key));
-  return new Map(sorted.map(({ row }, index) => [row, index + 1]));
+  const collator =
+    locale === "ja" || locale === "en" ? undefined : new Intl.Collator(tagOf(locale));
+  const keyed = rows.map((row) => {
+    const named = namedOf(row);
+    const key = sortKeyOf(named);
+    return {
+      row,
+      key,
+      folded: folded(key),
+      rank: headingRankOf(locale, indexHeadingOf(locale, named)),
+    };
+  });
+  keyed.sort(
+    (left, right) =>
+      left.rank - right.rank ||
+      (collator
+        ? collator.compare(left.key, right.key)
+        : compareCodePoints(left.folded, right.folded) || compareCodePoints(left.key, right.key)),
+  );
+  return new Map(keyed.map(({ row }, index) => [row, index + 1]));
 }
 
 const GOJUON_ROWS: ReadonlyArray<readonly [heading: string, kana: string]> = [
@@ -136,4 +137,41 @@ export function indexHeadingOf(locale: string, row: NamedRow): string {
   const heading =
     locale === "ja" ? gojuonRowOf(first) : locale === "ko" ? hangulInitialOf(first) : null;
   return heading ?? latinHeadingOf(first);
+}
+
+/** The key with what the headings ignore folded away: ガ → カ, ァ → ア, ぱ → ハ, Š → S, l → L. */
+function folded(key: string): string {
+  return [...key]
+    .map((character) => {
+      const code = character.codePointAt(0) ?? 0;
+      const katakana =
+        code >= 0x3041 && code <= 0x3096
+          ? String.fromCodePoint(code + HIRAGANA_TO_KATAKANA)
+          : character;
+      return withoutMarks(SMALL_KANA[katakana] ?? katakana);
+    })
+    .join("")
+    .toUpperCase();
+}
+
+const LATIN_HEADINGS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+/**
+ * Where `heading` comes in `locale`'s index: the language's own headings (gojūon rows,
+ * Hangul initials) first, then A to Z, which in Japanese and Korean head names written in
+ * Latin letters such as English fallback names, then #.
+ */
+export function headingRankOf(locale: string, heading: string): number {
+  const own =
+    locale === "ja"
+      ? GOJUON_ROWS.map(([row]) => row)
+      : locale === "ko"
+        ? [...new Set(HANGUL_INITIALS)]
+        : [];
+  const ownIndex = own.indexOf(heading);
+  if (ownIndex >= 0) return ownIndex;
+  const latinIndex = LATIN_HEADINGS.indexOf(heading);
+  return (
+    own.length + (latinIndex >= 0 && heading.length === 1 ? latinIndex : LATIN_HEADINGS.length)
+  );
 }

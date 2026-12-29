@@ -2,6 +2,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { loadSeedData } from "../../../shared/data/load";
 import { LOCALES } from "../../../shared/registry/locales";
+import { headingRankOf } from "../collation";
 import { buildRows } from "../rows";
 
 const FIXTURE = join(__dirname, "../../../shared/data/__tests__/fixtures/data");
@@ -143,11 +144,12 @@ describe("buildRows", () => {
       ["akita", "A"],
       ["shiba-inu", "S"],
     ]);
-    // Japanese sorts the English name of the fallback row before every reading in kana.
+    // Japanese lists the English name of the fallback row under its Latin heading, after the
+    // gojūon rows.
     expect(order("ja")).toEqual([
-      ["akita", "A"],
       ["affenpinscher", "ア"],
       ["shiba-inu", "サ"],
+      ["akita", "A"],
     ]);
   });
 
@@ -253,5 +255,43 @@ describe("buildRows", () => {
     expect(
       rows.KennelClubTranslation.find((row) => row.kennelClubSlug === "akc" && row.locale === "ja"),
     ).toMatchObject({ name: "American Kennel Club", isFallback: true });
+  });
+});
+
+describe("buildRows on the real data", () => {
+  const real = buildRows(loadSeedData(join(__dirname, "../../../data")));
+
+  /** Lists whose headings go out of sequence when read in sortOrder, as `table locale: …`. */
+  const outOfSequence = (
+    table: string,
+    translations: Array<{ locale: string; sortOrder: number; indexHeading: string | null }>,
+  ) =>
+    LOCALES.flatMap(({ code }) => {
+      const headings = translations
+        .filter((row) => row.locale === code)
+        .sort((left, right) => left.sortOrder - right.sortOrder)
+        .map((row) => row.indexHeading ?? "");
+      const backwards = headings.filter(
+        (heading, index) =>
+          index > 0 &&
+          headingRankOf(code, heading) < headingRankOf(code, headings[index - 1] ?? ""),
+      );
+      return backwards.length === 0 ? [] : [`${table} ${code}: ${backwards.join(" ")}`];
+    });
+
+  it("reads every list's headings in sequence when it is walked by sortOrder", () => {
+    const kindsWithReadings = new Set(
+      real.AttributeTranslation.filter((row) => row.indexHeading !== null).map((row) => row.kind),
+    );
+    expect([
+      ...outOfSequence("BreedTranslation", real.BreedTranslation),
+      ...outOfSequence("DiseaseTranslation", real.DiseaseTranslation),
+      ...[...kindsWithReadings].flatMap((kind) =>
+        outOfSequence(
+          kind,
+          real.AttributeTranslation.filter((row) => row.kind === kind),
+        ),
+      ),
+    ]).toEqual([]);
   });
 });
