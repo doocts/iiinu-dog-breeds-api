@@ -37,7 +37,7 @@ pnpm prisma:push
 
 ## Seed data
 
-This branch is being rebuilt (see the [README](../README.md#this-branch-is-being-rebuilt)): the database has no breed tables yet, and `prisma/seeds/seed.ts` loads nothing. The new tables and the seed that fills them from `data/` come next.
+This branch is being rebuilt (see the [README](../README.md#this-branch-is-being-rebuilt)): the new tables are in `prisma/schema.prisma`, but `prisma/seeds/seed.ts` loads nothing yet. The seed that fills them from `data/` comes next.
 
 `data/` holds the data as YAML: breeds, attribute values, diseases and kennel clubs, one file per language beside the files of values that do not depend on the language, and each breed's images. `shared/data/load.ts` reads the whole tree into memory (`loadSeedData`) and checks it against the definitions in `shared/data/schema.ts`; it does not touch the database. `pnpm lint:data` runs the check and `pnpm data:schemas` writes the JSON Schemas editors use. The files and their rules are described in [data/README.md](../data/README.md).
 

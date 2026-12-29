@@ -17,7 +17,7 @@
 
 ## This branch is being rebuilt
 
-This branch rebuilds the API with a new GraphQL contract and a new database built from the YAML files in [`data/`](./data/README.md). It is done in steps: for now it serves only the `locales` and `meta` queries, and the database has no breed tables yet. The API that `https://api.iiinu.io/graphql` serves today is built from the `main` branch, which keeps running until the rebuilt API replaces it.
+This branch rebuilds the API with a new GraphQL contract and a new database built from the YAML files in [`data/`](./data/README.md). It is done in steps: for now it serves only the `locales` and `meta` queries, and its new database tables are still empty. The API that `https://api.iiinu.io/graphql` serves today is built from the `main` branch, which keeps running until the rebuilt API replaces it.
 
 ## Overview
 
