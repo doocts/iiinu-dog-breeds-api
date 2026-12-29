@@ -263,13 +263,13 @@ const add = (total: DocumentCost, cost: DocumentCost): void => {
 
 /**
  * Counts field selections, aliases and `__schema` fields in every operation and fragment of a
- * document, and finds its longest response name, expanding a fragment once per spread. A fragment that no operation spreads is still
- * counted once, because graphql's rules validate it all the same. Each fragment is
- * measured once (memoised), so this is linear in the document size. Unknown spreads
- * count as nothing (graphql's own rules reject them); a fragment cycle sets `cyclic`,
- * because graphql-depth-limit would otherwise recurse through it until the stack
- * overflows. A fragment name defined twice sets `duplicateFragment`: only one of the
- * two could be measured by name, yet the rules validate both.
+ * document, and finds its longest response name, expanding a fragment once per spread. A
+ * fragment that no operation spreads is still counted once, because graphql's rules validate it
+ * all the same. Each fragment is measured once (memoised), so this is linear in the document
+ * size. Unknown spreads count as nothing (graphql's own rules reject them); a fragment cycle sets
+ * `cyclic`, because graphql-depth-limit would otherwise recurse through it until the stack
+ * overflows. A fragment name defined twice sets `duplicateFragment`: only one of the two could be
+ * measured by name, yet the rules validate both.
  */
 export const measureDocument = (document: DocumentNode): DocumentCost => {
   const fragments = new Map<string, SelectionSetNode>();
@@ -424,16 +424,16 @@ type CostInput = {
  * An upper estimate of the work an operation asks for, in the manner of the common
  * complexity analyses (graphql-query-complexity's simple estimator, GitHub's node limit):
  * every field costs 1 plus what it selects, a field with `first`/`last` (a connection) costs
- * CONNECTION_BASE_COST more and multiplies what it selects by its page size (`first` or `last` or the default page size, at
- * most BREED_COUNT_ESTIMATE), and a list without a page size, of objects or of scalars,
- * multiplies by its assumed size (LIST_SIZE_ESTIMATES). The `edges` and `nodes` of a connection
- * are already counted by its page size. So nesting lists multiplies their sizes, as it
- * multiplies what the server returns.
+ * CONNECTION_BASE_COST more and multiplies what it selects by its page size (`first` or `last`
+ * or the default page size, at most the breeds it can hold), and a list without a page size, of
+ * objects or of scalars, multiplies by its bound (listBound). The `edges` and `nodes` of a
+ * connection are already counted by its page size. So nesting lists multiplies their sizes, as
+ * it multiplies what the server returns.
  *
  * It runs on a validated document with its variables: a page size given as a variable is
  * that variable's value. Both branches of `@skip`/`@include` count, and so does every type
  * condition, which errs on the side of rejecting. Introspection fields cost 1 each: what they
- * return is bounded by the schema, not by the data.
+ * return is bounded by the schema, not by the data, and `__schema` is asked for once at most.
  */
 export const estimateCost = ({
   schema,

@@ -21,7 +21,8 @@ export const deepFreeze = (value: unknown, seen = new Set<unknown>()): void => {
 };
 
 /**
- * A Map no caller can change: the snapshot's indexes are handed to every later request, so `set`, `delete` and `clear` throw, like writing to a frozen object in strict mode.
+ * A Map no caller can change: the snapshot's indexes are handed to every later request, so
+ * `set`, `delete` and `clear` throw, like writing to a frozen object in strict mode.
  */
 class FrozenMap<Key, Value> extends Map<Key, Value> {
   constructor(entries: Iterable<readonly [Key, Value]>) {

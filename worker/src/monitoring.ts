@@ -36,8 +36,8 @@ export function sentryOptions(bindings: MonitoringBindings): CloudflareOptions {
       urlQueryParams: false,
     },
     integrations: [captureConsoleIntegration({ levels: ["error"] })],
-    // The resolvers log { context, error }; at the default depth of 3 the error inside the
-    // console arguments is cut to "[PrismaClientKnownRequestError]" and its message is lost.
+    // GraphQL Yoga logs a failed field's error with the error D1 threw inside it; at the default
+    // depth of 3 that inner error is cut to its name and D1's message is lost.
     normalizeDepth: 5,
     // A caller that hangs up before the answer (a page left, a server render that dropped a
     // prefetch) is not a fault of the API, and at real traffic it buries the errors that are.
@@ -55,9 +55,9 @@ const CLIENT_DISCONNECTED = /The client has disconnected/;
 export const D1_OVERLOADED_FINGERPRINT = ["d1-overloaded"];
 
 /**
- * A single overload is reported several times (the D1 adapter's own log, GraphQL Yoga's log of
- * the failed field for each model, the resolver's lookup log), and each would open an issue of
- * its own. They are grouped under one fingerprint so a burst reads as one incident.
+ * A single overload is reported several times (the error of the failed load, and GraphQL Yoga's
+ * log of each root field that waited for it), and each would open an issue of its own. They are
+ * grouped under one fingerprint so a burst reads as one incident.
  */
 export function groupOverloads(event: ErrorEvent): ErrorEvent {
   const text = JSON.stringify([event.message, event.exception?.values, event.extra]);

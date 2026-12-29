@@ -4,35 +4,21 @@ import { D1_OVERLOADED_FINGERPRINT, groupOverloads, sentryOptions } from "../mon
 
 const OVERLOAD = "D1_ERROR: D1 DB is overloaded. Requests queued for too long.";
 
-// The three routes one overload was reported by (IIINU-API-4, IIINU-API-17, IIINU-API-3).
+// The routes one overload is reported by: the failed batch, and each field that waited for it.
 const REPORTS: Array<[string, ErrorEvent]> = [
   [
-    "the D1 adapter's own log",
+    "the error of the failed batch",
     { type: undefined, exception: { values: [{ type: "Error", value: OVERLOAD }] } },
   ],
   [
     "GraphQL Yoga's log of a failed field",
     {
       type: undefined,
-      exception: {
-        values: [
-          {
-            type: "GraphQLError",
-            value: `Invalid \`prisma.country.findMany()\` invocation:\n\nDatabase error. Message: \`${OVERLOAD}\``,
-          },
-        ],
-      },
-    },
-  ],
-  [
-    "a resolver's lookup log",
-    {
-      type: undefined,
-      message: "[graphql][getBreed] lookup failed [object Object]",
+      message: "Unexpected error. [object Object]",
       extra: {
         arguments: [
-          "[graphql][getBreed] lookup failed",
-          { slug: "akita", error: { name: "PrismaClientKnownRequestError", message: OVERLOAD } },
+          "Unexpected error.",
+          { name: "GraphQLError", path: ["breeds"], originalError: { message: OVERLOAD } },
         ],
       },
     },

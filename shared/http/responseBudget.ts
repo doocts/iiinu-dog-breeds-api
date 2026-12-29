@@ -7,11 +7,11 @@
  * Every field's resolver is wrapped, in the way @envelop/on-resolve wraps them: each value a
  * field returns adds about what it adds to the JSON response (its response key and the value's
  * UTF-8 length). `__typename` is graphql's own field, which no wrapper reaches, so each object a
- * field returns adds the `__typename` fields selected on it as well. Once the total passes the budget, every later resolver throws before it runs, so
- * the operation stops building values, and the result is replaced by one error. The same happens
- * to an operation still running EXECUTION_DEADLINE_MS after it started: the estimate bounds the
- * values, but not every way of making each one slow. Runtime-neutral: only graphql / @envelop
- * types are imported.
+ * field returns adds the `__typename` fields selected on it as well. Once the total passes the
+ * budget, every later resolver throws before it runs, so the operation stops building values,
+ * and the result is replaced by one error. The same happens to an operation still running
+ * EXECUTION_DEADLINE_MS after the data was loaded: the estimate bounds the values, but not every
+ * way of making each one slow. Runtime-neutral: only graphql / @envelop types are imported.
  */
 
 import type { Plugin } from "@envelop/core";
