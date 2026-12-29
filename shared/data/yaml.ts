@@ -6,12 +6,14 @@
 import {
   Composer,
   type Document,
+  isAlias,
   isMap,
   isScalar,
   isSeq,
   LineCounter,
   type Node,
   Parser,
+  visit,
   type YAMLError,
 } from "yaml";
 
@@ -24,6 +26,8 @@ export type Position = { line: number; column: number };
 export type ParsedDataFile = {
   value: unknown;
   problems: DataProblem[];
+  /** YAML could not read the file as written; its value says nothing reliable about the data. */
+  hasSyntaxErrors: boolean;
   /** Where the value at `path` is written; for a missing value, the nearest written parent. */
   positionOf(path: DataPath): Position;
   /** The scalar style at `path` (`BLOCK_LITERAL`, `PLAIN` …), or undefined if not a scalar. */
@@ -64,6 +68,33 @@ export function parseDataFile(path: string, text: string): ParsedDataFile {
     const second = documents[1]?.range[0] ?? 0;
     problems.push(problemAt(second, "a data file holds one document; remove the extra ---"));
   }
+  if (text.startsWith("\uFEFF")) {
+    problems.push(problemAt(0, "remove the byte order mark (BOM) at the start of the file"));
+  }
+  if (document) {
+    visit(document, {
+      Node(_, node) {
+        if (isAlias(node) || node.anchor) {
+          problems.push(
+            problemAt(
+              node.range?.[0] ?? 0,
+              "anchors and aliases are not used in the data; write the value out in full",
+            ),
+          );
+        }
+      },
+      Pair(_, pair) {
+        if (!isScalar(pair.key) || typeof pair.key.value !== "string") {
+          problems.push(
+            problemAt(
+              rangeStart(pair.key) ?? 0,
+              "put the key in quotes; YAML reads it as something other than a string",
+            ),
+          );
+        }
+      },
+    });
+  }
   for (const offset of trailingCommentOffsets(tokens, text)) {
     problems.push(
       problemAt(offset, "write a comment on its own line, not after a value on the same line"),
@@ -74,6 +105,7 @@ export function parseDataFile(path: string, text: string): ParsedDataFile {
   return {
     value: document?.toJS() ?? null,
     problems,
+    hasSyntaxErrors: documents.length > 1 || documents.some((parsed) => parsed.errors.length > 0),
     positionOf: (dataPath) => positionAt(nodeAt(dataPath).offset),
     scalarStyleOf: (dataPath) => {
       const found = nodeAt(dataPath);
@@ -83,8 +115,11 @@ export function parseDataFile(path: string, text: string): ParsedDataFile {
 }
 
 function messageOf(error: YAMLError): string {
-  if (error.code === "TAG_RESOLVE_FAILED") {
+  if (error.code === "TAG_RESOLVE_FAILED" && error.message.startsWith("Value may be parsed")) {
     return `${error.message}; put the value in quotes so every YAML reader sees the same value`;
+  }
+  if (error.code === "TAG_RESOLVE_FAILED") {
+    return `${error.message}; tags are not used in the data, so write the value without one`;
   }
   return error.message;
 }
@@ -120,7 +155,9 @@ function findNode(document: Document | undefined, path: DataPath): FoundNode {
   let offset = rangeStart(node) ?? 0;
   for (const segment of path) {
     if (isMap(node)) {
-      const pair = node.items.find((item) => isScalar(item.key) && item.key.value === segment);
+      const pair = node.items.find(
+        (item) => isScalar(item.key) && String(item.key.value) === String(segment),
+      );
       if (!pair) return { node, offset, isExact: false };
       // Point at the key: a block value starts on the next line, away from its name.
       offset = rangeStart(pair.key) ?? offset;

@@ -1,9 +1,9 @@
 /**
- * pnpm data:schemas: writes the JSON Schemas of the seed data files to `data/schemas/`, from the
+ * pnpm data:schemas [root]: writes the JSON Schemas of the seed data files to `<root>/schemas/` (default `data/schemas/`), from the
  * zod definitions in shared/data/schema.ts. Slugs come from the values files, so editors can
  * complete them. CI regenerates the schemas and fails when the committed ones differ.
  */
-import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
 import { readSlugSets } from "../shared/data/load";
@@ -17,12 +17,13 @@ import {
   kennelClubGroupsSchema,
   kennelClubLocaleSchema,
   kennelClubSchema,
+  kennelClubValuesSchema,
   localeWordsSchema,
 } from "../shared/data/schema";
 import { ATTRIBUTE_KINDS } from "../shared/registry/attributes";
 import { LOCALES } from "../shared/registry/locales";
 
-const ROOT = "data";
+const ROOT = process.argv[2] ?? "data";
 const OUTPUT = join(ROOT, "schemas");
 
 if (!existsSync(ROOT)) {
@@ -32,6 +33,7 @@ if (!existsSync(ROOT)) {
   const schemas: Record<string, z.ZodType> = {
     breed: breedSchema(slugs),
     "disease-values": diseaseValuesSchema,
+    "kennel-club-values": kennelClubValuesSchema,
     "kennel-club": kennelClubSchema,
     "kennel-club-groups": kennelClubGroupsSchema,
     "kennel-club-locale": kennelClubLocaleSchema,
@@ -56,8 +58,12 @@ if (!existsSync(ROOT)) {
     writeFileSync(join(OUTPUT, file), `${JSON.stringify(jsonSchema, null, 2)}\n`);
     written.add(file);
   }
+  // Only schema files of a kind or language that no longer exists; anything else is not ours.
   for (const file of readdirSync(OUTPUT)) {
-    if (!written.has(file)) rmSync(join(OUTPUT, file));
+    const path = join(OUTPUT, file);
+    if (file.endsWith(".schema.json") && !written.has(file) && statSync(path).isFile()) {
+      rmSync(path);
+    }
   }
   console.log(`data:schemas: wrote ${written.size} schemas to ${OUTPUT}/.`);
 }

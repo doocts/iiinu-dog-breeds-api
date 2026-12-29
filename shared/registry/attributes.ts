@@ -5,7 +5,7 @@
  */
 
 /** Values that only some kinds carry, written in `values.yaml` beside the slug. */
-export type AttributeColumn = "hexCodes" | "isoCode" | "kind";
+export type AttributeColumn = "hexCodes" | "isoCode" | "countryKind";
 
 export type AttributeKind = {
   /** The folder name under `data/attributes/` and the slug of the kind. */
@@ -33,7 +33,7 @@ export const ATTRIBUTE_KINDS = [
     typeName: "Country",
     hasReading: true,
     isTree: true,
-    columns: ["isoCode", "kind"],
+    columns: ["isoCode", "countryKind"],
   },
   { kind: "colors", typeName: "Color", hasReading: true, isTree: false, columns: ["hexCodes"] },
   { kind: "patterns", typeName: "Pattern", hasReading: true, isTree: false, columns: [] },

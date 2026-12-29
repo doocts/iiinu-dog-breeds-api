@@ -27,6 +27,7 @@ import {
   kennelClubGroupsSchema,
   kennelClubLocaleSchema,
   kennelClubSchema,
+  kennelClubValuesSchema,
   type LocaleWords,
   localeWordsSchema,
   type SlugSets,
@@ -71,6 +72,9 @@ export const formatDataProblem = (problem: DataProblem) =>
   `${problem.file}:${problem.line}:${problem.column} ${problem.message}`;
 
 const VALUES_FILE = "values.yaml";
+const DATA_FOLDERS = ["attributes", "breeds", "diseases", "kennel-clubs", "locales"];
+/** Entries beside the data that the loader does not read. */
+const OTHER_ROOT_ENTRIES = ["schemas", "README.md"];
 const localeFileName = (locale: Locale) => `${locale.tag}.yaml`;
 const defaultLocale = LOCALES.find((locale) => locale.code === DEFAULT_LOCALE) ?? LOCALES[0];
 
@@ -98,12 +102,14 @@ export function loadSeedData(root: string): SeedData {
   };
 
   const check = <T>(parsed: ParsedDataFile, file: string, schema: z.ZodType<T>): T | undefined => {
-    const result = schema.safeParse(parsed.value);
+    // What YAML could not read would only add misleading problems about missing keys.
+    if (parsed.hasSyntaxErrors) return undefined;
+    const result = schema.safeParse(parsed.value, { reportInput: true });
     if (result.success) return result.data;
     for (const issue of result.error.issues) {
       const path =
         issue.code === "unrecognized_keys" ? [...issue.path, issue.keys[0] ?? ""] : issue.path;
-      report(file, issue.message, ...positionArguments(parsed, path));
+      report(file, describeIssue(issue), ...positionArguments(parsed, path));
     }
     return undefined;
   };
@@ -130,13 +136,26 @@ export function loadSeedData(root: string): SeedData {
     }
   };
 
-  /** Reads `<tag>.yaml` for each language; the default language's file is required. */
-  const readLocaleFiles = <T>(folder: string, schemaFor: (locale: Locale) => z.ZodType<T>) => {
+  /**
+   * Reads `<tag>.yaml` for each language; the default language's file is required. The texts at
+   * `blockPaths` are checked before the schema, so a file with other problems still shows them.
+   */
+  const readLocaleFiles = <T>(
+    folder: string,
+    schemaFor: (locale: Locale) => z.ZodType<T>,
+    blockPaths: (value: unknown) => DataPath[],
+  ) => {
     const files: LocaleFile<T>[] = [];
     for (const locale of LOCALES) {
       const file = `${folder}/${localeFileName(locale)}`;
-      const checked = readChecked(file, schemaFor(locale), locale === defaultLocale);
-      if (checked) files.push({ locale, file, ...checked });
+      const parsed = read(file);
+      if (!parsed) {
+        if (locale === defaultLocale) report(file, "this file is missing");
+        continue;
+      }
+      if (!parsed.hasSyntaxErrors) checkBlockTexts(parsed, file, blockPaths(parsed.value));
+      const value = check(parsed, file, schemaFor(locale));
+      if (value !== undefined) files.push({ locale, file, value, parsed });
     }
     return files;
   };
@@ -192,23 +211,39 @@ export function loadSeedData(root: string): SeedData {
     }
   };
 
-  const checkBlockTexts = (file: LocaleFile<unknown>, paths: DataPath[]) => {
+  function checkBlockTexts(parsed: ParsedDataFile, file: string, paths: DataPath[]) {
     for (const path of paths) {
-      const style = file.parsed.scalarStyleOf(path);
+      const style = parsed.scalarStyleOf(path);
       if (style === undefined) continue;
-      const value = valueAt(file.value, path);
+      const value = valueAt(parsed.value, path);
       if (style !== "BLOCK_LITERAL" || (typeof value === "string" && value.endsWith("\n"))) {
         report(
-          file.file,
+          file,
           `write '${path.join(".")}' as a literal block that starts with |-`,
-          ...positionArguments(file.parsed, path),
+          ...positionArguments(parsed, path),
         );
       }
     }
-  };
+  }
 
-  const descriptionPaths = (entries: Record<string, unknown>, prefix: DataPath = []) =>
-    Object.keys(entries).map((slug) => [...prefix, slug, "description"]);
+  const descriptionPaths =
+    (prefix: string[] = []) =>
+    (value: unknown): DataPath[] => {
+      const entries = valueAt(value, prefix);
+      return isRecord(entries)
+        ? Object.keys(entries).map((slug) => [...prefix, slug, "description"])
+        : [];
+    };
+  const breedTextPaths = () => BREED_TEXT_FIELDS.map((field) => [field]);
+
+  if (!isDirectory(".")) {
+    report(".", `the data folder ${root} does not exist`);
+    throw new DataProblemsError(problems);
+  }
+  checkFolderNames(".", [...DATA_FOLDERS, ...OTHER_ROOT_ENTRIES], "unexpected entry");
+  for (const folder of DATA_FOLDERS) {
+    if (!isDirectory(folder)) report(folder, "this folder is missing");
+  }
 
   // Attributes, diseases and kennel clubs come first: breeds point at their slugs.
   const slugSets: Record<string, Set<string>> = {};
@@ -223,7 +258,10 @@ export function loadSeedData(root: string): SeedData {
     const folder = `attributes/${kind}`;
     attributes[kind] = [];
     slugSets[kind] = new Set();
-    if (!isDirectory(folder)) continue;
+    if (!isDirectory(folder)) {
+      report(folder, "this folder is missing");
+      continue;
+    }
     checkFolderEntries(folder, [VALUES_FILE]);
     const valuesFile = `${folder}/${VALUES_FILE}`;
     const parsedValues = read(valuesFile);
@@ -233,10 +271,13 @@ export function loadSeedData(root: string): SeedData {
     }
     slugSets[kind] = slugsWritten(parsedValues.value);
     const values = check(parsedValues, valuesFile, attributeValuesSchema(kind));
-    const locales = readLocaleFiles(folder, (locale) => attributeLocaleSchema(kind, locale.code));
+    const locales = readLocaleFiles(
+      folder,
+      (locale) => attributeLocaleSchema(kind, locale.code),
+      descriptionPaths(),
+    );
     checkSlugsMatch(locales, [...slugSets[kind]], valuesFile);
     checkComplete(locales);
-    for (const file of locales) checkBlockTexts(file, descriptionPaths(file.value));
     attributes[kind] = (values ?? []).map((value) => ({
       ...value,
       translations: translationsOf(locales, (entries) => entries[value.slug]),
@@ -253,11 +294,14 @@ export function loadSeedData(root: string): SeedData {
     else {
       slugSets.diseases = slugsWritten(parsedValues.value);
       const values = check(parsedValues, valuesFile, diseaseValuesSchema) ?? [];
-      const locales = readLocaleFiles("diseases", (locale) => diseaseLocaleSchema(locale.code));
+      const locales = readLocaleFiles(
+        "diseases",
+        (locale) => diseaseLocaleSchema(locale.code),
+        descriptionPaths(),
+      );
       checkSlugsMatch(locales, [...slugSets.diseases], valuesFile);
       // A source is cited in the language it is written in; no language must copy another's.
       checkComplete(locales, ["source"]);
-      for (const file of locales) checkBlockTexts(file, descriptionPaths(file.value));
       diseases = values.map(({ slug }) => ({
         slug,
         translations: translationsOf(locales, (entries) => entries[slug]),
@@ -266,10 +310,30 @@ export function loadSeedData(root: string): SeedData {
   }
 
   const kennelClubs: SeedKennelClub[] = [];
-  slugSets["kennel-clubs"] = new Set();
-  for (const club of foldersIn("kennel-clubs")) {
+  const clubsFile = `kennel-clubs/${VALUES_FILE}`;
+  checkFolderNames("kennel-clubs", [VALUES_FILE, ...foldersIn("kennel-clubs")], "unexpected file");
+  const parsedClubs = read(clubsFile);
+  if (!parsedClubs && isDirectory("kennel-clubs")) report(clubsFile, "this file is missing");
+  if (parsedClubs) check(parsedClubs, clubsFile, kennelClubValuesSchema);
+  const listedClubs = [...slugsWritten(parsedClubs?.value)];
+  slugSets["kennel-clubs"] = new Set(listedClubs);
+  const clubFolders = foldersIn("kennel-clubs");
+  for (const club of clubFolders) {
+    if (!listedClubs.includes(club)) {
+      report(`kennel-clubs/${club}`, `'${club}' is not in ${clubsFile}`);
+    }
+  }
+  listedClubs.forEach((club, index) => {
+    if (!clubFolders.includes(club) && parsedClubs) {
+      report(
+        clubsFile,
+        `'${club}' has no folder kennel-clubs/${club}`,
+        ...positionArguments(parsedClubs, [index]),
+      );
+    }
+  });
+  for (const club of listedClubs.filter((listed) => clubFolders.includes(listed))) {
     const folder = `kennel-clubs/${club}`;
-    slugSets["kennel-clubs"].add(club);
     checkFolderEntries(folder, ["club.yaml", "groups.yaml"]);
     const clubFile = readChecked(`${folder}/club.yaml`, kennelClubSchema, true);
     if (clubFile && clubFile.value.slug !== club) {
@@ -293,7 +357,11 @@ export function loadSeedData(root: string): SeedData {
     const groupSlugs = slugsWritten(parsedGroups?.value);
     slugSets[`kennel-clubs/${club}`] = groupSlugs;
     const groups = parsedGroups ? check(parsedGroups, groupsFile, kennelClubGroupsSchema) : [];
-    const locales = readLocaleFiles(folder, () => kennelClubLocaleSchema);
+    const locales = readLocaleFiles(
+      folder,
+      () => kennelClubLocaleSchema,
+      descriptionPaths(["groups"]),
+    );
     checkSlugsMatch(
       locales.map((file) => ({ ...file, value: file.value.groups })),
       [...groupSlugs],
@@ -301,9 +369,6 @@ export function loadSeedData(root: string): SeedData {
       ["groups"],
     );
     checkComplete(locales);
-    for (const file of locales) {
-      checkBlockTexts(file, descriptionPaths(file.value.groups, ["groups"]));
-    }
     if (clubFile) {
       kennelClubs.push({
         ...clubFile.value,
@@ -318,6 +383,7 @@ export function loadSeedData(root: string): SeedData {
 
   const breeds: SeedBreed[] = [];
   const breedFileSchema = breedSchema(slugSets);
+  checkFolderNames("breeds", foldersIn("breeds"), "unexpected file");
   for (const folderName of foldersIn("breeds")) {
     const folder = `breeds/${folderName}`;
     checkFolderEntries(folder, ["breed.yaml", "images"]);
@@ -329,13 +395,12 @@ export function loadSeedData(root: string): SeedData {
         ...positionArguments(breedFile.parsed, ["slug"]),
       );
     }
-    const locales = readLocaleFiles(folder, (locale) => breedLocaleSchema(locale.code));
+    const locales = readLocaleFiles(
+      folder,
+      (locale) => breedLocaleSchema(locale.code),
+      breedTextPaths,
+    );
     checkComplete(locales);
-    for (const file of locales)
-      checkBlockTexts(
-        file,
-        BREED_TEXT_FIELDS.map((field) => [field]),
-      );
     if (breedFile) {
       breeds.push({ ...breedFile.value, translations: translationsOf(locales, (file) => file) });
     }
@@ -353,7 +418,8 @@ export function loadSeedData(root: string): SeedData {
 
   function checkFolderNames(folder: string, known: readonly string[], label: string) {
     for (const entry of entriesOf(folder)) {
-      if (!known.includes(entry)) report(`${folder}/${entry}`, `${label} '${entry}'`);
+      const path = folder === "." ? entry : `${folder}/${entry}`;
+      if (!known.includes(entry)) report(path, `${label} '${entry}'`);
     }
   }
 }
@@ -371,15 +437,29 @@ export function readSlugSets(root: string): SlugSets {
   };
   for (const { kind } of ATTRIBUTE_KINDS) readSlugs(kind, `attributes/${kind}/${VALUES_FILE}`);
   readSlugs("diseases", `diseases/${VALUES_FILE}`);
-  const clubsFolder = join(root, "kennel-clubs");
-  if (existsSync(clubsFolder)) {
-    const clubs = readdirSync(clubsFolder).filter((entry) =>
-      statSync(join(clubsFolder, entry)).isDirectory(),
-    );
-    slugSets["kennel-clubs"] = new Set(clubs);
-    for (const club of clubs) readSlugs(`kennel-clubs/${club}`, `kennel-clubs/${club}/groups.yaml`);
+  readSlugs("kennel-clubs", `kennel-clubs/${VALUES_FILE}`);
+  for (const club of slugSets["kennel-clubs"] ?? []) {
+    readSlugs(`kennel-clubs/${club}`, `kennel-clubs/${club}/groups.yaml`);
   }
   return slugSets;
+}
+
+/** The issue's message with the key it is about, and what to do where zod's words do not say. */
+function describeIssue(issue: z.core.$ZodIssue): string {
+  const path = issue.path.join(".");
+  if (issue.code === "invalid_type" && issue.input === undefined) {
+    return `missing required '${path}'`;
+  }
+  const prefix = path === "" ? "" : `${path}: `;
+  if (issue.input === null) return `${prefix}the value is empty; write one or leave the key out`;
+  if (
+    issue.code === "invalid_type" &&
+    issue.expected === "string" &&
+    (typeof issue.input === "number" || typeof issue.input === "boolean")
+  ) {
+    return `${prefix}${issue.message}; write the value in quotes to keep it as written`;
+  }
+  return `${prefix}${issue.message}`;
 }
 
 function positionArguments(parsed: ParsedDataFile, path: DataPath): [number, number] {

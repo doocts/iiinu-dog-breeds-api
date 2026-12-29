@@ -31,6 +31,10 @@ describe("pnpm lint:data", () => {
     );
   });
 
+  it("exits non-zero when the folder it is given does not exist", () => {
+    expect(lintData(join(tmpdir(), "no-such-data-folder")).status).not.toBe(0);
+  });
+
   it("exits 0 when the data has no problems", () => {
     expect(lintData(FIXTURE).status).toBe(0);
   });

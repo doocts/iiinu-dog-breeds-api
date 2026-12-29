@@ -38,15 +38,26 @@ export const COUNTRY_KINDS = ["continent", "region", "country", "subdivision"] a
 const slug = z
   .string()
   .regex(SLUG_PATTERN, "must be a slug: lowercase letters and digits joined by single hyphens");
-const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'must be a date written as "YYYY-MM-DD"');
+const date = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, 'must be a date written as "YYYY-MM-DD"')
+  .refine((value) => {
+    const parsed = new Date(`${value}T00:00:00Z`);
+    return !Number.isNaN(parsed.getTime()) && parsed.toISOString().startsWith(value);
+  }, "must be a date on the calendar");
+/** A long text, written as a literal block. */
 const text = z.string().min(1);
+/** A name or label: one line, no surrounding spaces, so "Shiba" and "Shiba " cannot both exist. */
+const line = z
+  .string()
+  .regex(/^\S(?:[^\n\r]*\S)?$/, "must be one line with no spaces at either end");
 const hexCode = z.string().regex(/^#[0-9a-f]{6}$/, "must be a color written as #rrggbb");
 
 const notInLanguage = (what: string) =>
   z.never({ error: `${what} has no readings in this language` }).optional();
 
 const readingFor = (hasReading: boolean, what: string): z.ZodOptional<z.ZodType<string>> =>
-  hasReading ? text.optional() : notInLanguage(what);
+  hasReading ? line.optional() : notInLanguage(what);
 
 const slugReference = (
   slugs: SlugSets,
@@ -139,7 +150,7 @@ const recognitionList = (slugs: SlugSets) =>
           kennelClub: slugReference(slugs, "kennel-clubs", "kennel club", "data/kennel-clubs/"),
           group: slug.optional(),
           status: z.enum(RECOGNITION_STATUSES),
-          standardNumber: text.optional(),
+          standardNumber: line.optional(),
         })
         .superRefine((recognition, context) => {
           const groups = slugs[`kennel-clubs/${recognition.kennelClub}`];
@@ -200,9 +211,9 @@ const breedTextShape = Object.fromEntries(
 /** `data/breeds/<slug>/<tag>.yaml`: a breed's names and texts in one language. */
 export const breedLocaleSchema = (locale: LocaleCode) =>
   z.strictObject({
-    name: text,
+    name: line,
     reading: readingFor(localeByCode(locale).hasReading, "a breed"),
-    alternativeNames: uniqueList(text),
+    alternativeNames: uniqueList(line),
     ...breedTextShape,
     isHumanReviewed: z.boolean(),
     updatedAt: date,
@@ -215,7 +226,7 @@ const attributeValueFields = {
     .string()
     .regex(/^[A-Z]{2}(-[A-Z0-9]{1,3})?$/, "must be an ISO 3166 code such as JP or JP-13")
     .optional(),
-  kind: z.enum(COUNTRY_KINDS).optional(),
+  countryKind: z.enum(COUNTRY_KINDS).optional(),
 };
 
 /** `data/attributes/<kind>/values.yaml`: the values in order; the order is their position. */
@@ -234,7 +245,7 @@ export const attributeLocaleSchema = (kindName: AttributeKindName, locale: Local
   z.record(
     slug,
     z.strictObject({
-      name: text,
+      name: line,
       reading: readingFor(
         attributeKindByName(kindName).hasReading && localeByCode(locale).hasReading,
         `the kind ${kindName}`,
@@ -251,17 +262,21 @@ export const diseaseLocaleSchema = (locale: LocaleCode) =>
   z.record(
     slug,
     z.strictObject({
-      name: text,
+      name: line,
       reading: readingFor(localeByCode(locale).hasReading, "a disease"),
       description: text.optional(),
-      source: z.strictObject({ url: z.url(), title: text, publisher: text }).optional(),
+      source: z.strictObject({ url: z.url(), title: line, publisher: line }).optional(),
     }),
   );
+
+/** `data/kennel-clubs/values.yaml`: the kennel clubs in order, each with a folder of its own. */
+export const kennelClubValuesSchema = valueList(z.strictObject({ slug }));
 
 /** `data/kennel-clubs/<club>/club.yaml`. */
 export const kennelClubSchema = z.strictObject({
   slug,
-  abbreviation: text,
+  abbreviation: line,
+  websiteUrl: z.url({ protocol: /^https$/ }).optional(),
   country: slug.optional(),
 });
 
@@ -270,14 +285,14 @@ export const kennelClubGroupsSchema = valueList(z.strictObject({ slug, parent: s
 
 /** `data/kennel-clubs/<club>/<tag>.yaml`. */
 export const kennelClubLocaleSchema = z.strictObject({
-  name: text,
-  groups: z.record(slug, z.strictObject({ name: text, description: text.optional() })),
+  name: line,
+  groups: z.record(slug, z.strictObject({ name: line, description: text.optional() })),
 });
 
 /** `data/locales/<tag>.yaml`: the words the API puts together for a language. */
 export const localeWordsSchema = z.strictObject({
-  imageViews: z.strictObject({ side: text, front: text }),
-  imageAlt: text,
+  imageViews: z.strictObject({ side: line, front: line }),
+  imageAlt: line,
 });
 
 export type BreedFile = z.infer<ReturnType<typeof breedSchema>>;

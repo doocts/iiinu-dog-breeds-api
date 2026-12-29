@@ -1,13 +1,13 @@
 - slug: unknown
 - slug: asia-continent
-  kind: continent
+  countryKind: continent
 - slug: europe-continent
-  kind: continent
+  countryKind: continent
 - slug: japan
   parent: asia-continent
   isoCode: JP
-  kind: country
+  countryKind: country
 - slug: norway
   parent: europe-continent
   isoCode: "NO"
-  kind: country
+  countryKind: country
