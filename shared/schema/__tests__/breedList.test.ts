@@ -4,6 +4,10 @@ import { createTestDatabase } from "./testDatabase";
 
 const database = createTestDatabase();
 
+/** Longer than the filter's cap of 100 characters. */
+const LONG_DESCRIPTION =
+  "A small dog from the mountains of central Japan, kept for hunting birds and small game in thick brush for centuries.";
+
 beforeAll(async () => {
   await database.prisma.breed.createMany({
     data: [
@@ -38,7 +42,7 @@ beforeAll(async () => {
         nameEn: "Shiba",
         nameJa: "柴犬",
         kana: "シバイヌ",
-        descriptionEn: "A small dog from the mountains.",
+        descriptionEn: LONG_DESCRIPTION,
         descriptionJa: "山地の小型犬。",
       },
     ],
@@ -136,6 +140,13 @@ describe("filter of a breed list", () => {
     expect(slugsOf(await listBreeds("slug", `(locale: "${locale}", filter: "${filter}")`))).toEqual(
       slugs,
     );
+  });
+
+  it("searches by the first 100 characters of a longer filter", async () => {
+    const filter = `${LONG_DESCRIPTION.slice(0, 100)} and words the breed's texts do not hold`;
+    expect(slugsOf(await listBreeds("slug", `(locale: "en", filter: "${filter}")`))).toEqual([
+      "shiba",
+    ]);
   });
 
   it("returns every breed when the filter is only blanks", async () => {

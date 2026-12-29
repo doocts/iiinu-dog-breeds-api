@@ -70,6 +70,12 @@ const textQueries = async (name: keyof typeof MASTER_QUERIES) =>
   (await runCounted(MASTER_QUERIES[name](BREED_TEXTS))).queries -
   (await runCounted(MASTER_QUERIES[name](""))).queries;
 
+/** Searches on the Japanese list: by the katakana reading, and by the English name. */
+const FILTER_QUERIES = {
+  reading: '{ breeds(locale: "ja", filter: "シバ") { slug name } }',
+  englishName: '{ breeds(locale: "ja", filter: "Shepherd") { slug name } }',
+};
+
 const before: Record<string, number> = {};
 
 beforeAll(async () => {
@@ -78,6 +84,9 @@ beforeAll(async () => {
   }
   for (const name of Object.keys(MASTER_QUERIES) as Array<keyof typeof MASTER_QUERIES>) {
     before[name] = await textQueries(name);
+  }
+  for (const [name, query] of Object.entries(FILTER_QUERIES)) {
+    before[name] = (await runCounted(query)).queries;
   }
   // More breeds than the values one D1 query can bind (100), so a list of ids would be split.
   const statements: D1PreparedStatement[] = [
@@ -170,6 +179,18 @@ describe("database queries of a breed list", () => {
     "reads the texts of the breeds under a %s in as many queries for hundreds of breeds as for one",
     async (name) => {
       expect(await textQueries(name)).toBe(before[name]);
+    },
+  );
+
+  it.each([
+    ["reading", [{ slug: "shiba-inu", name: "柴犬" }]],
+    ["englishName", [{ slug: "german-shepherd", name: "ジャーマン・シェパード・ドッグ" }]],
+  ] as const)(
+    "finds a breed by its %s among 303 breeds in as many queries as among 3",
+    async (name, breeds) => {
+      const { data, queries } = await runCounted(FILTER_QUERIES[name]);
+      expect(data.breeds).toEqual(breeds);
+      expect(queries).toBe(before[name]);
     },
   );
 

@@ -50,11 +50,18 @@ beforeAll(async () => {
 
     // --- Translations, one row per language, as the seed builds them ---
     ...[
-      ["shiba-inu", "ja", "柴犬", "しばいぬ", 1, "サ"],
+      ["shiba-inu", "ja", "柴犬", "シバイヌ", 1, "サ"],
       ["shiba-inu", "en", "Shiba Inu", null, 3, "S"],
-      ["german-shepherd", "ja", "ジャーマン・シェパード・ドッグ", "じゃーまんしぇぱーど", 2, "サ"],
+      [
+        "german-shepherd",
+        "ja",
+        "ジャーマン・シェパード・ドッグ",
+        "ジャーマンシェパードドッグ",
+        2,
+        "サ",
+      ],
       ["german-shepherd", "en", "German Shepherd", null, 1, "G"],
-      ["poodle", "ja", "プードル", "ぷーどる", 3, "ハ"],
+      ["poodle", "ja", "プードル", "プードル", 3, "ハ"],
       ["poodle", "en", "Poodle", null, 2, "P"],
     ].map((row) =>
       env.DB.prepare(
