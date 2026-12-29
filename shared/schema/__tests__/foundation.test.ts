@@ -1,4 +1,5 @@
 import { afterAll, describe, expect, it } from "vitest";
+import { LOCALES } from "../../registry/locales";
 import { decodeId, encodeId } from "../ids";
 import { createTestDatabase } from "./testDatabase";
 
@@ -14,12 +15,16 @@ afterAll(async () => {
 
 describe("locales", () => {
   it("lists each language's code, BCP 47 tag and name in itself, in the registry's order", async () => {
-    expect(await fresh.executeQuery("{ locales { code tag endonym } }")).toEqual({
-      locales: [
-        { code: "EN", tag: "en", endonym: "English" },
-        { code: "JA", tag: "ja", endonym: "日本語" },
-      ],
-    });
+    const { locales } = await fresh.executeQuery("{ locales { code tag endonym } }");
+    // The languages after English and Japanese have no words of their own in this test.
+    const endonyms: Record<string, string> = { en: "English", ja: "日本語" };
+    expect(locales).toEqual(
+      LOCALES.map(({ code, tag, enumName }) => ({
+        code: enumName,
+        tag,
+        endonym: endonyms[code] ?? expect.any(String),
+      })),
+    );
   });
 });
 

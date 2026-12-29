@@ -1,5 +1,6 @@
 import { afterAll, describe, expect, it } from "vitest";
 import type { SeedData } from "../../data/load";
+import { LOCALES } from "../../registry/locales";
 import { encodeId } from "../ids";
 import { createTestDatabase } from "./testDatabase";
 
@@ -315,10 +316,11 @@ describe("statements the kennel clubs send", () => {
     const many = await large.measureQuery(EVERY_CLUB);
 
     expect(many.queries).toBe(few.queries);
-    // The clubs with their Japanese texts (2), the groups with their Japanese and English
-    // texts (3), every recognition once for the groups' breeds (1), the countries with their
-    // Japanese texts (2), and the breed and its own recognitions (2).
-    expect(many.queries).toBeLessThanOrEqual(10);
+    // The clubs with their Japanese texts (2), the groups (1) with their texts in each language,
+    // since the document asks for their translations in every language (1 each), every
+    // recognition once for the groups' breeds (1), the countries with their Japanese texts (2),
+    // and the breed and its own recognitions (2).
+    expect(many.queries).toBeLessThanOrEqual(8 + LOCALES.length);
     expect(many.maxBoundValues).toBeLessThanOrEqual(100);
   });
 });

@@ -1,6 +1,7 @@
 import { afterAll, describe, expect, it } from "vitest";
 import type { SeedData } from "../../data/load";
 import { ATTRIBUTE_KINDS } from "../../registry/attributes";
+import { LOCALES } from "../../registry/locales";
 import { createTestDatabase } from "./testDatabase";
 
 /** The fixture with hundreds more colors, diseases and breeds that use them. */
@@ -73,8 +74,10 @@ describe("statements a document sends", () => {
 
     expect((many.data.colors as unknown[]).length).toBeGreaterThan(150);
     expect(many.queries).toBe(few.queries);
-    // Per language: the values and diseases with their texts; once: the two link tables.
-    expect(many.queries).toBeLessThanOrEqual(8);
+    // The values and diseases with their texts in each language, since the document asks
+    // which languages each value is translated into (2 each); the values, diseases and the
+    // two link tables once (4).
+    expect(many.queries).toBeLessThanOrEqual(4 + 2 * LOCALES.length);
     // D1 takes at most 100 bound values in one statement.
     expect(many.maxBoundValues).toBeLessThanOrEqual(100);
   });

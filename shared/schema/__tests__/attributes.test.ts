@@ -1,4 +1,5 @@
 import { afterAll, describe, expect, it } from "vitest";
+import { LOCALES } from "../../registry/locales";
 import { encodeId } from "../ids";
 import { createTestDatabase } from "./testDatabase";
 
@@ -225,10 +226,12 @@ describe("languages", () => {
       }`),
     ).toEqual({
       size: {
-        all: [
-          { locale: "EN", name: "Small", isFallback: false },
-          { locale: "JA", name: "小型", isFallback: false },
-        ],
+        // Any other language has no texts of its own and falls back to English.
+        all: LOCALES.map(({ enumName }) =>
+          enumName === "JA"
+            ? { locale: "JA", name: "小型", isFallback: false }
+            : { locale: enumName, name: "Small", isFallback: enumName !== "EN" },
+        ),
         named: [{ locale: "JA", description: "体重が10kg未満の犬。" }],
       },
       eyeColor: {

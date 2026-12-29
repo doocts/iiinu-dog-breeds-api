@@ -1,5 +1,6 @@
 import { createExecutionContext, env, waitOnExecutionContext } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
+import { LOCALES } from "../../shared/registry/locales";
 import { app } from "../src/index";
 
 describe("response cache", () => {
@@ -23,7 +24,10 @@ describe("response cache", () => {
 
     expect(first.cacheStatus).toBe("MISS");
     expect(JSON.parse(first.body)).toEqual({
-      data: { locales: [{ code: "EN" }, { code: "JA" }], meta: { dataVersion: "0123abcd" } },
+      data: {
+        locales: LOCALES.map(({ enumName }) => ({ code: enumName })),
+        meta: { dataVersion: "0123abcd" },
+      },
     });
     expect(second).toEqual({ cacheStatus: "HIT", body: first.body });
   });

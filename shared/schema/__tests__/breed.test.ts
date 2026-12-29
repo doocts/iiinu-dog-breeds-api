@@ -1,5 +1,6 @@
 import { afterAll, describe, expect, it } from "vitest";
 import type { SeedBreed, SeedData } from "../../data/load";
+import { LOCALES } from "../../registry/locales";
 import { encodeId } from "../ids";
 import { createTestDatabase } from "./testDatabase";
 
@@ -253,11 +254,13 @@ describe("translations", () => {
           },
         ],
       },
+      // Akita has English texts only: every other language falls back to them.
       akita: {
-        translations: [
-          { locale: "EN", isFallback: false, name: "Akita" },
-          { locale: "JA", isFallback: true, name: "Akita" },
-        ],
+        translations: LOCALES.map(({ enumName }) => ({
+          locale: enumName,
+          isFallback: enumName !== "EN",
+          name: "Akita",
+        })),
       },
     });
   });
@@ -384,11 +387,11 @@ describe("statements a breed sends", () => {
 
     expect((many.data.breed as { colors: unknown[] }).colors).toHaveLength(150);
     expect(many.queries).toBe(few.queries);
-    // The breed (by slug or former slug), its headings and its texts in the two languages,
-    // which languages it has, its names, attribute links, diseases, pictures and recognitions
-    // (11); the languages (1); and the attribute values, diseases, kennel clubs and groups,
-    // each with its Japanese texts (8).
-    expect(many.queries).toBeLessThanOrEqual(20);
+    // The breed (by slug or former slug), which languages it has, its names, attribute links,
+    // diseases, pictures and recognitions (7); its headings and texts in each language, since
+    // the document asks for its translations in every language (2 each); the languages (1); and
+    // the attribute values, diseases, kennel clubs and groups, each with its Japanese texts (8).
+    expect(many.queries).toBeLessThanOrEqual(16 + 2 * LOCALES.length);
     expect(many.maxBoundValues).toBeLessThanOrEqual(100);
   });
 });

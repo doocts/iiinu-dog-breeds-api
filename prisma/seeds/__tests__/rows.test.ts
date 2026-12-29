@@ -189,7 +189,8 @@ describe("buildRows", () => {
   });
 
   it("gives each language its words from its locale file", () => {
-    expect(rows.Locale).toEqual([
+    expect(rows.Locale.map(({ code }) => code)).toEqual(LOCALES.map(({ code }) => code));
+    expect(rows.Locale.filter(({ code }) => code === "en" || code === "ja")).toEqual([
       {
         code: "en",
         tag: "en",
