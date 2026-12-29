@@ -20,7 +20,8 @@ type SyncFiles = Pick<typeof MIGRATION_FILES, "meta" | "init" | "seed">;
 const VERSION_PATTERN = /^[0-9a-f]+$/;
 
 /**
- * Recreates the schema, loads the data and records `version` as D1's dataVersion.
+ * Recreates the schema, loads the data and records `version` as D1's dataVersion and
+ * `releasedAt` (an ISO 8601 date and time) as when the release was published.
  *
  * The reset, the load and the version change go to D1 as one file. No reader sees the emptied
  * tables between them, since D1 answers no queries until the import ends (queries in that time
@@ -28,7 +29,12 @@ const VERSION_PATTERN = /^[0-9a-f]+$/;
  * the old version is removed and the new one is written only when the load left breeds
  * behind, so a load that empties D1 never keeps a version a later release would skip on.
  */
-export function applySync(d1: D1Client, version: string, files: SyncFiles = MIGRATION_FILES) {
+export function applySync(
+  d1: D1Client,
+  version: string,
+  files: SyncFiles = MIGRATION_FILES,
+  releasedAt: Date = new Date(),
+) {
   if (!VERSION_PATTERN.test(version)) throw new Error(`Invalid data version: ${version}`);
 
   console.log("[1/3] Ensuring the meta table...");
@@ -42,8 +48,9 @@ export function applySync(d1: D1Client, version: string, files: SyncFiles = MIGR
       [
         fs.readFileSync(files.init, "utf-8"),
         fs.readFileSync(files.seed, "utf-8"),
-        `DELETE FROM _meta WHERE key = 'dataVersion';`,
-        `INSERT INTO _meta (key, value) SELECT 'dataVersion', '${version}' WHERE EXISTS (SELECT 1 FROM "Breed");`,
+        `DELETE FROM _meta WHERE key IN ('dataVersion', 'releasedAt');`,
+        // toISOString writes only digits, "-", ":", "." and letters, so it is safe in SQL.
+        `INSERT INTO _meta (key, value) SELECT key, value FROM (SELECT 'dataVersion' AS key, '${version}' AS value UNION ALL SELECT 'releasedAt', '${releasedAt.toISOString()}') WHERE EXISTS (SELECT 1 FROM "Breed");`,
         "",
       ].join("\n"),
     );

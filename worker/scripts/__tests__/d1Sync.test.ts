@@ -41,7 +41,13 @@ const createLocalD1 = () => {
         return JSON.stringify([{ results: rows }]);
       }),
   };
-  return { client, breedCount, visibleBreedCounts };
+  const meta = () =>
+    Object.fromEntries(
+      (db.prepare(`SELECT key, value FROM _meta`).all() as { key: string; value: string }[]).map(
+        (row) => [row.key, row.value],
+      ),
+    );
+  return { client, breedCount, visibleBreedCounts, meta };
 };
 
 const INIT = `DROP TABLE IF EXISTS "Breed";\nCREATE TABLE "Breed" ("slug" TEXT PRIMARY KEY NOT NULL);\n`;
@@ -102,6 +108,13 @@ describe("applySync", () => {
     expect(d1.client.readDataVersion()).not.toBe("bbbb");
   });
 
+  it("records when the release was published beside its data version", () => {
+    const d1 = createLocalD1();
+    applySync(d1.client, "aaaa", release(SEED), new Date("2026-12-29T09:30:00.000Z"));
+    applySync(d1.client, "bbbb", release(SEED), new Date("2027-01-05T12:00:00.000Z"));
+    expect(d1.meta()).toEqual({ dataVersion: "bbbb", releasedAt: "2027-01-05T12:00:00.000Z" });
+  });
+
   it("refuses to record a data version for a load that left no breeds", () => {
     const d1 = createLocalD1();
     expect(() => applySync(d1.client, "aaaa", release(""))).toThrow(/dataVersion/);
@@ -116,6 +129,6 @@ describe("applySync", () => {
     expect(() => applySync(d1.client, "bbbb", release(""))).toThrow(/dataVersion/);
 
     expect(d1.breedCount()).toBe(0);
-    expect(d1.client.readDataVersion()).toBeNull();
+    expect(d1.meta()).toEqual({});
   });
 });
