@@ -18,6 +18,13 @@ export type BreedRecognitionRow = Awaited<
   ReturnType<PrismaClient["breedRecognition"]["findMany"]>
 >[number];
 
+/**
+ * The date Breed.updatedAt returns: the later of the day the breed's own values changed and
+ * the day its text in the language changed (dates as YYYY-MM-DD compare as text).
+ */
+export const breedUpdatedAt = (breed: BreedRow, text: { updatedAt: string }): string =>
+  breed.updatedAt > text.updatedAt ? breed.updatedAt : text.updatedAt;
+
 /** The most breed slugs bound in one statement; a larger set reads the table whole. */
 export const MAX_BOUND_BREED_SLUGS = 90;
 

@@ -12,6 +12,7 @@ import {
   type BreedRow,
   type BreedRows,
   type BreedTranslationRow,
+  breedUpdatedAt,
   createBreedRows,
   findBreed,
 } from "./breedRows";
@@ -118,7 +119,7 @@ const breedTypeDefs = /* GraphQL */ `
     lifeExpectancyYears: Float
     "True when a person has read the breed's texts in the language asked for. A fallback carries the mark of the English texts."
     isHumanReviewed: Boolean!
-    "The day the breed's texts in the language asked for last changed. A fallback carries the date of the English texts."
+    "The day the breed last changed in the language asked for: the later of the day its values that do not depend on the language changed and the day its texts in the language changed (a fallback's texts are the English ones). \`BreedTranslation.updatedAt\` has the texts' own day."
     updatedAt: Date!
     "The languages the breed has its own texts in. In any other language it returns the English texts."
     translatedLocales: [Locale!]!
@@ -288,7 +289,7 @@ const breedResolvers = {
   weightKg: (view: BreedView) => range(view.breed.weightMin, view.breed.weightMax),
   lifeExpectancyYears: (view: BreedView) => view.breed.lifeExpectancy,
   isHumanReviewed: async (view: BreedView) => (await text(view)).isHumanReviewed,
-  updatedAt: async (view: BreedView) => (await text(view)).updatedAt,
+  updatedAt: async (view: BreedView) => breedUpdatedAt(view.breed, await text(view)),
   translatedLocales: async (view: BreedView) => {
     const marks = (await view.rows.translationMarks()).get(view.breed.slug) ?? [];
     return LOCALES.filter(({ code }) =>

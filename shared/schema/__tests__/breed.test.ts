@@ -193,7 +193,7 @@ describe("texts", () => {
     });
   });
 
-  it("gives the review mark and date of the text in the language asked for", async () => {
+  it("gives the review mark of the text in the language asked for, and the later of that text's date and the breed's own", async () => {
     expect(
       await executeQuery(`{
         en: breed(slug: "affenpinscher") { isHumanReviewed updatedAt }
@@ -202,9 +202,11 @@ describe("texts", () => {
       }`),
     ).toEqual({
       en: { isHumanReviewed: false, updatedAt: "2026-12-21" },
+      // The Japanese text changed after the breed's own values (2026-12-21).
       ja: { isHumanReviewed: true, updatedAt: "2026-12-23" },
-      // The English text's, which the fallback shows; not the breed's own date (2026-12-20).
-      fallback: { isHumanReviewed: true, updatedAt: "2026-12-19" },
+      // The fallback shows the English text and its mark; the breed's own values (2026-12-20)
+      // changed after that text (2026-12-19).
+      fallback: { isHumanReviewed: true, updatedAt: "2026-12-20" },
     });
   });
 });
