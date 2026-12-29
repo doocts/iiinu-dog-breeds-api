@@ -24,6 +24,7 @@ This branch rebuilds the API (see the README). The entries describe the branch a
 - One type per attribute kind, generated from the registry (`Size`, `BreedType`, `Status`, `Role`, `CoatType`, `BodyShape`, `HeadShape`, `LegLength`, `Country`, `Color`, `Pattern`, `EyeColor`, `EarType`, `TailType`), each with a list and a lookup by slug, behind the `Attribute` interface: `position`, `breedIds`, `breedCount`, `translatedLocales`, `isFallback` and `translations(locales:)`. Colors and eye colors have `hexCodes`; countries have `isoCode` and `kind`; countries and roles have `parent`, `children` and `ancestors`, and count the breeds below them unless `includeDescendants: false`.
 - `diseases` and `disease(slug:)`, with each language's own `sources`.
 - `breed(slug:)`, which also finds a breed by a former slug, and `Breed` with its texts, `alternativeNames(locales:)` (each language's own), one field per attribute field from the registry, `diseases`, `images` and `image(view:)` with their size and alt text, `heightCm` and `weightKg` as ranges, `lifeExpectancyYears`, and `isHumanReviewed` and `updatedAt` of the texts in the language asked for.
+- `kennelClubs` and `kennelClub(slug:)`: `KennelClub` with its country and top-level groups, `KennelClubGroup` (a tree per club, keyed by club and slug) with `breedIds` and `breedCount` that include the groups below, and `Breed.recognitions(kennelClubs:)` with the group, a `RecognitionStatus` and the standard number. One set of types replaces the per-club types.
 
 ### Changed
 

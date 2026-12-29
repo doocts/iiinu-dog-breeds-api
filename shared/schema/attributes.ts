@@ -16,6 +16,7 @@ import { enumNameOf, enumResolver } from "./enums";
 import { encodeId } from "./ids";
 import { LOCALE_ARGUMENT, type NodeLoader, type NodeValue, type SchemaModule } from "./module";
 import type { AttributeEntry, AttributeKindIndex, Reference } from "./reference";
+import { ancestorsOf, descendantsOf } from "./tree";
 
 /** A registry entry, with its kind narrowed to the registered names. */
 type RegisteredKind = AttributeKind & { kind: AttributeKindName };
@@ -275,19 +276,6 @@ export const kindIndex = async (
   return index;
 };
 
-/** Every value below `slug` in its tree, by attribute key. */
-const descendantKeys = (index: AttributeKindIndex, slug: string): string[] => {
-  const keys: string[] = [];
-  const visit = (parent: string) => {
-    for (const child of index.childrenOf.get(parent) ?? []) {
-      keys.push(attributeKey(child.kind, child.slug));
-      visit(child.slug);
-    }
-  };
-  visit(slug);
-  return keys;
-};
-
 /** What a resolver returns for an attribute value of a kind. */
 export const attributeView = (
   kind: AttributeKind,
@@ -306,7 +294,9 @@ const kindResolvers = (kind: RegisteredKind) => {
         const breeds = await reader.attributeBreeds();
         const below =
           kind.isTree && includeDescendants
-            ? descendantKeys(await kindIndex(reference, kind.kind), entry.slug)
+            ? descendantsOf((await kindIndex(reference, kind.kind)).childrenOf, entry.slug).map(
+                (child) => attributeKey(child.kind, child.slug),
+              )
             : [];
         return breedSlugsOf(attributeKey(kind.kind, entry.slug), breeds, below);
       },
@@ -333,19 +323,10 @@ const kindResolvers = (kind: RegisteredKind) => {
       ((await kindIndex(reference, kind.kind)).childrenOf.get(entry.slug) ?? []).map((child) =>
         view(child, reference),
       );
-    resolvers.ancestors = async ({ entry, reference }: AttributeView) => {
-      const index = await kindIndex(reference, kind.kind);
-      const ancestors: AttributeView[] = [];
-      // The data check rejects loops; the bound only stops a broken load from hanging.
-      for (
-        let parent = entry.parentSlug && index.bySlug.get(entry.parentSlug);
-        parent && ancestors.length < index.values.length;
-        parent = parent.parentSlug ? index.bySlug.get(parent.parentSlug) : undefined
-      ) {
-        ancestors.unshift(view(parent, reference));
-      }
-      return ancestors;
-    };
+    resolvers.ancestors = async ({ entry, reference }: AttributeView) =>
+      ancestorsOf((await kindIndex(reference, kind.kind)).bySlug, entry).map((parent) =>
+        view(parent, reference),
+      );
   }
 
   type RootArgs = { locale: LocaleCode; slug?: string };

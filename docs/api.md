@@ -175,6 +175,7 @@ query {
 - `alternativeNames(locales:)` returns the names of the language asked for by default. A language without names of its own returns none, never the English ones.
 - The attribute fields hold the values as an attribute list returns them: a single-valued field (`size`, `country` …) is null when it has not been recorded, and a multi-valued field (`colors`, `roles` …) and `diseases` are lists in the data's order.
 - `images` lists the pictures side view first; `image(view:)` returns one view (`SIDE` by default), or null when the breed has no picture from it. Each has its `url`, `width`, `height`, `contentType` and an `alt` text in the language asked for.
+- `recognitions(kennelClubs:)` lists the breed's place in each kennel club, in the clubs' order: the `kennelClub`, the `group` (null when the club files the breed in none), the `status` (`RECOGNIZED`, `PROVISIONAL`, `FOUNDATION_STOCK` or `MISCELLANEOUS`) and the `standardNumber`, which breeds can share. Pass club slugs to return only those clubs.
 - `heightCm` and `weightKg` are ranges whose ends can be null on their own; the range is null when neither end is known. `lifeExpectancyYears` is a typical value.
 
 ```graphql
@@ -188,6 +189,24 @@ query {
     image { url width height alt }
     heightCm { min max }
     isFallback
+  }
+}
+```
+
+### Kennel clubs
+
+`kennelClubs` lists the clubs in the order of the data file, and `kennelClub(slug:)` finds one. A club has its `abbreviation`, `name`, `country` (null for an international club) and `websiteUrl`, and `groups`, its top-level groups. A group has `children` and `parent`, a `description`, and `breedIds` and `breedCount`, which include the breeds of every group below it. A group's slug is unique within its club only, so its `id` holds both. Groups have `translatedLocales`, `isFallback` and `translations(locales:)` like attribute values.
+
+```graphql
+query {
+  kennelClub(slug: "fci", locale: JA) {
+    name
+    groups {
+      slug
+      name
+      breedCount
+      children { slug name breedCount }
+    }
   }
 }
 ```

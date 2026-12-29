@@ -1,5 +1,6 @@
 /**
- * The reference data (attribute values and diseases with their texts) for one language, read
+ * The reference data (attribute values, diseases and kennel clubs with their texts) for one
+ * language, read
  * whole and joined in memory. Each part is read on first use, with the same arguments every
  * time, so that the Worker's reference cache (worker/src/referenceCache.ts) answers it from
  * memory after the first read in an isolate. The cache hands out the same frozen rows each
@@ -17,6 +18,14 @@ type AttributeTranslationRow = Awaited<
 type DiseaseRow = Awaited<ReturnType<PrismaClient["disease"]["findMany"]>>[number];
 type DiseaseTranslationRow = Awaited<
   ReturnType<PrismaClient["diseaseTranslation"]["findMany"]>
+>[number];
+type KennelClubRow = Awaited<ReturnType<PrismaClient["kennelClub"]["findMany"]>>[number];
+type KennelClubTranslationRow = Awaited<
+  ReturnType<PrismaClient["kennelClubTranslation"]["findMany"]>
+>[number];
+type KennelClubGroupRow = Awaited<ReturnType<PrismaClient["kennelClubGroup"]["findMany"]>>[number];
+type KennelClubGroupTranslationRow = Awaited<
+  ReturnType<PrismaClient["kennelClubGroupTranslation"]["findMany"]>
 >[number];
 
 /** An attribute value with its text in one language. */
@@ -67,11 +76,55 @@ export type DiseaseIndex = Readonly<{
   bySlug: ReadonlyMap<string, DiseaseEntry>;
 }>;
 
+export type KennelClubEntry = Readonly<{
+  slug: string;
+  abbreviation: string;
+  countrySlug: string | null;
+  websiteUrl: string | null;
+  /** The place in the clubs' values file, from 0. */
+  position: number;
+  name: string;
+  isFallback: boolean;
+}>;
+
+export type KennelClubIndex = Readonly<{
+  values: readonly KennelClubEntry[];
+  bySlug: ReadonlyMap<string, KennelClubEntry>;
+}>;
+
+export type KennelClubGroupEntry = Readonly<{
+  kennelClubSlug: string;
+  slug: string;
+  parentSlug: string | null;
+  /** The place in the club's groups file, from 0. */
+  position: number;
+  name: string;
+  description: string | null;
+  /** Groups have no readings; null so that they share the attributes' resolvers. */
+  reading: null;
+  indexHeading: null;
+  isFallback: boolean;
+}>;
+
+/** One club's groups, in `position` order, and the ways to look them up. */
+export type ClubGroupIndex = Readonly<{
+  /** The groups without a parent. */
+  topLevel: readonly KennelClubGroupEntry[];
+  bySlug: ReadonlyMap<string, KennelClubGroupEntry>;
+  /** The children of each group, by its slug. */
+  childrenOf: ReadonlyMap<string, readonly KennelClubGroupEntry[]>;
+}>;
+
+/** Every club's groups, by club slug. A club without groups has no entry. */
+export type KennelClubGroupIndex = ReadonlyMap<string, ClubGroupIndex>;
+
 /** The reference data in one language. Each part is read when first asked for. */
 export type Reference = Readonly<{
   locale: LocaleCode;
   attributes: () => Promise<AttributeIndex>;
   diseases: () => Promise<DiseaseIndex>;
+  kennelClubs: () => Promise<KennelClubIndex>;
+  kennelClubGroups: () => Promise<KennelClubGroupIndex>;
 }>;
 
 /** Caches a value built from one or two row arrays for as long as those arrays live. */
@@ -172,6 +225,82 @@ const indexDiseases = memoizeByRows(
   },
 );
 
+const indexKennelClubs = memoizeByRows(
+  (
+    rows: readonly KennelClubRow[],
+    translations: readonly KennelClubTranslationRow[],
+  ): KennelClubIndex => {
+    const textOf = new Map(translations.map((text) => [text.kennelClubSlug, text]));
+    const values = rows
+      .map((row): KennelClubEntry => {
+        const text = textOf.get(row.slug);
+        if (!text) throw new Error(`Kennel club ${row.slug} has no text in this language`);
+        return Object.freeze({
+          slug: row.slug,
+          abbreviation: row.abbreviation,
+          countrySlug: row.countrySlug,
+          websiteUrl: row.websiteUrl,
+          position: row.position,
+          name: text.name,
+          isFallback: text.isFallback,
+        });
+      })
+      .sort((left, right) => left.position - right.position);
+    return { values, bySlug: new Map(values.map((value) => [value.slug, value])) };
+  },
+);
+
+const indexKennelClubGroups = memoizeByRows(
+  (
+    rows: readonly KennelClubGroupRow[],
+    translations: readonly KennelClubGroupTranslationRow[],
+  ): KennelClubGroupIndex => {
+    const textOf = new Map(
+      translations.map((text) => [`${text.kennelClubSlug}:${text.groupSlug}`, text]),
+    );
+    const entries = rows
+      .map((row): KennelClubGroupEntry => {
+        const text = textOf.get(`${row.kennelClubSlug}:${row.slug}`);
+        if (!text)
+          throw new Error(`Group ${row.kennelClubSlug}/${row.slug} has no text in this language`);
+        return Object.freeze({
+          kennelClubSlug: row.kennelClubSlug,
+          slug: row.slug,
+          parentSlug: row.parentSlug,
+          position: row.position,
+          name: text.name,
+          description: text.description,
+          reading: null,
+          indexHeading: null,
+          isFallback: text.isFallback,
+        });
+      })
+      .sort((left, right) => left.position - right.position);
+    const byClub = new Map<string, KennelClubGroupEntry[]>();
+    for (const entry of entries) {
+      const groups = byClub.get(entry.kennelClubSlug);
+      if (groups) groups.push(entry);
+      else byClub.set(entry.kennelClubSlug, [entry]);
+    }
+    const index = new Map<string, ClubGroupIndex>();
+    for (const [club, groups] of byClub) {
+      const childrenOf = new Map<string, KennelClubGroupEntry[]>();
+      for (const group of groups) {
+        if (group.parentSlug === null) continue;
+        const siblings = childrenOf.get(group.parentSlug);
+        if (siblings) siblings.push(group);
+        else childrenOf.set(group.parentSlug, [group]);
+      }
+      index.set(club, {
+        topLevel: groups.filter((group) => group.parentSlug === null),
+        bySlug: new Map(groups.map((group) => [group.slug, group])),
+        childrenOf,
+      });
+    }
+    return index;
+  },
+);
+
 /**
  * A loader of each language's reference data for one request. The rows that do not depend on
  * the language are read once for all languages.
@@ -181,6 +310,10 @@ export const createReferenceLoader = (
 ): ((locale: LocaleCode) => Reference) => {
   const attributeRows = once(() => prisma.attribute.findMany({ orderBy: { position: "asc" } }));
   const diseaseRows = once(() => prisma.disease.findMany({ orderBy: { position: "asc" } }));
+  const kennelClubRows = once(() => prisma.kennelClub.findMany({ orderBy: { position: "asc" } }));
+  const kennelClubGroupRows = once(() =>
+    prisma.kennelClubGroup.findMany({ orderBy: { position: "asc" } }),
+  );
   const references = new Map<LocaleCode, Reference>();
   return (locale) => {
     let reference = references.get(locale);
@@ -200,6 +333,20 @@ export const createReferenceLoader = (
             prisma.diseaseTranslation.findMany({ where: { locale } }),
           ]);
           return indexDiseases(rows, translations);
+        }),
+        kennelClubs: once(async () => {
+          const [rows, translations] = await Promise.all([
+            kennelClubRows(),
+            prisma.kennelClubTranslation.findMany({ where: { locale } }),
+          ]);
+          return indexKennelClubs(rows, translations);
+        }),
+        kennelClubGroups: once(async () => {
+          const [rows, translations] = await Promise.all([
+            kennelClubGroupRows(),
+            prisma.kennelClubGroupTranslation.findMany({ where: { locale } }),
+          ]);
+          return indexKennelClubGroups(rows, translations);
         }),
       });
       references.set(locale, reference);

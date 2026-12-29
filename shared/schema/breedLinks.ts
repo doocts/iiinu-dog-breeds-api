@@ -1,5 +1,5 @@
 /**
- * Which breeds each attribute value and disease has, read from the link tables whole, once per
+ * Which breeds each attribute value, disease and kennel club group has, read from the link tables whole, once per
  * request, and grouped in memory. A list of every value's breeds then costs one statement
  * however many values and breeds there are, and no statement binds a value per breed (D1 takes
  * at most 100 bound values in one).
@@ -48,4 +48,20 @@ export const loadDiseaseBreeds = async (prisma: PrismaClient): Promise<BreedSlug
     select: { breedSlug: true, diseaseSlug: true },
   });
   return group(links.map((link) => ({ key: link.diseaseSlug, breedSlug: link.breedSlug })));
+};
+
+export const groupKey = (kennelClubSlug: string, groupSlug: string) =>
+  `${kennelClubSlug}:${groupSlug}`;
+
+/** The breeds filed in every kennel club group (not those below it), by `groupKey`. */
+export const loadGroupBreeds = async (prisma: PrismaClient): Promise<BreedSlugsByValue> => {
+  const recognitions = await prisma.breedRecognition.findMany({
+    where: { groupSlug: { not: null } },
+    select: { breedSlug: true, kennelClubSlug: true, groupSlug: true },
+  });
+  return group(
+    recognitions.flatMap(({ breedSlug, kennelClubSlug, groupSlug }) =>
+      groupSlug === null ? [] : [{ key: groupKey(kennelClubSlug, groupSlug), breedSlug }],
+    ),
+  );
 };

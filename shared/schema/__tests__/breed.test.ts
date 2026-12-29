@@ -302,6 +302,7 @@ const WHOLE_BREED = `{
     bodyShape { name } headShape { name } legLength { name } country { name }
     roles { name } colors { name } patterns { name } eyeColors { name } earTypes { name }
     tailTypes { name } diseases { name }
+    recognitions { kennelClub { name } group { name } status standardNumber }
     images { view url width height contentType alt } image { url }
     heightCm { min max } weightKg { min max } lifeExpectancyYears
     isHumanReviewed updatedAt translatedLocales isFallback
@@ -336,10 +337,11 @@ describe("statements a breed sends", () => {
 
     expect((many.data.breed as { colors: unknown[] }).colors).toHaveLength(150);
     expect(many.queries).toBe(few.queries);
-    // The breed (by slug or former slug); its texts in the two languages and which languages
-    // it has; its names, attribute links, diseases and pictures; the languages; and the
-    // attribute values and diseases with their Japanese texts.
-    expect(many.queries).toBeLessThanOrEqual(13);
+    // The breed (by slug or former slug), its texts in the two languages, which languages it
+    // has, its names, attribute links, diseases, pictures and recognitions (9); the languages
+    // (1); and the attribute values, diseases, kennel clubs and groups, each with its
+    // Japanese texts (8).
+    expect(many.queries).toBeLessThanOrEqual(18);
     expect(many.maxBoundValues).toBeLessThanOrEqual(100);
   });
 });

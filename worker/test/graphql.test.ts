@@ -60,4 +60,35 @@ describe("attributes", () => {
       },
     });
   });
+
+  it("finds a breed by a former slug on D1, with its recognitions and the club groups they name", async () => {
+    expect(
+      await post(`{
+        breed(slug: "akita-inu", locale: JA) {
+          slug
+          recognitions { kennelClub { abbreviation } group { slug } status standardNumber }
+        }
+      }`),
+    ).toEqual({
+      data: {
+        breed: {
+          slug: "akita",
+          recognitions: [
+            {
+              kennelClub: { abbreviation: "FCI" },
+              group: null,
+              status: "RECOGNIZED",
+              standardNumber: "255",
+            },
+            {
+              kennelClub: { abbreviation: "AKC" },
+              group: { slug: "foundation-stock-service" },
+              status: "FOUNDATION_STOCK",
+              standardNumber: null,
+            },
+          ],
+        },
+      },
+    });
+  });
 });
