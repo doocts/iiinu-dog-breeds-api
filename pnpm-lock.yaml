@@ -212,6 +212,9 @@ importers:
       graphql-depth-limit:
         specifier: ^1.1.0
         version: 1.1.0(graphql@16.13.1)
+      graphql-scalars:
+        specifier: ^2.0.1
+        version: 2.0.1(graphql@16.13.1)
       graphql-yoga:
         specifier: ^5.24.6
         version: 5.24.6(graphql@16.13.1)
@@ -291,6 +294,9 @@ importers:
       graphql-depth-limit:
         specifier: ^1.1.0
         version: 1.1.0(graphql@16.13.1)
+      graphql-scalars:
+        specifier: ^2.0.1
+        version: 2.0.1(graphql@16.13.1)
       graphql-yoga:
         specifier: ^5.24.6
         version: 5.24.6(graphql@16.13.1)
@@ -2043,6 +2049,12 @@ packages:
     engines: {node: '>=6.0.0'}
     peerDependencies:
       graphql: '*'
+
+  graphql-scalars@2.0.1:
+    resolution: {integrity: sha512-/BkY0J5/1L9e+mTfCTzmpV78mNh95ZpiJWfAkaIYHE5B7hrvgRpB5//rXVTFD1aaKGcRUCHj/vpNcgtrenwZNA==}
+    engines: {node: '>=10'}
+    peerDependencies:
+      graphql: ^16.0.0 || ^17.0.0
 
   graphql-yoga@5.24.6:
     resolution: {integrity: sha512-IpRSnLfxbv1oiNTghzYjb0QPCn4p1y+8uoXJ0MkC5aNJAko2PSba89ByJXHIxoQAILZ3PKZaVcaEtlDJw4YQxw==}
@@ -4442,6 +4454,11 @@ snapshots:
     dependencies:
       arrify: 1.0.1
       graphql: 16.13.1
+
+  graphql-scalars@2.0.1(graphql@16.13.1):
+    dependencies:
+      graphql: 16.13.1
+      tslib: 2.9.1
 
   graphql-yoga@5.24.6(graphql@16.13.1):
     dependencies:

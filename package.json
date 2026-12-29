@@ -43,6 +43,7 @@
     "@prisma/client": "7.10.1",
     "graphql": "^16.11.0",
     "graphql-depth-limit": "^1.1.0",
+    "graphql-scalars": "^2.0.1",
     "graphql-yoga": "^5.24.6",
     "hono": "^4.13.16",
     "typescript": "^5.1.5",

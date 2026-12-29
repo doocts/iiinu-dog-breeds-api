@@ -2,11 +2,12 @@ import { envelop, useEngine, useSchema, useValidationRule } from "@envelop/core"
 import { makeExecutableSchema } from "@graphql-tools/schema";
 import { readFileSync } from "fs";
 import depthLimit from "graphql-depth-limit";
+import { DateResolver, DateTimeResolver, HexColorCodeResolver, URLResolver } from "graphql-scalars";
 import { createRequire } from "module";
 import { join } from "path";
 import { describe, expect, it } from "vitest";
-import { resolvers } from "../../schema/resolvers";
-import { typeDefs } from "../../schema/typeDefs";
+import { createResolvers } from "../../schema/resolvers";
+import { createTypeDefs } from "../../schema/typeDefs";
 import { GRAPHQL_DEPTH_LIMIT } from "../graphqlServer";
 import {
   GRAPHQL_MAX_FIELDS,
@@ -17,7 +18,10 @@ import {
 
 // Use the CommonJS graphql instance @graphql-tools built the schema with.
 const graphql = createRequire(__filename)("graphql") as typeof import("graphql");
-const schema = makeExecutableSchema({ typeDefs, resolvers });
+const schema = makeExecutableSchema({
+  typeDefs: createTypeDefs(),
+  resolvers: createResolvers({ DateResolver, DateTimeResolver, HexColorCodeResolver, URLResolver }),
+});
 
 const getEnveloped = envelop({
   plugins: [

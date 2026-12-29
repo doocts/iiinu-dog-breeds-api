@@ -2,7 +2,7 @@
 
 The Iiinu Dog Breeds API serves data on more than 1,000 dog breeds in English and Japanese.
 
-> This reference describes the API on a branch that is [being rebuilt](../README.md#this-branch-is-being-rebuilt): only the `locales` and `meta` queries below. Until the rebuilt API is released, `https://api.iiinu.io/graphql` serves the previous one, whose schema is in its playground.
+> This reference describes the API on a branch that is [being rebuilt](../README.md#this-branch-is-being-rebuilt): only the queries below. Until the rebuilt API is released, `https://api.iiinu.io/graphql` serves the previous one, whose schema is in its playground.
 
 ---
 
@@ -116,32 +116,45 @@ A server-side failure, such as a database error, returns an error with a generic
 
 ### locales
 
-The languages the data is written in, in a stable order. `code` is the value of the `Locale` enum; `tag` is the BCP 47 language tag.
+The languages the data is written in, in a stable order. `code` is the value of the `Locale` enum, `tag` the BCP 47 language tag and `endonym` the language's name in itself.
 
 ```graphql
 query {
   locales {
     code
     tag
+    endonym
   }
 }
 ```
 
 ```json
-{ "data": { "locales": [{ "code": "EN", "tag": "en" }, { "code": "JA", "tag": "ja" }] } }
+{
+  "data": {
+    "locales": [
+      { "code": "EN", "tag": "en", "endonym": "English" },
+      { "code": "JA", "tag": "ja", "endonym": "日本語" }
+    ]
+  }
+}
 ```
 
 ### meta
 
-`dataVersion` changes with every release of the data. A client that caches answers can keep them until it changes.
+`dataVersion` changes with every release of the data. A client that caches answers can keep them until it changes. `releasedAt` is when the release was published. Both are null in a database no release has loaded.
 
 ```graphql
 query {
   meta {
     dataVersion
+    releasedAt
   }
 }
 ```
+
+### node
+
+`node(id:)` finds any object by the `id` it returned. An id is opaque and stays the same across data releases. An id the API did not make, or one whose object is gone, returns null rather than an error.
 
 ---
 

@@ -105,7 +105,7 @@ describe("Node GraphQL app", () => {
 describe("database failures", () => {
   it("answer with a masked error that is not cached", async () => {
     const failing = createApp({
-      meta: { findUnique: () => Promise.reject(new Error("D1 down")) },
+      meta: { findMany: () => Promise.reject(new Error("D1 down")) },
     } as unknown as PrismaClient);
     const send = () =>
       failing.request("/graphql", {

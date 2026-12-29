@@ -17,8 +17,10 @@ This branch rebuilds the API (see the README). The entries describe the branch a
 ### Added
 
 - The seed data as YAML in `data/`: breeds, attribute values, diseases and kennel clubs, one file per language, with JSON Schemas for editors in `data/schemas/`. `pnpm lint:data` checks every file and reports each problem with its file, line and column. The breed images moved to `data/breeds/<slug>/images/`.
-- `locales` query: the languages the API holds data in, with each one's code and BCP 47 tag.
-- `meta { dataVersion }`: the data release the API serves.
+- `locales` query: the languages the API holds data in, with each one's code, BCP 47 tag and name in itself (`endonym`).
+- `meta { dataVersion releasedAt }`: the data release the API serves. Both are null in a database no release has loaded.
+- `node(id:)` and opaque global ids that encode the type and the slug, so they stay the same across data releases.
+- The `Date`, `DateTime`, `URL` and `HexColorCode` scalars, from graphql-scalars.
 
 ### Changed
 

@@ -64,12 +64,14 @@ describe("cachedFindMany", () => {
     await expect(cachedFindMany(cache, "Attribute", {}, query)).resolves.toEqual(rows());
   });
 
-  it("keeps a request's changes to its rows out of the next request's answer", async () => {
+  it("hands out rows no request can change, so one request's changes never reach the next", async () => {
     const cache = createReferenceCache();
     const query = async () => rows();
 
     const first = await cachedFindMany(cache, "Attribute", {}, query);
-    (first[0] as { breeds: Array<{ id: number }> }).breeds.push({ id: 2 });
+    expect(() => (first[0] as { breeds: Array<{ id: number }> }).breeds.push({ id: 2 })).toThrow(
+      TypeError,
+    );
 
     await expect(cachedFindMany(cache, "Attribute", {}, query)).resolves.toEqual(rows());
   });

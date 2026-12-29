@@ -49,10 +49,21 @@ export function referenceCacheFor(version: string): ReferenceCache {
   return current.cache;
 }
 
+/** Freezes a value and everything in it, so that no reader can change what others share. */
+function deepFreeze<T>(value: T): T {
+  if (typeof value === "object" && value !== null && !Object.isFrozen(value)) {
+    Object.freeze(value);
+    for (const inner of Object.values(value)) deepFreeze(inner);
+  }
+  return value;
+}
+
 /**
  * Answers a findMany on a reference table from `cache` once a read of the same shape has
- * finished, and otherwise reads it with `query`. Every caller gets its own copy, so a resolver
- * that changes its rows cannot change another request's. A failed read leaves nothing behind.
+ * finished, and otherwise reads it with `query`. The rows are frozen and every caller gets the
+ * same array: copying it for each request cost more than reading it, and keeping its identity
+ * lets the schema keep the indexes it builds from it (shared/schema/reference.ts). A failed
+ * read leaves nothing behind.
  */
 export async function cachedFindMany<Rows>(
   cache: ReferenceCache,
@@ -62,9 +73,11 @@ export async function cachedFindMany<Rows>(
 ): Promise<Rows> {
   if (!REFERENCE_MODELS.has(model)) return query();
   const key = `${model}:${JSON.stringify(args)}`;
-  if (cache.has(key)) return structuredClone(cache.get(key) as Rows);
+  if (cache.has(key)) return cache.get(key) as Rows;
   const rows = await query();
-  if (cache.size < MAX_ENTRIES) cache.set(key, structuredClone(rows));
+  // Not the array itself: Prisma writes each row back into the array an extension returns.
+  if (Array.isArray(rows)) for (const row of rows) deepFreeze(row);
+  if (cache.size < MAX_ENTRIES) cache.set(key, rows);
   return rows;
 }
 

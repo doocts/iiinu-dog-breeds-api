@@ -3,6 +3,7 @@ import { makeExecutableSchema } from "@graphql-tools/schema";
 import type { PrismaClient } from "@prisma/client";
 import { GraphQLError } from "graphql";
 import depthLimit from "graphql-depth-limit";
+import { DateResolver, DateTimeResolver, HexColorCodeResolver, URLResolver } from "graphql-scalars";
 import { createYoga } from "graphql-yoga";
 import { Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
@@ -26,6 +27,7 @@ export const createApp = (prisma: PrismaClient) =>
       useValidationRule,
       depthLimit,
       GraphQLError,
+      scalars: { DateResolver, DateTimeResolver, HexColorCodeResolver, URLResolver },
     },
     runtime: "hono",
     logTag: "server",

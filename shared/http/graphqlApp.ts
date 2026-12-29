@@ -16,8 +16,10 @@ import type { bodyLimit } from "hono/body-limit";
 import type { cors } from "hono/cors";
 import type { HTTPException } from "hono/http-exception";
 import type { secureHeaders } from "hono/secure-headers";
-import { resolvers } from "../schema/resolvers";
-import { typeDefs } from "../schema/typeDefs";
+import { createContext } from "../schema/context";
+import { createResolvers } from "../schema/resolvers";
+import type { ScalarResolvers } from "../schema/scalars";
+import { createTypeDefs } from "../schema/typeDefs";
 import {
   GRAPHQL_CORS_OPTIONS,
   GRAPHQL_DEPTH_LIMIT,
@@ -45,6 +47,8 @@ export type GraphqlAppLibraries = {
   useValidationRule: typeof useValidationRule;
   depthLimit: typeof depthLimit;
   GraphQLError: typeof GraphQLError;
+  /** The resolvers of the custom scalars, from graphql-scalars. */
+  scalars: ScalarResolvers;
 };
 
 type GraphqlAppOptions<Bindings extends object> = {
@@ -70,11 +74,11 @@ export const createGraphqlApp = <Bindings extends object>({
 
   const yoga = libraries.createYoga<Bindings>({
     ...GRAPHQL_YOGA_OPTIONS,
-    schema: libraries.makeExecutableSchema({ typeDefs, resolvers }),
-    context: (bindings) => ({
-      prisma: createPrisma(bindings),
-      GraphQLError: libraries.GraphQLError,
+    schema: libraries.makeExecutableSchema({
+      typeDefs: createTypeDefs(),
+      resolvers: createResolvers(libraries.scalars),
     }),
+    context: (bindings) => createContext(createPrisma(bindings), libraries.GraphQLError),
     plugins: [
       // Token, field and alias limits run before the built-in validation rules.
       useOperationLimits(libraries.GraphQLError),
