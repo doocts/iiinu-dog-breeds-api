@@ -488,7 +488,7 @@ export function loadSeedData(root: string): SeedData {
         breed: breedFile.value.slug,
         file: `${folder}/breed.yaml`,
         parsed: breedFile.parsed,
-        slugs: breedFile.value.formerSlugs ?? [],
+        slugs: breedFile.value.formerSlugs,
       });
     }
   }

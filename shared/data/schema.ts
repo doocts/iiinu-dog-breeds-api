@@ -186,14 +186,20 @@ type BreedFieldEntry = (typeof BREED_FIELDS)[number];
 type OneField = Extract<BreedFieldEntry, { cardinality: "one" }>["field"];
 type ManyField = Extract<BreedFieldEntry, { cardinality: "many" }>["field"];
 type AttributeFieldShape = { [Field in OneField]: z.ZodOptional<z.ZodType<string>> } & {
-  [Field in ManyField]: z.ZodType<string[]>;
+  [Field in ManyField]: z.ZodDefault<z.ZodType<string[]>>;
 };
+
+/**
+ * A list a file may leave out, which then reads as empty. So a list field added to the registry
+ * needs no edit of every file, and a file lists only what it has.
+ */
+const listOf = <Item extends z.ZodType<string>>(item: Item) => uniqueList(item).default([]);
 
 const attributeFieldShape = (slugs: SlugSets) =>
   Object.fromEntries(
     BREED_FIELDS.map(({ field, kind, cardinality }) => {
       const reference = attributeReference(slugs, kind);
-      return [field, cardinality === "one" ? reference.optional() : uniqueList(reference)];
+      return [field, cardinality === "one" ? reference.optional() : listOf(reference)];
     }),
   ) as unknown as AttributeFieldShape;
 
@@ -202,13 +208,13 @@ export const breedSchema = (slugs: SlugSets) =>
   z.strictObject({
     slug,
     /** Slugs the breed had before, so that links to them still find it. */
-    formerSlugs: uniqueList(slug).optional(),
+    formerSlugs: listOf(slug),
     heightCm: range.optional(),
     weightKg: range.optional(),
     lifeExpectancyYears: z.number().positive().optional(),
     ...attributeFieldShape(slugs),
-    diseases: uniqueList(slugReference(slugs, "diseases", "disease", "data/diseases/values.yaml")),
-    recognitions: recognitionList(slugs),
+    diseases: listOf(slugReference(slugs, "diseases", "disease", "data/diseases/values.yaml")),
+    recognitions: recognitionList(slugs).default([]),
     updatedAt: date,
   });
 
@@ -221,7 +227,7 @@ export const breedLocaleSchema = (locale: LocaleCode) =>
   z.strictObject({
     name: line,
     reading: readingFor(localeByCode(locale).hasReading, "a breed"),
-    alternativeNames: uniqueList(line),
+    alternativeNames: listOf(line),
     ...breedTextShape,
     isHumanReviewed: z.boolean(),
     updatedAt: date,

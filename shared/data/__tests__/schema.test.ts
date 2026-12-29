@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { BREED_FIELDS } from "../../registry/attributes";
 import { breedLocaleSchema, breedSchema, type SlugSets } from "../schema";
 
 const slugs: SlugSets = {
@@ -51,6 +52,24 @@ describe("breedSchema", () => {
     expect(breedSchema(slugs).safeParse(breed()).success).toBe(true);
   });
 
+  it("reads a list it leaves out as empty, so a new list field needs no edit of every breed", () => {
+    const {
+      roles,
+      colors,
+      patterns,
+      eyeColors,
+      earTypes,
+      tailTypes,
+      diseases,
+      recognitions,
+      ...rest
+    } = breed();
+    const parsed = breedSchema(slugs).parse(rest);
+    for (const { field, cardinality } of BREED_FIELDS)
+      if (cardinality === "many") expect(parsed[field as keyof typeof parsed]).toEqual([]);
+    expect(parsed).toMatchObject({ diseases: [], recognitions: [], formerSlugs: [] });
+  });
+
   it("rejects a key it does not know, such as a misspelt field", () => {
     const messages = messagesOf(breedSchema(slugs).safeParse(breed({ colour: ["red"] })));
     expect(messages.join()).toContain("Unrecognized key");
@@ -84,6 +103,11 @@ describe("breedSchema", () => {
 });
 
 describe("breedLocaleSchema", () => {
+  it("reads other names it leaves out as none", () => {
+    const { alternativeNames, ...rest } = breedLocale();
+    expect(breedLocaleSchema("en").parse(rest).alternativeNames).toEqual([]);
+  });
+
   it("allows a reading only in a language that has readings", () => {
     const withReading = breedLocale({ name: "柴犬", reading: "シバイヌ" });
     expect(breedLocaleSchema("en").safeParse(withReading).success).toBe(false);

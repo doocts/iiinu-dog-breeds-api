@@ -85,7 +85,7 @@ updatedAt: "2026-12-22"
 ```
 
 - Keep the keys in this order.
-- A field that holds one slug (`size`, `country` …) is left out when it is not recorded. A field that holds a list (`colors`, `diseases`, `recognitions` …) is always written, as `[]` when it is empty.
+- A field that holds one slug (`size`, `country` …) is left out when it is not recorded. A field that holds a list (`colors`, `diseases`, `recognitions` …) may be left out, which reads as `[]`: so a list field added to the registry needs no edit of every breed. The files in this folder write every list, as `[]` when it is empty; either is fine.
 - `heightCm` and `weightKg` are left out when neither end is known; when only one end is known, write only that one.
 - `unknown` is a value, meaning "looked into, not known". It is different from leaving the key out, which means "not recorded".
 - Every slug must exist: attribute slugs in `attributes/<kind>/values.yaml`, diseases in `diseases/values.yaml`, a recognition's `group` in that club's `groups.yaml`.
@@ -121,7 +121,7 @@ updatedAt: "2026-12-22"
 ```
 
 - `reading` is written only in languages that sort by a reading (Japanese, in katakana). The English file has none.
-- `alternativeNames` is always written, as `[]` when there are none, and lists each name once.
+- `alternativeNames` lists each name once; left out, or `[]`, it means there are none.
 - The seven texts (`description`, `history`, `features`, `traits`, `health`, `notes`, `origin`) are literal blocks that start with `|-`, with no space or line break at either end. A text that is not known is left out.
 - `isHumanReviewed: true` means a person has checked this language's text against reliable sources. `updatedAt` is the day this language's text last changed. Each language file carries its own.
 

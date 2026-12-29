@@ -291,7 +291,7 @@ export function buildRows(data: SeedData): DatabaseRows {
         rows.BreedAlternativeName.push({ breedSlug: breed.slug, locale: code, name, position });
       });
     }
-    for (const formerSlug of breed.formerSlugs ?? []) {
+    for (const formerSlug of breed.formerSlugs) {
       rows.BreedFormerSlug.push({ formerSlug, breedSlug: breed.slug });
     }
     for (const { view, width, height } of breed.images) {

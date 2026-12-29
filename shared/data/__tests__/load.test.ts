@@ -191,7 +191,7 @@ describe("loadSeedData", () => {
 
   it("names a required key that is missing, at the nearest written parent", () => {
     const root = copyFixture();
-    replaceIn(root, "breeds/shiba-inu/en.yaml", "alternativeNames:\n  - Shiba\n", "");
+    replaceIn(root, "breeds/shiba-inu/en.yaml", "isHumanReviewed: true\n", "");
     replaceIn(root, "diseases/en.yaml", "    title: Patellar Luxation in Dogs\n", "");
     expect(problemsOf(root)).toEqual([
       problem(
@@ -199,7 +199,7 @@ describe("loadSeedData", () => {
         "missing required 'patellar-luxation.source.title'",
         lineOf(root, "diseases/en.yaml", "source:"),
       ),
-      problem("breeds/shiba-inu/en.yaml", "missing required 'alternativeNames'"),
+      problem("breeds/shiba-inu/en.yaml", "missing required 'isHumanReviewed'"),
     ]);
   });
 

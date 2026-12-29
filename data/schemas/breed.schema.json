@@ -7,6 +7,7 @@
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
     },
     "formerSlugs": {
+      "default": [],
       "type": "array",
       "items": {
         "type": "string",
@@ -368,6 +369,7 @@
       ]
     },
     "roles": {
+      "default": [],
       "type": "array",
       "items": {
         "type": "string",
@@ -405,6 +407,7 @@
       }
     },
     "colors": {
+      "default": [],
       "type": "array",
       "items": {
         "type": "string",
@@ -569,6 +572,7 @@
       }
     },
     "patterns": {
+      "default": [],
       "type": "array",
       "items": {
         "type": "string",
@@ -596,6 +600,7 @@
       }
     },
     "eyeColors": {
+      "default": [],
       "type": "array",
       "items": {
         "type": "string",
@@ -623,6 +628,7 @@
       }
     },
     "earTypes": {
+      "default": [],
       "type": "array",
       "items": {
         "type": "string",
@@ -643,6 +649,7 @@
       }
     },
     "tailTypes": {
+      "default": [],
       "type": "array",
       "items": {
         "type": "string",
@@ -682,6 +689,7 @@
       }
     },
     "diseases": {
+      "default": [],
       "type": "array",
       "items": {
         "type": "string",
@@ -880,6 +888,7 @@
       }
     },
     "recognitions": {
+      "default": [],
       "type": "array",
       "items": {
         "type": "object",
@@ -929,14 +938,6 @@
   },
   "required": [
     "slug",
-    "roles",
-    "colors",
-    "patterns",
-    "eyeColors",
-    "earTypes",
-    "tailTypes",
-    "diseases",
-    "recognitions",
     "updatedAt"
   ],
   "additionalProperties": false

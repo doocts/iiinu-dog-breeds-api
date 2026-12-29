@@ -56,7 +56,8 @@ if (!existsSync(ROOT)) {
   const written = new Set<string>();
   for (const [name, schema] of Object.entries(schemas)) {
     const file = `${name}.schema.json`;
-    const jsonSchema = z.toJSONSchema(schema, { target: "draft-2020-12" });
+    // What a file may hold: a list with a default may be left out.
+    const jsonSchema = z.toJSONSchema(schema, { target: "draft-2020-12", io: "input" });
     writeFileSync(join(OUTPUT, file), `${JSON.stringify(jsonSchema, null, 2)}\n`);
     written.add(file);
   }
