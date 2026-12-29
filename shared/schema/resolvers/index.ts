@@ -1,6 +1,6 @@
 import type { GraphQLResolveInfo } from "graphql";
 import type { LocalizedRow, SluggedRow } from "../../types/domain";
-import { FALLBACK_LOCALE, type LocaleCode } from "../../types/locales";
+import { FALLBACK_LOCALE, LOCALES, type LocaleCode } from "../../types/locales";
 import { BREED_SINGLE_RELATIONS, isMasterOfKind, MASTERS, type Master } from "../../types/masters";
 import { localize, resolveLocale, toConnection, withLocale } from "../../utils/locale";
 import { selectedFieldNames } from "../../utils/selectedFields";
@@ -24,12 +24,13 @@ import {
   resolveManyToManyToBreed,
   resolveManyToManyToBreedIds,
 } from "./helpers";
-import { BREED_LONG_TEXT_FIELDS } from "./helpers/breed";
+import { BREED_TEXT_FIELDS } from "./helpers/breed";
 import {
   type BreedManyToManySingular,
   PLURAL_BY_BREED_MANY_TO_MANY_SINGULAR,
 } from "./helpers/delegates";
 import { resolveDescendantBreedIds } from "./helpers/descendants";
+import { aliasNameOf, breedTranslationValue, loadBreedTranslation } from "./helpers/translation";
 
 type LocaleArgs = {
   locale?: string | null;
@@ -43,6 +44,10 @@ type BreedArgs = LocaleArgs & {
 type BreedsDiscoveryIndexArgs = {
   locale: string;
   filter?: string | null;
+};
+
+type LocalesArgs = {
+  locales?: string[] | null;
 };
 
 type IdArgs = LocaleArgs & {
@@ -63,6 +68,27 @@ const localeOf = (row: LocalizedRow, args: LocaleArgs, context: Context): Locale
 /** Resolvers that pick the `xxxEn` / `xxxJa` column of each field by the row's locale. */
 const localized = (...fields: string[]) =>
   Object.fromEntries(fields.map((field) => [field, (row: LocalizedRow) => localize(row, field)]));
+
+/** The languages a `translations(locales:)` argument names, each once; all when left out. */
+const localesArgument = (args: LocalesArgs, context: Context): LocaleCode[] =>
+  args.locales == null
+    ? LOCALES.map((locale) => locale.code)
+    : [...new Set(args.locales.map((locale) => resolveLocale(locale, context.GraphQLError)))];
+
+/** A breed text in the row's locale; empty when there is none, as the field has always been. */
+const breedText =
+  (field: string) =>
+  async (row: SluggedRow, _args: unknown, context: Context): Promise<string> =>
+    ((await breedTranslationValue(context, row, field)) as string | null) ?? "";
+
+/** A breed translation column that is null when the language has no value. */
+const breedTranslationColumn =
+  (column: string) =>
+  (row: SluggedRow, _args: unknown, context: Context): Promise<string | number | null> =>
+    breedTranslationValue(context, row, column);
+
+/** The translation columns a BreedTranslation selection reads. */
+const BREED_TRANSLATION_COLUMNS = new Set(["name", "reading", ...BREED_TEXT_FIELDS]);
 
 /** `breedIds` of a discovery index row, which the index query always prefetches. */
 const prefetchedBreedIds = (row: LocalizedRow): number[] =>
@@ -188,7 +214,26 @@ export const resolvers = {
     ),
   },
   Breed: {
-    ...localized("name", "description", ...BREED_LONG_TEXT_FIELDS),
+    ...Object.fromEntries(["name", ...BREED_TEXT_FIELDS].map((field) => [field, breedText(field)])),
+    reading: breedTranslationColumn("reading"),
+    sortOrder: breedTranslationColumn("sortOrder"),
+    indexHeading: breedTranslationColumn("indexHeading"),
+    translations: (
+      row: SluggedRow,
+      args: LocalesArgs,
+      context: Context,
+      info: GraphQLResolveInfo,
+    ) => {
+      const columns = [...selectedFieldNames(info)].filter((field) =>
+        BREED_TRANSLATION_COLUMNS.has(field),
+      );
+      return Promise.all(
+        localesArgument(args, context).map(async (locale) => ({
+          ...(await loadBreedTranslation(context, row.slug, locale, columns)),
+          locale,
+        })),
+      );
+    },
     ...Object.fromEntries(
       Object.entries(PLURAL_BY_BREED_MANY_TO_MANY_SINGULAR).map(([singular, plural]) => [
         plural,
@@ -205,15 +250,18 @@ export const resolvers = {
         },
       ]),
     ),
-    media: (row: SluggedRow, _args: unknown, context: Context) => {
-      if (Array.isArray(row.media)) {
-        return (row.media as { order: number }[]).slice().sort((a, b) => a.order - b.order);
-      }
-      return resolveBreedChildren(context, "breedMedia", row.slug);
+    // Media and aliases carry the breed's locale, and media the breed, for their texts.
+    media: async (row: SluggedRow, _args: unknown, context: Context) => {
+      const media = Array.isArray(row.media)
+        ? (row.media as { order: number }[]).slice().sort((a, b) => a.order - b.order)
+        : await resolveBreedChildren(context, "breedMedia", row.slug);
+      return media.map((item) => ({ ...item, locale: row.locale, breed: row }));
     },
-    aliases: (row: SluggedRow, _args: unknown, context: Context) => {
-      if (Array.isArray(row.aliases)) return row.aliases;
-      return resolveBreedChildren(context, "breedAlias", row.slug);
+    aliases: async (row: SluggedRow, _args: unknown, context: Context) => {
+      const aliases = Array.isArray(row.aliases)
+        ? (row.aliases as LocalizedRow[])
+        : await resolveBreedChildren(context, "breedAlias", row.slug);
+      return aliases.map((alias) => ({ ...alias, locale: row.locale }));
     },
     ...Object.fromEntries(
       BREED_SINGLE_RELATIONS.map((relation) => [
@@ -234,7 +282,13 @@ export const resolvers = {
     ),
   },
   BreedMedia: {
-    ...localized("alt"),
+    // The alt text is the breed's name: the seed has only ever written the name into it.
+    alt: (media: LocalizedRow, _args: unknown, context: Context) =>
+      breedText("name")(media.breed as SluggedRow, undefined, context),
+  },
+  BreedAlias: {
+    name: (alias: LocalizedRow, _args: unknown, context: Context) =>
+      aliasNameOf(context, alias.id, alias.locale ?? FALLBACK_LOCALE),
   },
   BreedsDiscoveryAttribute: {
     ...localized("name", "description"),

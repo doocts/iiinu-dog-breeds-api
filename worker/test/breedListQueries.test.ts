@@ -39,13 +39,14 @@ const runCounted = async (query: string, version?: string): Promise<CountedRun> 
 /** A fragment, as clients write it: the relations must be found through it. */
 const RELATIONS = `fragment Relations on Breed {
   size { slug } kennelClubSize { slug } country { slug } role { slug } body { slug }
-  media { url } aliases { nameEn } diseases { edges { node { slug name } } }
+  name translations { name } media { url alt } aliases { nameEn name }
+  diseases { edges { node { slug name } } }
   colors { edges { node { slug } } } ears { totalCount } eyes { totalCount }
   patterns { totalCount } tails { totalCount }
 }`;
 
 const QUERIES = {
-  breeds: `{ breeds { slug ...Relations } } ${RELATIONS}`,
+  breeds: `{ breeds(locale: "ja") { slug ...Relations } } ${RELATIONS}`,
   breedsDiscoveryIndex: `{
     breedsDiscoveryIndex(locale: "en") {
       breeds { slug ...Relations }
@@ -54,11 +55,29 @@ const QUERIES = {
   } ${RELATIONS}`,
 };
 
+/** Breed lists under a master, without and with the breeds' texts. */
+const MASTER_QUERIES = {
+  size: (texts: string) =>
+    `{ size(slug: "small") { breeds(locale: "ja") { edges { node { slug ${texts} } } } } }`,
+  color: (texts: string) =>
+    `{ color(slug: "black") { breeds(locale: "ja") { edges { node { slug ${texts} } } } } }`,
+};
+// Not aliases or media: their rows are read by breed slug, which fails beyond 100 breeds.
+const BREED_TEXTS = "name history translations { name }";
+
+/** How many more queries a master's breed list takes with the breeds' texts than without. */
+const textQueries = async (name: keyof typeof MASTER_QUERIES) =>
+  (await runCounted(MASTER_QUERIES[name](BREED_TEXTS))).queries -
+  (await runCounted(MASTER_QUERIES[name](""))).queries;
+
 const before: Record<string, number> = {};
 
 beforeAll(async () => {
   for (const [name, query] of Object.entries(QUERIES)) {
     before[name] = (await runCounted(query)).queries;
+  }
+  for (const name of Object.keys(MASTER_QUERIES) as Array<keyof typeof MASTER_QUERIES>) {
+    before[name] = await textQueries(name);
   }
   // More breeds than the values one D1 query can bind (100), so a list of ids would be split.
   const statements: D1PreparedStatement[] = [
@@ -80,9 +99,21 @@ beforeAll(async () => {
          VALUES (?, ?, ?, ?, 'japan', 'small', 'medium', 'square')`,
       ).bind(id, slug, slug, slug),
       env.DB.prepare(`INSERT INTO "_BreedToColor" ("A", "B") VALUES (?, 1)`).bind(id),
-      env.DB.prepare(`INSERT INTO "BreedAlias" (nameEn, breedSlug) VALUES (?, ?)`).bind(
+      env.DB.prepare(`INSERT INTO "BreedAlias" (id, nameEn, breedSlug) VALUES (?, ?, ?)`).bind(
+        id,
         `Alias ${id}`,
         slug,
+      ),
+      ...["ja", "en"].map((locale) =>
+        env.DB.prepare(
+          `INSERT INTO "BreedAliasTranslation" (aliasId, locale, name) VALUES (?, ?, ?)`,
+        ).bind(id, locale, `Alias ${id}`),
+      ),
+      ...["ja", "en"].map((locale) =>
+        env.DB.prepare(
+          `INSERT INTO "BreedTranslation" (breedSlug, locale, name, history, sortOrder, indexHeading)
+           VALUES (?, ?, ?, ?, ?, '#')`,
+        ).bind(slug, locale, slug, `History of ${slug}`, id),
       ),
       env.DB.prepare(
         `INSERT INTO "BreedMedia" (breedSlug, type, url, "order") VALUES (?, 'IMAGE', ?, 1)`,
@@ -92,7 +123,29 @@ beforeAll(async () => {
       ).bind(slug, `${slug}/first`),
     );
   }
-  statements.push(env.DB.prepare(`INSERT INTO "_BreedToDisease" ("A", "B") VALUES (1299, 1)`));
+  statements.push(
+    env.DB.prepare(`INSERT INTO "_BreedToDisease" ("A", "B") VALUES (1299, 1)`),
+    ...[
+      ["ja", "股関節形成不全"],
+      ["en", "Hip dysplasia"],
+    ].map(([locale, name]) =>
+      env.DB.prepare(
+        `INSERT INTO "DiseaseTranslation" (diseaseSlug, locale, name, sortOrder, indexHeading)
+         VALUES ('hip-dysplasia', ?, ?, 1, '#')`,
+      ).bind(locale, name),
+    ),
+    ...[
+      ["Body", "square", "ja", "四角"],
+      ["Body", "square", "en", "Square"],
+      ["Size", "medium", "ja", "中型"],
+      ["Size", "medium", "en", "Medium"],
+    ].map((row) =>
+      env.DB.prepare(
+        `INSERT INTO "Translation" (model, slug, locale, name, sortOrder, indexHeading)
+         VALUES (?, ?, ?, ?, 2, '#')`,
+      ).bind(...row),
+    ),
+  );
   await env.DB.batch(statements);
 });
 
@@ -113,10 +166,17 @@ describe("database queries of a breed list", () => {
     expect(again.queries).toBeLessThan(first.queries);
   });
 
-  it("reads only the breeds when no relation is asked for", async () => {
+  it.each(Object.keys(MASTER_QUERIES) as Array<keyof typeof MASTER_QUERIES>)(
+    "reads the texts of the breeds under a %s in as many queries for hundreds of breeds as for one",
+    async (name) => {
+      expect(await textQueries(name)).toBe(before[name]);
+    },
+  );
+
+  it("reads only the breeds and their translations when no relation is asked for", async () => {
     const { data, queries } = await runCounted("{ breeds { slug name } }");
     expect(data.breeds).toHaveLength(303);
-    expect(queries).toBe(1);
+    expect(queries).toBe(2);
   });
 
   it("gives each breed its own relations", async () => {
@@ -129,9 +189,14 @@ describe("database queries of a breed list", () => {
       country: { slug: "japan" },
       role: null,
       body: { slug: "square" },
-      media: [{ url: "breed-1299/first" }, { url: "breed-1299/second" }],
-      aliases: [{ nameEn: "Alias 1299" }],
-      diseases: { edges: [{ node: { slug: "hip-dysplasia", name: "Hip dysplasia" } }] },
+      name: "breed-1299",
+      translations: [{ name: "breed-1299" }, { name: "breed-1299" }],
+      media: [
+        { url: "breed-1299/first", alt: "breed-1299" },
+        { url: "breed-1299/second", alt: "breed-1299" },
+      ],
+      aliases: [{ nameEn: "Alias 1299", name: "Alias 1299" }],
+      diseases: { edges: [{ node: { slug: "hip-dysplasia", name: "股関節形成不全" } }] },
       colors: { edges: [{ node: { slug: "black" } }] },
       ears: { totalCount: 0 },
       eyes: { totalCount: 0 },

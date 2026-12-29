@@ -20,6 +20,10 @@ describe("locale argument", () => {
   it.each([
     ["a query", '{ breeds(locale: "fr") { slug } }'],
     ["a field under a row", '{ size(slug: "small") { breeds(locale: "fr") { totalCount } } }'],
+    [
+      "the languages of translations",
+      '{ breed(slug: "akita") { translations(locales: ["ja", "fr"]) { name } } }',
+    ],
   ])("rejects a language the API has no data in, given to %s", async (_place, source) => {
     const { errors } = await runQuery(database.prisma, source);
     expect(errors?.map(({ message, extensions }) => ({ message, code: extensions.code }))).toEqual([

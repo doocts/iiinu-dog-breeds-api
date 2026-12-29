@@ -66,6 +66,11 @@ type Breed {
   historyEn: String
   historyJa: String
   id: ID!
+
+  """
+  The heading an index of the locale lists the breed under: the gojūon row in Japanese (ア, カ, サ …), the first letter A to Z in English, or #.
+  """
+  indexHeading: String!
   isHumanReviewed: Boolean
   japanKennelClub: JapanKennelClub
   kana: String
@@ -93,15 +98,30 @@ type Breed {
   originEn: String
   originJa: String
   patterns(locale: String): PatternConnection!
+
+  """
+  What the name is read as in the locale, to search and sort by: katakana in Japanese. Null when the locale writes no reading.
+  """
+  reading: String
   role: Role
   size: Size
   slug: String
+
+  """
+  The breed's place in the order of the locale, from 1. \`breeds\` returns this order.
+  """
+  sortOrder: Int!
   status: Status
   tails(locale: String): TailConnection!
   theKennelClub: TheKennelClub
   traits: String
   traitsEn: String
   traitsJa: String
+
+  """
+  The breed's texts in each of \`locales\`, in that order; every language the API holds when left out.
+  """
+  translations(locales: [String!]): [BreedTranslation!]!
   unitedKennelClub: UnitedKennelClub
 
   """
@@ -112,6 +132,11 @@ type Breed {
 
 type BreedAlias {
   id: ID!
+
+  """
+  The alias in the locale, or in English when the locale has none. Null when it has neither.
+  """
+  name: String
   nameEn: String
   nameJa: String
 }
@@ -134,6 +159,28 @@ type BreedMedia {
   order: Int!
   type: String!
   url: String!
+}
+
+"""
+A breed's texts in one language. A text the language lacks holds the English one; null when English has none either.
+"""
+type BreedTranslation {
+  description: String
+  features: String
+  health: String
+  history: String
+
+  """The locale code, such as ja."""
+  locale: String!
+  name: String!
+  notes: String
+  origin: String
+
+  """
+  What the name is read as, to search and sort by: katakana in Japanese. Null when the language writes no reading.
+  """
+  reading: String
+  traits: String
 }
 
 type BreedType implements Localized {

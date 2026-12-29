@@ -102,8 +102,26 @@ ${MASTERS.map(masterType).join("")}
 
   type BreedAlias {
     id: ID!
+    "The alias in the locale, or in English when the locale has none. Null when it has neither."
+    name: String
     nameEn: String
     nameJa: String
+  }
+
+  "A breed's texts in one language. A text the language lacks holds the English one; null when English has none either."
+  type BreedTranslation {
+    "The locale code, such as ja."
+    locale: String!
+    name: String!
+    description: String
+    history: String
+    features: String
+    traits: String
+    health: String
+    notes: String
+    origin: String
+    "What the name is read as, to search and sort by: katakana in Japanese. Null when the language writes no reading."
+    reading: String
   }
 
   type Breed {
@@ -117,6 +135,14 @@ ${MASTERS.map(masterType).join("")}
     health: String
     notes: String
     origin: String
+    "What the name is read as in the locale, to search and sort by: katakana in Japanese. Null when the locale writes no reading."
+    reading: String
+    "The breed's place in the order of the locale, from 1. \`breeds\` returns this order."
+    sortOrder: Int!
+    "The heading an index of the locale lists the breed under: the gojūon row in Japanese (ア, カ, サ …), the first letter A to Z in English, or #."
+    indexHeading: String!
+    "The breed's texts in each of \`locales\`, in that order; every language the API holds when left out."
+    translations(locales: [String!]): [BreedTranslation!]!
     nameEn: String
     nameJa: String
     kana: String

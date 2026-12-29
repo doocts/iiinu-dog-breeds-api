@@ -1,93 +1,70 @@
-import { beforeEach, describe, expect, it } from "vitest";
-import { MASTERS } from "../../types/masters";
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { executeQuery } from "./executeQuery";
+import { createTestDatabase } from "./testDatabase";
 
-type Row = Record<string, unknown>;
-type Condition = Record<string, { contains: string }>;
-type FindArgs = {
-  where?: { OR?: Condition[] };
-  orderBy?: Record<string, "asc" | "desc">;
-  select: Record<string, boolean>;
-};
+const database = createTestDatabase();
 
-const akita: Row = {
-  id: 1,
-  slug: "akita",
-  nameEn: "Akita",
-  nameJa: "秋田犬",
-  kana: "あきたいぬ",
-  isHumanReviewed: true,
-  updatedAt: "2026-10-02",
-  descriptionEn: "A large spitz.",
-  descriptionJa: "大型のスピッツ。",
-  historyEn: "Bred in Odate.",
-  historyJa: "大館で生まれた。",
-  healthEn: "Prone to bloat.",
-  healthJa: "胃捻転に注意。",
-};
-const beagle: Row = {
-  id: 2,
-  slug: "beagle",
-  nameEn: "Beagle",
-  nameJa: "ビーグル",
-  kana: "びーぐる",
-  descriptionEn: "A small hound.",
-  descriptionJa: "小型のハウンド。",
-};
-// Sorts between the other two in kana but last by English name.
-const shiba: Row = {
-  id: 3,
-  slug: "shiba",
-  nameEn: "Shiba",
-  nameJa: "柴犬",
-  kana: "しばいぬ",
-  descriptionEn: "A small dog from the mountains.",
-  descriptionJa: "山地の小型犬。",
-};
+beforeAll(async () => {
+  await database.prisma.breed.createMany({
+    data: [
+      {
+        id: 1,
+        slug: "akita",
+        nameEn: "Akita",
+        nameJa: "秋田犬",
+        kana: "アキタイヌ",
+        isHumanReviewed: true,
+        updatedAt: "2026-10-02",
+        descriptionEn: "A large spitz.",
+        descriptionJa: "大型のスピッツ。",
+        historyEn: "Bred in Odate.",
+        historyJa: "大館で生まれた。",
+        healthEn: "Prone to bloat.",
+        healthJa: "胃捻転に注意。",
+      },
+      {
+        id: 2,
+        slug: "beagle",
+        nameEn: "Beagle",
+        nameJa: "ビーグル",
+        kana: "ビーグル",
+        descriptionEn: "A small hound.",
+        descriptionJa: "小型のハウンド。",
+      },
+      // Sorts between the other two in kana but last by English name.
+      {
+        id: 3,
+        slug: "shiba",
+        nameEn: "Shiba",
+        nameJa: "柴犬",
+        kana: "シバイヌ",
+        descriptionEn: "A small dog from the mountains.",
+        descriptionJa: "山地の小型犬。",
+      },
+    ],
+  });
+  await database.fillTranslations();
+});
 
-/** Every Breed column the queries of a test read. */
-const columnsRead = new Set<string>();
-beforeEach(() => columnsRead.clear());
+afterAll(() => database.close());
 
-const matches = (row: Row, conditions: Condition[]) =>
-  conditions.some((condition) =>
-    Object.entries(condition).every(([column, { contains }]) =>
-      String(row[column]).includes(contains),
-    ),
-  );
+/** The statements of one query. */
+let firstStatement = 0;
+beforeEach(() => {
+  firstStatement = database.statements.length;
+});
+const statementsSent = () => database.statements.slice(firstStatement);
 
-/** Orders rows on one column by code point, as SQLite compares text. */
-const byOrder = (orderBy: FindArgs["orderBy"]) => (left: Row, right: Row) => {
-  const [column, direction] = Object.entries(orderBy ?? {})[0] ?? [];
-  if (!column) return 0;
-  const [a, b] = [String(left[column]), String(right[column])];
-  const ascending = a < b ? -1 : a > b ? 1 : 0;
-  return direction === "desc" ? -ascending : ascending;
-};
-
-/** Like the database: filters, orders and returns only the selected columns. */
-const breed = {
-  findMany: async ({ where, orderBy, select }: FindArgs) => {
-    const columns = Object.keys(select).filter((column) => select[column]);
-    for (const column of columns) columnsRead.add(column);
-    return [akita, beagle, shiba]
-      .filter((row) => !where?.OR || matches(row, where.OR))
-      .sort(byOrder(orderBy))
-      .map((row) => Object.fromEntries(columns.map((column) => [column, row[column] ?? null])));
-  },
-};
-
-const prisma = {
-  ...Object.fromEntries(MASTERS.map(({ singular }) => [singular, { findMany: async () => [] }])),
-  breed,
-};
-
-const LONG_TEXT_COLUMN = /^(history|features|traits|health|notes|origin)(En|Ja)$/;
+const LONG_TEXT_COLUMN = /`(history|features|traits|health|notes|origin)(En|Ja)?`/g;
 const longTextColumnsRead = () =>
-  [...columnsRead].filter((column) => LONG_TEXT_COLUMN.test(column)).sort();
+  [...new Set(statementsSent().flatMap((sql) => sql.match(LONG_TEXT_COLUMN) ?? []))]
+    .map((column) => column.replaceAll("`", ""))
+    .sort();
 
 const listBreeds = async (selection: string, args = "") =>
-  (await executeQuery(prisma, `{ breeds${args} { ${selection} } }`)).breeds;
+  (await executeQuery(database.prisma, `{ breeds${args} { ${selection} } }`)).breeds;
+
+const slugsOf = (breeds: unknown) => (breeds as Array<{ slug: string }>).map(({ slug }) => slug);
 
 describe("long texts in a breed list", () => {
   it.each([
@@ -107,15 +84,19 @@ describe("long texts in a breed list", () => {
 
   it("returns a text asked for through a fragment", async () => {
     const data = await executeQuery(
-      prisma,
-      "{ breeds { ...Texts } } fragment Texts on Breed { slug historyEn }",
+      database.prisma,
+      "{ breeds { ...Texts } } fragment Texts on Breed { slug history historyEn }",
     );
-    expect(data.breeds).toContainEqual({ slug: "akita", historyEn: "Bred in Odate." });
+    expect(data.breeds).toContainEqual({
+      slug: "akita",
+      history: "Bred in Odate.",
+      historyEn: "Bred in Odate.",
+    });
   });
 
   it("returns a text in the breeds of the discovery index", async () => {
     const data = await executeQuery(
-      prisma,
+      database.prisma,
       '{ breedsDiscoveryIndex(locale: "ja") { breeds { slug history } } }',
     );
     expect(data.breedsDiscoveryIndex).toEqual({
@@ -128,28 +109,33 @@ describe("long texts in a breed list", () => {
   });
 
   it.each(["history", "features", "traits", "health", "notes", "origin"])(
-    "reads both languages of %s and no other long text",
+    "reads %s, and its columns of each language when asked for, and no other long text",
     async (field) => {
       await listBreeds(field);
-      expect(longTextColumnsRead()).toEqual([`${field}En`, `${field}Ja`]);
+      await listBreeds(`${field}En ${field}Ja`);
+      expect(longTextColumnsRead()).toEqual([field, `${field}En`, `${field}Ja`]);
     },
   );
 
   // They are most of a breed's data, and reading too much overloaded the database.
-  it("reads no long text when none is asked for", async () => {
-    await listBreeds("slug name description");
+  it("reads no long text when none is asked for, in the list or in its translations", async () => {
+    await listBreeds("slug name description translations { name description }");
     expect(longTextColumnsRead()).toEqual([]);
   });
 });
 
 describe("filter of a breed list", () => {
   it.each([
-    ["English name", "Akit"],
-    ["Japanese name", "秋田"],
-    ["English description", "spitz"],
-    ["Japanese description", "スピッツ"],
-  ])("finds a breed by its %s", async (_column, filter) => {
-    expect(await listBreeds("slug", `(filter: "${filter}")`)).toEqual([{ slug: "akita" }]);
+    ["the reading, on a Japanese page", "ja", "アキタ", ["akita"]],
+    ["the English name, on a Japanese page", "ja", "Akit", ["akita"]],
+    ["a word of the Japanese description, on a Japanese page", "ja", "スピッツ", ["akita"]],
+    ["a word of the English description, on an English page", "en", "spitz", ["akita"]],
+    ["a word only the English description has, on a Japanese page", "ja", "spitz", []],
+    ["a word only the Japanese name has, on an English page", "en", "秋田", []],
+  ])("finds by %s", async (_case, locale, filter, slugs) => {
+    expect(slugsOf(await listBreeds("slug", `(locale: "${locale}", filter: "${filter}")`))).toEqual(
+      slugs,
+    );
   });
 
   it("returns every breed when the filter is only blanks", async () => {
@@ -158,7 +144,7 @@ describe("filter of a breed list", () => {
 
   it("narrows the breeds of the discovery index by the filter", async () => {
     const data = await executeQuery(
-      prisma,
+      database.prisma,
       '{ breedsDiscoveryIndex(locale: "en", filter: "Akit") { breeds { slug } } }',
     );
     expect(data.breedsDiscoveryIndex).toEqual({ breeds: [{ slug: "akita" }] });
@@ -167,12 +153,23 @@ describe("filter of a breed list", () => {
 
 describe("order of a breed list", () => {
   it.each([
-    ["kana in Japanese", '(locale: "ja")', ["akita", "shiba", "beagle"]],
-    ["English name in English", '(locale: "en")', ["akita", "beagle", "shiba"]],
-    ["English name, descending", '(locale: "en", sort: "desc")', ["shiba", "beagle", "akita"]],
+    ["the reading in Japanese", '(locale: "ja")', ["akita", "shiba", "beagle"]],
+    ["the name in English", '(locale: "en")', ["akita", "beagle", "shiba"]],
+    [
+      "the name in English, descending",
+      '(locale: "en", sort: "desc")',
+      ["shiba", "beagle", "akita"],
+    ],
   ])("orders a breed list by %s", async (_order, args, slugs) => {
-    const breeds = (await listBreeds("slug", args)) as Array<{ slug: string }>;
-    expect(breeds.map(({ slug }) => slug)).toEqual(slugs);
+    expect(slugsOf(await listBreeds("slug", args))).toEqual(slugs);
+  });
+
+  it.each([
+    ["ja", { reading: "シバイヌ", sortOrder: 2, indexHeading: "サ" }],
+    ["en", { reading: null, sortOrder: 3, indexHeading: "S" }],
+  ])("gives each breed its reading, place and heading in the locale %s", async (locale, shiba) => {
+    const breeds = await listBreeds("slug reading sortOrder indexHeading", `(locale: "${locale}")`);
+    expect(breeds).toContainEqual({ slug: "shiba", ...shiba });
   });
 });
 

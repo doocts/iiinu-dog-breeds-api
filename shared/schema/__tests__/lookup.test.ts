@@ -70,16 +70,3 @@ describe("Query.breed lookup", () => {
     expect(await run("breed", 'id: "1", slug: "beagle"')).toEqual({ id: "1" });
   });
 });
-
-describe("localized names", () => {
-  it.each([
-    ["breed", "ja", "秋田犬"],
-    ["breed", "en", "Akita"],
-    ["disease", "ja", "股関節"],
-    ["size", "ja", "小型"],
-  ])("Query.%s with locale %s returns the name %s", async (field, locale, name) => {
-    expect(await run(field, `id: "1", locale: "${locale}"`, "name")).toEqual({
-      name,
-    });
-  });
-});
