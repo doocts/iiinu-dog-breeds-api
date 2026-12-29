@@ -9,8 +9,8 @@ describe("cachedFindMany", () => {
     const query = vi.fn(async () => rows());
     const args = { include: { breeds: { select: { id: true } } } };
 
-    await cachedFindMany(cache, "Size", args, query);
-    await expect(cachedFindMany(cache, "Size", args, query)).resolves.toEqual(rows());
+    await cachedFindMany(cache, "Attribute", args, query);
+    await expect(cachedFindMany(cache, "Attribute", args, query)).resolves.toEqual(rows());
 
     expect(query).toHaveBeenCalledTimes(1);
   });
@@ -23,8 +23,8 @@ describe("cachedFindMany", () => {
     const query = vi.fn(async () => rows());
 
     await Promise.all([
-      cachedFindMany(cache, "Size", {}, query),
-      cachedFindMany(cache, "Size", {}, query),
+      cachedFindMany(cache, "Attribute", {}, query),
+      cachedFindMany(cache, "Attribute", {}, query),
     ]);
 
     expect(query).toHaveBeenCalledTimes(2);
@@ -34,39 +34,44 @@ describe("cachedFindMany", () => {
     const cache = createReferenceCache();
     const query = vi.fn(async () => rows());
 
-    await cachedFindMany(cache, "Size", { where: { slug: "small" } }, query);
-    await cachedFindMany(cache, "Size", { where: { slug: "large" } }, query);
+    await cachedFindMany(cache, "Attribute", { where: { slug: "small" } }, query);
+    await cachedFindMany(cache, "Attribute", { where: { slug: "large" } }, query);
 
     expect(query).toHaveBeenCalledTimes(2);
   });
 
-  it("reads Breed from the database every time", async () => {
-    const cache = createReferenceCache();
-    const query = vi.fn(async () => rows());
+  // A per-breed read of a breed's links has a key of its own each time: caching those would
+  // fill the cache with one-off entries until the reference tables no longer fit.
+  it.each(["Breed", "BreedTranslation", "BreedAttribute", "BreedRecognition", "BreedImage"])(
+    "reads %s from the database every time",
+    async (model) => {
+      const cache = createReferenceCache();
+      const query = vi.fn(async () => rows());
 
-    await cachedFindMany(cache, "Breed", {}, query);
-    await cachedFindMany(cache, "Breed", {}, query);
+      await cachedFindMany(cache, model, {}, query);
+      await cachedFindMany(cache, model, {}, query);
 
-    expect(query).toHaveBeenCalledTimes(2);
-  });
+      expect(query).toHaveBeenCalledTimes(2);
+    },
+  );
 
   it("tries the database again after a failed read", async () => {
     const cache = createReferenceCache();
     const overloaded = new Error("D1_ERROR: D1 DB is overloaded.");
     const query = vi.fn().mockRejectedValueOnce(overloaded).mockResolvedValueOnce(rows());
 
-    await expect(cachedFindMany(cache, "Size", {}, query)).rejects.toBe(overloaded);
-    await expect(cachedFindMany(cache, "Size", {}, query)).resolves.toEqual(rows());
+    await expect(cachedFindMany(cache, "Attribute", {}, query)).rejects.toBe(overloaded);
+    await expect(cachedFindMany(cache, "Attribute", {}, query)).resolves.toEqual(rows());
   });
 
   it("keeps a request's changes to its rows out of the next request's answer", async () => {
     const cache = createReferenceCache();
     const query = async () => rows();
 
-    const first = await cachedFindMany(cache, "Size", {}, query);
+    const first = await cachedFindMany(cache, "Attribute", {}, query);
     (first[0] as { breeds: Array<{ id: number }> }).breeds.push({ id: 2 });
 
-    await expect(cachedFindMany(cache, "Size", {}, query)).resolves.toEqual(rows());
+    await expect(cachedFindMany(cache, "Attribute", {}, query)).resolves.toEqual(rows());
   });
 });
 

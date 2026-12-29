@@ -1,26 +1,33 @@
 import { Prisma } from "@prisma/client";
 
 /**
- * Keeps the reference tables (every model but Breed, BreedTranslation and BreedAlternativeName:
- * the attributes, kennel clubs, diseases, their translations and the breed links) in the
- * isolate's memory. A query that lists breeds with their attributes reads many of them at
- * once, so right after a release empties the edge cache, a handful of requests could exceed
- * D1's per-database limit; with this, each isolate reads each table about once.
+ * Keeps the reference tables (the attributes, diseases and kennel clubs, their translations,
+ * and the language and field lists) in the isolate's memory. Many queries read several of
+ * them at once, so right after a release empties the edge cache, a handful of requests could
+ * exceed D1's per-database limit; with this, each isolate reads each table about once.
  *
  * The rows are kept per CACHE_VERSION, the data version the edge cache is keyed by, so both
  * caches let go of old data at the same moment: a release that changes the data deploys a new
- * version. Breed is left out: its queries carry search filters and selections without bound.
- * The breed texts and alternative names are left out with it: they are read the way breeds
- * are, and the breed texts, once per language, run to megabytes.
+ * version. Breed and the tables keyed by breed are not cached: their reads carry filters and
+ * breed slugs without bound, so each would be an entry of its own and the cache would fill
+ * with them, and the breed texts, once per language, run to megabytes.
  */
 
 /** Distinct reads kept; the API asks the reference tables in a few dozen shapes in all. */
 const MAX_ENTRIES = 500;
 
-const UNCACHED_MODELS: ReadonlySet<string> = new Set([
-  "Breed",
-  "BreedTranslation",
-  "BreedAlternativeName",
+const REFERENCE_MODELS: ReadonlySet<string> = new Set([
+  "Locale",
+  "AttributeKind",
+  "BreedField",
+  "Attribute",
+  "AttributeTranslation",
+  "Disease",
+  "DiseaseTranslation",
+  "KennelClub",
+  "KennelClubTranslation",
+  "KennelClubGroup",
+  "KennelClubGroupTranslation",
 ]);
 
 /**
@@ -53,7 +60,7 @@ export async function cachedFindMany<Rows>(
   args: unknown,
   query: () => Promise<Rows>,
 ): Promise<Rows> {
-  if (UNCACHED_MODELS.has(model)) return query();
+  if (!REFERENCE_MODELS.has(model)) return query();
   const key = `${model}:${JSON.stringify(args)}`;
   if (cache.has(key)) return structuredClone(cache.get(key) as Rows);
   const rows = await query();
