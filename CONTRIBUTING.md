@@ -60,10 +60,12 @@ The API answers from a database that charges per statement and per row read, so 
 
 - **A fixed number of statements.** A request sends the same number of statements whether it asks for one breed or 2,000, one value or every value. A resolver never reads the database once per row: it reads whole tables, or one language's rows, once per request, and joins them in memory. The breeds of a page are read together, one statement per table, through the loader in `shared/schema/breedRows.ts`.
 - **At most 100 bound values per statement.** D1 rejects more. A list of slugs goes in as one JSON value and is read with `json_each`, never as one placeholder per slug.
-- **No statement per breed.** Not in a field resolver, not in a connection, not in a filter. A filter is one SQL statement over the whole table (`shared/schema/breedListSql.ts`).
+- **No statement per breed.** Not in a field resolver, not in a connection, not in a filter. The breed list reads what every breed is ordered, filtered and searched by in one statement (`shared/schema/breedListSql.ts`), and filters, searches and pages in memory (`shared/schema/breedList.ts`).
+- **Statements per language, only for what is asked.** A document that asks for a row's texts in every language (`translations`, `translatedLocales`) reads each language's rows once, so its statement count grows by one or two with each language in the registry, and the budgets in the tests count that. A document in one language reads that language only.
+- **Read by key, and let the loader sort.** A statement keyed by breed names its breeds by their key and does not `ORDER BY` a column outside the key: SQLite would sort in a temporary B-tree, which D1 counts as reading the rows again. `shared/schema/__tests__/breed.test.ts` asks SQLite for each statement's plan and fails on a full read or a sort.
 - **Cached values are immutable.** On the Worker, tables read once are kept for the life of the isolate and shared by every request (`shared/schema/valueCache.ts`). They are frozen when stored: build a new value from a cached one, never change it in place.
 
-The cost limit in `shared/http/operationLimits.ts` keeps a single document within these bounds. If you add a field that returns a list, check that the largest documents in `shared/http/__tests__/clientDocuments.ts` still pass well under the limit.
+The cost limit in `shared/http/operationLimits.ts` keeps a single document within these bounds. If you add a field that returns a list, give it an assumed size in `LIST_SIZE_ESTIMATES` there when it can hold more than a handful of items, and check that the largest documents in `shared/http/__tests__/clientDocuments.ts` still pass under the limit (`operationLimits.test.ts` checks it).
 
 ---
 
@@ -87,33 +89,53 @@ Test behaviour that lives in `shared/` once, there. A runtime's own tests check 
 
 ## Breed data
 
-To add or correct a breed, edit the YAML files in `data/`, following the [data guide](./data/README.md). `pnpm lint:data` checks them, and `pnpm lint` runs it too. After a change to `data/`, run `pnpm prisma:reset` to load it locally and `pnpm worker:generate` to rewrite `worker/migrations/`, and commit that SQL with the change.
+To add or correct a breed, edit the YAML files in `data/`, following the [data guide](./data/README.md). Then:
+
+| Step | Command | Where CI checks it |
+|---|---|---|
+| Check the files | `pnpm lint:data` (`pnpm lint` runs it too) | "Lint, typecheck, build and run Node tests" |
+| Rewrite the JSON Schemas editors check the files with, and commit `data/schemas/`: they list the slugs, so any added, removed or renamed slug changes them, and so does a change to the registry | `pnpm data:schemas` | "Check that the committed data schemas match the definitions" |
+| Load the data locally | `pnpm prisma:reset` | |
+| Rewrite the SQL a release loads into D1, and commit `worker/migrations/` with the change | `pnpm worker:generate` | "Check that the committed D1 SQL matches the seeds" |
+| Run the tests | `pnpm test`, `pnpm test:worker` | "Lint, typecheck, build and run Node tests" and the `pnpm test:worker` step |
+
+The tests run against a small tree of their own, `shared/data/__tests__/fixtures/data/`, not against `data/`. It must hold what the loader requires of any tree: every registered attribute kind's folder (`values.yaml` and `en.yaml`) and every registered language's `locales/<tag>.yaml`. Everything else in it is optional: a breed may leave out any list, and a language other than English may have no files at all.
 
 ### Add an attribute kind
 
-1. Add an entry to `ATTRIBUTE_KINDS` in `shared/registry/attributes.ts`: the folder name, the GraphQL type name, a description, and whether names carry a reading and values form a tree.
-2. Add the breed fields that point at it to `BREED_FIELDS` in the same file, each with its cardinality (`one` or `many`) and a description.
-3. Add the folder `data/attributes/<kind>/` with `values.yaml`, `en.yaml` and the other languages' files, and set the field in the breeds' `breed.yaml`.
-4. Run `pnpm data:schemas`, then the tests. The GraphQL type, its list and lookup, the `Breed` field, the `BreedFilter` key, the tables' rows and the data checks all come from the registry; the schema snapshot shows what changed.
+1. Add an entry to `ATTRIBUTE_KINDS` in `shared/registry/attributes.ts`: `kind` (the folder name), `typeName`, `description`, `hasReading`, `isTree`, and `columns` (the extra values the kind's `values.yaml` holds, such as `hexCodes`; usually `[]`).
+2. Add the breed fields that point at it to `BREED_FIELDS` in the same file, in the order they should appear in `breed.yaml`: `field`, `kind`, `cardinality` (`one` or `many`), `listsBreeds` (exactly one field of each kind is `true`: the field whose breeds the value's `breedIds` lists) and `description`.
+3. Add the folder `data/attributes/<kind>/` with `values.yaml`, `en.yaml` and the other languages' files. Set the field in the breeds that have a value; a breed that leaves out a `many` field has none, so the other breeds need no edit.
+4. Add the same folder, with at least one value, to the fixture tree `shared/data/__tests__/fixtures/data/attributes/`.
+5. Run `pnpm data:schemas`, `pnpm prisma:reset`, `pnpm worker:generate` and the tests, and update the schema snapshot (`pnpm test -u`) after reading its diff. The GraphQL type, its list and lookup, the `Breed` field, the `BreedFilter` key, the tables' rows and the data checks all come from the registry.
 
 The database needs no change: one table holds every kind.
 
 ### Add a language
 
-1. Add an entry to `LOCALES` in `shared/registry/locales.ts`: its code, BCP 47 tag, the `Locale` enum value, and whether names carry a reading.
-2. Add `data/locales/<tag>.yaml` with the language's name in itself and the words of the image alt text.
-3. Add `<tag>.yaml` files beside the English ones. A language file is complete or absent; where it is absent, the API returns the English text and says so with `isFallback`.
-4. Run `pnpm data:schemas` and the tests, and update the schema snapshot for the new `Locale` value.
+1. Add an entry to `LOCALES` in `shared/registry/locales.ts`: `code`, `tag` (BCP 47), `enumName` (the `Locale` enum value) and `hasReading`.
+2. Add `data/locales/<tag>.yaml` with the language's name in itself and the words of the image alt text, and the same file to the fixture tree, `shared/data/__tests__/fixtures/data/locales/<tag>.yaml`.
+3. Add `<tag>.yaml` files beside the English ones in `data/`, for as many breeds, values, diseases and clubs as you translate. A language file is complete or absent; where it is absent, the API returns the English text and says so with `isFallback`.
+4. Run `pnpm data:schemas`, `pnpm prisma:reset`, `pnpm worker:generate` and the tests, and update the schema snapshot for the new `Locale` value.
 
-The database needs no change: texts are rows per language. A language without a reading sorts with `Intl.Collator` (`shared/collation.ts`).
+The database needs no change: texts are rows per language. A language other than English and Japanese sorts with `Intl.Collator`; its index headings are the first letter, or for Korean the initial consonant (`shared/collation.ts`: add a rule there for another script that groups otherwise).
 
 ### Add a kennel club
 
 1. Add the club's slug to `data/kennel-clubs/values.yaml`, at the place it should have in the list.
 2. Add `data/kennel-clubs/<club>/` with `club.yaml` (slug, abbreviation, and optionally country and website), `groups.yaml` (its groups in order, with `parent` for sections and classes), and `en.yaml` and the other languages' names.
-3. Add the club's recognitions to the breeds' `breed.yaml`.
+3. Add the club's recognitions to the breeds' `breed.yaml`, in the order of `values.yaml`.
+4. Run `pnpm data:schemas` (the breed schema lists the clubs and their groups), `pnpm prisma:reset`, `pnpm worker:generate` and the tests.
 
-No code changes: clubs and their groups are data.
+No code changes: clubs and their groups are data, and the fixture tree needs none.
+
+### Rename a breed
+
+1. Rename the folder `data/breeds/<old>/` to the new slug, and change `slug` in its `breed.yaml`.
+2. Add the old slug to `formerSlugs`, so that `breed(slug:)` and ids made from the old slug still find the breed.
+3. Run `pnpm lint:data`, `pnpm prisma:reset`, `pnpm worker:generate` and the tests.
+
+A picture's URL holds the slug (`breeds/<slug>/side.png` on the image host), and the image host is not part of a pull request: say in the pull request that the breed's pictures must be copied to the new path, or its `images` will point at files that do not exist.
 
 The API is being rebuilt on a database built from `data/` (see the [README](./README.md#this-branch-is-being-rebuilt)). A correction made in `data/` reaches the API when the rebuilt API is released.
 
