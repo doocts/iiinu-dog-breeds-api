@@ -265,7 +265,8 @@ export const commonResolvers = <Entry extends TranslatableEntry>({
 
 type AttributeView = EntryView<AttributeEntry>;
 
-const kindIndex = async (
+/** The values of one kind in the reference's language. */
+export const kindIndex = async (
   reference: Reference,
   kind: AttributeKindName,
 ): Promise<AttributeKindIndex> => {
@@ -287,12 +288,16 @@ const descendantKeys = (index: AttributeKindIndex, slug: string): string[] => {
   return keys;
 };
 
+/** What a resolver returns for an attribute value of a kind. */
+export const attributeView = (
+  kind: AttributeKind,
+  entry: AttributeEntry,
+  reference: Reference,
+): AttributeView => ({ typeName: kind.typeName, entry, reference });
+
 const kindResolvers = (kind: RegisteredKind) => {
-  const view = (entry: AttributeEntry, reference: Reference): AttributeView => ({
-    typeName: kind.typeName,
-    entry,
-    reference,
-  });
+  const view = (entry: AttributeEntry, reference: Reference) =>
+    attributeView(kind, entry, reference);
   const resolvers: Record<string, unknown> = {
     ...commonResolvers<AttributeEntry>({
       entryIn: async ({ entry }, locale, { reader }) =>

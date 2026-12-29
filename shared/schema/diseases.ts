@@ -45,7 +45,8 @@ const TYPE_NAME = "Disease";
 
 type DiseaseView = EntryView<DiseaseEntry>;
 
-const view = (entry: DiseaseEntry, reference: Reference): DiseaseView => ({
+/** What a resolver returns for a disease. */
+export const diseaseView = (entry: DiseaseEntry, reference: Reference): DiseaseView => ({
   typeName: TYPE_NAME,
   entry,
   reference,
@@ -53,7 +54,7 @@ const view = (entry: DiseaseEntry, reference: Reference): DiseaseView => ({
 
 const find = async (reference: Reference, slug: string): Promise<DiseaseView | null> => {
   const entry = (await reference.diseases()).bySlug.get(slug);
-  return entry ? view(entry, reference) : null;
+  return entry ? diseaseView(entry, reference) : null;
 };
 
 const nodeLoader: NodeLoader = async (key, locale, { reader }) => {
@@ -80,7 +81,7 @@ export const diseasesModule: SchemaModule = {
     Query: {
       diseases: async (_root: unknown, { locale }: RootArgs, { reader }: GraphqlContext) => {
         const reference = reader.reference(locale);
-        return (await reference.diseases()).values.map((entry) => view(entry, reference));
+        return (await reference.diseases()).values.map((entry) => diseaseView(entry, reference));
       },
       disease: (_root: unknown, { locale, slug }: RootArgs, { reader }: GraphqlContext) =>
         find(reader.reference(locale), slug ?? ""),

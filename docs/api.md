@@ -168,6 +168,30 @@ query {
 }
 ```
 
+### breed
+
+`breed(slug:)` returns one breed, or null. A breed whose slug changed is still found by its former slug and returns its current `slug` and `id`. Texts (`name`, `description`, `history` …) are in the language asked for; one the breed does not have is null, never an empty text. A breed without texts in the language returns the English ones with `isFallback: true`, and `isHumanReviewed` and `updatedAt` are those of the texts returned. `translatedLocales` lists the languages with texts of their own, and `translations(locales:)` returns each language's texts with its own marks.
+
+- `alternativeNames(locales:)` returns the names of the language asked for by default. A language without names of its own returns none, never the English ones.
+- The attribute fields hold the values as an attribute list returns them: a single-valued field (`size`, `country` …) is null when it has not been recorded, and a multi-valued field (`colors`, `roles` …) and `diseases` are lists in the data's order.
+- `images` lists the pictures side view first; `image(view:)` returns one view (`SIDE` by default), or null when the breed has no picture from it. Each has its `url`, `width`, `height`, `contentType` and an `alt` text in the language asked for.
+- `heightCm` and `weightKg` are ranges whose ends can be null on their own; the range is null when neither end is known. `lifeExpectancyYears` is a typical value.
+
+```graphql
+query {
+  breed(slug: "shiba-inu", locale: JA) {
+    name
+    reading
+    alternativeNames { name locale }
+    size { slug name }
+    colors { slug name }
+    image { url width height alt }
+    heightCm { min max }
+    isFallback
+  }
+}
+```
+
 ### Diseases
 
 `diseases` and `disease(slug:)` return the same fields as an attribute, plus `reading`, `indexHeading` and `sources`: the sources the language cites itself. A language that cites none, or shows the English text, returns `[]`.

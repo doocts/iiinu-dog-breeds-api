@@ -148,27 +148,119 @@ export type BreedField = {
   cardinality: "one" | "many";
   /** The kind's values list their breeds by this field. Exactly one field per kind does. */
   listsBreeds: boolean;
+  /** What the field holds: the description of the GraphQL field on Breed. */
+  description: string;
 };
 
 /** In the order the fields appear in `breed.yaml`. */
 export const BREED_FIELDS = [
-  { field: "size", kind: "sizes", cardinality: "one", listsBreeds: true },
+  {
+    field: "size",
+    kind: "sizes",
+    cardinality: "one",
+    listsBreeds: true,
+    description: "The breed's size class, from its weight.",
+  },
   // The size the kennel clubs give, next to `size` from the weight. A size's breeds are the
   // breeds of that size by weight, so this field does not list them.
-  { field: "kennelClubSize", kind: "sizes", cardinality: "one", listsBreeds: false },
-  { field: "breedType", kind: "breed-types", cardinality: "one", listsBreeds: true },
-  { field: "status", kind: "statuses", cardinality: "one", listsBreeds: true },
-  { field: "coatType", kind: "coat-types", cardinality: "one", listsBreeds: true },
-  { field: "bodyShape", kind: "body-shapes", cardinality: "one", listsBreeds: true },
-  { field: "headShape", kind: "head-shapes", cardinality: "one", listsBreeds: true },
-  { field: "legLength", kind: "leg-lengths", cardinality: "one", listsBreeds: true },
-  { field: "country", kind: "countries", cardinality: "one", listsBreeds: true },
-  { field: "roles", kind: "roles", cardinality: "many", listsBreeds: true },
-  { field: "colors", kind: "colors", cardinality: "many", listsBreeds: true },
-  { field: "patterns", kind: "patterns", cardinality: "many", listsBreeds: true },
-  { field: "eyeColors", kind: "eye-colors", cardinality: "many", listsBreeds: true },
-  { field: "earTypes", kind: "ear-types", cardinality: "many", listsBreeds: true },
-  { field: "tailTypes", kind: "tail-types", cardinality: "many", listsBreeds: true },
+  {
+    field: "kennelClubSize",
+    kind: "sizes",
+    cardinality: "one",
+    listsBreeds: false,
+    description: "The size class the kennel clubs give the breed, which can differ from `size`.",
+  },
+  {
+    field: "breedType",
+    kind: "breed-types",
+    cardinality: "one",
+    listsBreeds: true,
+    description: "What kind of dog the breed is: a purebred, a landrace or a designer cross.",
+  },
+  {
+    field: "status",
+    kind: "statuses",
+    cardinality: "one",
+    listsBreeds: true,
+    description: "How the breed stands today, such as existent or extinct.",
+  },
+  {
+    field: "coatType",
+    kind: "coat-types",
+    cardinality: "one",
+    listsBreeds: true,
+    description: "The breed's kind of coat.",
+  },
+  {
+    field: "bodyShape",
+    kind: "body-shapes",
+    cardinality: "one",
+    listsBreeds: true,
+    description: "The shape of the breed's body.",
+  },
+  {
+    field: "headShape",
+    kind: "head-shapes",
+    cardinality: "one",
+    listsBreeds: true,
+    description: "The shape of the breed's skull.",
+  },
+  {
+    field: "legLength",
+    kind: "leg-lengths",
+    cardinality: "one",
+    listsBreeds: true,
+    description: "The length of the breed's legs relative to its body.",
+  },
+  {
+    field: "country",
+    kind: "countries",
+    cardinality: "one",
+    listsBreeds: true,
+    description: "Where the breed comes from.",
+  },
+  {
+    field: "roles",
+    kind: "roles",
+    cardinality: "many",
+    listsBreeds: true,
+    description: "The kinds of work the breed was bred for.",
+  },
+  {
+    field: "colors",
+    kind: "colors",
+    cardinality: "many",
+    listsBreeds: true,
+    description: "The breed's coat colors.",
+  },
+  {
+    field: "patterns",
+    kind: "patterns",
+    cardinality: "many",
+    listsBreeds: true,
+    description: "The breed's coat patterns.",
+  },
+  {
+    field: "eyeColors",
+    kind: "eye-colors",
+    cardinality: "many",
+    listsBreeds: true,
+    description: "The breed's eye colors.",
+  },
+  {
+    field: "earTypes",
+    kind: "ear-types",
+    cardinality: "many",
+    listsBreeds: true,
+    description: "The breed's ear shapes and carriages.",
+  },
+  {
+    field: "tailTypes",
+    kind: "tail-types",
+    cardinality: "many",
+    listsBreeds: true,
+    description: "The breed's tail shapes and carriages.",
+  },
 ] as const satisfies readonly BreedField[];
 
 export const attributeKindByName = (name: AttributeKindName): AttributeKind => {
