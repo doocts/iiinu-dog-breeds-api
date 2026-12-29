@@ -10,6 +10,8 @@ services:
       - ./src:/app/src:ro
       - ./shared:/app/shared:ro
       - ./prisma:/app/prisma:ro
+      # The data the container seeds from when it starts: restart it after editing data/.
+      - ./data:/app/data:ro
     ports:
       - "127.0.0.1:3000:3000"
     environment:

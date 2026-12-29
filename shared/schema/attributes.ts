@@ -164,7 +164,7 @@ const kindTypeDefs = (kind: AttributeKind) => {
     hexCodes: [HexColorCode!]!`);
   if (columns.includes("isoCode"))
     fields.push(`
-    "The ISO 3166 code: a country code such as JP, or a subdivision code such as JP-13. Null for continents, regions and \`unknown\`."
+    "The ISO 3166 code: a country code such as JP. It can hold a subdivision code such as JP-13, though the data has no subdivisions yet. Null for continents, regions and \`unknown\`."
     isoCode: String`);
   if (columns.includes("countryKind"))
     fields.push(`

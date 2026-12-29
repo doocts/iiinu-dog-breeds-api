@@ -27,7 +27,7 @@ The Iiinu Dog Breeds API serves structured data on more than 1,000 dog breeds, w
 
 ## Use the API
 
-The endpoint is `https://api.iiinu.io/graphql`.
+The endpoint is `https://api.iiinu.io/graphql`. It serves the previous contract until the API rebuilt on this branch is released; the examples in this README and in [docs/](./docs/api.md) use the new contract, so run them against a [local server](#run-it-locally) until then.
 
 - **No sign-up, no API key.** Send a query and get data back.
 - **Call it from any browser.** CORS allows every origin.
@@ -132,7 +132,7 @@ pnpm prisma:generate    # Generate the Prisma client
 pnpm prisma:push        # Apply the schema to the local database
 pnpm prisma:seed        # Load the data in data/ into the local database
 pnpm prisma:reset       # Delete the local database, then push and seed again
-pnpm lint               # ESLint and biome check
+pnpm lint               # ESLint, biome check and lint:data
 pnpm typecheck          # Type-check the Node side and the Worker
 pnpm test               # Vitest (Node)
 pnpm test:worker        # Vitest in workerd with a local D1

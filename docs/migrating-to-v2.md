@@ -24,7 +24,7 @@ Old queries are shown in `text` blocks, because they no longer validate.
 
 Only root fields take `locale`. A nested field follows its root field, as before when it was left out, so drop `locale` from nested fields such as `breeds(locale:)` on an attribute and `country(locale:)` on a kennel club.
 
-`locales { code tag name }` is `locales { code tag endonym }`. `code` is now a `Locale` value (`JA`), and `tag` is the BCP 47 tag (`ja`).
+`Locale` was the object type `locales` returned. It is now the enum the `locale` arguments take, and `locales` returns `LocaleInfo`: `locales { code tag name }` is `locales { code tag endonym }`. `code` is a `Locale` value (`JA`), and `tag` is the BCP 47 tag (`ja`). A fragment `on Locale` becomes `on LocaleInfo`.
 
 The deprecated per-language fields are gone: `nameEn`, `nameJa`, `descriptionEn`, `descriptionJa`, the breed's `historyEn`, `featuresJa` and the rest, an alias's and an image's per-language fields, and `kana`. Ask for the field in the language you want with `locale`, use `translations(locales:)` for several at once, and use `reading` for `kana`.
 
@@ -119,9 +119,9 @@ Every attribute type implements `Attribute` instead of `Localized`. Other change
 - `sortOrder` is gone. A list comes in `position` order, the order of the data file. For the order of the names, which in Japanese is the dictionary order of the readings, ask the list for it: `countries(locale: JA, orderBy: { field: NAME })`. The lists of the kinds with readings (`countries`, `roles`, `colors`, `patterns`, `coatTypes`) and `diseases` take `orderBy`. Don't sort by `reading` on the client: a plain sort of katakana does not read the long vowel mark or ignore the middle dot as the API's order does.
 - `parentId` is gone. Use `parent { slug }`, `children` and `ancestors`.
 - `breedIds(includeDescendants:)` on countries and roles now defaults to true: a continent lists the breeds of its countries. Pass `false` for the old behaviour. `breedCount` and `breeds` follow the same rule.
-- `breeds(locale:)` on a value is `breeds(first:, after:, orderBy:)` and follows its root field's language.
+- `breeds(locale:)` on a value is `breeds(first:, after:, orderBy:)` and follows its root field's language. Like the root list, it is a connection that returns 100 breeds unless you pass `first` (up to 2,000): `breeds { nodes { slug } }` on a value with more breeds than that returns the first 100 only. The same holds for `breeds` on a disease, a kennel club and a group.
 - `Color.hexCode` is gone. Use `hexCodes[0]`.
-- `Country.isoCode` also holds subdivision codes such as `JP-13`, and `Country.kind` says whether a place is a continent, a region, a country or a subdivision.
+- `Country.isoCode` can hold a subdivision code such as `GB-SCT` (the data has none yet), and `Country.kind` says whether a place is a continent, a region, a country or a subdivision.
 - A disease's `sourceUrl`, `sourceTitle` and `sourceSiteName` are `sources { url title publisher }`, a list, and only that language's own sources: `[]` instead of the English ones.
 
 ```text
@@ -152,9 +152,14 @@ Each club had its own types, queries and field on `Breed`: `americanKennelClub` 
 | `kennelClubList` | `kennelClubs` |
 | `kennelClub(slug:)` | `kennelClub(slug:)`, with `groups`, `websiteUrl`, `breeds` |
 | `americanKennelClubs` and the other per-club lists | `kennelClub(slug: "akc") { groups { … } }` |
-| `americanKennelClub(slug:)` and the other per-club lookups | the group in `groups` or `children`, or `node(id:)` |
+| `americanKennelClub(slug:)` and the other per-club lookups | `kennelClubGroup(kennelClub: "akc", slug:)`, or `node(id:)` |
 | `FederationCynologiqueInternationale.parentId` | `KennelClubGroup.parent`, `children` |
+| `KennelClub.description` | gone: the data holds no description of a club |
+| `KennelClub.translations { locale name description reading }` | `KennelClub.translations { locale isFallback name }` |
+| `KennelClub.nameEn`, `nameJa`, `descriptionEn`, `descriptionJa` | `name` with `locale`, or `translations` |
 | `breed { americanKennelClub { name } }` | `breed { recognitions(kennelClubs: ["akc"]) { group { name } status } }` |
+
+Each per-club list was flat, every group, section and class at one level, with `parentId` pointing up. A club's `groups` now holds only its top-level groups, and each group lists the ones below it in `children`: walk the tree, or find one group at any depth with `kennelClubGroup(kennelClub: "fci", slug: "section-5-asian-spitz-and-related-breeds")`. A group's `breedIds`, `breedCount` and `breeds` include the breeds of the groups below it.
 
 The club slugs are `akc`, `ankc`, `ckc`, `fci`, `jkc`, `nzkc`, `kc` and `ukc`, as before, and the groups keep their slugs. A recognition also has a `status` (recognized, provisional, foundation stock, miscellaneous) and the `standardNumber`.
 
