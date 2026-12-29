@@ -412,6 +412,7 @@ The API has no rate limit and no key; Cloudflare serves and caches it. Instead, 
 | Schema introspection | 1 | `__schema` fields, counting a fragment's once per spread |
 | Cost | 300,000 | Estimated before the document runs; see below |
 | Response size | about 10 MB | Counted while the document runs; see below |
+| Execution time | 5 seconds | Counted while the document runs: fields that would start after it fail |
 
 The server also rejects a fragment that spreads itself and a document that defines two fragments with the same name.
 
@@ -422,7 +423,7 @@ The server also rejects a fragment that spreads itself and a document that defin
 - Where the objects of a level are each different, as the values of a root list or the breeds of the root page are, a list below them holds no more than the data has in all: the breeds of every color together are the links between breeds and colors, about 3,700, not 156 colors times 598 breeds. Where they repeat, as the colors of a page of breeds do, each counts again.
 - A page size passed as a variable counts with its value.
 
-**Response size**: values differ in weight (a breed's history is a few hundred characters, its slug a few), so the server also counts the bytes of the response as it builds it, `__typename` and the response names included. A document whose response would pass about 10 MB stops, and the response is one error with the code `OPERATION_TOO_LARGE`. Ask for smaller pages, or fewer texts.
+**Response size**: values differ in weight (a breed's history is a few hundred characters, its slug a few), so the server also counts the bytes of the response as it builds it, `__typename` and the response names included. A document whose response would pass about 10 MB stops, and the response is one error with the code `OPERATION_TOO_LARGE`. Ask for smaller pages, or fewer texts. A document still running 5 seconds after it started stops the same way, with `timeLimitMs` in the error's extensions; the documents below run in well under a second.
 
 For scale, on the data today:
 

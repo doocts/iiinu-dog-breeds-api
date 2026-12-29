@@ -8,8 +8,10 @@
  * field returns adds about what it adds to the JSON response (its response key and the value's
  * UTF-8 length). `__typename` is graphql's own field, which no wrapper reaches, so each object a
  * field returns adds the `__typename` fields selected on it as well. Once the total passes the budget, every later resolver throws before it runs, so
- * the operation stops reading the database and building values, and the result is replaced by
- * one error. Runtime-neutral: only graphql / @envelop types are imported.
+ * the operation stops building values, and the result is replaced by one error. The same happens
+ * to an operation still running EXECUTION_DEADLINE_MS after it started: the estimate bounds the
+ * values, but not every way of making each one slow. Runtime-neutral: only graphql / @envelop
+ * types are imported.
  */
 
 import type { Plugin } from "@envelop/core";
@@ -30,6 +32,14 @@ import { OPERATION_LIMIT_ERROR_CODE } from "./operationLimits";
  */
 export const MAX_RESPONSE_BYTES = 10_000_000;
 
+/**
+ * How long an operation may run before its later resolvers fail, in milliseconds. The slowest
+ * documents a client realistically sends (shared/http/__tests__/clientDocuments.ts) run in under
+ * half a second on local Workers. A Worker's clock moves on only at I/O, so in production this
+ * stops an operation that waits, not one that only computes; the cost estimate bounds those.
+ */
+export const EXECUTION_DEADLINE_MS = 5_000;
+
 type GraphQLErrorClass = new (
   message: string,
   options?: { extensions?: Record<string, unknown> },
@@ -46,7 +56,13 @@ class BudgetExceeded extends Error {
   readonly path: readonly (string | number)[] = [];
 }
 
-type Budget = { bytes: number; exceeded: boolean; stop: BudgetExceeded };
+type Budget = {
+  bytes: number;
+  exceeded: "bytes" | "time" | null;
+  stop: BudgetExceeded;
+  now: () => number;
+  deadline: number;
+};
 
 /** The budget of each running operation, by its context, which is one per request. */
 const budgets = new WeakMap<object, Budget>();
@@ -153,6 +169,10 @@ const wrapSchema = (schema: GraphQLSchema): void => {
           typeof context === "object" && context !== null ? budgets.get(context) : undefined;
         if (!budget) return resolve(source, args, context, info);
         if (budget.exceeded) throw budget.stop;
+        if (budget.now() > budget.deadline) {
+          budget.exceeded = "time";
+          throw budget.stop;
+        }
         const count = (value: unknown) => {
           budget.bytes += String(info.path.key).length + 4 + sizeOf(value);
           const typeNames = info.fieldNodes[0]?.selectionSet
@@ -160,7 +180,7 @@ const wrapSchema = (schema: GraphQLSchema): void => {
             : 0;
           if (typeNames > 0) budget.bytes += typeNames * objectsIn(value);
           if (budget.bytes > MAX_RESPONSE_BYTES) {
-            budget.exceeded = true;
+            budget.exceeded = "bytes";
             throw budget.stop;
           }
           return value;
@@ -174,13 +194,30 @@ const wrapSchema = (schema: GraphQLSchema): void => {
   }
 };
 
+type BudgetOptions = {
+  /** The clock, in milliseconds; tests pass their own. */
+  now?: () => number;
+};
+
 /**
- * Envelop plugin that stops an operation whose response passes MAX_RESPONSE_BYTES and answers
- * it with one error instead. Pass the runtime's own `GraphQLError` class.
+ * Envelop plugin that stops an operation whose response passes MAX_RESPONSE_BYTES, or that is
+ * still running EXECUTION_DEADLINE_MS after it started, and answers it with one error instead.
+ * Pass the runtime's own `GraphQLError` class.
  */
-export const useResponseBudget = (GraphQLErrorCtor: GraphQLErrorClass): Plugin => {
-  const message = `The response would be larger than ${MAX_RESPONSE_BYTES / 1_000_000} MB. Ask for smaller pages (\`first\`, \`last\`) or fewer fields.`;
-  const extensions = { code: OPERATION_LIMIT_ERROR_CODE, limit: MAX_RESPONSE_BYTES };
+export const useResponseBudget = (
+  GraphQLErrorCtor: GraphQLErrorClass,
+  { now = Date.now }: BudgetOptions = {},
+): Plugin => {
+  const errors = {
+    bytes: {
+      message: `The response would be larger than ${MAX_RESPONSE_BYTES / 1_000_000} MB. Ask for smaller pages (\`first\`, \`last\`) or fewer fields.`,
+      extensions: { code: OPERATION_LIMIT_ERROR_CODE, limit: MAX_RESPONSE_BYTES },
+    },
+    time: {
+      message: `The query ran for more than ${EXECUTION_DEADLINE_MS / 1_000} seconds. Ask for smaller pages (\`first\`, \`last\`) or fewer fields.`,
+      extensions: { code: OPERATION_LIMIT_ERROR_CODE, timeLimitMs: EXECUTION_DEADLINE_MS },
+    },
+  };
   return {
     onSchemaChange({ schema }) {
       wrapSchema(schema);
@@ -190,15 +227,19 @@ export const useResponseBudget = (GraphQLErrorCtor: GraphQLErrorClass): Plugin =
       if (typeof context !== "object" || context === null) return;
       const budget: Budget = {
         bytes: 0,
-        exceeded: false,
-        stop: new BudgetExceeded(message),
+        exceeded: null,
+        stop: new BudgetExceeded("The operation passed its budget."),
+        now,
+        deadline: now() + EXECUTION_DEADLINE_MS,
       };
       budgets.set(context, budget);
       return {
         onExecuteDone({ setResult }) {
           budgets.delete(context);
-          if (budget.exceeded)
+          if (budget.exceeded) {
+            const { message, extensions } = errors[budget.exceeded];
             setResult({ errors: [new GraphQLErrorCtor(message, { extensions })] });
+          }
         },
       };
     },

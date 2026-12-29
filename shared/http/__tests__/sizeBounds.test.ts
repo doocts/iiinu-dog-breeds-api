@@ -24,7 +24,7 @@ import {
   VALUE_BOUNDS,
   type ValueBound,
 } from "../operationLimits";
-import { MAX_RESPONSE_BYTES, useResponseBudget } from "../responseBudget";
+import { EXECUTION_DEADLINE_MS, MAX_RESPONSE_BYTES, useResponseBudget } from "../responseBudget";
 import { ABUSIVE_DOCUMENTS } from "./abusiveDocuments";
 import {
   CLUB_PAGE,
@@ -252,4 +252,54 @@ describe("the limits on the data", () => {
       expect(result.errors?.[0]?.extensions).toMatchObject({ limit: MAX_RESPONSE_BYTES });
     },
   );
+});
+
+describe("the execution deadline", () => {
+  /** Runs `source` with a clock that moves on by `step` milliseconds each time it is read. */
+  const runWithClock = async (source: string, step: number) => {
+    let time = 0;
+    const {
+      parse,
+      validate,
+      contextFactory,
+      execute,
+      schema: enveloped,
+    } = envelop({
+      plugins: [
+        useEngine(graphql),
+        useSchema(schema),
+        useExtendContext(() => database.createContext()),
+        useResponseBudget(graphql.GraphQLError, { now: () => (time += step) }),
+      ],
+    })();
+    const document = parse(source);
+    expect(validate(enveloped, document)).toEqual([]);
+    return (await execute({
+      schema: enveloped,
+      document,
+      contextValue: await contextFactory(),
+    })) as {
+      data?: unknown;
+      errors?: { message: string; extensions?: Record<string, unknown> }[];
+    };
+  };
+
+  const PAGE = "{ breeds(first: 50) { nodes { slug name size { name } } } }";
+
+  it("stops a document still running when the deadline passes, with one error", async () => {
+    const result = await runWithClock(PAGE, EXECUTION_DEADLINE_MS / 20);
+    expect(result.data).toBeUndefined();
+    expect(result.errors).toHaveLength(1);
+    expect(result.errors?.[0]?.extensions).toMatchObject({
+      code: OPERATION_LIMIT_ERROR_CODE,
+      timeLimitMs: EXECUTION_DEADLINE_MS,
+    });
+  });
+
+  it("answers a document that ends before the deadline", async () => {
+    // 50 breeds of four fields each, a millisecond for each field.
+    const result = await runWithClock(PAGE, 1);
+    expect(result.errors).toBeUndefined();
+    expect((result.data as { breeds: { nodes: unknown[] } }).breeds.nodes).toHaveLength(50);
+  });
 });
