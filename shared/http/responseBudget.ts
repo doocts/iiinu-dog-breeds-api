@@ -6,13 +6,21 @@
  *
  * Every field's resolver is wrapped, in the way @envelop/on-resolve wraps them: each value a
  * field returns adds about what it adds to the JSON response (its response key and the value's
- * UTF-8 length). Once the total passes the budget, every later resolver throws before it runs, so
+ * UTF-8 length). `__typename` is graphql's own field, which no wrapper reaches, so each object a
+ * field returns adds the `__typename` fields selected on it as well. Once the total passes the budget, every later resolver throws before it runs, so
  * the operation stops reading the database and building values, and the result is replaced by
  * one error. Runtime-neutral: only graphql / @envelop types are imported.
  */
 
 import type { Plugin } from "@envelop/core";
-import type { GraphQLError, GraphQLFieldResolver, GraphQLSchema } from "graphql";
+import type {
+  FragmentDefinitionNode,
+  GraphQLError,
+  GraphQLFieldResolver,
+  GraphQLResolveInfo,
+  GraphQLSchema,
+  SelectionSetNode,
+} from "graphql";
 import { OPERATION_LIMIT_ERROR_CODE } from "./operationLimits";
 
 /**
@@ -70,6 +78,47 @@ const sizeOf = (value: unknown): number => {
   return 2;
 };
 
+/**
+ * The bytes the `__typename` fields selected on each object of a field add, as an upper bound:
+ * each response name with the longest type name. Kept by `info.fieldNodes`, which graphql makes
+ * once per field of a document and passes to every object it resolves the field on.
+ */
+const typeNameBytes = new WeakMap<readonly unknown[], number>();
+
+const typeNameBytesOf = (info: GraphQLResolveInfo, longestTypeName: number): number => {
+  const known = typeNameBytes.get(info.fieldNodes);
+  if (known !== undefined) return known;
+  let bytes = 0;
+  const expanding = new Set<string>();
+  const visit = (set: SelectionSetNode | undefined) => {
+    for (const selection of set?.selections ?? []) {
+      if (selection.kind === "Field") {
+        if (selection.name.value === "__typename")
+          bytes += (selection.alias ?? selection.name).value.length + 6 + longestTypeName;
+      } else if (selection.kind === "InlineFragment") {
+        visit(selection.selectionSet);
+      } else if (!expanding.has(selection.name.value)) {
+        const fragment: FragmentDefinitionNode | undefined = info.fragments[selection.name.value];
+        expanding.add(selection.name.value);
+        visit(fragment?.selectionSet);
+        expanding.delete(selection.name.value);
+      }
+    }
+  };
+  for (const node of info.fieldNodes) visit(node.selectionSet);
+  typeNameBytes.set(info.fieldNodes, bytes);
+  return bytes;
+};
+
+/** How many objects `value` holds, as graphql completes it: itself, or a list's items. */
+const objectsIn = (value: unknown): number => {
+  if (typeof value !== "object" || value === null) return 0;
+  if (!Array.isArray(value)) return 1;
+  let count = 0;
+  for (const item of value) count += objectsIn(item);
+  return count;
+};
+
 /** graphql's default field resolver, rewritten: each runtime has its own copy of graphql. */
 const defaultResolver: GraphQLFieldResolver<unknown, unknown> = (source, args, context, info) => {
   if (typeof source !== "object" || source === null) return undefined;
@@ -81,6 +130,7 @@ const defaultResolver: GraphQLFieldResolver<unknown, unknown> = (source, args, c
 
 /** Wraps every field of `schema` to count against the running operation's budget, once. */
 const wrapSchema = (schema: GraphQLSchema): void => {
+  const longestTypeName = Math.max(...Object.keys(schema.getTypeMap()).map(({ length }) => length));
   for (const type of Object.values(schema.getTypeMap())) {
     // Object types only (type names, not graphql's guards: each runtime has its own copy);
     // an interface's fields never resolve themselves.
@@ -105,6 +155,10 @@ const wrapSchema = (schema: GraphQLSchema): void => {
         if (budget.exceeded) throw budget.stop;
         const count = (value: unknown) => {
           budget.bytes += String(info.path.key).length + 4 + sizeOf(value);
+          const typeNames = info.fieldNodes[0]?.selectionSet
+            ? typeNameBytesOf(info, longestTypeName)
+            : 0;
+          if (typeNames > 0) budget.bytes += typeNames * objectsIn(value);
           if (budget.bytes > MAX_RESPONSE_BYTES) {
             budget.exceeded = true;
             throw budget.stop;

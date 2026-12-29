@@ -135,7 +135,7 @@ describe("useOperationLimits", () => {
     const fragment = "fragment F on Breed { id slug name nameEn nameJa }";
     const spreads = "...F ".repeat(150);
     const doc = graphql.parse(`{ breeds { ${spreads} } } ${fragment}`);
-    expect(measureDocument(doc)).toEqual({ fields: 751, aliases: 0 });
+    expect(measureDocument(doc)).toMatchObject({ fields: 751, aliases: 0 });
     const errors = check(`{ breeds { ${spreads} } } ${fragment}`);
     expect(errors[0]?.message).toMatch(/fields/);
   });
@@ -190,6 +190,31 @@ describe("useOperationLimits", () => {
     );
     expect(errors).toHaveLength(1);
     expect(errors[0]?.extensions).toMatchObject({ code: OPERATION_LIMIT_ERROR_CODE });
+  });
+
+  it("rejects a response name longer than 64 characters, as an alias or as a field name", () => {
+    for (const source of [
+      `{ breeds { nodes { ${"a".repeat(65)}: __typename } } }`,
+      `{ breeds { nodes { ${"a".repeat(65)} } } }`,
+    ]) {
+      const errors = check(source);
+      expect(errors).toHaveLength(1);
+      expect(errors[0]?.message).toMatch(/64 characters/);
+      expect(errors[0]?.extensions).toMatchObject({ code: OPERATION_LIMIT_ERROR_CODE });
+    }
+    expect(check(`{ breeds { nodes { ${"a".repeat(64)}: __typename } } }`)).toEqual([]);
+  });
+
+  it("rejects a second introspection of the schema, aliased or in a fragment", () => {
+    for (const source of [
+      "{ a: __schema { queryType { name } } b: __schema { queryType { name } } }",
+      "{ __schema { queryType { name } } ...F } fragment F on Query { b: __schema { types { name } } }",
+    ]) {
+      const errors = check(source);
+      expect(errors).toHaveLength(1);
+      expect(errors[0]?.message).toMatch(/__schema/);
+      expect(errors[0]?.extensions).toMatchObject({ code: OPERATION_LIMIT_ERROR_CODE });
+    }
   });
 
   it("admits the full introspection query", () => {

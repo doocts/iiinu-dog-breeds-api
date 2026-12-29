@@ -52,6 +52,20 @@ export const GRAPHQL_MAX_FIELDS = 500;
 export const GRAPHQL_MAX_ALIASES = 20;
 
 /**
+ * Maximum length of a response name (an alias, or a field's name where it has none). An alias is
+ * one token however long it is, so neither the token limit nor the alias limit bounds it, and a
+ * long one is repeated in the response once per object: a 2,000-character alias of `__typename`
+ * on every breed of a few thousand pages of breeds made a 400 MB response.
+ */
+export const GRAPHQL_MAX_NAME_LENGTH = 64;
+
+/**
+ * Maximum `__schema` fields per document, counting each fragment spread's. The schema's
+ * introspection is the same whoever asks, and aliasing it repeats a response of about 130 KB.
+ */
+export const GRAPHQL_MAX_SCHEMA_FIELDS = 1;
+
+/**
  * Maximum fields sharing one response name where graphql merges them: one selection
  * set with its inline fragments and spreads, and the merged sub-selections of fields
  * that share a response name.
@@ -215,14 +229,33 @@ export const OPERATION_LIMIT_ERROR_CODE = "OPERATION_TOO_LARGE";
 export type DocumentCost = {
   fields: number;
   aliases: number;
+  /** `__schema` fields. */
+  schemaFields: number;
+  /** The longest response name. */
+  longestName: number;
   cyclic?: boolean;
   /** A fragment name defined more than once. */
   duplicateFragment?: string;
 };
 
+const NO_COST: DocumentCost = Object.freeze({
+  fields: 0,
+  aliases: 0,
+  schemaFields: 0,
+  longestName: 0,
+});
+
+/** Adds `cost` to `total`, in place. */
+const add = (total: DocumentCost, cost: DocumentCost): void => {
+  total.fields += cost.fields;
+  total.aliases += cost.aliases;
+  total.schemaFields += cost.schemaFields;
+  total.longestName = Math.max(total.longestName, cost.longestName);
+};
+
 /**
- * Counts field selections and aliases in every operation and fragment of a document,
- * expanding a fragment once per spread. A fragment that no operation spreads is still
+ * Counts field selections, aliases and `__schema` fields in every operation and fragment of a
+ * document, and finds its longest response name, expanding a fragment once per spread. A fragment that no operation spreads is still
  * counted once, because graphql's rules validate it all the same. Each fragment is
  * measured once (memoised), so this is linear in the document size. Unknown spreads
  * count as nothing (graphql's own rules reject them); a fragment cycle sets `cyclic`,
@@ -238,29 +271,30 @@ export const measureDocument = (document: DocumentNode): DocumentCost => {
     if (fragments.has(definition.name.value)) duplicateFragment ??= definition.name.value;
     fragments.set(definition.name.value, definition.selectionSet);
   }
-  if (duplicateFragment) return { fields: 0, aliases: 0, duplicateFragment };
+  if (duplicateFragment) return { ...NO_COST, duplicateFragment };
   const memo = new Map<string, DocumentCost>();
   const visiting = new Set<string>();
   let cyclic = false;
 
   const measureSelectionSet = (set: SelectionSetNode): DocumentCost => {
-    let fields = 0;
-    let aliases = 0;
+    const total = { ...NO_COST };
     for (const selection of set.selections) {
-      let cost: DocumentCost = { fields: 0, aliases: 0 };
+      let cost: DocumentCost = NO_COST;
       if (selection.kind === "Field") {
-        fields += 1;
-        if (selection.alias) aliases += 1;
+        total.fields += 1;
+        if (selection.alias) total.aliases += 1;
+        if (selection.name.value === "__schema") total.schemaFields += 1;
+        const name = selection.alias?.value ?? selection.name.value;
+        total.longestName = Math.max(total.longestName, name.length);
         if (selection.selectionSet) cost = measureSelectionSet(selection.selectionSet);
       } else if (selection.kind === "InlineFragment") {
         cost = measureSelectionSet(selection.selectionSet);
       } else {
         cost = measureFragment(selection.name.value);
       }
-      fields += cost.fields;
-      aliases += cost.aliases;
+      add(total, cost);
     }
-    return { fields, aliases };
+    return total;
   };
 
   const measureFragment = (name: string): DocumentCost => {
@@ -268,7 +302,7 @@ export const measureDocument = (document: DocumentNode): DocumentCost => {
     if (known) return known;
     const set = fragments.get(name);
     if (visiting.has(name)) cyclic = true;
-    if (!set || visiting.has(name)) return { fields: 0, aliases: 0 };
+    if (!set || visiting.has(name)) return NO_COST;
     visiting.add(name);
     const cost = measureSelectionSet(set);
     visiting.delete(name);
@@ -276,22 +310,17 @@ export const measureDocument = (document: DocumentNode): DocumentCost => {
     return cost;
   };
 
-  let fields = 0;
-  let aliases = 0;
-  const add = (cost: DocumentCost) => {
-    fields += cost.fields;
-    aliases += cost.aliases;
-  };
+  const total = { ...NO_COST };
   for (const definition of document.definitions) {
     if (definition.kind === "OperationDefinition")
-      add(measureSelectionSet(definition.selectionSet));
+      add(total, measureSelectionSet(definition.selectionSet));
   }
   // Fragments no operation reached; a fragment spread only by another of them may be
   // counted twice, which errs on the side of rejecting.
   for (const name of fragments.keys()) {
-    if (!memo.has(name)) add(measureFragment(name));
+    if (!memo.has(name)) add(total, measureFragment(name));
   }
-  return cyclic ? { fields, aliases, cyclic } : { fields, aliases };
+  return cyclic ? { ...total, cyclic } : total;
 };
 
 /**
@@ -358,11 +387,17 @@ export const maxRepeatedFields = (document: DocumentNode): number => {
 const operationLimitViolation = ({
   fields,
   aliases,
+  schemaFields,
+  longestName,
   cyclic,
   duplicateFragment,
 }: DocumentCost): string | null => {
   if (duplicateFragment) return `Query defines the fragment "${duplicateFragment}" more than once.`;
   if (cyclic) return "Query contains a fragment that spreads itself.";
+  if (longestName > GRAPHQL_MAX_NAME_LENGTH)
+    return `Query has a response name (an alias or a field name) of ${longestName} characters; the limit is ${GRAPHQL_MAX_NAME_LENGTH} characters.`;
+  if (schemaFields > GRAPHQL_MAX_SCHEMA_FIELDS)
+    return `Query selects __schema ${schemaFields} times; the limit is ${GRAPHQL_MAX_SCHEMA_FIELDS}.`;
   if (fields > GRAPHQL_MAX_FIELDS)
     return `Query selects ${fields} fields; the limit is ${GRAPHQL_MAX_FIELDS}.`;
   if (aliases > GRAPHQL_MAX_ALIASES)

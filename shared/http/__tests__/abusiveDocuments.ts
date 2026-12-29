@@ -1,6 +1,6 @@
 /**
  * Documents found in review that ask for far more than any page needs: each must be rejected,
- * by the cost estimate before it runs or by the response budget while it runs.
+ * by the limits on a document before it runs or by the response budget while it runs.
  */
 import { WHOLE_BREED } from "./clientDocuments";
 
@@ -12,6 +12,9 @@ const aliased = (count: number, field: string) =>
   `{ ${Array.from({ length: count }, (_, index) => `a${index}: ${field}`).join(" ")} }`;
 
 const textsOfBreedsOf = (list: string) => `${list} { breeds(first: 2000) { nodes { ${TEXTS} } } }`;
+
+/** Two response names as long as the limit allows. */
+const LONG_NAMES = ["a", "b"].map((letter) => letter.repeat(64));
 
 export const ABUSIVE_DOCUMENTS: Readonly<Record<string, string>> = {
   "the breed ids of each value of every breed": `{
@@ -45,4 +48,13 @@ export const ABUSIVE_DOCUMENTS: Readonly<Record<string, string>> = {
       ancestors { breedIds children { breedIds } }
     }
   }`,
+  "the type name of the breeds of each color of every breed, under two long aliases": `{
+    breeds(first: 2000) {
+      nodes { colors { breeds(first: 22) { nodes { ${LONG_NAMES.map((name) => `${name}: __typename`).join(" ")} } } } }
+    }
+  }`,
+  "20 aliases of the schema's types, fields and arguments": aliased(
+    20,
+    "__schema { types { name fields { name args { name type { name } } type { name } } } }",
+  ),
 };

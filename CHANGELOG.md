@@ -26,7 +26,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) an
 - `kennelClubs`, `kennelClub(slug:)` and `kennelClubGroup(kennelClub:, slug:)`, with `KennelClubGroup` trees, and `breedIds`, `breedCount`, `breeds` and `translations(locales:)` on clubs and groups, and `Breed.recognitions(kennelClubs:)` with the group, a `RecognitionStatus` and the standard number.
 - On `Breed`: `alternativeNames(locales:)`, `images` and `image(view:)` with their size, content type and alt text, `heightCm` and `weightKg` as ranges, `lifeExpectancyYears`, and `isHumanReviewed` and `updatedAt` of the texts in the language asked for.
 - `Disease.sources`: the sources each language's own text cites.
-- A cost limit of 300,000 next to the depth, token, field and alias limits, so a document that asks for pages of breeds inside pages of breeds is rejected before it runs, and a response size limit of about 10 MB, counted while a document runs.
+- A cost limit of 300,000 next to the depth, token, field and alias limits, so a document that asks for pages of breeds inside pages of breeds is rejected before it runs, and a response size limit of about 10 MB, counted while a document runs, `__typename` included. Response names (aliases, or field names) are at most 64 characters long, and a document introspects the schema (`__schema`) at most once. Each limit answers with the code `OPERATION_TOO_LARGE`.
 - The data as YAML in `data/`, one file per language, with JSON Schemas for editors in `data/schemas/`. `pnpm lint:data` checks every file and reports each problem with its file, line and column.
 
 ### Changed

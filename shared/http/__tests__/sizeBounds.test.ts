@@ -183,11 +183,17 @@ const getEnveloped = envelop({
   ],
 });
 
+type Result = { data?: unknown; errors?: { extensions?: Record<string, unknown> }[] };
+
 /** Runs a document on the data as Yoga does, and returns its result as the client gets it. */
-const run = async (source: string) => {
+const run = async (source: string): Promise<{ result: Result; bytes: number; cost: number }> => {
   const { parse, validate, contextFactory, execute, schema: enveloped } = getEnveloped();
   const document = parse(source);
-  expect(validate(enveloped, document)).toEqual([]);
+  const invalid: readonly import("graphql").GraphQLError[] = validate(enveloped, document);
+  if (invalid.length > 0) {
+    const errors = invalid.map((error) => error.toJSON());
+    return { result: { errors }, bytes: JSON.stringify({ errors }).length, cost: 0 };
+  }
   const result = await execute({
     schema: enveloped,
     document,
@@ -196,7 +202,7 @@ const run = async (source: string) => {
   });
   const body = JSON.stringify(result);
   return {
-    result: result as { data?: unknown; errors?: { extensions?: Record<string, unknown> }[] },
+    result: result as Result,
     bytes: new TextEncoder().encode(body).length,
     cost: estimateCost({ schema, document, variableValues: { slug: "shiba-inu" } }),
   };
@@ -224,7 +230,7 @@ describe("the limits on the data", () => {
   );
 
   it.each(Object.entries(ABUSIVE_DOCUMENTS))(
-    "reject %s, by its cost or by its size, with one error",
+    "reject %s, by the limits on a document or by its size, with one error",
     async (_, source) => {
       const { result, bytes } = await run(source);
       expect(result.data).toBeUndefined();
@@ -234,11 +240,16 @@ describe("the limits on the data", () => {
     },
   );
 
-  it("stops a document the cost estimate admits once its response passes the budget", async () => {
-    const source =
-      ABUSIVE_DOCUMENTS["the texts of every breed of every color, in two languages"] ?? "";
-    const { result, cost } = await run(source);
-    expect(cost).toBeLessThan(GRAPHQL_MAX_COST);
-    expect(result.errors?.[0]?.extensions).toMatchObject({ limit: MAX_RESPONSE_BYTES });
-  });
+  it.each([
+    "the texts of every breed of every color, in two languages",
+    // __typename is graphql's own field, not one of the schema's, and still weighs its bytes.
+    "the type name of the breeds of each color of every breed, under two long aliases",
+  ])(
+    "stops %s, which the cost estimate admits, once its response passes the budget",
+    async (name) => {
+      const { result, cost } = await run(ABUSIVE_DOCUMENTS[name] ?? "");
+      expect(cost).toBeLessThan(GRAPHQL_MAX_COST);
+      expect(result.errors?.[0]?.extensions).toMatchObject({ limit: MAX_RESPONSE_BYTES });
+    },
+  );
 });
