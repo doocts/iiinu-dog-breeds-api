@@ -9,6 +9,7 @@ export default defineConfig({
       "worker/src/**/*.test.ts",
       "prisma/**/*.test.ts",
       "worker/scripts/**/*.test.ts",
+      "script/**/*.test.ts",
     ],
   },
 });

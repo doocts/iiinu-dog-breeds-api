@@ -29,6 +29,7 @@ import {
   kennelClubSchema,
   type LocaleWords,
   localeWordsSchema,
+  type SlugSets,
 } from "./schema";
 import { type DataPath, type DataProblem, type ParsedDataFile, parseDataFile } from "./yaml";
 
@@ -355,6 +356,30 @@ export function loadSeedData(root: string): SeedData {
       if (!known.includes(entry)) report(`${folder}/${entry}`, `${label} '${entry}'`);
     }
   }
+}
+
+/**
+ * The slugs the values files list, read without checking anything else, so that the JSON
+ * Schemas can be made from data that still has problems. A kind without a file is left out.
+ */
+export function readSlugSets(root: string): SlugSets {
+  const slugSets: Record<string, Set<string>> = {};
+  const readSlugs = (key: string, file: string) => {
+    const path = join(root, file);
+    if (existsSync(path))
+      slugSets[key] = slugsWritten(parseDataFile(file, readFileSync(path, "utf8")).value);
+  };
+  for (const { kind } of ATTRIBUTE_KINDS) readSlugs(kind, `attributes/${kind}/${VALUES_FILE}`);
+  readSlugs("diseases", `diseases/${VALUES_FILE}`);
+  const clubsFolder = join(root, "kennel-clubs");
+  if (existsSync(clubsFolder)) {
+    const clubs = readdirSync(clubsFolder).filter((entry) =>
+      statSync(join(clubsFolder, entry)).isDirectory(),
+    );
+    slugSets["kennel-clubs"] = new Set(clubs);
+    for (const club of clubs) readSlugs(`kennel-clubs/${club}`, `kennel-clubs/${club}/groups.yaml`);
+  }
+  return slugSets;
 }
 
 function positionArguments(parsed: ParsedDataFile, path: DataPath): [number, number] {

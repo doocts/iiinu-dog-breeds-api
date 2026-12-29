@@ -66,6 +66,14 @@ jobs:
           wait "$pid_test" || status=1
           exit "$status"
       - run: pnpm test:worker
+      # Editors validate the data files against the committed schemas, which come from the zod
+      # definitions and the slugs in the data; a change to either must ship regenerated schemas.
+      # git status, not git diff, so that a new schema file that was never committed counts too.
+      - name: Check that the committed data schemas match the definitions
+        run: |
+          pnpm data:schemas
+          git status --porcelain -- data/schemas
+          test -z "$(git status --porcelain -- data/schemas)"
       # Production data reaches D1 only through the committed SQL, so a change to the schema or
       # the seeds that leaves it behind would ship stale data without any other check failing.
       - name: Check that the committed D1 SQL matches the seeds
