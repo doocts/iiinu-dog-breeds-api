@@ -71,7 +71,10 @@ export const createGraphqlApp = <Bindings extends object>({
   const yoga = libraries.createYoga<Bindings>({
     ...GRAPHQL_YOGA_OPTIONS,
     schema: libraries.makeExecutableSchema({ typeDefs, resolvers }),
-    context: (bindings) => ({ prisma: createPrisma(bindings) }),
+    context: (bindings) => ({
+      prisma: createPrisma(bindings),
+      GraphQLError: libraries.GraphQLError,
+    }),
     plugins: [
       // Token, field and alias limits run before the built-in validation rules.
       useOperationLimits(libraries.GraphQLError),

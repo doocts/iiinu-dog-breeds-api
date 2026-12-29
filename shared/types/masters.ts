@@ -26,13 +26,17 @@ type MasterDefinition = {
   hierarchical?: true;
   /** Rows hold color codes to draw a swatch with (exposes `hexCode` and `hexCodes`). */
   swatch?: true;
+  /** Rows have a reading to sort by in their translations (exposes `reading`, `sortOrder` and `indexHeading`). */
+  reading?: true;
   /** GraphQL fields this type has beyond the shared ones. */
   extraFields?: string;
 };
 
+const KANA_DEPRECATION = '@deprecated(reason: "Use reading with the locale argument.")';
+
 const KANA_FIELD = `
     "Katakana reading of nameJa, to sort Japanese names by: 牧羊犬 reads ボクヨウケン."
-    kana: String`;
+    kana: String ${KANA_DEPRECATION}`;
 
 const HEX_CODE_FIELD = `
     "The first of hexCodes. Null when the name stands for no single color."
@@ -102,6 +106,7 @@ export const MASTERS = [
     plural: "coats",
     singular: "coat",
     relation: { kind: "foreignKey", foreignKey: "coatSlug" },
+    reading: true,
     extraFields: KANA_FIELD,
   },
   {
@@ -109,12 +114,13 @@ export const MASTERS = [
     plural: "countries",
     singular: "country",
     relation: { kind: "foreignKey", foreignKey: "countrySlug" },
+    reading: true,
     hierarchical: true,
     extraFields: `
     "ISO 3166-1 alpha-2 code, such as JP. Null for continents, regions, unknown and places without one."
     isoCode: String
     "Katakana reading of nameJa, to sort Japanese names by: 日本 reads ニホン."
-    kana: String`,
+    kana: String ${KANA_DEPRECATION}`,
   },
   {
     typeName: "Head",
@@ -133,6 +139,7 @@ export const MASTERS = [
     plural: "roles",
     singular: "role",
     relation: { kind: "foreignKey", foreignKey: "roleSlug" },
+    reading: true,
     hierarchical: true,
     extraFields: KANA_FIELD,
   },
@@ -159,6 +166,7 @@ export const MASTERS = [
     plural: "colors",
     singular: "color",
     relation: { kind: "manyToMany" },
+    reading: true,
     swatch: true,
     extraFields: `${HEX_CODE_FIELD}
     "The colors the name lists, as #rrggbb in the order of the name (Black And Tan has two). Empty when the name stands for no single color."
@@ -185,6 +193,7 @@ export const MASTERS = [
     plural: "patterns",
     singular: "pattern",
     relation: { kind: "manyToMany" },
+    reading: true,
     extraFields: KANA_FIELD,
   },
   {

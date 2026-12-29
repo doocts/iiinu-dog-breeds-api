@@ -48,6 +48,61 @@ beforeAll(async () => {
        VALUES (3, 'Poodle', 'プードル', 'ぷーどる', 'poodle', 1, 14)`,
     ),
 
+    // --- Translations, one row per language, as the seed builds them ---
+    ...[
+      ["shiba-inu", "ja", "柴犬", "シバイヌ", 1, "サ"],
+      ["shiba-inu", "en", "Shiba Inu", null, 3, "S"],
+      [
+        "german-shepherd",
+        "ja",
+        "ジャーマン・シェパード・ドッグ",
+        "ジャーマンシェパードドッグ",
+        2,
+        "サ",
+      ],
+      ["german-shepherd", "en", "German Shepherd", null, 1, "G"],
+      ["poodle", "ja", "プードル", "プードル", 3, "ハ"],
+      ["poodle", "en", "Poodle", null, 2, "P"],
+    ].map((row) =>
+      env.DB.prepare(
+        `INSERT INTO "BreedTranslation" (breedSlug, locale, name, reading, sortOrder, indexHeading)
+         VALUES (?, ?, ?, ?, ?, ?)`,
+      ).bind(...row),
+    ),
+    ...[
+      ["Country", "japan", "ja", "日本", 1, "ニ"],
+      ["Country", "japan", "en", "Japan", 2, "J"],
+      ["Country", "germany", "ja", "ドイツ", 2, "タ"],
+      ["Country", "germany", "en", "Germany", 1, "G"],
+      ["Color", "black", "ja", "黒", 1, "#"],
+      ["Color", "black", "en", "Black", 1, "B"],
+      ["Color", "white", "ja", "白", 2, "#"],
+      ["Color", "white", "en", "White", 2, "W"],
+      ["Size", "small", "ja", "小型", 1, "#"],
+      ["Size", "small", "en", "Small", 1, "S"],
+    ].map((row) =>
+      env.DB.prepare(
+        `INSERT INTO "Translation" (model, slug, locale, name, sortOrder, indexHeading)
+         VALUES (?, ?, ?, ?, ?, ?)`,
+      ).bind(...row),
+    ),
+
+    env.DB.prepare(
+      `INSERT INTO "BreedAlias" (id, nameEn, nameJa, breedSlug) VALUES (1, 'Shiba', '柴', 'shiba-inu')`,
+    ),
+    env.DB.prepare(
+      `INSERT INTO "BreedAliasTranslation" (aliasId, locale, name) VALUES (1, 'ja', '柴'), (1, 'en', 'Shiba')`,
+    ),
+
+    env.DB.prepare(
+      `INSERT INTO "Disease" (id, nameEn, nameJa, slug) VALUES (2, 'Glaucoma', '緑内障', 'glaucoma')`,
+    ),
+    env.DB.prepare(
+      `INSERT INTO "DiseaseTranslation" (diseaseSlug, locale, name, sortOrder, indexHeading)
+       VALUES ('glaucoma', 'ja', '緑内障', 1, 'ラ'), ('glaucoma', 'en', 'Glaucoma', 1, 'G')`,
+    ),
+    env.DB.prepare(`INSERT INTO "_BreedToDisease" ("A", "B") VALUES (2, 2)`), // German Shepherd → Glaucoma
+
     // --- Many-to-many: Breed ↔ Color (A=Breed.id, B=Color.id) ---
     env.DB.prepare(`INSERT INTO "_BreedToColor" ("A", "B") VALUES (1, 1)`), // Shiba Inu → Black
     env.DB.prepare(`INSERT INTO "_BreedToColor" ("A", "B") VALUES (1, 2)`), // Shiba Inu → White

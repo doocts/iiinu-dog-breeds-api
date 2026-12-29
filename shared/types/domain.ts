@@ -1,4 +1,4 @@
-export type Locale = "ja" | "en";
+import type { LocaleCode } from "./locales";
 
 /** A database row as the resolvers pass it on, tagged with the locale it was loaded for. */
 export type LocalizedRow = {
@@ -7,7 +7,7 @@ export type LocalizedRow = {
   nameJa?: string | null;
   descriptionEn?: string | null;
   descriptionJa?: string | null;
-  locale?: string;
+  locale?: LocaleCode;
   [key: string]: unknown;
 };
 

@@ -9,15 +9,43 @@ import {
 // the master registry; everything else is written out below. A snapshot test in
 // shared/schema/__tests__ guards the resulting schema.
 
-const LOCALIZED_FIELDS = `
+/** Reasons given for the deprecated per-language fields. */
+const USE_NAME = "Use name with the locale argument, or translations for another language.";
+const USE_DESCRIPTION =
+  "Use description with the locale argument, or translations for another language.";
+const USE_READING = "Use reading with the locale argument.";
+const deprecated = (reason: string) => `@deprecated(reason: "${reason}")`;
+
+/** The name and description of a row, and their deprecated per-language fields. */
+const localizedFields = (nameReason = USE_NAME, descriptionReason = USE_DESCRIPTION) => `
     id: ID!
     slug: String
     name: String
     description: String
-    nameEn: String
-    nameJa: String
-    descriptionEn: String
-    descriptionJa: String`;
+    nameEn: String ${deprecated(nameReason)}
+    nameJa: String ${deprecated(nameReason)}
+    descriptionEn: String ${deprecated(descriptionReason)}
+    descriptionJa: String ${deprecated(descriptionReason)}`;
+
+const LOCALIZED_FIELDS = localizedFields();
+
+const USE_SOURCE_URL = "Use sourceUrl with the locale argument, or translations.";
+const USE_SOURCE_TITLE = "Use sourceTitle with the locale argument, or translations.";
+const USE_SOURCE_SITE_NAME = "Use sourceSiteName with the locale argument, or translations.";
+
+/** The fields a type whose rows have a reading gets from its translations. */
+const readingFields = (noun: string) => `
+    "What the name is read as in the locale, to search and sort by: katakana in Japanese. Null when the locale writes no reading."
+    reading: String
+    "The ${noun}'s place in the order of the locale, from 1."
+    sortOrder: Int!
+    "The heading an index of the locale lists the ${noun} under: the gojūon row in Japanese (ア, カ, サ …), the first letter A to Z in English, or #."
+    indexHeading: String!`;
+
+/** The `translations` field of a type, listing its rows of `type`. */
+const translationsField = (type: string) => `
+    "The texts in each of \`locales\`, in that order; every language the API holds when left out."
+    translations(locales: [String!]): [${type}!]!`;
 
 const connectionTypes = (node: string) => `
   type ${node}Edge {
@@ -32,7 +60,7 @@ const connectionTypes = (node: string) => `
 const masterType = (m: Master) => `
   type ${m.typeName} implements Localized {${LOCALIZED_FIELDS}${
     "hierarchical" in m ? "\n    parentId: ID" : ""
-  }${"extraFields" in m ? m.extraFields : ""}
+  }${"extraFields" in m ? m.extraFields : ""}${"reading" in m ? readingFields("row") : ""}${translationsField("Translation")}
     breeds(locale: String): BreedConnection!${
       m.relation.kind === "kennelClubGroup"
         ? ""
@@ -71,39 +99,86 @@ export const typeDefs = /* GraphQL */ `
     id: ID!
     name: String
     description: String
-    nameEn: String
-    nameJa: String
-    descriptionEn: String
-    descriptionJa: String
+    nameEn: String ${deprecated(USE_NAME)}
+    nameJa: String ${deprecated(USE_NAME)}
+    descriptionEn: String ${deprecated(USE_DESCRIPTION)}
+    descriptionJa: String ${deprecated(USE_DESCRIPTION)}
   }
 ${MASTERS.map(masterType).join("")}
 
-  type Disease implements Localized {${LOCALIZED_FIELDS}
+  type Disease implements Localized {${LOCALIZED_FIELDS}${readingFields("disease")}${translationsField("DiseaseTranslation")}
+    "The page the description draws on, in the locale. The source is in English when the locale has none; null when English has none either."
+    sourceUrl: String
+    "Title of the page at sourceUrl, as the page gives it."
+    sourceTitle: String
+    "Name of the site or publication the page at sourceUrl belongs to: Merck Veterinary Manual."
+    sourceSiteName: String
     "Katakana reading of nameJa, to sort Japanese names by: 緑内障 reads リョクナイショウ."
-    kana: String
-    sourceUrlEn: String
-    sourceUrlJa: String
+    kana: String ${deprecated(USE_READING)}
+    sourceUrlEn: String ${deprecated(USE_SOURCE_URL)}
+    sourceUrlJa: String ${deprecated(USE_SOURCE_URL)}
     "Title of the page at the sourceUrl of the same language, as the page gives it."
-    sourceTitleEn: String
-    sourceTitleJa: String
+    sourceTitleEn: String ${deprecated(USE_SOURCE_TITLE)}
+    sourceTitleJa: String ${deprecated(USE_SOURCE_TITLE)}
     "Name of the site or publication that page belongs to: Merck Veterinary Manual."
-    sourceSiteNameEn: String
-    sourceSiteNameJa: String
+    sourceSiteNameEn: String ${deprecated(USE_SOURCE_SITE_NAME)}
+    sourceSiteNameJa: String ${deprecated(USE_SOURCE_SITE_NAME)}
     breeds(locale: String): BreedConnection!
     breedIds: [Int!]!
   }
 
   "A kennel club itself. The per-club group lists stay on their own types."
-  type KennelClub implements Localized {${LOCALIZED_FIELDS}
+  type KennelClub implements Localized {${LOCALIZED_FIELDS}${translationsField("Translation")}
     abbreviation: String!
     "Null for an international federation such as the FCI."
     country(locale: String): Country
   }
 
+  "A row's name and description in one language. A text the language lacks holds the English one; null when English has none either."
+  type Translation {
+    "The locale code, such as ja."
+    locale: String!
+    name: String!
+    description: String
+    "What the name is read as, to search and sort by: katakana in Japanese. Null when the row or the language has no reading."
+    reading: String
+  }
+
+  "A disease's texts in one language. A text the language lacks holds the English one; the source is in English when the language has none."
+  type DiseaseTranslation {
+    "The locale code, such as ja."
+    locale: String!
+    name: String!
+    description: String
+    "What the name is read as, to search and sort by: katakana in Japanese. Null when the language writes no reading."
+    reading: String
+    sourceUrl: String
+    sourceTitle: String
+    sourceSiteName: String
+  }
+
   type BreedAlias {
     id: ID!
-    nameEn: String
-    nameJa: String
+    "The alias in the locale, or in English when the locale has none. Null when it has neither."
+    name: String
+    nameEn: String ${deprecated("Use name with the locale argument.")}
+    nameJa: String ${deprecated("Use name with the locale argument.")}
+  }
+
+  "A breed's texts in one language. A text the language lacks holds the English one; null when English has none either."
+  type BreedTranslation {
+    "The locale code, such as ja."
+    locale: String!
+    name: String!
+    description: String
+    history: String
+    features: String
+    traits: String
+    health: String
+    notes: String
+    origin: String
+    "What the name is read as, to search and sort by: katakana in Japanese. Null when the language writes no reading."
+    reading: String
   }
 
   type Breed {
@@ -117,27 +192,29 @@ ${MASTERS.map(masterType).join("")}
     health: String
     notes: String
     origin: String
-    nameEn: String
-    nameJa: String
-    kana: String
+    "What the name is read as in the locale, to search and sort by: katakana in Japanese. Null when the locale writes no reading."
+    reading: String
+    "The breed's place in the order of the locale, from 1. \`breeds\` returns this order."
+    sortOrder: Int!
+    "The heading an index of the locale lists the breed under: the gojūon row in Japanese (ア, カ, サ …), the first letter A to Z in English, or #."
+    indexHeading: String!
+    "The breed's texts in each of \`locales\`, in that order; every language the API holds when left out."
+    translations(locales: [String!]): [BreedTranslation!]!
+    nameEn: String ${deprecated(USE_NAME)}
+    nameJa: String ${deprecated(USE_NAME)}
+    kana: String ${deprecated(USE_READING)}
     slug: String
     isHumanReviewed: Boolean
     "The day the content of the entry last changed, as an ISO 8601 date (YYYY-MM-DD)."
     updatedAt: String
-    descriptionEn: String
-    descriptionJa: String
-    historyEn: String
-    historyJa: String
-    featuresEn: String
-    featuresJa: String
-    traitsEn: String
-    traitsJa: String
-    healthEn: String
-    healthJa: String
-    notesEn: String
-    notesJa: String
-    originEn: String
-    originJa: String
+${["description", "history", "features", "traits", "health", "notes", "origin"]
+  .flatMap((field) =>
+    ["En", "Ja"].map(
+      (suffix) =>
+        `    ${field}${suffix}: String ${deprecated(`Use ${field} with the locale argument, or translations for another language.`)}`,
+    ),
+  )
+  .join("\n")}
     minHeight: Float
     maxHeight: Float
     minWeight: Float
@@ -155,13 +232,16 @@ ${breedRelationFields}
     id: ID!
     type: String!
     url: String!
-    altJa: String
-    altEn: String
+    altJa: String ${deprecated("Use alt with the locale argument.")}
+    altEn: String ${deprecated("Use alt with the locale argument.")}
     alt: String
     order: Int!
   }
 
-  type BreedsDiscoveryAttribute {${LOCALIZED_FIELDS}
+  type BreedsDiscoveryAttribute {${localizedFields(
+    "Use name with the locale argument.",
+    "Use description with the locale argument.",
+  )}
     breedIds: [Int!]!
   }
 
@@ -169,8 +249,8 @@ ${breedRelationFields}
     id: ID!
     slug: String
     name: String
-    nameEn: String
-    nameJa: String
+    nameEn: String ${deprecated("Use name with the locale argument.")}
+    nameJa: String ${deprecated("Use name with the locale argument.")}
     breedIds: [Int!]!
   }
 
@@ -188,7 +268,19 @@ ${fieldList(DISCOVERY_ATTRIBUTE_PLURALS, "[BreedsDiscoveryAttribute!]!")}
     attributes: BreedsDiscoveryAttributes!
   }
 
+  "A language the API holds data in."
+  type Locale {
+    "The value the locale arguments take, such as ja."
+    code: String!
+    "BCP 47 language tag, such as ja or zh-Hans."
+    tag: String!
+    "The language's name in that language, such as 日本語."
+    name: String!
+  }
+
   type Query {
+    "The languages the API holds data in, in the order translations lists them. Every locale argument takes one of their codes."
+    locales: [Locale!]!
     breedsDiscoveryIndex(locale: String!, filter: String): BreedsDiscoveryIndex!
     breeds(locale: String, sort: String, filter: String): [Breed!]!
     breed(id: ID, slug: String, locale: String): Breed

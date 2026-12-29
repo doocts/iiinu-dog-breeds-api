@@ -1,120 +1,90 @@
-import { describe, expect, it } from "vitest";
-import { MASTERS } from "../../types/masters";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { executeQuery } from "./executeQuery";
-
-type Row = Record<string, unknown>;
-type Where = Record<string, unknown>;
-type Args = { where?: Where; include?: Record<string, unknown>; select?: Record<string, unknown> };
+import { createTestDatabase, type TestDatabase } from "./testDatabase";
 
 const SIZES = ["small", "medium", "large"];
 const COLORS = ["black", "white"];
 
-/** `count` breeds spread over the sizes and colors above. */
-const breedsOf = (count: number): Row[] =>
-  Array.from({ length: count }, (_, i) => ({
-    id: i + 1,
-    slug: `breed-${i + 1}`,
-    nameEn: `Breed ${i + 1}`,
-    nameJa: `犬${i + 1}`,
-    sizeSlug: SIZES[i % SIZES.length],
-    colorSlugs: [COLORS[i % COLORS.length]],
-  }));
+const databases: TestDatabase[] = [];
+afterAll(() => Promise.all(databases.map((database) => database.close())));
 
-const masterRows = (slugs: string[]): Row[] =>
-  slugs.map((slug, i) => ({ id: i + 1, slug, nameEn: slug, nameJa: slug }));
-
-/** Equality, `in` and `not: null` on columns, the filters the resolvers use. */
-const matches = (row: Row, where: Where = {}) =>
-  Object.entries(where).every(([column, condition]) => {
-    if (condition && typeof condition === "object") {
-      if ("in" in condition) return (condition.in as unknown[]).includes(row[column]);
-      if ("not" in condition) return row[column] != null;
-      return true;
-    }
-    return row[column] === condition;
+/** A database of `count` breeds spread over the sizes and colors above, each with an alias. */
+const databaseOf = async (count: number): Promise<TestDatabase> => {
+  const database = createTestDatabase();
+  databases.push(database);
+  const { prisma } = database;
+  await prisma.size.createMany({
+    data: SIZES.map((slug, index) => ({ id: index + 1, slug, nameEn: slug, nameJa: `${slug}犬` })),
   });
-
-/**
- * An in-memory database with Breed, Size and Color (joined to Breed) that counts every
- * query. A relation is attached only when the query includes or selects it, as Prisma does.
- */
-const database = (breedCount: number) => {
-  const breeds = breedsOf(breedCount);
-  const sizes = masterRows(SIZES);
-  const colors = masterRows(COLORS);
-  let queries = 0;
-  const asked = (args: Args, relation: string) =>
-    Boolean(args.include?.[relation] ?? args.select?.[relation]);
-  const breedWithRelations = (breed: Row, args: Args): Row => ({
-    ...breed,
-    ...(asked(args, "size") && {
-      size: sizes.find((size) => size.slug === breed.sizeSlug) ?? null,
-    }),
-    ...(asked(args, "colors") && {
-      colors: colors.filter((color) =>
-        (breed.colorSlugs as string[]).includes(color.slug as string),
-      ),
-    }),
+  await prisma.color.createMany({
+    data: COLORS.map((slug, index) => ({ id: index + 1, slug, nameEn: slug, nameJa: `${slug}色` })),
   });
-  const colorWithBreeds = (color: Row, args: Args): Row =>
-    asked(args, "breeds")
-      ? {
-          ...color,
-          breeds: breeds
-            .filter((breed) => (breed.colorSlugs as string[]).includes(color.slug as string))
-            .map((breed) => breedWithRelations(breed, (args.include?.breeds ?? {}) as Args)),
-        }
-      : color;
-  const table = (rows: Row[], attach: (row: Row, args: Args) => Row = (row) => row) => ({
-    findMany: async (args: Args = {}) => {
-      queries += 1;
-      return rows.filter((row) => matches(row, args.where)).map((row) => attach(row, args));
-    },
-    findUnique: async (args: Args) => {
-      queries += 1;
-      const row = rows.find((candidate) => matches(candidate, args.where));
-      return row ? attach(row, args) : null;
-    },
-    findFirst: async (args: Args) => {
-      queries += 1;
-      const row = rows.find((candidate) => matches(candidate, args.where));
-      return row ? attach(row, args) : null;
-    },
+  const ids = Array.from({ length: count }, (_, index) => index + 1);
+  await prisma.breed.createMany({
+    data: ids.map((id) => ({
+      id,
+      slug: `breed-${id}`,
+      nameEn: `Breed ${id}`,
+      nameJa: `犬${id}`,
+      sizeSlug: SIZES[(id - 1) % SIZES.length] ?? null,
+    })),
   });
-  const prisma = {
-    ...Object.fromEntries(MASTERS.map(({ singular }) => [singular, table([])])),
-    breedMedia: table([]),
-    breedAlias: table([]),
-    size: table(sizes),
-    color: table(colors, colorWithBreeds),
-    breed: table(breeds, breedWithRelations),
-  };
-  return { prisma, queries: () => queries };
+  await prisma.breedAlias.createMany({
+    data: ids.map((id) => ({ nameEn: `Alias ${id}`, breedSlug: `breed-${id}` })),
+  });
+  for (const [index, slug] of COLORS.entries()) {
+    await prisma.color.update({
+      where: { slug },
+      data: {
+        breeds: {
+          connect: ids.filter((id) => (id - 1) % COLORS.length === index).map((id) => ({ id })),
+        },
+      },
+    });
+  }
+  await database.fillTranslations();
+  return database;
 };
 
-/** Runs `source` on databases of 6 and 60 breeds; returns the data and query counts. */
+// Seven breeds are read by slug and sixty by language (see translation.ts); both must take the
+// same number of queries. A client's first query takes seconds, so both are built once.
+let small: TestDatabase;
+let large: TestDatabase;
+beforeAll(async () => {
+  [small, large] = await Promise.all([databaseOf(7), databaseOf(60)]);
+}, 30_000);
+
+/** Runs `source` on the databases of 7 and 60 breeds; returns the data and query counts. */
 const runOnSmallAndLarge = async (source: string) => {
-  const small = database(6);
-  const large = database(60);
-  const smallData = await executeQuery(small.prisma, source);
+  const smallBefore = small.statements.length;
+  await executeQuery(small.prisma, source);
+  const largeBefore = large.statements.length;
   const largeData = await executeQuery(large.prisma, source);
-  return { smallData, largeData, smallQueries: small.queries(), largeQueries: large.queries() };
+  return {
+    largeData,
+    smallQueries: small.statements.length - smallBefore,
+    largeQueries: large.statements.length - largeBefore,
+  };
 };
 
 type Connection = { totalCount: number };
 
 describe("nested breed lists in one request", () => {
-  it("loads the breeds of each breed's size without one query per breed", async () => {
-    const source = "{ breeds { slug size { slug breeds { totalCount } } } }";
+  it("loads the breeds of each breed's size, and their names, without one query per breed", async () => {
+    const source =
+      '{ breeds(locale: "ja") { slug size { slug breeds { totalCount edges { node { name } } } } } }';
     const { largeData, smallQueries, largeQueries } = await runOnSmallAndLarge(source);
-    const breeds = largeData.breeds as Array<{ size: { slug: string; breeds: Connection } }>;
+    const breeds = largeData.breeds as Array<{
+      size: { breeds: Connection & { edges: Array<{ node: { name: string } }> } };
+    }>;
     expect(breeds).toHaveLength(60);
     for (const breed of breeds) expect(breed.size.breeds.totalCount).toBe(20);
+    expect(breeds[0]?.size.breeds.edges[0]?.node.name).toBe("犬1");
     expect(largeQueries).toBe(smallQueries);
   });
 
   it("loads the breeds of each breed's colors without one query per breed", async () => {
-    const source = "{ breeds { slug colors { edges { node { breeds { totalCount } } } } } }";
+    const source = "{ breeds { slug colors { edges { node { name breeds { totalCount } } } } } }";
     const { largeData, smallQueries, largeQueries } = await runOnSmallAndLarge(source);
     const breeds = largeData.breeds as Array<{
       colors: { edges: Array<{ node: { breeds: Connection } }> };
@@ -135,14 +105,19 @@ describe("nested breed lists in one request", () => {
       expect(node.colors.totalCount).toBe(1);
     expect(largeQueries).toBe(smallQueries);
   });
+
+  it("loads the translations and alias names of every breed without one query per breed", async () => {
+    const source = "{ breeds { translations { name } aliases { name } } }";
+    const { smallQueries, largeQueries } = await runOnSmallAndLarge(source);
+    expect(largeQueries).toBe(smallQueries);
+  });
 });
 
 describe("breeds of a size loaded in one batch", () => {
   it("gives each size only its own breeds when the sizes hold different numbers", async () => {
     // Seven breeds over three sizes: small holds three, medium and large two each.
-    const { prisma } = database(7);
     const data = await executeQuery(
-      prisma,
+      small.prisma,
       "{ breeds { size { slug breeds { edges { node { slug } } } } } }",
     );
     const breeds = data.breeds as Array<{

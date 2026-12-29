@@ -1,11 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { toConnection, toLocale } from "../locale";
-
-describe("toLocale", () => {
-  it("returns en for unknown locale", () => {
-    expect(toLocale("zh")).toBe("en");
-  });
-});
+import { toConnection } from "../locale";
 
 describe("toConnection", () => {
   it("wraps nodes in edges with cursor and totalCount", () => {

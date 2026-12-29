@@ -1,23 +1,44 @@
 import type { PrismaClient } from "@prisma/client";
 import type { SluggedRow } from "../../../types/domain";
+import type { LocaleCode } from "../../../types/locales";
 import {
   BREED_FOREIGN_KEY_SELECT,
   DISCOVERY_ATTRIBUTE_PLURALS,
   FOREIGN_KEY_BY_PLURAL,
   KENNEL_CLUB_GROUP_FOREIGN_KEY_BY_PLURAL,
   MANY_TO_MANY_SINGULAR_BY_PLURAL,
+  MASTERS,
   type MasterPlural,
 } from "../../../types/masters";
 import { withLocale } from "../../../utils/locale";
 import { listBreeds } from "./breed";
 import { findManyWithBreedIds, groupBreedIdsByForeignKey, masterDelegate } from "./delegates";
 import { listMasterRows } from "./master";
+import { translationModelOf } from "./translation";
 
 const KENNEL_CLUB_GROUP_PLURALS = Object.keys(KENNEL_CLUB_GROUP_FOREIGN_KEY_BY_PLURAL) as Array<
   keyof typeof KENNEL_CLUB_GROUP_FOREIGN_KEY_BY_PLURAL
 >;
 
 type BreedForeignKeys = Array<{ id: number } & Record<string, unknown>>;
+
+const TRANSLATION_MODEL_BY_PLURAL = Object.fromEntries(
+  MASTERS.map((master) => [master.plural, translationModelOf(master.singular)]),
+) as Record<MasterPlural, string>;
+
+/**
+ * Rows of every master the index lists. The index's own row types do not say which master a
+ * row belongs to, so each row carries the model its translations are filed under.
+ */
+const listIndexRows = async (
+  prisma: PrismaClient,
+  plural: MasterPlural,
+  locale: LocaleCode,
+): Promise<SluggedRow[]> =>
+  (MANY_TO_MANY_SINGULAR_BY_PLURAL[plural]
+    ? await listManyToManyRowsWithBreedIds(prisma, plural, locale)
+    : await listMasterRows(prisma, plural, locale)
+  ).map((row) => ({ ...row, translationModel: TRANSLATION_MODEL_BY_PLURAL[plural] }));
 
 /** Rows with `breedIds`: the breeds whose `foreignKey` column holds the row's slug. */
 const withForeignKeyBreedIds = (
@@ -36,7 +57,7 @@ const withForeignKeyBreedIds = (
 const listManyToManyRowsWithBreedIds = async (
   prisma: PrismaClient,
   plural: MasterPlural,
-  locale: string,
+  locale: LocaleCode,
 ): Promise<SluggedRow[]> =>
   withLocale(await findManyWithBreedIds(masterDelegate(prisma, plural)), locale);
 
@@ -46,7 +67,7 @@ const listManyToManyRowsWithBreedIds = async (
  */
 export const loadBreedsDiscoveryIndex = async (
   prisma: PrismaClient,
-  locale: string,
+  locale: LocaleCode,
   filter?: string | null,
   breedFields?: ReadonlySet<string>,
 ) => {
@@ -57,18 +78,12 @@ export const loadBreedsDiscoveryIndex = async (
     }) as unknown as Promise<BreedForeignKeys>,
     Promise.all(
       DISCOVERY_ATTRIBUTE_PLURALS.map(
-        async (plural) =>
-          [
-            plural,
-            await (MANY_TO_MANY_SINGULAR_BY_PLURAL[plural]
-              ? listManyToManyRowsWithBreedIds(prisma, plural, locale)
-              : listMasterRows(prisma, plural, locale)),
-          ] as const,
+        async (plural) => [plural, await listIndexRows(prisma, plural, locale)] as const,
       ),
     ),
     Promise.all(
       KENNEL_CLUB_GROUP_PLURALS.map(
-        async (plural) => [plural, await listMasterRows(prisma, plural, locale)] as const,
+        async (plural) => [plural, await listIndexRows(prisma, plural, locale)] as const,
       ),
     ),
   ]);

@@ -1,3 +1,4 @@
+import { GraphQLError } from "graphql";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { LocalizedRow } from "../../../../types/domain";
 import {
@@ -20,14 +21,14 @@ const mockPrisma = {
 } as unknown as RequestContext["prisma"];
 
 /** A fresh request: loaders cache per context. */
-const request = (): RequestContext => ({ prisma: mockPrisma });
+const request = (): RequestContext => ({ prisma: mockPrisma, GraphQLError });
 
 beforeEach(() => vi.clearAllMocks());
 
 describe("resolveBreedsByForeignKey", () => {
   it("propagates the DB error", async () => {
     mockBreed.findMany.mockRejectedValue(new Error("DB error"));
-    await expect(resolveBreedsByForeignKey(request(), "bodySlug", "compact")).rejects.toThrow(
+    await expect(resolveBreedsByForeignKey(request(), "bodySlug", "compact", "en")).rejects.toThrow(
       "DB error",
     );
   });

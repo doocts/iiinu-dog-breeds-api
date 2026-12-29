@@ -6,6 +6,7 @@ const masterDelegate = () => ({ findMany: vi.fn() });
 
 const mockPrisma = {
   breed: { findMany: vi.fn() },
+  breedTranslation: { findMany: vi.fn() },
   body: masterDelegate(),
   breedType: masterDelegate(),
   coat: masterDelegate(),
@@ -33,6 +34,7 @@ const mockPrisma = {
 beforeEach(() => {
   vi.clearAllMocks();
   (mockPrisma.breed.findMany as unknown as ReturnType<typeof vi.fn>).mockResolvedValue([]);
+  asMock(mockPrisma.breedTranslation.findMany).mockResolvedValue([]);
   for (const key of [
     "body",
     "breedType",
@@ -66,8 +68,8 @@ beforeEach(() => {
 describe("loadBreedsDiscoveryIndex", () => {
   /** breed.findMany answers the foreign key query with `rows` and the breed list with []. */
   const breedForeignKeysAre = (rows: Array<Record<string, unknown>>) =>
-    asMock(mockPrisma.breed.findMany).mockImplementation(async (args: { orderBy?: unknown }) =>
-      args.orderBy ? [] : rows,
+    asMock(mockPrisma.breed.findMany).mockImplementation(
+      async (args: { select: { slug?: boolean } }) => (args.select.slug ? [] : rows),
     );
 
   it("gives a kennel club row the ids of the breeds whose foreign key holds its slug", async () => {

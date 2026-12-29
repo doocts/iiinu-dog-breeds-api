@@ -1,12 +1,13 @@
 import type { PrismaClient } from "@prisma/client";
 import type { SluggedRow } from "../../../types/domain";
+import type { LocaleCode } from "../../../types/locales";
 import {
   FOREIGN_KEY_BY_PLURAL,
   MANY_TO_MANY_SINGULAR_BY_PLURAL,
   type ManyToManySingular,
   type MasterPlural,
 } from "../../../types/masters";
-import { toLocale, withLocale } from "../../../utils/locale";
+import { withLocale } from "../../../utils/locale";
 import {
   type AnyDelegate,
   collectBreedIdsByForeignKey,
@@ -95,13 +96,13 @@ const prefetchBreedIdsForMasters = async (
 export const listMasterRows = async (
   prisma: PrismaClient,
   plural: MasterPlural,
-  locale?: string,
+  locale: LocaleCode,
 ): Promise<SluggedRow[]> => withLocale(await masterDelegate(prisma, plural).findMany(), locale);
 
 export const listMasters = async (
   prisma: PrismaClient,
   plural: MasterPlural,
-  locale?: string,
+  locale: LocaleCode,
 ): Promise<SluggedRow[]> =>
   prefetchBreedIdsForMasters(prisma, plural, await listMasterRows(prisma, plural, locale));
 
@@ -109,7 +110,7 @@ export const getMaster = (
   prisma: PrismaClient,
   plural: MasterPlural,
   lookup: LookupArgs,
-  locale?: string,
+  locale: LocaleCode,
 ): Promise<SluggedRow | null> => {
   const delegate = masterDelegate(prisma, plural);
   return findByIdOrSlug(
@@ -132,7 +133,7 @@ export const getRelatedMaster = async (
   context: RequestContext,
   singular: string,
   foreignKeyValue: string,
-  locale?: string,
+  locale: LocaleCode,
 ): Promise<SluggedRow | null> => {
   const loader = requestLoader<SluggedRow | null>(
     context,
@@ -152,5 +153,5 @@ export const getRelatedMaster = async (
     () => null,
   );
   const row = await loader.load(foreignKeyValue);
-  return row ? { ...row, locale: toLocale(locale) } : null;
+  return row ? { ...row, locale } : null;
 };

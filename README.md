@@ -43,7 +43,7 @@ curl https://api.iiinu.io/graphql \
 query {
   breed(slug: "shiba-inu", locale: "en") {
     name
-    nameJa
+    translations(locales: ["ja"]) { name }
     description
     country { name }
     colors { edges { node { name } } }

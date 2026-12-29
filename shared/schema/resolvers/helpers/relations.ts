@@ -1,6 +1,8 @@
 import type { Prisma, PrismaClient } from "@prisma/client";
 import type DataLoader from "dataloader";
+import type { GraphQLError } from "graphql";
 import type { LocalizedRow, SluggedRow } from "../../../types/domain";
+import type { LocaleCode } from "../../../types/locales";
 import { toConnection, withLocale } from "../../../utils/locale";
 import {
   type AnyDelegate,
@@ -28,8 +30,11 @@ export const BREED_NESTED_INCLUDE = {
   role: { select: RELATION_SELECT },
 } as const;
 
-/** The GraphQL context of one request; loaders are kept per context. */
-export type RequestContext = { prisma: PrismaClient };
+/**
+ * The GraphQL context of one request; loaders are kept per context. `GraphQLError` is the
+ * runtime's own copy, for errors that Yoga must show rather than mask.
+ */
+export type RequestContext = { prisma: PrismaClient; GraphQLError: typeof GraphQLError };
 
 type Breed = SluggedRow;
 
@@ -164,13 +169,13 @@ const manyToManyByBreed = (
   );
 };
 
-const connectionsByRows = new WeakMap<object, Map<string | undefined, unknown>>();
+const connectionsByRows = new WeakMap<object, Map<LocaleCode, unknown>>();
 
 /**
  * The connection of a loaded list in `locale`, built once per list: every breed of a
  * size asks for the same list, and rebuilding it each time costs more than the query.
  */
-const connectionOf = <Row extends LocalizedRow>(rows: Row[], locale?: string) => {
+const connectionOf = <Row extends LocalizedRow>(rows: Row[], locale: LocaleCode) => {
   let byLocale = connectionsByRows.get(rows);
   if (!byLocale) {
     byLocale = new Map();
@@ -188,7 +193,7 @@ export const resolveBreedsByForeignKey = async (
   context: RequestContext,
   foreignKey: string,
   value: string | null | undefined,
-  locale?: string,
+  locale: LocaleCode,
 ) => {
   if (!value) return toConnection([]);
   return connectionOf(await breedsByForeignKey(context, foreignKey).load(value), locale);
@@ -196,7 +201,7 @@ export const resolveBreedsByForeignKey = async (
 
 export const resolveBreedsField = (
   row: LocalizedRow,
-  locale: string | undefined,
+  locale: LocaleCode,
   fallback: () => unknown,
 ): unknown => {
   if (Array.isArray(row._prefetchedBreeds)) {
@@ -218,7 +223,7 @@ export const resolveManyToManyFromBreed = async (
   context: RequestContext,
   singular: BreedManyToManySingular,
   breedSlug: string | null | undefined,
-  locale?: string,
+  locale: LocaleCode,
 ) => {
   if (!breedSlug) return toConnection([]);
   return connectionOf(await manyToManyByBreed(context, singular).load(breedSlug), locale);
@@ -237,7 +242,7 @@ export const resolveManyToManyToBreed = async (
   context: RequestContext,
   singular: BreedManyToManySingular,
   slug: string | null | undefined,
-  locale?: string,
+  locale: LocaleCode,
 ) => {
   if (!slug) return toConnection([]);
   return connectionOf(await breedsByManyToMany(context, singular).load(slug), locale);

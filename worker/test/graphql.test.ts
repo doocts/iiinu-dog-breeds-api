@@ -38,6 +38,18 @@ describe("response cache", () => {
   });
 });
 
+describe("an unknown locale", () => {
+  it("answers with the error itself, not the masked unexpected error", async () => {
+    const res = await query('{ breeds(locale: "fr") { slug } }');
+    const json = await res.json<{
+      errors: { message: string; extensions?: { code?: string } }[];
+    }>();
+    expect(
+      json.errors.map(({ message, extensions }) => ({ message, code: extensions?.code })),
+    ).toEqual([{ message: 'Unknown locale "fr". Use one of: ja, en.', code: "BAD_USER_INPUT" }]);
+  });
+});
+
 describe("breeds", () => {
   it("resolves colors many-to-many on a breed", async () => {
     const res = await query(

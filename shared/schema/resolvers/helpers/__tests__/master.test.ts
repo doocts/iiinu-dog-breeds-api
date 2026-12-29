@@ -1,3 +1,4 @@
+import { GraphQLError } from "graphql";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { getMaster, getRelatedMaster, listMasters } from "../master";
 import { asMock } from "./asMock";
@@ -52,7 +53,7 @@ describe("getRelatedMaster", () => {
         ].filter((row) => where.slug.in.includes(row.slug)),
     );
     const result = await getRelatedMaster(
-      { prisma: mockPrisma },
+      { prisma: mockPrisma, GraphQLError },
       "americanKennelClub",
       "sporting-group",
       "ja",
@@ -65,8 +66,10 @@ describe("database errors", () => {
   it("getMaster propagates id and slug lookup errors", async () => {
     asMock(mockPrisma.body.findUnique).mockRejectedValue(new Error("DB error"));
     asMock(mockPrisma.body.findFirst).mockRejectedValue(new Error("DB error"));
-    await expect(getMaster(mockPrisma, "bodies", { id: "1" })).rejects.toThrow("DB error");
-    await expect(getMaster(mockPrisma, "bodies", { slug: "compact" })).rejects.toThrow("DB error");
+    await expect(getMaster(mockPrisma, "bodies", { id: "1" }, "en")).rejects.toThrow("DB error");
+    await expect(getMaster(mockPrisma, "bodies", { slug: "compact" }, "en")).rejects.toThrow(
+      "DB error",
+    );
   });
 
   it("listMasters propagates a breed prefetch error", async () => {
@@ -74,6 +77,6 @@ describe("database errors", () => {
       { id: 1, slug: "square", nameEn: "Square", nameJa: "四角" },
     ]);
     asMock(mockPrisma.breed.findMany).mockRejectedValue(new Error("DB error"));
-    await expect(listMasters(mockPrisma, "bodies")).rejects.toThrow("DB error");
+    await expect(listMasters(mockPrisma, "bodies", "en")).rejects.toThrow("DB error");
   });
 });
