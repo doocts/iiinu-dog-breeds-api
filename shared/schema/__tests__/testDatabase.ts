@@ -59,6 +59,8 @@ type TestDatabaseOptions = {
   change?: (data: SeedData) => void;
   /** Rows of `_meta`, as a release writes them. None by default, as in a fresh database. */
   meta?: Record<string, string>;
+  /** Values every request shares, as a Worker isolate keeps them. None by default, as on Node. */
+  valueCache?: Map<string, unknown>;
 };
 
 /**
@@ -68,6 +70,7 @@ type TestDatabaseOptions = {
 export const createTestDatabase = ({
   change,
   meta = {},
+  valueCache,
 }: TestDatabaseOptions = {}): TestDatabase => {
   const directory = mkdtempSync(join(tmpdir(), "iiinu-schema-"));
   const file = join(directory, "test.db");
@@ -103,7 +106,7 @@ export const createTestDatabase = ({
       source: document,
       variableValues: variables ?? null,
       // A context of its own, as each request gets.
-      contextValue: createContext(prisma, GraphQLError),
+      contextValue: createContext(prisma, GraphQLError, valueCache),
     });
 
   const executeQuery = async (document: string, variables?: Record<string, unknown>) => {

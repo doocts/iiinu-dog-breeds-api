@@ -79,3 +79,32 @@ describe("statements a document sends", () => {
     expect(many.maxBoundValues).toBeLessThanOrEqual(100);
   });
 });
+
+describe("values kept across requests", () => {
+  const valueCache = new Map<string, unknown>();
+  const shared = createTestDatabase({ valueCache });
+  afterAll(() => shared.close());
+
+  const statementsOf = async (document: string) => {
+    const start = shared.statements.length;
+    await shared.executeQuery(document);
+    return shared.statements.slice(start).map((statement) => statement.sql);
+  };
+  const reading = (table: string) => (sql: string) => sql.includes(`FROM \`main\`.\`${table}\``);
+
+  it("answers a later request's breed lists and reference data without reading them again", async () => {
+    await statementsOf(EVERY_LIST);
+    const again = await statementsOf(`{
+      japan: country(slug: "japan", locale: JA) { name breedIds }
+      disease(slug: "hip-dysplasia") { breedCount }
+    }`);
+    expect(again).toEqual([]);
+  });
+
+  it("still reads a breed's own rows on every request", async () => {
+    const document = `{ breed(slug: "shiba-inu") { colors { slug } } }`;
+    await statementsOf(document);
+    const again = await statementsOf(document);
+    expect(again.filter(reading("BreedAttribute"))).toHaveLength(1);
+  });
+});

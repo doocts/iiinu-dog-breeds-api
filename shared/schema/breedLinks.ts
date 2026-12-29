@@ -24,7 +24,8 @@ const group = (pairs: readonly { key: string; breedSlug: string }[]): BreedSlugs
     if (slugs) slugs.push(breedSlug);
     else grouped.set(key, [breedSlug]);
   }
-  for (const slugs of grouped.values()) slugs.sort();
+  // Frozen: a value cache hands the same lists to every later request.
+  for (const slugs of grouped.values()) Object.freeze(slugs.sort());
   return grouped;
 };
 

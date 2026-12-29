@@ -20,6 +20,7 @@ import { createContext } from "../schema/context";
 import { createResolvers } from "../schema/resolvers";
 import type { ScalarResolvers } from "../schema/scalars";
 import { createTypeDefs } from "../schema/typeDefs";
+import type { ValueCache } from "../schema/valueCache";
 import {
   GRAPHQL_CORS_OPTIONS,
   GRAPHQL_DEPTH_LIMIT,
@@ -61,6 +62,8 @@ type GraphqlAppOptions<Bindings extends object> = {
   createPrisma: (bindings: Bindings) => PrismaClient;
   /** The runtime's response cache, run on the GraphQL path after the body limit. */
   responseCache: MiddlewareHandler;
+  /** Values that outlive a request, given the runtime's bindings. None: each request builds its own. */
+  valueCache?: (bindings: Bindings) => ValueCache;
 };
 
 export const createGraphqlApp = <Bindings extends object>({
@@ -69,6 +72,7 @@ export const createGraphqlApp = <Bindings extends object>({
   logTag,
   createPrisma,
   responseCache,
+  valueCache,
 }: GraphqlAppOptions<Bindings>): Hono<{ Bindings: Bindings }> => {
   const { Hono, HTTPException, bodyLimit, cors, secureHeaders } = libraries;
 
@@ -78,7 +82,8 @@ export const createGraphqlApp = <Bindings extends object>({
       typeDefs: createTypeDefs(),
       resolvers: createResolvers(libraries.scalars),
     }),
-    context: (bindings) => createContext(createPrisma(bindings), libraries.GraphQLError),
+    context: (bindings) =>
+      createContext(createPrisma(bindings), libraries.GraphQLError, valueCache?.(bindings)),
     plugins: [
       // Token, field and alias limits run before the built-in validation rules.
       useOperationLimits(libraries.GraphQLError),

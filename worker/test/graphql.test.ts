@@ -30,6 +30,22 @@ describe("response cache", () => {
 });
 
 describe("attributes", () => {
+  /** The SQL each request sent to D1, by request. */
+  const sent: string[][] = [];
+  const recordingDb = {
+    withSession: (constraint: D1SessionConstraint) => {
+      const session = env.DB.withSession(constraint);
+      const statements: string[] = [];
+      sent.push(statements);
+      return {
+        prepare: (sql: string) => {
+          statements.push(sql);
+          return session.prepare(sql);
+        },
+      };
+    },
+  } as unknown as D1Database;
+
   const post = async (query: string) => {
     const context = createExecutionContext();
     const request = new Request("http://localhost/graphql", {
@@ -37,15 +53,15 @@ describe("attributes", () => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ query }),
     });
-    const res = await app.fetch(request, env, context);
+    const res = await app.fetch(request, { ...env, DB: recordingDb }, context);
     await waitOnExecutionContext(context);
     return res.json();
   };
 
-  it("answers a list from D1, and again from the reference rows the first request left in memory", async () => {
+  it("answers a second request's values and breed counts from what the first left in the isolate", async () => {
     const first = await post(`{ color(slug: "black", locale: JA) { name hexCodes breedCount } }`);
     // A different document, so that the response cache does not answer it.
-    const second = await post(`{ colors(locale: JA) { slug name } }`);
+    const second = await post(`{ colors(locale: JA) { slug name breedCount } }`);
 
     expect(first).toEqual({
       data: { color: { name: "ブラック", hexCodes: ["#1f1c1b"], breedCount: 1 } },
@@ -53,12 +69,15 @@ describe("attributes", () => {
     expect(second).toEqual({
       data: {
         colors: [
-          { slug: "unknown", name: "不明" },
-          { slug: "red", name: "レッド" },
-          { slug: "black", name: "ブラック" },
+          { slug: "unknown", name: "不明", breedCount: 0 },
+          { slug: "red", name: "レッド", breedCount: 1 },
+          { slug: "black", name: "ブラック", breedCount: 1 },
         ],
       },
     });
+    const [firstSql = [], secondSql = []] = sent.slice(-2);
+    expect(firstSql.some((sql) => sql.includes("BreedAttribute"))).toBe(true);
+    expect(secondSql).toEqual([]);
   });
 
   it("finds a breed by a former slug on D1, with its recognitions and the club groups they name", async () => {

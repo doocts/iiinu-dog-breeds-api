@@ -14,6 +14,7 @@ import {
 } from "./breedLinks";
 import { once } from "./once";
 import { createReferenceLoader, type Reference } from "./reference";
+import { cachedOnce, type ValueCache } from "./valueCache";
 
 type LocaleRow = Awaited<ReturnType<PrismaClient["locale"]["findMany"]>>[number];
 
@@ -38,20 +39,26 @@ export type GraphqlContext = Readonly<{
   reader: RequestReader;
 }>;
 
-export const createRequestReader = (prisma: PrismaClient): RequestReader => ({
-  reference: createReferenceLoader(prisma),
+/**
+ * The reads of one request. With a value cache, the values built from whole tables come from
+ * it once built; a breed's own rows (breedRows.ts) are never cached, since each read is
+ * of one breed or one page.
+ */
+export const createRequestReader = (prisma: PrismaClient, cache?: ValueCache): RequestReader => ({
+  reference: createReferenceLoader(prisma, cache),
   locales: once(() => prisma.locale.findMany({ orderBy: { position: "asc" } })),
-  attributeBreeds: once(() => loadAttributeBreeds(prisma)),
-  diseaseBreeds: once(() => loadDiseaseBreeds(prisma)),
-  groupBreeds: once(() => loadGroupBreeds(prisma)),
+  attributeBreeds: cachedOnce(cache, "breeds:attributes", () => loadAttributeBreeds(prisma)),
+  diseaseBreeds: cachedOnce(cache, "breeds:diseases", () => loadDiseaseBreeds(prisma)),
+  groupBreeds: cachedOnce(cache, "breeds:groups", () => loadGroupBreeds(prisma)),
 });
 
 /** The context of one request. */
 export const createContext = (
   prisma: PrismaClient,
   GraphQLErrorClass: typeof GraphQLError,
+  cache?: ValueCache,
 ): GraphqlContext => ({
   prisma,
   GraphQLError: GraphQLErrorClass,
-  reader: createRequestReader(prisma),
+  reader: createRequestReader(prisma, cache),
 });
