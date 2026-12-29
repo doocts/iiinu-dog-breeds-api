@@ -31,6 +31,20 @@ describe("locale argument", () => {
     ]);
   });
 
+  it("is one of the languages locales lists, in the order translations returns them", async () => {
+    const { data } = await runQuery(
+      database.prisma,
+      '{ locales { code tag name } breed(slug: "akita") { translations { locale } } }',
+    );
+    expect(data).toEqual({
+      locales: [
+        { code: "ja", tag: "ja", name: "日本語" },
+        { code: "en", tag: "en", name: "English" },
+      ],
+      breed: { translations: [{ locale: "ja" }, { locale: "en" }] },
+    });
+  });
+
   it("answers in English when the locale is left out", async () => {
     const { data } = await runQuery(database.prisma, '{ breed(slug: "akita") { name } }');
     expect(data).toEqual({ breed: { name: "Akita" } });

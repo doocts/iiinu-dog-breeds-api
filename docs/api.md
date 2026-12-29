@@ -120,30 +120,47 @@ A server-side failure, such as a database error, returns an error with a generic
 
 ## Locale
 
-All queries accept a `locale` argument (`"en"` or `"ja"`).
-
-- With `locale: "ja"`, the locale-aware fields (`name`, `description` and the others) return Japanese.
-- With `locale: "en"`, or with no `locale`, they return English.
-- The fields with a language suffix (`nameEn`, `nameJa`, `descriptionEn` and the others) return their own language whatever the `locale`.
-- `breeds` also sorts by `locale`: by `kana` for `"ja"` and by `nameEn` otherwise. The other list queries return rows in the order they were added and don't sort.
+All queries accept a `locale` argument. The `locales` query lists the values it takes:
 
 ```graphql
-# Locale-aware fields (recommended for display)
+query { locales { code tag name } }
+# [{ "code": "ja", "tag": "ja", "name": "日本語" }, { "code": "en", "tag": "en", "name": "English" }]
+```
+
+- The locale-aware fields (`name`, `description`, a breed's `history` and the other texts, `reading`, `sortOrder`, `indexHeading`, a disease's `sourceUrl`, an alias's `name`, an image's `alt`) return the language of `locale`.
+- With no `locale`, they return English.
+- A `locale` the API holds no data in is an error, not English. The response has no data and one error with `extensions.code` `BAD_USER_INPUT`; its message lists the valid codes. The same goes for the `locale` argument of a nested field and for `translations(locales:)`.
+- A row the language has no text for returns the English text. A text English lacks too returns `""` from `name`, `description` and a breed's texts, and `null` from the other fields.
+- A nested field without its own `locale` follows the row it hangs from: `breed(locale: "ja") { country { name } }` names the country in Japanese.
+- `breeds` sorts by the language's reading order (`sortOrder`): the gojūon order of the katakana reading in Japanese, and the alphabetical order of the name in English. `sort: "desc"` reverses it. The other list queries return rows in the order they were added and don't sort.
+
+```graphql
 query {
   breeds(locale: "ja") {
-    name        # returns nameJa
-    description # returns descriptionJa
-  }
-}
-
-# Fetch both languages at once
-query {
-  breeds {
-    nameEn
-    nameJa
+    name         # 柴犬
+    reading      # シバイヌ
+    indexHeading # サ
   }
 }
 ```
+
+### Every language at once
+
+`translations` returns a row's texts in every language the API holds, in the order of `locales`. Pass `locales` to choose the languages and their order. Breeds return `BreedTranslation`, diseases `DiseaseTranslation`, and attribute rows, kennel club groups and kennel clubs `Translation`.
+
+```graphql
+query {
+  breed(slug: "shiba-inu") {
+    translations(locales: ["en", "ja"]) { locale name reading }
+  }
+}
+```
+
+Select only the texts you need: a breed's long texts (`history`, `features` and the others) are read from the database only when the query asks for them.
+
+### Deprecated fields
+
+The fields with a language suffix (`nameEn`, `nameJa`, `descriptionEn`, `historyJa` and the others), `kana`, `altEn` / `altJa`, a disease's `sourceUrlEn` and the other suffixed source fields, and an alias's `nameEn` / `nameJa` are deprecated and will be removed in a later release. Each one's deprecation reason names the field to use instead: the locale-aware field, or `translations` for another language. Until then they return their own language whatever the `locale`, as they always have, and keep `null` where that language has no text.
 
 ---
 
@@ -157,10 +174,10 @@ Every single-item query accepts a numeric `id` or a readable `slug`. Give one of
 
 ```graphql
 # Each of the following is a separate query:
-query { breed(id: "1", locale: "en") { nameEn } }
-query { breed(slug: "golden-retriever", locale: "en") { nameEn } }
-query { size(slug: "large") { nameEn breeds { edges { node { nameEn } } } } }
-query { disease(slug: "hip-dysplasia") { nameEn breeds { edges { node { nameEn } } } } }
+query { breed(id: "1", locale: "en") { name } }
+query { breed(slug: "golden-retriever", locale: "en") { name } }
+query { size(slug: "large") { name breeds { edges { node { name } } } } }
+query { disease(slug: "hip-dysplasia") { name breeds { edges { node { name } } } } }
 ```
 
 If neither `id` nor `slug` is provided, the query returns `null`.
@@ -180,18 +197,21 @@ The central type of the API.
 | `id` | `ID!` | Numeric ID |
 | `slug` | `String` | URL-safe slug (e.g. `golden-retriever`) |
 | `locale` | `String` | Locale used for computed fields in this response |
-| `name` | `String` | Locale-aware breed name (`nameJa` when `locale:"ja"`, else `nameEn`) |
-| `nameEn` | `String` | English name |
-| `nameJa` | `String` | Japanese name |
-| `kana` | `String` | Katakana reading, used to sort Japanese names |
+| `name` | `String` | Breed name in the locale |
+| `reading` | `String` | What the name is read as in the locale, to search and sort by: katakana in Japanese, `null` in English |
+| `sortOrder` | `Int!` | The breed's place in the order of the locale, from 1; `breeds` returns this order |
+| `indexHeading` | `String!` | The heading an index of the locale lists the breed under: the gojūon row in Japanese (ア, カ, サ …), the first letter A to Z in English, or `#` |
+| `translations(locales: [String!])` | `[BreedTranslation!]!` | The breed's texts in each language (see [Every language at once](#every-language-at-once)) |
+| `nameEn` / `nameJa` | `String` | Deprecated: English and Japanese name |
+| `kana` | `String` | Deprecated: katakana reading of `nameJa` |
 | `isHumanReviewed` | `Boolean` | `true` once a person has checked the entry |
 | `updatedAt` | `String` | Day the content last changed (`YYYY-MM-DD`) |
 
 #### Text content (bilingual pairs)
 
-Each content field has an `En` and `Ja` variant plus a locale-aware shortcut.
+Each text returns the language of `locale`. The deprecated `En` and `Ja` variants return their own language.
 
-| Shortcut | `En` variant | `Ja` variant | Description |
+| Field | Deprecated `En` variant | Deprecated `Ja` variant | Description |
 |---|---|---|---|
 | `description` | `descriptionEn` | `descriptionJa` | General overview |
 | `history` | `historyEn` | `historyJa` | Breed history |
@@ -201,7 +221,9 @@ Each content field has an `En` and `Ja` variant plus a locale-aware shortcut.
 | `notes` | `notesEn` | `notesJa` | Miscellaneous notes |
 | `origin` | `originEn` | `originJa` | Country / region of origin description |
 
-A breed may not have every text yet. Then the `En` and `Ja` fields return `null`, and the shortcut returns an empty string.
+A breed may not have every text yet. A text the locale lacks returns the English one; a text English lacks too returns an empty string. The `En` and `Ja` fields return `null` where their language has no text.
+
+`BreedTranslation` has `locale`, `name`, `reading` and the seven texts above, each in that language.
 
 #### Physical measurements
 
@@ -269,9 +291,9 @@ A breed may not have every text yet. Then the `En` and `Ja` fields return `null`
 | `type` | `String!` | `"IMAGE"` or `"VIDEO"` |
 | `url` | `String!` | Absolute URL to the asset (served from Cloudflare R2) |
 | `order` | `Int!` | Display order (0 = primary image: side view, 1 = front view) |
-| `alt` | `String` | Locale-aware alt text |
-| `altEn` | `String` | English alt text |
-| `altJa` | `String` | Japanese alt text |
+| `alt` | `String` | The breed's name in the locale |
+| `altEn` | `String` | Deprecated: English alt text |
+| `altJa` | `String` | Deprecated: Japanese alt text |
 
 ---
 
@@ -283,15 +305,20 @@ Represents a health condition associated with one or more breeds.
 |---|---|---|
 | `id` | `ID!` | Numeric ID |
 | `slug` | `String` | URL-safe identifier (e.g. `hip-dysplasia`) |
-| `nameEn` / `nameJa` | `String` | Bilingual name |
-| `name` | `String` | Locale-aware name (English unless `locale` is `"ja"`) |
-| `descriptionEn` / `descriptionJa` | `String` | Bilingual description |
-| `description` | `String` | Locale-aware description |
-| `sourceUrlEn` / `sourceUrlJa` | `String` | Source URL for the information |
-| `sourceTitleEn` / `sourceTitleJa` | `String` | Title of the source page, as the page gives it |
-| `sourceSiteNameEn` / `sourceSiteNameJa` | `String` | Name of the site or publication the source page belongs to |
+| `name` | `String` | Name in the locale |
+| `description` | `String` | Description in the locale |
+| `reading` / `sortOrder` / `indexHeading` | | As on `Breed` |
+| `sourceUrl` | `String` | The page the description draws on, in the locale |
+| `sourceTitle` | `String` | Title of that page, as the page gives it |
+| `sourceSiteName` | `String` | Name of the site or publication that page belongs to |
+| `translations(locales: [String!])` | `[DiseaseTranslation!]!` | The disease's texts and source in each language |
+| `nameEn` / `nameJa`, `descriptionEn` / `descriptionJa` | `String` | Deprecated: name and description in each language |
+| `kana` | `String` | Deprecated: katakana reading of `nameJa` |
+| `sourceUrlEn` / `sourceUrlJa`, `sourceTitleEn` / `sourceTitleJa`, `sourceSiteNameEn` / `sourceSiteNameJa` | `String` | Deprecated: the source in each language |
 | `breeds(locale: String)` | `BreedConnection!` | Breeds associated with this disease |
 | `breedIds` | `[Int!]!` | IDs of associated breeds (for client-side filtering) |
+
+The three source fields come as one: the locale's own source when it has any part of one, or else the English source. A language never gets an English title next to its own URL.
 
 ---
 
@@ -304,10 +331,10 @@ A kennel club itself, one row per club. The groups each club recognizes stay on 
 | `id` | `ID!` | Numeric ID |
 | `slug` | `String` | Club key (e.g. `akc`) |
 | `abbreviation` | `String!` | Common abbreviation (e.g. `AKC`) |
-| `nameEn` / `nameJa` | `String` | Bilingual name |
-| `name` | `String` | Locale-aware name (English unless `locale` is `"ja"`) |
-| `descriptionEn` / `descriptionJa` | `String` | Bilingual description |
-| `description` | `String` | Locale-aware description |
+| `name` | `String` | Name in the locale |
+| `description` | `String` | Description in the locale |
+| `translations(locales: [String!])` | `[Translation!]!` | The club's name and description in each language |
+| `nameEn` / `nameJa`, `descriptionEn` / `descriptionJa` | `String` | Deprecated: name and description in each language |
 | `country(locale: String)` | `Country` | Country the club belongs to; `null` for an international federation such as the FCI |
 
 ```graphql
@@ -330,10 +357,11 @@ Alternative names for a breed.
 | Field | Type | Description |
 |---|---|---|
 | `id` | `ID!` | Numeric ID |
-| `nameEn` | `String` | English alias |
-| `nameJa` | `String` | Japanese alias |
+| `name` | `String` | The alias in the locale, or in English when the locale has none; `null` when it has neither |
+| `nameEn` | `String` | Deprecated: English alias |
+| `nameJa` | `String` | Deprecated: Japanese alias |
 
-Access via `breed { aliases { nameEn nameJa } }`.
+Access via `breed(locale: "ja") { aliases { name } }`.
 
 ---
 
@@ -366,18 +394,17 @@ The attribute types (Size, Color, Country and the others), the kennel club group
 | Field | Type | Description |
 |---|---|---|
 | `id` | `ID!` | Numeric ID |
-| `name` | `String` | Locale-aware name |
-| `nameEn` | `String` | English name |
-| `nameJa` | `String` | Japanese name |
-| `description` | `String` | Locale-aware description |
-| `descriptionEn` | `String` | English description |
-| `descriptionJa` | `String` | Japanese description |
+| `name` | `String` | Name in the locale |
+| `description` | `String` | Description in the locale |
+| `nameEn` / `nameJa` | `String` | Deprecated: name in each language |
+| `descriptionEn` / `descriptionJa` | `String` | Deprecated: description in each language |
 
 The attribute types and kennel club group types also have these fields:
 
 | Field | Type | Description |
 |---|---|---|
 | `slug` | `String` | URL-safe slug |
+| `translations(locales: [String!])` | `[Translation!]!` | The row's name, description and reading in each language |
 | `breeds(locale: String)` | `BreedConnection!` | Breeds filed under this row |
 | `breedIds` | `[Int!]!` | IDs of the breeds filed under this row |
 
@@ -389,7 +416,7 @@ Kennel club group types don't have `breedIds`. It's on the attribute types: Body
 
 `Country` also has `isoCode: String`, its ISO 3166-1 alpha-2 code in upper case (`JP`, `GB`), to draw a flag with or to join other country data. It is `null` for `unknown`, the continents, the regions, and places that have no code of their own, such as Tibet.
 
-`Country`, `Role`, `Color`, `Pattern`, `Coat` and `Disease` also have `kana: String`, the katakana reading of `nameJa`, like a breed's `kana`. Sort Japanese names by it: a name such as 日本 (ニホン) or 牧羊犬 (ボクヨウケン) does not sort by its characters. A name with another in brackets, such as レトリバー（回収犬）, reads as the name before the brackets.
+`Country`, `Role`, `Color`, `Pattern`, `Coat` and `Disease` also have `reading`, `sortOrder` and `indexHeading`, as on `Breed`. Sort Japanese names by `sortOrder` or `reading`: a name such as 日本 (ニホン) or 牧羊犬 (ボクヨウケン) does not sort by its characters. A name with another in brackets, such as レトリバー（回収犬）, reads as the name before the brackets. Their deprecated `kana` is the katakana reading of `nameJa`.
 
 Some attribute types have an additional `parentId: ID` for hierarchical data:
 
@@ -428,9 +455,9 @@ type BreedsDiscoveryKennelIndex {
 type BreedsDiscoveryKennelClub {
   id: ID!
   slug: String
-  name: String     # locale-aware
-  nameEn: String
-  nameJa: String
+  name: String     # in the locale
+  nameEn: String   # deprecated
+  nameJa: String   # deprecated
   breedIds: [Int!]!
 }
 
@@ -454,12 +481,12 @@ type BreedsDiscoveryAttributes {
 type BreedsDiscoveryAttribute {
   id: ID!
   slug: String
-  name: String     # locale-aware
-  nameEn: String
-  nameJa: String
-  description: String
-  descriptionEn: String
-  descriptionJa: String
+  name: String         # in the locale
+  nameEn: String       # deprecated
+  nameJa: String       # deprecated
+  description: String  # in the locale
+  descriptionEn: String # deprecated
+  descriptionJa: String # deprecated
   breedIds: [Int!]!
 }
 ```
@@ -474,6 +501,7 @@ Fetch `breedsDiscoveryIndex` once when the page loads, and keep `breeds` and the
 
 | Query | Returns | Description |
 |---|---|---|
+| `locales` | `[Locale!]!` | The languages the API holds data in: `code` (the value `locale` takes), `tag` (BCP 47) and `name` (in that language) |
 | `breedsDiscoveryIndex(locale!, filter)` | `BreedsDiscoveryIndex!` | All breeds + full attribute/kennel club index in one request |
 | `breeds(locale, sort, filter)` | `[Breed!]!` | List of all breeds |
 | `breed(id, slug, locale)` | `Breed` | Single breed by numeric ID or slug |
@@ -531,7 +559,7 @@ Fetch `breedsDiscoveryIndex` once when the page loads, and keep `breeds` and the
 ```graphql
 query {
   breeds(
-    locale: String   # "en" (default) | "ja"
+    locale: String   # a code from `locales`; "en" when left out
     sort:   String   # "asc" (default) | "desc"
     filter: String   # keyword search — see below
   ): [Breed!]!
@@ -546,14 +574,14 @@ query {
 }
 ```
 
-`filter` matches a substring of `nameEn`, `nameJa`, `descriptionEn` or `descriptionJa`. The server trims it and uses its first 100 characters. The match ignores case for ASCII letters only.
+`filter` matches a substring of the breed's name, description or reading in the locale, or of its English name, so a Japanese search finds a breed by the English name too. The server trims it and uses its first 100 characters. The match ignores case for ASCII letters only.
 
 ### breedsDiscoveryIndex
 
 ```graphql
 query {
   breedsDiscoveryIndex(
-    locale: String!  # required — "en" | "ja"
+    locale: String!  # required — a code from `locales`
     filter: String   # optional keyword filter (same as breeds.filter)
   ): BreedsDiscoveryIndex!
 }
@@ -646,9 +674,8 @@ query BreedDetail($id: ID!, $locale: String) {
     isHumanReviewed
     updatedAt
     name
-    nameEn
-    nameJa
-    kana
+    reading
+    translations(locales: ["en"]) { name }
     description
     history
     features
@@ -746,12 +773,13 @@ query BreedsByColor($colorId: ID!, $locale: String) {
   }
 }
 
-# All breeds sorted by kana (Japanese reading order)
-query BreedsByKana {
+# All breeds in Japanese reading order, with the index headings
+query BreedsByReading {
   breeds(locale: "ja", sort: "asc") {
     id
-    nameJa
-    kana
+    name
+    reading
+    indexHeading
   }
 }
 ```
@@ -760,14 +788,17 @@ query BreedsByKana {
 
 ```graphql
 # All diseases
-query { diseases(locale: "en") { nameEn slug } }
+query { diseases(locale: "en") { name slug } }
 
 # Single disease by slug
 query {
-  disease(slug: "hip-dysplasia", locale: "en") {
-    nameEn
+  disease(slug: "hip-dysplasia", locale: "ja") {
+    name
     description
-    breeds(locale: "en") {
+    sourceUrl
+    sourceTitle
+    sourceSiteName
+    breeds {
       edges { node { id slug name } }
       totalCount
     }
@@ -776,12 +807,12 @@ query {
 
 # Breed diseases and aliases
 query {
-  breed(slug: "golden-retriever", locale: "en") {
-    nameEn
-    diseases(locale: "en") {
-      edges { node { nameEn slug } }
+  breed(slug: "golden-retriever", locale: "ja") {
+    name
+    diseases {
+      edges { node { name slug } }
     }
-    aliases { nameEn nameJa }
+    aliases { name }
   }
 }
 ```

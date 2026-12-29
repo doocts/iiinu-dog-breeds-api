@@ -4,12 +4,12 @@ exports[`GraphQL schema > keeps the public schema unchanged (ignoring declaratio
 "type AmericanKennelClub implements Localized {
   breeds(locale: String): BreedConnection!
   description: String
-  descriptionEn: String
-  descriptionJa: String
+  descriptionEn: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
+  descriptionJa: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
   id: ID!
   name: String
-  nameEn: String
-  nameJa: String
+  nameEn: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
+  nameJa: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
   slug: String
 
   """
@@ -21,12 +21,12 @@ exports[`GraphQL schema > keeps the public schema unchanged (ignoring declaratio
 type AustralianNationalKennelCouncil implements Localized {
   breeds(locale: String): BreedConnection!
   description: String
-  descriptionEn: String
-  descriptionJa: String
+  descriptionEn: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
+  descriptionJa: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
   id: ID!
   name: String
-  nameEn: String
-  nameJa: String
+  nameEn: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
+  nameJa: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
   slug: String
 
   """
@@ -39,12 +39,12 @@ type Body implements Localized {
   breedIds: [Int!]!
   breeds(locale: String): BreedConnection!
   description: String
-  descriptionEn: String
-  descriptionJa: String
+  descriptionEn: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
+  descriptionJa: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
   id: ID!
   name: String
-  nameEn: String
-  nameJa: String
+  nameEn: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
+  nameJa: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
   slug: String
 
   """
@@ -64,22 +64,22 @@ type Breed {
   colors(locale: String): ColorConnection!
   country: Country
   description: String
-  descriptionEn: String
-  descriptionJa: String
+  descriptionEn: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
+  descriptionJa: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
   diseases(locale: String): DiseaseConnection!
   ears(locale: String): EarConnection!
   eyes(locale: String): EyeConnection!
   features: String
-  featuresEn: String
-  featuresJa: String
+  featuresEn: String @deprecated(reason: "Use features with the locale argument, or translations for another language.")
+  featuresJa: String @deprecated(reason: "Use features with the locale argument, or translations for another language.")
   federationCynologiqueInternationale: FederationCynologiqueInternationale
   head: Head
   health: String
-  healthEn: String
-  healthJa: String
+  healthEn: String @deprecated(reason: "Use health with the locale argument, or translations for another language.")
+  healthJa: String @deprecated(reason: "Use health with the locale argument, or translations for another language.")
   history: String
-  historyEn: String
-  historyJa: String
+  historyEn: String @deprecated(reason: "Use history with the locale argument, or translations for another language.")
+  historyJa: String @deprecated(reason: "Use history with the locale argument, or translations for another language.")
   id: ID!
 
   """
@@ -88,7 +88,7 @@ type Breed {
   indexHeading: String!
   isHumanReviewed: Boolean
   japanKennelClub: JapanKennelClub
-  kana: String
+  kana: String @deprecated(reason: "Use reading with the locale argument.")
 
   """
   The size the American Kennel Club gives the breed, or else The Royal Kennel Club. \`size\` comes from the weight instead. Null when neither club lists the breed.
@@ -103,15 +103,15 @@ type Breed {
   minHeight: Float
   minWeight: Float
   name: String
-  nameEn: String
-  nameJa: String
+  nameEn: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
+  nameJa: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
   newZealandKennelClub: NewZealandKennelClub
   notes: String
-  notesEn: String
-  notesJa: String
+  notesEn: String @deprecated(reason: "Use notes with the locale argument, or translations for another language.")
+  notesJa: String @deprecated(reason: "Use notes with the locale argument, or translations for another language.")
   origin: String
-  originEn: String
-  originJa: String
+  originEn: String @deprecated(reason: "Use origin with the locale argument, or translations for another language.")
+  originJa: String @deprecated(reason: "Use origin with the locale argument, or translations for another language.")
   patterns(locale: String): PatternConnection!
 
   """
@@ -130,8 +130,8 @@ type Breed {
   tails(locale: String): TailConnection!
   theKennelClub: TheKennelClub
   traits: String
-  traitsEn: String
-  traitsJa: String
+  traitsEn: String @deprecated(reason: "Use traits with the locale argument, or translations for another language.")
+  traitsJa: String @deprecated(reason: "Use traits with the locale argument, or translations for another language.")
 
   """
   The breed's texts in each of \`locales\`, in that order; every language the API holds when left out.
@@ -152,8 +152,8 @@ type BreedAlias {
   The alias in the locale, or in English when the locale has none. Null when it has neither.
   """
   name: String
-  nameEn: String
-  nameJa: String
+  nameEn: String @deprecated(reason: "Use name with the locale argument.")
+  nameJa: String @deprecated(reason: "Use name with the locale argument.")
 }
 
 type BreedConnection {
@@ -168,8 +168,8 @@ type BreedEdge {
 
 type BreedMedia {
   alt: String
-  altEn: String
-  altJa: String
+  altEn: String @deprecated(reason: "Use alt with the locale argument.")
+  altJa: String @deprecated(reason: "Use alt with the locale argument.")
   id: ID!
   order: Int!
   type: String!
@@ -202,12 +202,12 @@ type BreedType implements Localized {
   breedIds: [Int!]!
   breeds(locale: String): BreedConnection!
   description: String
-  descriptionEn: String
-  descriptionJa: String
+  descriptionEn: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
+  descriptionJa: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
   id: ID!
   name: String
-  nameEn: String
-  nameJa: String
+  nameEn: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
+  nameJa: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
   slug: String
 
   """
@@ -219,12 +219,12 @@ type BreedType implements Localized {
 type BreedsDiscoveryAttribute {
   breedIds: [Int!]!
   description: String
-  descriptionEn: String
-  descriptionJa: String
+  descriptionEn: String @deprecated(reason: "Use description with the locale argument.")
+  descriptionJa: String @deprecated(reason: "Use description with the locale argument.")
   id: ID!
   name: String
-  nameEn: String
-  nameJa: String
+  nameEn: String @deprecated(reason: "Use name with the locale argument.")
+  nameJa: String @deprecated(reason: "Use name with the locale argument.")
   slug: String
 }
 
@@ -255,8 +255,8 @@ type BreedsDiscoveryKennelClub {
   breedIds: [Int!]!
   id: ID!
   name: String
-  nameEn: String
-  nameJa: String
+  nameEn: String @deprecated(reason: "Use name with the locale argument.")
+  nameJa: String @deprecated(reason: "Use name with the locale argument.")
   slug: String
 }
 
@@ -274,12 +274,12 @@ type BreedsDiscoveryKennelIndex {
 type CanadianKennelClub implements Localized {
   breeds(locale: String): BreedConnection!
   description: String
-  descriptionEn: String
-  descriptionJa: String
+  descriptionEn: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
+  descriptionJa: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
   id: ID!
   name: String
-  nameEn: String
-  nameJa: String
+  nameEn: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
+  nameJa: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
   slug: String
 
   """
@@ -292,8 +292,8 @@ type Coat implements Localized {
   breedIds: [Int!]!
   breeds(locale: String): BreedConnection!
   description: String
-  descriptionEn: String
-  descriptionJa: String
+  descriptionEn: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
+  descriptionJa: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
   id: ID!
 
   """
@@ -304,10 +304,10 @@ type Coat implements Localized {
   """
   Katakana reading of nameJa, to sort Japanese names by: 牧羊犬 reads ボクヨウケン.
   """
-  kana: String
+  kana: String @deprecated(reason: "Use reading with the locale argument.")
   name: String
-  nameEn: String
-  nameJa: String
+  nameEn: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
+  nameJa: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
 
   """
   What the name is read as in the locale, to search and sort by: katakana in Japanese. Null when the locale writes no reading.
@@ -328,8 +328,8 @@ type Color implements Localized {
   breedIds: [Int!]!
   breeds(locale: String): BreedConnection!
   description: String
-  descriptionEn: String
-  descriptionJa: String
+  descriptionEn: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
+  descriptionJa: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
 
   """The first of hexCodes. Null when the name stands for no single color."""
   hexCode: String
@@ -348,10 +348,10 @@ type Color implements Localized {
   """
   Katakana reading of nameJa, to sort Japanese names by: 牧羊犬 reads ボクヨウケン.
   """
-  kana: String
+  kana: String @deprecated(reason: "Use reading with the locale argument.")
   name: String
-  nameEn: String
-  nameJa: String
+  nameEn: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
+  nameJa: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
 
   """
   What the name is read as in the locale, to search and sort by: katakana in Japanese. Null when the locale writes no reading.
@@ -387,8 +387,8 @@ type Country implements Localized {
   ): [Int!]!
   breeds(locale: String): BreedConnection!
   description: String
-  descriptionEn: String
-  descriptionJa: String
+  descriptionEn: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
+  descriptionJa: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
   id: ID!
 
   """
@@ -402,10 +402,10 @@ type Country implements Localized {
   isoCode: String
 
   """Katakana reading of nameJa, to sort Japanese names by: 日本 reads ニホン."""
-  kana: String
+  kana: String @deprecated(reason: "Use reading with the locale argument.")
   name: String
-  nameEn: String
-  nameJa: String
+  nameEn: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
+  nameJa: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
   parentId: ID
 
   """
@@ -427,8 +427,8 @@ type Disease implements Localized {
   breedIds: [Int!]!
   breeds(locale: String): BreedConnection!
   description: String
-  descriptionEn: String
-  descriptionJa: String
+  descriptionEn: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
+  descriptionJa: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
   id: ID!
 
   """
@@ -439,10 +439,10 @@ type Disease implements Localized {
   """
   Katakana reading of nameJa, to sort Japanese names by: 緑内障 reads リョクナイショウ.
   """
-  kana: String
+  kana: String @deprecated(reason: "Use reading with the locale argument.")
   name: String
-  nameEn: String
-  nameJa: String
+  nameEn: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
+  nameJa: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
 
   """
   What the name is read as in the locale, to search and sort by: katakana in Japanese. Null when the locale writes no reading.
@@ -461,8 +461,8 @@ type Disease implements Localized {
   """
   Name of the site or publication that page belongs to: Merck Veterinary Manual.
   """
-  sourceSiteNameEn: String
-  sourceSiteNameJa: String
+  sourceSiteNameEn: String @deprecated(reason: "Use sourceSiteName with the locale argument, or translations.")
+  sourceSiteNameJa: String @deprecated(reason: "Use sourceSiteName with the locale argument, or translations.")
 
   """Title of the page at sourceUrl, as the page gives it."""
   sourceTitle: String
@@ -470,15 +470,15 @@ type Disease implements Localized {
   """
   Title of the page at the sourceUrl of the same language, as the page gives it.
   """
-  sourceTitleEn: String
-  sourceTitleJa: String
+  sourceTitleEn: String @deprecated(reason: "Use sourceTitle with the locale argument, or translations.")
+  sourceTitleJa: String @deprecated(reason: "Use sourceTitle with the locale argument, or translations.")
 
   """
   The page the description draws on, in the locale. The source is in English when the locale has none; null when English has none either.
   """
   sourceUrl: String
-  sourceUrlEn: String
-  sourceUrlJa: String
+  sourceUrlEn: String @deprecated(reason: "Use sourceUrl with the locale argument, or translations.")
+  sourceUrlJa: String @deprecated(reason: "Use sourceUrl with the locale argument, or translations.")
 
   """
   The texts in each of \`locales\`, in that order; every language the API holds when left out.
@@ -519,12 +519,12 @@ type Ear implements Localized {
   breedIds: [Int!]!
   breeds(locale: String): BreedConnection!
   description: String
-  descriptionEn: String
-  descriptionJa: String
+  descriptionEn: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
+  descriptionJa: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
   id: ID!
   name: String
-  nameEn: String
-  nameJa: String
+  nameEn: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
+  nameJa: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
   slug: String
 
   """
@@ -547,8 +547,8 @@ type Eye implements Localized {
   breedIds: [Int!]!
   breeds(locale: String): BreedConnection!
   description: String
-  descriptionEn: String
-  descriptionJa: String
+  descriptionEn: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
+  descriptionJa: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
 
   """The first of hexCodes. Null when the name stands for no single color."""
   hexCode: String
@@ -559,8 +559,8 @@ type Eye implements Localized {
   hexCodes: [String!]!
   id: ID!
   name: String
-  nameEn: String
-  nameJa: String
+  nameEn: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
+  nameJa: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
   slug: String
 
   """
@@ -582,12 +582,12 @@ type EyeEdge {
 type FederationCynologiqueInternationale implements Localized {
   breeds(locale: String): BreedConnection!
   description: String
-  descriptionEn: String
-  descriptionJa: String
+  descriptionEn: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
+  descriptionJa: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
   id: ID!
   name: String
-  nameEn: String
-  nameJa: String
+  nameEn: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
+  nameJa: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
   parentId: ID
   slug: String
 
@@ -601,12 +601,12 @@ type Head implements Localized {
   breedIds: [Int!]!
   breeds(locale: String): BreedConnection!
   description: String
-  descriptionEn: String
-  descriptionJa: String
+  descriptionEn: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
+  descriptionJa: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
   id: ID!
   name: String
-  nameEn: String
-  nameJa: String
+  nameEn: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
+  nameJa: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
   slug: String
 
   """
@@ -618,12 +618,12 @@ type Head implements Localized {
 type JapanKennelClub implements Localized {
   breeds(locale: String): BreedConnection!
   description: String
-  descriptionEn: String
-  descriptionJa: String
+  descriptionEn: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
+  descriptionJa: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
   id: ID!
   name: String
-  nameEn: String
-  nameJa: String
+  nameEn: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
+  nameJa: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
   slug: String
 
   """
@@ -641,12 +641,12 @@ type KennelClub implements Localized {
   """Null for an international federation such as the FCI."""
   country(locale: String): Country
   description: String
-  descriptionEn: String
-  descriptionJa: String
+  descriptionEn: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
+  descriptionJa: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
   id: ID!
   name: String
-  nameEn: String
-  nameJa: String
+  nameEn: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
+  nameJa: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
   slug: String
 
   """
@@ -659,12 +659,12 @@ type Leg implements Localized {
   breedIds: [Int!]!
   breeds(locale: String): BreedConnection!
   description: String
-  descriptionEn: String
-  descriptionJa: String
+  descriptionEn: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
+  descriptionJa: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
   id: ID!
   name: String
-  nameEn: String
-  nameJa: String
+  nameEn: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
+  nameJa: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
   slug: String
 
   """
@@ -673,25 +673,37 @@ type Leg implements Localized {
   translations(locales: [String!]): [Translation!]!
 }
 
+"""A language the API holds data in."""
+type Locale {
+  """The value the locale arguments take, such as ja."""
+  code: String!
+
+  """The language's name in that language, such as 日本語."""
+  name: String!
+
+  """BCP 47 language tag, such as ja or zh-Hans."""
+  tag: String!
+}
+
 interface Localized {
   description: String
-  descriptionEn: String
-  descriptionJa: String
+  descriptionEn: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
+  descriptionJa: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
   id: ID!
   name: String
-  nameEn: String
-  nameJa: String
+  nameEn: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
+  nameJa: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
 }
 
 type NewZealandKennelClub implements Localized {
   breeds(locale: String): BreedConnection!
   description: String
-  descriptionEn: String
-  descriptionJa: String
+  descriptionEn: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
+  descriptionJa: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
   id: ID!
   name: String
-  nameEn: String
-  nameJa: String
+  nameEn: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
+  nameJa: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
   slug: String
 
   """
@@ -704,8 +716,8 @@ type Pattern implements Localized {
   breedIds: [Int!]!
   breeds(locale: String): BreedConnection!
   description: String
-  descriptionEn: String
-  descriptionJa: String
+  descriptionEn: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
+  descriptionJa: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
   id: ID!
 
   """
@@ -716,10 +728,10 @@ type Pattern implements Localized {
   """
   Katakana reading of nameJa, to sort Japanese names by: 牧羊犬 reads ボクヨウケン.
   """
-  kana: String
+  kana: String @deprecated(reason: "Use reading with the locale argument.")
   name: String
-  nameEn: String
-  nameJa: String
+  nameEn: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
+  nameJa: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
 
   """
   What the name is read as in the locale, to search and sort by: katakana in Japanese. Null when the locale writes no reading.
@@ -782,6 +794,11 @@ type Query {
   kennelClubList(locale: String): [KennelClub!]!
   leg(id: ID, locale: String, slug: String): Leg
   legs(locale: String): [Leg!]!
+
+  """
+  The languages the API holds data in, in the order translations lists them. Every locale argument takes one of their codes.
+  """
+  locales: [Locale!]!
   newZealandKennelClub(id: ID, locale: String, slug: String): NewZealandKennelClub
   newZealandKennelClubs(locale: String): [NewZealandKennelClub!]!
   pattern(id: ID, locale: String, slug: String): Pattern
@@ -809,8 +826,8 @@ type Role implements Localized {
   ): [Int!]!
   breeds(locale: String): BreedConnection!
   description: String
-  descriptionEn: String
-  descriptionJa: String
+  descriptionEn: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
+  descriptionJa: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
   id: ID!
 
   """
@@ -821,10 +838,10 @@ type Role implements Localized {
   """
   Katakana reading of nameJa, to sort Japanese names by: 牧羊犬 reads ボクヨウケン.
   """
-  kana: String
+  kana: String @deprecated(reason: "Use reading with the locale argument.")
   name: String
-  nameEn: String
-  nameJa: String
+  nameEn: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
+  nameJa: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
   parentId: ID
 
   """
@@ -846,12 +863,12 @@ type Size implements Localized {
   breedIds: [Int!]!
   breeds(locale: String): BreedConnection!
   description: String
-  descriptionEn: String
-  descriptionJa: String
+  descriptionEn: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
+  descriptionJa: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
   id: ID!
   name: String
-  nameEn: String
-  nameJa: String
+  nameEn: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
+  nameJa: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
   slug: String
 
   """
@@ -864,12 +881,12 @@ type Status implements Localized {
   breedIds: [Int!]!
   breeds(locale: String): BreedConnection!
   description: String
-  descriptionEn: String
-  descriptionJa: String
+  descriptionEn: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
+  descriptionJa: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
   id: ID!
   name: String
-  nameEn: String
-  nameJa: String
+  nameEn: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
+  nameJa: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
   slug: String
 
   """
@@ -882,12 +899,12 @@ type Tail implements Localized {
   breedIds: [Int!]!
   breeds(locale: String): BreedConnection!
   description: String
-  descriptionEn: String
-  descriptionJa: String
+  descriptionEn: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
+  descriptionJa: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
   id: ID!
   name: String
-  nameEn: String
-  nameJa: String
+  nameEn: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
+  nameJa: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
   slug: String
 
   """
@@ -909,12 +926,12 @@ type TailEdge {
 type TheKennelClub implements Localized {
   breeds(locale: String): BreedConnection!
   description: String
-  descriptionEn: String
-  descriptionJa: String
+  descriptionEn: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
+  descriptionJa: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
   id: ID!
   name: String
-  nameEn: String
-  nameJa: String
+  nameEn: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
+  nameJa: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
   slug: String
 
   """
@@ -942,12 +959,12 @@ type Translation {
 type UnitedKennelClub implements Localized {
   breeds(locale: String): BreedConnection!
   description: String
-  descriptionEn: String
-  descriptionJa: String
+  descriptionEn: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
+  descriptionJa: String @deprecated(reason: "Use description with the locale argument, or translations for another language.")
   id: ID!
   name: String
-  nameEn: String
-  nameJa: String
+  nameEn: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
+  nameJa: String @deprecated(reason: "Use name with the locale argument, or translations for another language.")
   slug: String
 
   """

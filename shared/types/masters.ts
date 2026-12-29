@@ -32,9 +32,11 @@ type MasterDefinition = {
   extraFields?: string;
 };
 
+const KANA_DEPRECATION = '@deprecated(reason: "Use reading with the locale argument.")';
+
 const KANA_FIELD = `
     "Katakana reading of nameJa, to sort Japanese names by: 牧羊犬 reads ボクヨウケン."
-    kana: String`;
+    kana: String ${KANA_DEPRECATION}`;
 
 const HEX_CODE_FIELD = `
     "The first of hexCodes. Null when the name stands for no single color."
@@ -118,7 +120,7 @@ export const MASTERS = [
     "ISO 3166-1 alpha-2 code, such as JP. Null for continents, regions, unknown and places without one."
     isoCode: String
     "Katakana reading of nameJa, to sort Japanese names by: 日本 reads ニホン."
-    kana: String`,
+    kana: String ${KANA_DEPRECATION}`,
   },
   {
     typeName: "Head",

@@ -9,3 +9,25 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) an
 ---
 
 <!-- Add entries below this line after the first public release -->
+
+## [Unreleased]
+
+### Added
+
+- `locales` query: the languages the API holds data in, with each one's code, BCP 47 tag and name.
+- `translations(locales:)` on `Breed`, `Disease`, every attribute type, every kennel club group type and `KennelClub`: a row's texts in every language, or in the languages named.
+- `reading`, `sortOrder` and `indexHeading` on `Breed`, `Disease`, `Country`, `Role`, `Coat`, `Color` and `Pattern`.
+- `sourceUrl`, `sourceTitle` and `sourceSiteName` on `Disease`, in the locale.
+- `name` on `BreedAlias`, in the locale.
+
+### Changed
+
+- A `locale` the API holds no data in is now an error (`BAD_USER_INPUT`) instead of English. This covers the argument on queries, on nested fields and in `translations(locales:)`.
+- `breeds(filter:)` matches the name, description and reading in the locale, and the English name. It no longer matches the description of the other language.
+- An item a language has no text for returns the English text in the locale-aware fields.
+- `alt` on `BreedMedia` returns the breed's name in the locale; it returned the English alt text in every locale.
+- `breeds` sorts by `sortOrder`, the reading order of the locale.
+
+### Deprecated
+
+- The fields with a language suffix (`nameEn`, `nameJa`, `descriptionEn`, `descriptionJa`, the breed text pairs such as `historyEn` and `historyJa`), `kana`, `altEn` and `altJa`, the disease source pairs (`sourceUrlEn` and the others), and `nameEn` and `nameJa` on `BreedAlias`. Use the locale-aware field, or `translations` for another language. They will be removed in a later release.

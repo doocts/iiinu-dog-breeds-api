@@ -225,6 +225,7 @@ const buildTreeAwareResolvers = (master: Master) => {
 
 export const resolvers = {
   Query: {
+    locales: () => LOCALES,
     breedsDiscoveryIndex: (
       _: unknown,
       args: BreedsDiscoveryIndexArgs,
