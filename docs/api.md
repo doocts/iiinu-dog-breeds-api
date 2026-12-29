@@ -417,7 +417,7 @@ The server also rejects a fragment that spreads itself and a document that defin
 
 **Cost** estimates how many values the response can hold, in the common way (as graphql-query-complexity's simple estimator, GitHub's node limit and the `@listSize` of the GraphQL cost directives do): every field costs one for each object it is selected on, and a list holds as many objects as the data can give it. The sizes it counts with are upper bounds of the data, which the tests check against it: about 1,300 breeds; for each attribute kind, the diseases and the kennel clubs, how many values the list holds, the most breeds one value has, and the breeds of all its values added up; and for each list field of a breed, the most values one breed has.
 
-- A `breeds` connection holds its page size (`first` or `last`, or 100 when neither is given), and no more than the breeds it can return: every breed at the root, one value's breeds inside a value.
+- A `breeds` connection holds its page size (`first` or `last`, or 100 when neither is given), and no more than the breeds it can return: every breed at the root, one value's breeds inside a value. Each connection also costs 10 for each object it is selected on, even with `first: 0`, for the work of finding and counting its breeds.
 - A list of values holds the values of its kind, and inside a breed, the most a breed has.
 - Where the objects of a level are each different, as the values of a root list or the breeds of the root page are, a list below them holds no more than the data has in all: the breeds of every color together are the links between breeds and colors, about 3,700, not 156 colors times 598 breeds. Where they repeat, as the colors of a page of breeds do, each counts again.
 - A page size passed as a variable counts with its value.
@@ -432,7 +432,7 @@ For scale, on the data today:
 | Every breed on one page (`first: 2000`) with a dozen fields | about 27,000 | 0.5 MB |
 | A sitemap: every breed with when it changed in each language | about 17,000 | 0.3 MB |
 | Every attribute list with `breedIds`, the diseases, and the kennel clubs with their groups | about 65,000 | 1.1 MB |
-| A club's page with every breed of each group and section | about 29,000 | 0.2 MB |
+| A club's page with every breed of each group and section | about 30,000 | 0.2 MB |
 | Every breed with the slug of each of its values and its other names | about 92,000 | 1.4 MB |
 | A page of 100 breeds with every field | about 160,000 | 1.9 MB |
 | Every breed with every field | about 550,000: rejected; page by 100 instead | |

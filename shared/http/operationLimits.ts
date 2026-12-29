@@ -83,6 +83,14 @@ export const GRAPHQL_MAX_REPEATED_FIELDS = 20;
 export const GRAPHQL_MAX_COST = 300_000;
 
 /**
+ * What a connection costs for each object it is selected on, besides its fields: the work of
+ * finding and counting its breeds, which a page of none (`first: 0`, for `totalCount`) asks
+ * for as well. Without it, `totalCount` of the breeds of each color of every breed cost about
+ * one per color, and 20 aliases of it ran for seconds within the limit.
+ */
+export const CONNECTION_BASE_COST = 10;
+
+/**
  * Upper bounds of what the data holds, which the cost estimate counts with in the manner of
  * the `@listSize` of the GraphQL cost directives. They are not guesses:
  * `shared/http/__tests__/sizeBounds.test.ts` reads the data in `data/` and fails when any is
@@ -415,8 +423,8 @@ type CostInput = {
 /**
  * An upper estimate of the work an operation asks for, in the manner of the common
  * complexity analyses (graphql-query-complexity's simple estimator, GitHub's node limit):
- * every field costs 1 plus what it selects, a field with `first`/`last` (a connection)
- * multiplies what it selects by its page size (`first` or `last` or the default page size, at
+ * every field costs 1 plus what it selects, a field with `first`/`last` (a connection) costs
+ * CONNECTION_BASE_COST more and multiplies what it selects by its page size (`first` or `last` or the default page size, at
  * most BREED_COUNT_ESTIMATE), and a list without a page size, of objects or of scalars,
  * multiplies by its assumed size (LIST_SIZE_ESTIMATES). The `edges` and `nodes` of a connection
  * are already counted by its page size. So nesting lists multiplies their sizes, as it
@@ -549,6 +557,7 @@ export const estimateCost = ({
         definition.args.some((argument) => argument.name === "first" || argument.name === "last")
       ) {
         // A connection: one object per parent, holding the page of each.
+        cost += place.count * CONNECTION_BASE_COST;
         const bound = listBound(typeName, name, "Breed") ?? UNKNOWN_LIST;
         const items = itemsOf(place, bound, Math.min(pageSize(selection), bound.perParent));
         child = { count: place.count, distinct: false, items, itemsDistinct: bound.distinct };

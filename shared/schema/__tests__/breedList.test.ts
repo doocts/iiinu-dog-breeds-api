@@ -541,6 +541,34 @@ const grow = (data: SeedData) => {
   }
 };
 
+describe("connections in one request", () => {
+  it("works out each distinct connection once, however many fields ask for it", async () => {
+    // The request's connections, counting each one worked out.
+    let workedOut = 0;
+    const context = database.createContext();
+    const connections = context.connections;
+    const set = connections.set.bind(connections);
+    connections.set = (key, value) => {
+      workedOut += 1;
+      return set(key, value);
+    };
+    const { data, errors } = await database.runQuery(
+      `{
+        a: colors { breeds(first: 0) { totalCount } }
+        b: colors { breeds(first: 0) { totalCount } }
+        c: colors { breeds(first: 1) { totalCount } }
+      }`,
+      undefined,
+      context,
+    );
+    expect(errors).toBeUndefined();
+    const colors = (data as { a: unknown[] }).a.length;
+    expect(data?.b).toEqual(data?.a);
+    // Each color's page of none, shared by a and b, and its page of one.
+    expect(workedOut).toBe(2 * colors);
+  });
+});
+
 describe("a list of thousands of breeds", () => {
   const large = createTestDatabase({ change: grow });
   afterAll(() => large.close());

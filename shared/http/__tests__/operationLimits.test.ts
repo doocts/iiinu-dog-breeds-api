@@ -331,6 +331,15 @@ describe("the cost limit", () => {
     expect(database.statements.length).toBe(start);
   });
 
+  it("charges each connection for finding its breeds, even for a page of none", () => {
+    const counts = "breeds(first: 2000) { nodes { colors { breeds(first: 0) { totalCount } } } }";
+    expect(costOf(`{ ${counts} }`) * 20).toBeGreaterThan(GRAPHQL_MAX_COST);
+    expect(costOf("{ breeds(first: 0) { totalCount } }")).toBe(
+      costOf("{ breeds(first: 0) { __typename } }"),
+    );
+    expect(costOf("{ breeds(first: 0) { totalCount } }")).toBeGreaterThanOrEqual(10);
+  });
+
   it("takes a page size given in a variable", async () => {
     const source = `query ($size: Int) ${aliased(20, "breeds(first: $size) { nodes { size { breedIds } } }")}`;
     expect((await run(source, { size: 2000 })).errors?.[0]?.extensions).toMatchObject({

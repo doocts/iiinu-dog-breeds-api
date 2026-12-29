@@ -51,7 +51,11 @@ export type TestDatabase = {
   /** Lets go of the snapshot, as a new process or isolate starts without one. */
   forgetSnapshot: () => void;
   /** Runs a document as one request would, and returns the whole result, errors included. */
-  runQuery: (document: string, variables?: Record<string, unknown>) => Promise<ExecutionResult>;
+  runQuery: (
+    document: string,
+    variables?: Record<string, unknown>,
+    context?: GraphqlContext,
+  ) => Promise<ExecutionResult>;
   /** Runs a document as one request would; throws on any error. The data is what the JSON
    * response carries (a DateTime as its ISO text). */
   executeQuery: (
@@ -118,13 +122,17 @@ export const createTestDatabase = ({
   const requestContext = () =>
     createContext(() => snapshots.get("", () => loadSnapshot(readTables)), GraphQLError);
 
-  const runQuery = (document: string, variables?: Record<string, unknown>) =>
+  const runQuery = (
+    document: string,
+    variables?: Record<string, unknown>,
+    context?: GraphqlContext,
+  ) =>
     graphql({
       schema,
       source: document,
       variableValues: variables ?? null,
       // A context of its own, as each request gets.
-      contextValue: requestContext(),
+      contextValue: context ?? requestContext(),
     });
 
   const executeQuery = async (document: string, variables?: Record<string, unknown>) => {

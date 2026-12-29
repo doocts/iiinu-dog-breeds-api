@@ -53,6 +53,10 @@ export const ABUSIVE_DOCUMENTS: Readonly<Record<string, string>> = {
       nodes { colors { breeds(first: 22) { nodes { ${LONG_NAMES.map((name) => `${name}: __typename`).join(" ")} } } } }
     }
   }`,
+  "20 aliases of the breed count of each color of every breed": aliased(
+    20,
+    "breeds(first: 2000) { nodes { colors { breeds(first: 0) { totalCount } } } }",
+  ),
   "20 aliases of the schema's types, fields and arguments": aliased(
     20,
     "__schema { types { name fields { name args { name type { name } } type { name } } } }",
