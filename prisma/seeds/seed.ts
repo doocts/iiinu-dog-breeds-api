@@ -24,6 +24,7 @@ import seedSizes from "./size";
 import seedStatuses from "./status";
 import seedTails from "./tail";
 import seedTheKennelClubs from "./the-kennel-club";
+import { seedTranslations } from "./translation";
 import seedUnitedKennelClubs from "./united-kennel-club";
 
 async function main() {
@@ -54,6 +55,7 @@ async function main() {
   await seedDiseases();
   await seedBreeds();
   await seedBreedMedia();
+  await seedTranslations();
   console.log("\nSeed complete.");
 }
 
