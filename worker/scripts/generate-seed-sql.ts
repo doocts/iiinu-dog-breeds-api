@@ -56,7 +56,12 @@ function main() {
   let totalRows = 0;
 
   for (const table of tables) {
-    const rows = db.prepare(`SELECT * FROM "${table}"`).all() as Record<string, unknown>[];
+    // In insertion order: buildRows puts tree parents first, and the file must come out the
+    // same on every run.
+    const rows = db.prepare(`SELECT * FROM "${table}" ORDER BY rowid`).all() as Record<
+      string,
+      unknown
+    >[];
 
     if (rows.length === 0) {
       console.log(`  ⚠️  ${table}: 0 rows (skipped)`);

@@ -257,7 +257,6 @@ CREATE TABLE "BreedRecognition" (
     "groupSlug" TEXT,
     "status" TEXT NOT NULL,
     "standardNumber" TEXT,
-    "standardUrl" TEXT,
 
     PRIMARY KEY ("breedSlug", "kennelClubSlug"),
     CONSTRAINT "BreedRecognition_breedSlug_fkey" FOREIGN KEY ("breedSlug") REFERENCES "Breed" ("slug") ON DELETE CASCADE ON UPDATE CASCADE,

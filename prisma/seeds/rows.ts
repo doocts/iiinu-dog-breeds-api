@@ -76,30 +76,34 @@ function collate<T>(
       assignSortOrders(code, rows, (row) => named(textIn(row, code))),
     );
   }
-  return (row, locale) => ({
-    sortOrder: orders.get(locale)?.get(row) ?? 0,
-    indexHeading: indexHeadingOf(locale, named(textIn(row, locale))),
-  });
+  return (row, locale) => {
+    const sortOrder = orders.get(locale)?.get(row);
+    if (sortOrder === undefined) throw new Error(`A row has no sort order in ${locale}`);
+    return { sortOrder, indexHeading: indexHeadingOf(locale, named(textIn(row, locale))) };
+  };
 }
 
 const named = ({ name, reading }: Named) => ({ name, reading: reading ?? null });
 
-/** Rows ordered so that each parent comes before its children; otherwise as given. */
-function parentsFirst<T extends { slug: string; parent?: string | undefined }>(
+/**
+ * The rows of a tree, each with its position in the file, ordered so that each parent comes
+ * before its children (the seed inserts them in this order); otherwise as given.
+ */
+function treeRowsParentsFirst<T extends { slug: string; parent?: string | undefined }>(
   rows: readonly T[],
-): T[] {
+): Array<{ row: T; position: number }> {
   const placed = new Set<string>();
-  const ordered: T[] = [];
-  let remaining = [...rows];
+  const ordered: Array<{ row: T; position: number }> = [];
+  let remaining = rows.map((row, position) => ({ row, position }));
   while (remaining.length > 0) {
-    const next = remaining.filter((row) => row.parent === undefined || placed.has(row.parent));
+    const next = remaining.filter(({ row }) => row.parent === undefined || placed.has(row.parent));
     if (next.length === 0)
-      throw new Error(`A parent is missing or forms a loop: ${remaining[0]?.slug}`);
-    for (const row of next) {
-      placed.add(row.slug);
-      ordered.push(row);
+      throw new Error(`A parent is missing or forms a loop: ${remaining[0]?.row.slug}`);
+    for (const entry of next) {
+      placed.add(entry.row.slug);
+      ordered.push(entry);
     }
-    remaining = remaining.filter((row) => !placed.has(row.slug));
+    remaining = remaining.filter(({ row }) => !placed.has(row.slug));
   }
   return ordered;
 }
@@ -149,13 +153,12 @@ export function buildRows(data: SeedData): DatabaseRows {
       values.map((value) => [value, inEveryLanguage(value.translations, `${kind}/${value.slug}`)]),
     );
     const collation = collate(localized);
-    const positionOf = new Map(values.map((value, position) => [value, position]));
-    for (const value of parentsFirst(values)) {
+    for (const { row: value, position } of treeRowsParentsFirst(values)) {
       rows.Attribute.push({
         kind,
         slug: value.slug,
         parentSlug: value.parent ?? null,
-        position: positionOf.get(value) ?? 0,
+        position,
         hexCodes: value.hexCodes === undefined ? null : JSON.stringify(value.hexCodes),
         isoCode: value.isoCode ?? null,
         countryKind: value.countryKind ?? null,
@@ -225,13 +228,12 @@ export function buildRows(data: SeedData): DatabaseRows {
         isFallback,
       });
     }
-    const groupPosition = new Map(club.groups.map((group, index) => [group, index]));
-    for (const group of parentsFirst(club.groups)) {
+    for (const { row: group, position } of treeRowsParentsFirst(club.groups)) {
       rows.KennelClubGroup.push({
         kennelClubSlug: club.slug,
         slug: group.slug,
         parentSlug: group.parent ?? null,
-        position: groupPosition.get(group) ?? 0,
+        position,
       });
     }
     for (const group of club.groups) {
@@ -326,7 +328,6 @@ export function buildRows(data: SeedData): DatabaseRows {
         groupSlug: recognition.group ?? null,
         status: recognition.status,
         standardNumber: recognition.standardNumber ?? null,
-        standardUrl: null,
       });
     }
   }

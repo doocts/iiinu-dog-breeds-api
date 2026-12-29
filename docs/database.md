@@ -62,7 +62,7 @@ Every key is a slug, or the slugs of the rows a row belongs to; there are no num
 | `BreedDisease` | `breedSlug`, `diseaseSlug` | A breed's diseases, in `position` order. |
 | `KennelClub`, `KennelClubTranslation` | `slug`; `kennelClubSlug`, `locale` | The clubs in `position` order, with `abbreviation`, `countrySlug` (a country attribute; `countryAttributeKind` is always `countries`, so the foreign key can name the kind) and `websiteUrl`, and each club's name. |
 | `KennelClubGroup`, `KennelClubGroupTranslation` | `kennelClubSlug`, `slug`; plus `locale` | A club's groups, sections and classes in `position` order, with `parentSlug` in the same club, and their names and descriptions. |
-| `BreedRecognition` | `breedSlug`, `kennelClubSlug` | A breed's place in a club: `groupSlug` (NULL when the club files it in no group), `status` (`recognized`, `provisional`, `foundation-stock`, `miscellaneous`), `standardNumber` and `standardUrl`. One per club; the data lists them in the order of the clubs. |
+| `BreedRecognition` | `breedSlug`, `kennelClubSlug` | A breed's place in a club: `groupSlug` (NULL when the club files it in no group), `status` (`recognized`, `provisional`, `foundation-stock`, `miscellaneous`), and `standardNumber`. One per club; the data lists them in the order of the clubs. |
 
 The database checks keys, references, the kind of every link and single-valued fields. What SQL cannot check here, such as a `parent` on a kind that is not a tree, a loop of parents, `hexCodes` on a kind without them or a former slug that is a live slug, the data check (`pnpm lint:data`) stops before the seed runs.
 

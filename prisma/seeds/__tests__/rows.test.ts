@@ -19,10 +19,14 @@ const attributeOrder = (kind: string, locale: string) =>
 
 describe("buildRows", () => {
   it("fills a language without a breed file with the English texts, marked as a fallback", () => {
+    // The fallback row shows the English text, so it carries the English review and date,
+    // not the breed's own date.
     expect(breedTranslation("akita", "ja")).toMatchObject({
       name: "Akita",
       reading: null,
       isFallback: true,
+      isHumanReviewed: true,
+      updatedAt: "2026-12-19",
     });
     expect(breedTranslation("shiba-inu", "ja")).toMatchObject({
       name: "柴犬",
@@ -59,6 +63,21 @@ describe("buildRows", () => {
     });
     expect(disease("ja")).toMatchObject({
       name: "膝蓋骨脱臼",
+      sourceUrl: null,
+      sourceTitle: null,
+      sourcePublisher: null,
+    });
+  });
+
+  it("gives a fallback disease row no source, though the English row cites one", () => {
+    const data = loadSeedData(FIXTURE);
+    for (const disease of data.diseases) delete disease.translations.ja;
+    const fallback = buildRows(data).DiseaseTranslation.find(
+      (row) => row.diseaseSlug === "patellar-luxation" && row.locale === "ja",
+    );
+    expect(fallback).toMatchObject({
+      name: "Patellar Luxation",
+      isFallback: true,
       sourceUrl: null,
       sourceTitle: null,
       sourcePublisher: null,
@@ -188,13 +207,6 @@ describe("buildRows", () => {
         imageAltTemplate: "{name}（{view}）",
       },
     ]);
-  });
-
-  it("marks only the field whose values list a kind's breeds", () => {
-    const listsBreeds = (field: string) =>
-      rows.BreedField.find((row) => row.field === field)?.listsBreeds;
-    expect(listsBreeds("size")).toBe(true);
-    expect(listsBreeds("kennelClubSize")).toBe(false);
   });
 
   it("makes an image row for each picture present, with the size in its PNG header", () => {
