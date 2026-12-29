@@ -35,6 +35,7 @@ import {
   serviceInfo,
 } from "./graphqlServer";
 import { useOperationLimits } from "./operationLimits";
+import { useResponseBudget } from "./responseBudget";
 
 /** The library exports the app is built from, imported by each runtime. */
 export type GraphqlAppLibraries = {
@@ -87,6 +88,8 @@ export const createGraphqlApp = <Bindings extends object>({
     plugins: [
       // Token, field and alias limits run before the built-in validation rules.
       useOperationLimits(libraries.GraphQLError),
+      // Bounds the bytes a document can build, whatever the cost estimate made of it.
+      useResponseBudget(libraries.GraphQLError),
       libraries.useValidationRule(libraries.depthLimit(GRAPHQL_DEPTH_LIMIT)),
     ],
   });

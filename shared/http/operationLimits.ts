@@ -15,7 +15,9 @@
  *   - every attribute list with breed ids, the diseases and the kennel clubs: 212 / 0 / 353
  *   - both lists and every breed on one page in one document: 239 / 0 / 400
  *   - graphql's full introspection query (codegen, GraphiQL): 229 / 0 / 183
- * The field limit leaves 2x headroom over the largest; tokens have 5x headroom.
+ * The field limit leaves 2x headroom over the largest; tokens have 5x headroom. Each attribute
+ * kind adds about ten fields to the largest, so the field limit is raised with the registry
+ * (CONTRIBUTING.md, "Add an attribute kind").
  *
  * The field limit alone does not bound validation: OverlappingFieldsCanBeMerged
  * compares fields that share a response name pairwise, so 220 copies of
@@ -36,6 +38,7 @@ import type {
   SelectionSetNode,
   ValueNode,
 } from "graphql";
+import { ATTRIBUTE_KINDS, type AttributeKindName, type BREED_FIELDS } from "../registry/attributes";
 import { LOCALES } from "../registry/locales";
 import { DEFAULT_PAGE_SIZE } from "../schema/breedList";
 
@@ -56,63 +59,156 @@ export const GRAPHQL_MAX_ALIASES = 20;
 export const GRAPHQL_MAX_REPEATED_FIELDS = 20;
 
 /**
- * Maximum estimated cost of the operation that runs (see estimateCost). One unit is about one
- * field the server resolves. The largest documents a client realistically sends
- * (shared/http/__tests__/clientDocuments.ts) cost: every breed on one page with every
- * attribute list and the kennel clubs, about 123,000; every breed with the slug of each value
- * and its other names, about 120,000; a club's page with every breed of each group, about
- * 84,000; every attribute list, about 92,000; one breed with every field, about 740. The
- * limit leaves 1.6x headroom over the largest. It rejects a page of breeds that lists the
- * breeds or the breed ids of each breed's values (225,000 to millions), and pages of breeds
- * nested in the values of other pages. Every field of every breed takes pages of about 200.
+ * Maximum estimated cost of the operation that runs (see estimateCost): about the number of
+ * values the response can hold. The largest documents a client realistically sends
+ * (shared/http/__tests__/clientDocuments.ts) cost at most about a third of it; their costs and
+ * the reviewed abusive documents are listed in docs/api.md#limits. What a value weighs varies
+ * (a breed's history is a few hundred characters, its slug a few), so the response budget
+ * (responseBudget.ts) bounds the bytes as well.
  */
-export const GRAPHQL_MAX_COST = 200_000;
+export const GRAPHQL_MAX_COST = 300_000;
 
 /**
- * How many items the cost estimate assumes a list without a page size returns, by field name,
- * in the manner of the `@listSize(assumedSize:)` of the GraphQL cost directives. Every list the
- * schema returns, of objects or of scalars, takes its size from here, so a list that can be long
- * cannot hide inside a page of breeds. Each size is about the mean in the data:
- * - `breedIds`: a value, disease or group lists about 35 breeds, more with its descendants.
- * - `groups`, `children`: a club has up to 10 top-level groups; a group or region a few more.
- * - `recognitions`: one per club.
- * - the lists that hold one item per language.
- * Any other list (a breed's colors, roles or diseases, a picture list, the root lists of
- * values) counts as DEFAULT_LIST_SIZE_ESTIMATE. The root lists hold up to a few hundred
- * values, but they are not nested in anything, and what each value selects is cheap unless it
- * nests a connection, which this factor then multiplies.
+ * Upper bounds of what the data holds, which the cost estimate counts with in the manner of
+ * the `@listSize` of the GraphQL cost directives. They are not guesses:
+ * `shared/http/__tests__/sizeBounds.test.ts` reads the data in `data/` and fails when any is
+ * exceeded, naming what the data holds, so a bound is raised with the data and never drifts
+ * below it. Each is about a quarter above the data, so that it can grow.
  */
-export const LIST_SIZE_ESTIMATES: Readonly<Record<string, number>> = {
-  breedIds: 50,
-  groups: 10,
-  ancestors: 3,
-  recognitions: 3,
-  alternativeNames: 3,
-  translations: LOCALES.length,
-  translatedLocales: LOCALES.length,
-  locales: LOCALES.length,
-  hexCodes: 3,
-  images: 2,
-  sources: 2,
+export const SIZE_BOUNDS = {
+  /** Breeds in the data. */
+  breeds: 1_300,
+  /** A value's or group's children, and a club's top-level groups. */
+  children: 20,
+  /** A value's ancestors. */
+  ancestors: 5,
+  /** A color's hex codes. */
+  hexCodes: 4,
+  /** A disease's sources in one language. */
+  sources: 3,
+  /** A breed's pictures: one per view. */
+  imagesPerBreed: 2,
+} as const;
+
+/**
+ * A list of values: how many it holds (`values`), the most breeds one of them has
+ * (`breedsPerValue`, with the values below it for a tree), and the breeds of all of them added
+ * up (`links`), which bounds the breeds of every value of the list together.
+ */
+export type ValueBound = Readonly<{ values: number; breedsPerValue: number; links: number }>;
+
+export const VALUE_BOUNDS: Readonly<
+  Record<AttributeKindName | "diseases" | "kennel-clubs" | "kennel-club-groups", ValueBound>
+> = {
+  sizes: { values: 10, breedsPerValue: 450, links: 1_300 },
+  "breed-types": { values: 10, breedsPerValue: 900, links: 1_300 },
+  statuses: { values: 10, breedsPerValue: 600, links: 1_300 },
+  roles: { values: 40, breedsPerValue: 950, links: 3_400 },
+  "coat-types": { values: 20, breedsPerValue: 500, links: 1_300 },
+  "body-shapes": { values: 10, breedsPerValue: 700, links: 1_300 },
+  "head-shapes": { values: 10, breedsPerValue: 500, links: 1_300 },
+  "leg-lengths": { values: 10, breedsPerValue: 700, links: 1_300 },
+  countries: { values: 300, breedsPerValue: 800, links: 3_800 },
+  colors: { values: 200, breedsPerValue: 800, links: 4_700 },
+  patterns: { values: 25, breedsPerValue: 750, links: 2_700 },
+  "eye-colors": { values: 25, breedsPerValue: 850, links: 1_500 },
+  "ear-types": { values: 15, breedsPerValue: 550, links: 1_400 },
+  "tail-types": { values: 40, breedsPerValue: 300, links: 1_450 },
+  diseases: { values: 240, breedsPerValue: 450, links: 2_100 },
+  "kennel-clubs": { values: 10, breedsPerValue: 500, links: 2_900 },
+  /** Every group, section and class of every club. */
+  "kennel-club-groups": { values: 130, breedsPerValue: 110, links: 3_300 },
 };
 
-export const DEFAULT_LIST_SIZE_ESTIMATE = 5;
+/** A list field of a breed: the most values one breed has, and the values of every breed. */
+export type BreedListBound = Readonly<{ perBreed: number; links: number }>;
+
+type BreedListField =
+  | Extract<(typeof BREED_FIELDS)[number], { cardinality: "many" }>["field"]
+  | "diseases"
+  | "alternativeNames"
+  | "recognitions";
+
+export const BREED_LIST_BOUNDS: Readonly<Record<BreedListField, BreedListBound>> = {
+  roles: { perBreed: 5, links: 1_300 },
+  colors: { perBreed: 20, links: 4_700 },
+  patterns: { perBreed: 10, links: 2_700 },
+  eyeColors: { perBreed: 7, links: 1_500 },
+  earTypes: { perBreed: 5, links: 1_400 },
+  tailTypes: { perBreed: 7, links: 1_450 },
+  diseases: { perBreed: 25, links: 2_100 },
+  /** In every language. */
+  alternativeNames: { perBreed: 30, links: 4_000 },
+  recognitions: { perBreed: 10, links: 2_900 },
+};
 
 /**
- * The most breeds the estimate assumes a connection returns, whatever its page size: no page
- * holds more breeds than the data has. A little above the number of breeds today, so that
- * the data can grow; `shared/http/__tests__/operationLimits.test.ts` checks it covers them.
+ * How a list field's size is bounded: at most `perParent` items for each object that holds
+ * it, and, when those objects are distinct (each value of a root list, each breed of the root
+ * page), at most `total` items for all of them together. `distinct` says whether the items are
+ * distinct in turn: the children of distinct values are, the breeds of distinct values are
+ * not (a breed has several colors).
  */
-export const BREED_COUNT_ESTIMATE = 1_200;
+type ListBound = Readonly<{ perParent: number; total?: number; distinct: boolean }>;
+
+const BOUND_OF_TYPE: ReadonlyMap<string, ValueBound> = new Map([
+  ...ATTRIBUTE_KINDS.map(({ kind, typeName }) => [typeName, VALUE_BOUNDS[kind]] as const),
+  ["Disease", VALUE_BOUNDS.diseases],
+  ["KennelClub", VALUE_BOUNDS["kennel-clubs"]],
+  ["KennelClubGroup", VALUE_BOUNDS["kennel-club-groups"]],
+]);
+
+/** The largest of every list: what a list the tables do not know is assumed to hold. */
+const LARGEST_LIST = Math.max(
+  ...[...BOUND_OF_TYPE.values()].map(({ links }) => links),
+  ...Object.values(BREED_LIST_BOUNDS).map(({ links }) => links),
+);
+
+const PER_LANGUAGE: ListBound = { perParent: LOCALES.length, distinct: true };
+
+const OTHER_LISTS: Readonly<Record<string, ListBound>> = {
+  images: { perParent: SIZE_BOUNDS.imagesPerBreed, distinct: true },
+  ancestors: { perParent: SIZE_BOUNDS.ancestors, distinct: false },
+  hexCodes: { perParent: SIZE_BOUNDS.hexCodes, distinct: true },
+  sources: { perParent: SIZE_BOUNDS.sources, distinct: true },
+  translations: PER_LANGUAGE,
+  translatedLocales: PER_LANGUAGE,
+  locales: PER_LANGUAGE,
+};
 
 /**
- * The most breeds the estimate assumes a connection inside a list returns: the breeds of each
- * breed's country, of each group of a club, of each size. Such a connection lists one value's
- * or one group's breeds, and while most hold a few dozen, the largest hold a few hundred. With
- * the breed count instead, a club's page with every breed of each of its 50 groups and sections
- * would look as costly as the breeds of every color of every size, which returns 100 times more.
+ * The bound of list field `field` of type `typeName`, whose items are of type `itemType`, or
+ * undefined for a list the tables do not cover. `shared/http/__tests__/sizeBounds.test.ts`
+ * fails on a list field of the schema that has none.
  */
-export const NESTED_CONNECTION_SIZE_ESTIMATE = 200;
+export const listBound = (
+  typeName: string,
+  field: string,
+  itemType: string,
+): ListBound | undefined => {
+  if (typeName === "Query") {
+    if (field === "breeds")
+      return { perParent: SIZE_BOUNDS.breeds, total: SIZE_BOUNDS.breeds, distinct: true };
+    const items = BOUND_OF_TYPE.get(itemType);
+    if (items) return { perParent: items.values, total: items.values, distinct: true };
+    return OTHER_LISTS[field];
+  }
+  if (typeName === "Breed" && field in BREED_LIST_BOUNDS) {
+    const { perBreed, links } = BREED_LIST_BOUNDS[field as BreedListField];
+    // Other names and recognitions belong to their breed; values are shared between breeds.
+    return { perParent: perBreed, total: links, distinct: !BOUND_OF_TYPE.has(itemType) };
+  }
+  const own = BOUND_OF_TYPE.get(typeName);
+  if (own && (field === "breeds" || field === "breedIds"))
+    return { perParent: own.breedsPerValue, total: own.links, distinct: false };
+  if (field === "children" || field === "groups") {
+    const items = BOUND_OF_TYPE.get(itemType);
+    if (items) return { perParent: SIZE_BOUNDS.children, total: items.values, distinct: true };
+  }
+  return OTHER_LISTS[field];
+};
+
+const UNKNOWN_LIST: ListBound = { perParent: LARGEST_LIST, distinct: false };
 
 export const OPERATION_LIMIT_ERROR_CODE = "OPERATION_TOO_LARGE";
 
@@ -312,6 +408,12 @@ export const estimateCost = ({
     ? operations.find((candidate) => candidate.name?.value === operationName)
     : operations[0];
   if (!operation) return 0;
+  const rootType =
+    operation.operation === "query"
+      ? "Query"
+      : operation.operation === "mutation"
+        ? "Mutation"
+        : "Subscription";
   const variables = variableValues ?? {};
   const variableDefaults = new Map<string, ValueNode>();
   for (const definition of operation.variableDefinitions ?? []) {
@@ -329,7 +431,7 @@ export const estimateCost = ({
     return undefined;
   };
 
-  const pageSize = (field: FieldNode, inList: boolean): number => {
+  const pageSize = (field: FieldNode): number => {
     const argument = (name: string) =>
       intOf(field.arguments?.find((candidate) => candidate.name.value === name)?.value);
     const first = argument("first");
@@ -339,10 +441,7 @@ export const estimateCost = ({
         ? DEFAULT_PAGE_SIZE
         : Math.max(first ?? 0, last ?? 0);
     // A size outside the range fails in the resolver with a clearer message.
-    return Math.min(
-      Math.max(size, 0),
-      inList ? NESTED_CONNECTION_SIZE_ESTIMATE : BREED_COUNT_ESTIMATE,
-    );
+    return Math.min(Math.max(size, 0), SIZE_BOUNDS.breeds);
   };
 
   // Type names, not graphql's own type guards: each runtime builds the schema with its own copy
@@ -351,14 +450,31 @@ export const estimateCost = ({
     const type = schema.getType(typeName);
     return type && "getInterfaces" in type ? type.getFields() : undefined;
   };
-  // Relay names every connection type "…Connection".
+  // Relay names every connection type "…Connection" and its edges "…Edge".
   const isConnectionType = (typeName: string) => typeName.endsWith("Connection");
+  const isEdgeType = (typeName: string) => typeName.endsWith("Edge");
+
+  /**
+   * At most how many objects a selection set is selected on (`count`), whether they are
+   * distinct, and for a connection, how many items its nodes or edges hold together.
+   */
+  type Place = Readonly<{
+    count: number;
+    distinct: boolean;
+    items: number;
+    itemsDistinct: boolean;
+  }>;
+
+  const itemsOf = (place: Place, bound: ListBound, perParent: number) => {
+    const all = place.count * perParent;
+    return place.distinct && bound.total !== undefined ? Math.min(all, bound.total) : all;
+  };
 
   const selectionSetCost = (
     set: SelectionSetNode,
     typeName: string,
     expanding: Set<string>,
-    inList: boolean,
+    place: Place,
   ): number => {
     let cost = 0;
     for (const selection of set.selections) {
@@ -367,7 +483,7 @@ export const estimateCost = ({
           selection.selectionSet,
           selection.typeCondition?.name.value ?? typeName,
           expanding,
-          inList,
+          place,
         );
         continue;
       }
@@ -380,48 +496,67 @@ export const estimateCost = ({
           fragment.selectionSet,
           fragment.typeCondition.name.value,
           expanding,
-          inList,
+          place,
         );
         expanding.delete(name);
         continue;
       }
-      cost += 1;
+      // One value per object the field is selected on.
+      cost += place.count;
       const name = selection.name.value;
       const definition = name.startsWith("__") ? undefined : fieldsOf(typeName)?.[name];
       if (!definition) continue;
       const typeText = String(definition.type);
-      let multiplier = 0;
-      let many = false;
+      const childType = typeText.replace(/[[\]!]/g, "");
+      const isList = typeText.startsWith("[");
+      let child: Place;
       if (
         definition.args.some((argument) => argument.name === "first" || argument.name === "last")
       ) {
-        multiplier = pageSize(selection, inList);
-        many = true;
-      } else if (typeText.startsWith("[") && !isConnectionType(typeName)) {
-        multiplier = LIST_SIZE_ESTIMATES[name] ?? DEFAULT_LIST_SIZE_ESTIMATE;
-        many = true;
-      } else if (selection.selectionSet) multiplier = 1;
-      // A scalar costs nothing beyond its field, but a list of scalars costs one per item.
-      const childCost = selection.selectionSet
-        ? selectionSetCost(
-            selection.selectionSet,
-            typeText.replace(/[[\]!]/g, ""),
-            expanding,
-            inList || many,
-          )
-        : 1;
-      cost += multiplier * childCost;
+        // A connection: one object per parent, holding the page of each.
+        const bound = listBound(typeName, name, "Breed") ?? UNKNOWN_LIST;
+        const items = itemsOf(place, bound, Math.min(pageSize(selection), bound.perParent));
+        child = { count: place.count, distinct: false, items, itemsDistinct: bound.distinct };
+      } else if (isList && isConnectionType(typeName)) {
+        // A connection's nodes or edges: the page it holds.
+        child = {
+          count: place.items,
+          distinct: place.itemsDistinct,
+          items: 0,
+          itemsDistinct: false,
+        };
+      } else if (isList) {
+        const bound = listBound(typeName, name, childType) ?? UNKNOWN_LIST;
+        const items = itemsOf(place, bound, bound.perParent);
+        // A list of scalars costs one per item.
+        if (!selection.selectionSet) {
+          cost += items;
+          continue;
+        }
+        child = {
+          count: items,
+          distinct: place.distinct && bound.distinct,
+          items: 0,
+          itemsDistinct: false,
+        };
+      } else if (selection.selectionSet) {
+        // One object per parent; an edge's node is as distinct as the edges.
+        child = isEdgeType(typeName)
+          ? place
+          : { count: place.count, distinct: place.count <= 1, items: 0, itemsDistinct: false };
+      } else continue;
+      if (selection.selectionSet)
+        cost += selectionSetCost(selection.selectionSet, childType, expanding, child);
     }
     return cost;
   };
 
-  const rootType =
-    operation.operation === "query"
-      ? "Query"
-      : operation.operation === "mutation"
-        ? "Mutation"
-        : "Subscription";
-  return selectionSetCost(operation.selectionSet, rootType, new Set(), false);
+  return selectionSetCost(operation.selectionSet, rootType, new Set(), {
+    count: 1,
+    distinct: true,
+    items: 0,
+    itemsDistinct: false,
+  });
 };
 
 type GraphQLErrorClass = new (

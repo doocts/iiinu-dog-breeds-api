@@ -131,3 +131,29 @@ export const BREED_IDS_OF_EVERY_VALUE = `{
     }
   }
 }`;
+
+/** WHOLE_BREED's selection of one breed, to ask it of a page of breeds. */
+const wholeBreedSelection = WHOLE_BREED.slice(
+  WHOLE_BREED.indexOf("{", WHOLE_BREED.indexOf("breed(")) + 1,
+  WHOLE_BREED.lastIndexOf("}", WHOLE_BREED.lastIndexOf("}") - 1),
+);
+
+/** (f) A page of 100 breeds with every field of each, as a client that pages a full export. */
+export const EVERY_FIELD_OF_100_BREEDS = `query EveryFieldOf100Breeds {
+  breeds(first: 100, locale: JA) {
+    totalCount
+    pageInfo { hasNextPage endCursor }
+    nodes { ${wholeBreedSelection} }
+  }
+}`;
+
+/** (g) A sitemap: every breed with when it changed in each language. */
+export const SITEMAP = `query Sitemap {
+  breeds(first: 2000) {
+    totalCount
+    nodes {
+      id slug updatedAt translatedLocales
+      translations(locales: ${EVERY_LOCALE}) { locale updatedAt isFallback }
+    }
+  }
+}`;

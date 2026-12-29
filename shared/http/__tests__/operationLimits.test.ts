@@ -12,7 +12,6 @@ import { createResolvers } from "../../schema/resolvers";
 import { createTypeDefs } from "../../schema/typeDefs";
 import { GRAPHQL_DEPTH_LIMIT } from "../graphqlServer";
 import {
-  BREED_COUNT_ESTIMATE,
   estimateCost,
   GRAPHQL_MAX_COST,
   GRAPHQL_MAX_FIELDS,
@@ -237,7 +236,11 @@ describe("the cost limit", () => {
       const { errors } = await run(source, { slug: "shiba-inu" });
       expect(errors).toBeUndefined();
       expect(costOf(source, { slug: "shiba-inu" }) * 1.5).toBeLessThan(GRAPHQL_MAX_COST);
-      expect(measureDocument(graphql.parse(source)).fields * 2).toBeLessThan(GRAPHQL_MAX_FIELDS);
+      // Each attribute kind adds about ten fields: raise GRAPHQL_MAX_FIELDS with the registry.
+      expect(
+        measureDocument(graphql.parse(source)).fields * 2,
+        "the field limit leaves less than twice the document: raise GRAPHQL_MAX_FIELDS",
+      ).toBeLessThan(GRAPHQL_MAX_FIELDS);
     },
   );
 
@@ -263,7 +266,7 @@ describe("the cost limit", () => {
   it("rejects 20 aliases of a full page that stay within the field and alias limits", async () => {
     const source = aliased(
       20,
-      "breeds(first: 2000) { nodes { slug name reading size { name } country { name } status { name } } }",
+      "breeds(first: 2000) { nodes { slug name reading size { name } country { name } translations { name description } } }",
     );
     expect(measureDocument(graphql.parse(source)).fields).toBeLessThan(GRAPHQL_MAX_FIELDS);
     const start = database.statements.length;
@@ -302,11 +305,6 @@ describe("the cost limit", () => {
     const result = await run(BREED_IDS_OF_EVERY_VALUE);
     expect(result.errors?.[0]?.extensions).toMatchObject({ code: OPERATION_LIMIT_ERROR_CODE });
     expect(database.statements.length).toBe(start);
-  });
-
-  it("assumes no fewer breeds than the data holds", () => {
-    const breeds = readdirSync(join(__dirname, "../../../data/breeds"));
-    expect(breeds.length).toBeLessThanOrEqual(BREED_COUNT_ESTIMATE);
   });
 
   it("takes a page size given in a variable", async () => {

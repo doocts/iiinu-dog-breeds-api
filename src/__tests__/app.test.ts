@@ -1,7 +1,9 @@
 import { serve } from "@hono/node-server";
 import type { PrismaClient } from "@prisma/client";
 import { afterEach, describe, expect, it } from "vitest";
+import { ABUSIVE_DOCUMENTS } from "../../shared/http/__tests__/abusiveDocuments";
 import { GRAPHQL_MAX_BODY_BYTES } from "../../shared/http/graphqlServer";
+import { createTestDatabase, REAL_DATA } from "../../shared/schema/__tests__/testDatabase";
 import { createApp } from "../app";
 
 const app = createApp({} as PrismaClient);
@@ -101,6 +103,26 @@ describe("Node GraphQL app", () => {
     expect(json.errors[0]?.message).toMatch(/cost/);
     expect(json.errors[0]?.extensions?.code).toBe("OPERATION_TOO_LARGE");
   });
+
+  it("stops a document whose response would pass the size budget, on the data in data/", async () => {
+    const database = createTestDatabase({ dataRoot: REAL_DATA });
+    try {
+      const res = await createApp(database.prisma).request("/graphql", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          query: ABUSIVE_DOCUMENTS["the texts of every breed of every color, in two languages"],
+        }),
+      });
+      const json = (await res.json()) as { data?: unknown; errors: { message: string }[] };
+      expect(json.data).toBeUndefined();
+      expect(json.errors).toHaveLength(1);
+      expect(json.errors[0]?.message).toMatch(/larger than/);
+    } finally {
+      await database.close();
+    }
+    // Loading every breed into a database of its own takes seconds while other suites run.
+  }, 30_000);
 
   it("rejects a query deeper than the depth limit without a 5xx", async () => {
     // The innermost field sits at depth 8 (top-level fields are depth 0). The rule counts the

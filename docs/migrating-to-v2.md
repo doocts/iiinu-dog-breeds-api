@@ -196,4 +196,4 @@ query {
 ## Errors and limits
 
 - A `first` or `last` outside 0 to 2,000, `first` with `last`, or a cursor the API did not make is an error with the code `BAD_USER_INPUT`.
-- Documents are also limited by an estimated cost of 200,000, next to the depth, token, field and alias limits. A page of breeds that asks for the breeds of each breed's values is rejected before it runs; ask for the values' `breedIds` once instead. See [Limits](./api.md#limits).
+- Documents are also limited by an estimated cost of 300,000, next to the depth, token, field and alias limits, and by a response of about 10 MB. A page of breeds that asks for the breeds of each breed's values is rejected before it runs; ask for the values' `breedIds` once instead. The old lists returned every breed with every text in one response; page through them instead (100 breeds with every field is about 2 MB). See [Limits](./api.md#limits).

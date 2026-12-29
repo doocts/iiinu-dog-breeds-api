@@ -65,7 +65,7 @@ The API answers from a database that charges per statement and per row read, so 
 - **Read by key, and let the loader sort.** A statement keyed by breed names its breeds by their key and does not `ORDER BY` a column outside the key: SQLite would sort in a temporary B-tree, which D1 counts as reading the rows again. `shared/schema/__tests__/breed.test.ts` asks SQLite for each statement's plan and fails on a full read or a sort.
 - **Cached values are immutable.** On the Worker, tables read once are kept for the life of the isolate and shared by every request (`shared/schema/valueCache.ts`). They are frozen when stored: build a new value from a cached one, never change it in place.
 
-The cost limit in `shared/http/operationLimits.ts` keeps a single document within these bounds. If you add a field that returns a list, give it an assumed size in `LIST_SIZE_ESTIMATES` there when it can hold more than a handful of items, and check that the largest documents in `shared/http/__tests__/clientDocuments.ts` still pass under the limit (`operationLimits.test.ts` checks it).
+Two limits keep a single document within these bounds. The cost estimate in `shared/http/operationLimits.ts` counts each list with upper bounds of the data (`SIZE_BOUNDS`, `VALUE_BOUNDS`, `BREED_LIST_BOUNDS`, and `listBound` to pick one), and the response budget in `shared/http/responseBudget.ts` stops a document whose response passes about 10 MB. `shared/http/__tests__/sizeBounds.test.ts` loads `data/` and fails when the data outgrows a bound (raise it to about a quarter above what the test reports) or when a list field of the schema has none, and checks that the largest documents in `clientDocuments.ts` pass and those in `abusiveDocuments.ts` do not.
 
 ---
 
@@ -107,7 +107,8 @@ The tests run against a small tree of their own, `shared/data/__tests__/fixtures
 2. Add the breed fields that point at it to `BREED_FIELDS` in the same file, in the order they should appear in `breed.yaml`: `field`, `kind`, `cardinality` (`one` or `many`), `listsBreeds` (exactly one field of each kind is `true`: the field whose breeds the value's `breedIds` lists) and `description`.
 3. Add the folder `data/attributes/<kind>/` with `values.yaml`, `en.yaml` and the other languages' files. Set the field in the breeds that have a value; a breed that leaves out a `many` field has none, so the other breeds need no edit.
 4. Add the same folder, with at least one value, to the fixture tree `shared/data/__tests__/fixtures/data/attributes/`.
-5. Run `pnpm data:schemas`, `pnpm prisma:reset`, `pnpm worker:generate` and the tests, and update the schema snapshot (`pnpm test -u`) after reading its diff. The GraphQL type, its list and lookup, the `Breed` field, the `BreedFilter` key, the tables' rows and the data checks all come from the registry.
+5. In `shared/http/operationLimits.ts`, add the kind to `VALUE_BOUNDS`, and each `many` field to `BREED_LIST_BOUNDS` (typecheck asks for both); `sizeBounds.test.ts` reports what the data holds. Each kind adds about ten fields to the largest document a client sends: if `operationLimits.test.ts` reports that the field limit leaves less than twice that document, raise `GRAPHQL_MAX_FIELDS` by about 20 per kind.
+6. Run `pnpm data:schemas`, `pnpm prisma:reset`, `pnpm worker:generate` and the tests, and update the schema snapshot (`pnpm test -u`) after reading its diff. The GraphQL type, its list and lookup, the `Breed` field, the `BreedFilter` key, the tables' rows and the data checks all come from the registry.
 
 The database needs no change: one table holds every kind.
 

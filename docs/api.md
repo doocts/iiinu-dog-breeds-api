@@ -363,7 +363,7 @@ query {
 }
 ```
 
-The server caches successful results of POST and GET queries until the data or the code changes, and marks an answer from the cache with `X-Cache: HIT`. Other URL parameters, such as a cache buster, don't change the cache key. The `Accept` header does, because it decides whether the response is `application/json` or `application/graphql-response+json`. Responses with `errors` are not cached, and neither are results over about 8 MB.
+The server caches successful results of POST and GET queries until the data or the code changes, and marks an answer from the cache with `X-Cache: HIT`. Other URL parameters, such as a cache buster, don't change the cache key. The `Accept` header does, because it decides whether the response is `application/json` or `application/graphql-response+json`. Responses with `errors` are not cached, and neither are results over 8 MB.
 
 ---
 
@@ -408,29 +408,34 @@ The API has no rate limit and no key; Cloudflare serves and caches it. Instead, 
 | Fields | 500 | Field selections, counting a fragment's fields once per spread (and once if nothing spreads it) |
 | Aliases | 20 | Aliased fields, counted the same way |
 | Repeated fields | 20 | Fields with the same response name in one selection set, including those its fragments add and those merged from same-named parent fields |
-| Cost | 200,000 | See below |
+| Cost | 300,000 | Estimated before the document runs; see below |
+| Response size | about 10 MB | Counted while the document runs; see below |
 
 The server also rejects a fragment that spreads itself and a document that defines two fragments with the same name.
 
-**Cost** estimates how much work a document asks for, in the common way (as graphql-query-complexity's simple estimator, GitHub's node limit and the `@listSize` of the GraphQL cost directives do): every field costs 1 plus what it selects, and a list multiplies what it selects by the number of items it is assumed to return.
+**Cost** estimates how many values the response can hold, in the common way (as graphql-query-complexity's simple estimator, GitHub's node limit and the `@listSize` of the GraphQL cost directives do): every field costs one for each object it is selected on, and a list holds as many objects as the data can give it. The sizes it counts with are upper bounds of the data, which the tests check against it: about 1,300 breeds; for each attribute kind, the diseases and the kennel clubs, how many values the list holds, the most breeds one value has, and the breeds of all its values added up; and for each list field of a breed, the most values one breed has.
 
-- A `breeds` connection returns its page size: `first` or `last`, or 100 when neither is given, and never more than 1,200, a little above the number of breeds. Inside a list, such as each breed's `country { breeds }` or each group's `breeds`, it is assumed to return at most 200: one value's or one group's breeds.
-- A list without a page size has an assumed size: 50 for `breedIds`, 10 for a club's `groups`, 3 for a breed's `recognitions` and `alternativeNames`, one per language for `translations`, and 5 for the others (a breed's colors, a value's `children`, the attribute lists). A list of scalars, such as `breedIds`, costs one per item.
+- A `breeds` connection holds its page size (`first` or `last`, or 100 when neither is given), and no more than the breeds it can return: every breed at the root, one value's breeds inside a value.
+- A list of values holds the values of its kind, and inside a breed, the most a breed has.
+- Where the objects of a level are each different, as the values of a root list or the breeds of the root page are, a list below them holds no more than the data has in all: the breeds of every color together are the links between breeds and colors, about 3,700, not 156 colors times 598 breeds. Where they repeat, as the colors of a page of breeds do, each counts again.
 - A page size passed as a variable counts with its value.
 
-So nesting lists multiplies their sizes, as it multiplies what the server returns. For scale:
+**Response size**: values differ in weight (a breed's history is a few hundred characters, its slug a few), so the server also counts the bytes of the response as it builds it. A document whose response would pass about 10 MB stops, and the response is one error with the code `OPERATION_TOO_LARGE`. Ask for smaller pages, or fewer texts.
 
-| Document | Cost |
-|---|---|
-| One breed with every field, in every language | about 740 |
-| Every breed on one page (`first: 2000`) with a dozen fields | about 31,000 |
-| Every attribute list with `breedIds`, the diseases, and the kennel clubs with their groups | about 92,000 |
-| A club's page with every breed of each group and section | about 84,000 |
-| Every breed with the slug of each of its values and its other names | about 120,000 |
-| Every breed on one page with every attribute list and the kennel clubs | about 123,000 |
-| Every breed with every field | about 890,000: page by about 200 instead |
-| Every breed with the `breedIds` of each of its values | about 2,700,000: ask for the values' `breedIds` once, from the attribute lists |
-| A page of breeds that lists the breeds of each breed's country | about 480,000 |
+For scale, on the data today:
+
+| Document | Cost | Response |
+|---|---|---|
+| One breed with every field, in every language | about 1,700 | 28 KB |
+| Every breed on one page (`first: 2000`) with a dozen fields | about 27,000 | 0.5 MB |
+| A sitemap: every breed with when it changed in each language | about 17,000 | 0.3 MB |
+| Every attribute list with `breedIds`, the diseases, and the kennel clubs with their groups | about 65,000 | 1.1 MB |
+| A club's page with every breed of each group and section | about 29,000 | 0.2 MB |
+| Every breed with the slug of each of its values and its other names | about 92,000 | 1.4 MB |
+| A page of 100 breeds with every field | about 160,000 | 1.9 MB |
+| Every breed with every field | about 550,000: rejected; page by 100 instead | |
+| Every breed with the `breedIds` of each of its values | about 12,000,000: rejected; ask for the values' `breedIds` once, from the attribute lists | |
+| Every breed of every color with its texts in two languages | about 120,000: stopped at 10 MB; ask one color's breeds at a time | |
 
 Every example in this guide fits within the limits, and so does the full introspection query.
 

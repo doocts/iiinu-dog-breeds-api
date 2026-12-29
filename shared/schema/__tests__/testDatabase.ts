@@ -25,6 +25,8 @@ const schema = makeExecutableSchema({
 
 const FIXTURE = join(__dirname, "../../data/__tests__/fixtures/data");
 const MIGRATIONS = join(__dirname, "../../../worker/migrations");
+/** The data in `data/`, for tests of what only its size shows. */
+export const REAL_DATA = join(__dirname, "../../../data");
 
 /** One SQL statement Prisma sent, with the number of values bound to it. */
 export type Statement = { sql: string; params: unknown[]; boundValues: number };
@@ -61,6 +63,8 @@ export type TestDatabase = {
 };
 
 type TestDatabaseOptions = {
+  /** The data tree to load: the fixture by default, or `data/` itself for what only its size shows. */
+  dataRoot?: string;
   /** Changes the fixture data before its rows are built, for a case the tree does not have. */
   change?: (data: SeedData) => void;
   /** Rows of `_meta`, as a release writes them. None by default, as in a fresh database. */
@@ -74,6 +78,7 @@ type TestDatabaseOptions = {
  * makes from the fixture tree, read through the same Prisma adapter the Node server uses.
  */
 export const createTestDatabase = ({
+  dataRoot = FIXTURE,
   change,
   meta = {},
   valueCache,
@@ -86,7 +91,7 @@ export const createTestDatabase = ({
   database.pragma("synchronous = OFF");
   database.exec(readFileSync(join(MIGRATIONS, "0000_meta.sql"), "utf8"));
   database.exec(readFileSync(join(MIGRATIONS, "0001_init.sql"), "utf8"));
-  const data = loadSeedData(FIXTURE);
+  const data = loadSeedData(dataRoot);
   change?.(data);
   // buildRows lists the tables parents first. One transaction, or each row waits for a sync.
   database.transaction(() => {
