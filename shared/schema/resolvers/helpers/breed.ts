@@ -1,7 +1,8 @@
 import type { Prisma, PrismaClient } from "@prisma/client";
 import type { SluggedRow } from "../../../types/domain";
+import type { LocaleCode } from "../../../types/locales";
 import { BREED_FOREIGN_KEY_SELECT } from "../../../types/masters";
-import { toLocale, withLocale } from "../../../utils/locale";
+import { withLocale } from "../../../utils/locale";
 import { loadBreedListRelations } from "./breedListRelations";
 import { findByIdOrSlug, type LookupArgs } from "./delegates";
 import { lookupLogContext } from "./errorLog";
@@ -51,14 +52,12 @@ const longTextColumnsSelect = (fields: ReadonlySet<string>): Record<string, true
 /** The breeds in `locale`, with the long texts and relations among `fields` (Breed field names). */
 export const listBreeds = async (
   prisma: PrismaClient,
-  locale?: string,
+  locale: LocaleCode,
   sort?: string,
   filter?: string,
   fields: ReadonlySet<string> = new Set(),
 ): Promise<SluggedRow[]> => {
-  const localeKey = toLocale(locale);
-  const sortField: keyof Prisma.BreedOrderByWithRelationInput =
-    localeKey === "ja" ? "kana" : "nameEn";
+  const sortField: keyof Prisma.BreedOrderByWithRelationInput = locale === "ja" ? "kana" : "nameEn";
   const sortOrder: Prisma.SortOrder = sort === "desc" ? "desc" : "asc";
   const sanitizedFilter = filter?.trim().slice(0, 100);
   const where: Prisma.BreedWhereInput = sanitizedFilter
@@ -85,7 +84,7 @@ export const listBreeds = async (
 export const getBreed = (
   prisma: PrismaClient,
   lookup: LookupArgs,
-  locale?: string,
+  locale: LocaleCode,
 ): Promise<SluggedRow | null> =>
   findByIdOrSlug(
     (id) => prisma.breed.findUnique({ where: { id } }),

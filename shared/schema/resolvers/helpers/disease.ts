@@ -1,14 +1,15 @@
 import type { PrismaClient } from "@prisma/client";
 import type { SluggedRow } from "../../../types/domain";
+import type { LocaleCode } from "../../../types/locales";
 import { withLocale } from "../../../utils/locale";
 import { findByIdOrSlug, type LookupArgs } from "./delegates";
 import { logFailure, lookupLogContext } from "./errorLog";
 
 export const listDiseases = async (
   prisma: PrismaClient,
-  locale?: string,
+  locale: LocaleCode,
 ): Promise<SluggedRow[]> => {
-  const rows = await logFailure("[graphql][listDiseases] failed", { locale: locale ?? null }, () =>
+  const rows = await logFailure("[graphql][listDiseases] failed", { locale }, () =>
     prisma.disease.findMany(),
   );
   return withLocale(rows, locale);
@@ -17,7 +18,7 @@ export const listDiseases = async (
 export const getDisease = (
   prisma: PrismaClient,
   lookup: LookupArgs,
-  locale?: string,
+  locale: LocaleCode,
 ): Promise<SluggedRow | null> =>
   findByIdOrSlug(
     (id) => prisma.disease.findUnique({ where: { id } }),

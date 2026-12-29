@@ -1,17 +1,16 @@
 import type { PrismaClient } from "@prisma/client";
 import type { SluggedRow } from "../../../types/domain";
+import type { LocaleCode } from "../../../types/locales";
 import { withLocale } from "../../../utils/locale";
 import { findByIdOrSlug, type LookupArgs } from "./delegates";
 import { logFailure, lookupLogContext } from "./errorLog";
 
 export const listKennelClubs = async (
   prisma: PrismaClient,
-  locale?: string,
+  locale: LocaleCode,
 ): Promise<SluggedRow[]> => {
-  const rows = await logFailure(
-    "[graphql][listKennelClubs] failed",
-    { locale: locale ?? null },
-    () => prisma.kennelClub.findMany({ include: { country: true }, orderBy: { id: "asc" } }),
+  const rows = await logFailure("[graphql][listKennelClubs] failed", { locale }, () =>
+    prisma.kennelClub.findMany({ include: { country: true }, orderBy: { id: "asc" } }),
   );
   return withLocale(rows, locale);
 };
@@ -19,7 +18,7 @@ export const listKennelClubs = async (
 export const getKennelClub = (
   prisma: PrismaClient,
   lookup: LookupArgs,
-  locale?: string,
+  locale: LocaleCode,
 ): Promise<SluggedRow | null> =>
   findByIdOrSlug(
     (id) => prisma.kennelClub.findUnique({ where: { id }, include: { country: true } }),

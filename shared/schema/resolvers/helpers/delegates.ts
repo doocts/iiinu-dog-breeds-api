@@ -1,11 +1,11 @@
 import type { Prisma, PrismaClient } from "@prisma/client";
 import type { LocalizedRow, SluggedRow } from "../../../types/domain";
+import type { LocaleCode } from "../../../types/locales";
 import {
   MASTERS,
   type MasterPlural,
   PLURAL_BY_MANY_TO_MANY_SINGULAR,
 } from "../../../types/masters";
-import { toLocale } from "../../../utils/locale";
 
 export type AnyDelegate<Row extends LocalizedRow = SluggedRow> = {
   findMany: (args?: Record<string, unknown>) => Promise<Row[]>;
@@ -118,7 +118,7 @@ export const findByIdOrSlug = async (
   findById: (id: number) => Promise<SluggedRow | null>,
   findBySlug: (slug: string) => Promise<SluggedRow | null>,
   { id, slug }: LookupArgs,
-  locale?: string,
+  locale: LocaleCode,
   onError?: (error: unknown) => void,
 ): Promise<SluggedRow | null> => {
   let lookup: Promise<SluggedRow | null>;
@@ -134,5 +134,5 @@ export const findByIdOrSlug = async (
     onError?.(error);
     throw error;
   });
-  return row ? { ...row, locale: toLocale(locale) } : null;
+  return row ? { ...row, locale } : null;
 };

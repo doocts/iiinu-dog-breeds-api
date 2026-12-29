@@ -1,0 +1,34 @@
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { runQuery } from "./executeQuery";
+import { createTestDatabase } from "./testDatabase";
+
+const database = createTestDatabase();
+
+beforeAll(async () => {
+  await database.prisma.size.create({
+    data: { id: 1, slug: "small", nameEn: "Small", nameJa: "小型" },
+  });
+  await database.prisma.breed.create({
+    data: { id: 1, slug: "akita", nameEn: "Akita", nameJa: "秋田犬", kana: "アキタイヌ" },
+  });
+  await database.fillTranslations();
+});
+
+afterAll(() => database.close());
+
+describe("locale argument", () => {
+  it.each([
+    ["a query", '{ breeds(locale: "fr") { slug } }'],
+    ["a field under a row", '{ size(slug: "small") { breeds(locale: "fr") { totalCount } } }'],
+  ])("rejects a language the API has no data in, given to %s", async (_place, source) => {
+    const { errors } = await runQuery(database.prisma, source);
+    expect(errors?.map(({ message, extensions }) => ({ message, code: extensions.code }))).toEqual([
+      { message: 'Unknown locale "fr". Use one of: ja, en.', code: "BAD_USER_INPUT" },
+    ]);
+  });
+
+  it("answers in English when the locale is left out", async () => {
+    const { data } = await runQuery(database.prisma, '{ breed(slug: "akita") { name } }');
+    expect(data).toEqual({ breed: { name: "Akita" } });
+  });
+});

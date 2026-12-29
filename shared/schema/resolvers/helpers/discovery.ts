@@ -1,5 +1,6 @@
 import type { PrismaClient } from "@prisma/client";
 import type { SluggedRow } from "../../../types/domain";
+import type { LocaleCode } from "../../../types/locales";
 import {
   BREED_FOREIGN_KEY_SELECT,
   DISCOVERY_ATTRIBUTE_PLURALS,
@@ -36,7 +37,7 @@ const withForeignKeyBreedIds = (
 const listManyToManyRowsWithBreedIds = async (
   prisma: PrismaClient,
   plural: MasterPlural,
-  locale: string,
+  locale: LocaleCode,
 ): Promise<SluggedRow[]> =>
   withLocale(await findManyWithBreedIds(masterDelegate(prisma, plural)), locale);
 
@@ -46,7 +47,7 @@ const listManyToManyRowsWithBreedIds = async (
  */
 export const loadBreedsDiscoveryIndex = async (
   prisma: PrismaClient,
-  locale: string,
+  locale: LocaleCode,
   filter?: string | null,
   breedFields?: ReadonlySet<string>,
 ) => {

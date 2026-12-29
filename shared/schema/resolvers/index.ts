@@ -1,7 +1,8 @@
 import type { GraphQLResolveInfo } from "graphql";
 import type { LocalizedRow, SluggedRow } from "../../types/domain";
+import { FALLBACK_LOCALE, type LocaleCode } from "../../types/locales";
 import { BREED_SINGLE_RELATIONS, isMasterOfKind, MASTERS, type Master } from "../../types/masters";
-import { localize, toConnection, withLocale } from "../../utils/locale";
+import { localize, resolveLocale, toConnection, withLocale } from "../../utils/locale";
 import { selectedFieldNames } from "../../utils/selectedFields";
 import {
   getBreed,
@@ -31,7 +32,7 @@ import {
 import { resolveDescendantBreedIds } from "./helpers/descendants";
 
 type LocaleArgs = {
-  locale?: string;
+  locale?: string | null;
 };
 
 type BreedArgs = LocaleArgs & {
@@ -51,9 +52,13 @@ type IdArgs = LocaleArgs & {
 
 type Context = RequestContext;
 
+/** The language a query's `locale` argument names. */
+const localeArgument = (args: LocaleArgs, context: Context): LocaleCode =>
+  resolveLocale(args.locale, context.GraphQLError);
+
 /** The field's own `locale` argument, else the locale the parent row was loaded with. */
-const localeOf = (row: LocalizedRow, args: LocaleArgs): string | undefined =>
-  args.locale ?? row.locale;
+const localeOf = (row: LocalizedRow, args: LocaleArgs, context: Context): LocaleCode =>
+  args.locale == null ? (row.locale ?? FALLBACK_LOCALE) : localeArgument(args, context);
 
 /** Resolvers that pick the `xxxEn` / `xxxJa` column of each field by the row's locale. */
 const localized = (...fields: string[]) =>
@@ -68,11 +73,11 @@ const prefetchedBreedIds = (row: LocalizedRow): number[] =>
  * a row from a single lookup has neither and loads them here.
  */
 const breedListResolvers = (
-  loadBreeds: (context: Context, slug: string, locale?: string) => unknown,
+  loadBreeds: (context: Context, slug: string, locale: LocaleCode) => unknown,
   loadBreedIds: (context: Context, slug: string) => Promise<number[]>,
 ) => ({
   breeds: (row: SluggedRow, args: LocaleArgs, context: Context) => {
-    const locale = localeOf(row, args);
+    const locale = localeOf(row, args, context);
     return resolveBreedsField(row, locale, () => loadBreeds(context, row.slug, locale));
   },
   breedIds: (row: SluggedRow, _args: unknown, context: Context) =>
@@ -101,7 +106,7 @@ const buildMasterResolvers = (master: Master) => {
     return {
       ...localized("name", "description"),
       breeds: (row: SluggedRow, args: LocaleArgs, context: Context) =>
-        resolveBreedsByForeignKey(context, foreignKey, row.slug, localeOf(row, args)),
+        resolveBreedsByForeignKey(context, foreignKey, row.slug, localeOf(row, args, context)),
     };
   }
   if (isMasterOfKind(master, "foreignKey")) {
@@ -145,33 +150,39 @@ export const resolvers = {
     ) =>
       loadBreedsDiscoveryIndex(
         context.prisma,
-        args.locale,
+        localeArgument(args, context),
         args.filter,
         selectedFieldNames(info, ["breeds"]),
       ),
     breeds: (_: unknown, args: BreedArgs, context: Context, info: GraphQLResolveInfo) =>
-      listBreeds(context.prisma, args.locale, args.sort, args.filter, selectedFieldNames(info)),
+      listBreeds(
+        context.prisma,
+        localeArgument(args, context),
+        args.sort,
+        args.filter,
+        selectedFieldNames(info),
+      ),
     breed: (_: unknown, args: IdArgs, context: Context) =>
-      getBreed(context.prisma, args, args.locale),
+      getBreed(context.prisma, args, localeArgument(args, context)),
     diseases: (_: unknown, args: LocaleArgs, context: Context) =>
-      listDiseases(context.prisma, args.locale),
+      listDiseases(context.prisma, localeArgument(args, context)),
     disease: (_: unknown, args: IdArgs, context: Context) =>
-      getDisease(context.prisma, args, args.locale),
+      getDisease(context.prisma, args, localeArgument(args, context)),
     kennelClubList: (_: unknown, args: LocaleArgs, context: Context) =>
-      listKennelClubs(context.prisma, args.locale),
+      listKennelClubs(context.prisma, localeArgument(args, context)),
     kennelClub: (_: unknown, args: IdArgs, context: Context) =>
-      getKennelClub(context.prisma, args, args.locale),
+      getKennelClub(context.prisma, args, localeArgument(args, context)),
     ...Object.fromEntries(
       MASTERS.flatMap((master) => [
         [
           master.plural,
           (_: unknown, args: LocaleArgs, context: Context) =>
-            listMasters(context.prisma, master.plural, args.locale),
+            listMasters(context.prisma, master.plural, localeArgument(args, context)),
         ],
         [
           master.singular,
           (_: unknown, args: IdArgs, context: Context) =>
-            getMaster(context.prisma, master.plural, args, args.locale),
+            getMaster(context.prisma, master.plural, args, localeArgument(args, context)),
         ],
       ]),
     ),
@@ -182,7 +193,7 @@ export const resolvers = {
       Object.entries(PLURAL_BY_BREED_MANY_TO_MANY_SINGULAR).map(([singular, plural]) => [
         plural,
         (row: SluggedRow, args: LocaleArgs, context: Context) => {
-          const locale = localeOf(row, args);
+          const locale = localeOf(row, args, context);
           if (Array.isArray(row[plural]))
             return toConnection(withLocale(row[plural] as LocalizedRow[], locale));
           return resolveManyToManyFromBreed(
@@ -212,7 +223,12 @@ export const resolvers = {
             return { ...(row[relation.singular] as LocalizedRow), locale: row.locale };
           const foreignKeyValue = row[relation.foreignKey] as string | null | undefined;
           if (!foreignKeyValue) return null;
-          return getRelatedMaster(context, relation.master, foreignKeyValue, row.locale);
+          return getRelatedMaster(
+            context,
+            relation.master,
+            foreignKeyValue,
+            row.locale ?? FALLBACK_LOCALE,
+          );
         },
       ]),
     ),
@@ -236,9 +252,9 @@ export const resolvers = {
   ),
   KennelClub: {
     ...localized("name", "description"),
-    country: (row: LocalizedRow, args: LocaleArgs) => {
+    country: (row: LocalizedRow, args: LocaleArgs, context: Context) => {
       const country = row.country as LocalizedRow | null | undefined;
-      return country ? { ...country, locale: localeOf(row, args) } : null;
+      return country ? { ...country, locale: localeOf(row, args, context) } : null;
     },
   },
   Disease: {
