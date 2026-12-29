@@ -298,14 +298,32 @@ export const createBreedRowsLoader = (prisma: PrismaClient): BreedRowsLoader => 
   };
 };
 
+/** Finds breeds by slug, current or former, for one request. */
+export type BreedLookup = (slug: string) => Promise<BreedRow | null>;
+
 /**
- * The breed with this slug, or with this slug as a former one, in one statement. The current
- * slug wins should a former slug ever equal another breed's current one.
+ * Every slug asked for in the same turn (aliased `breed` and `node` fields) is looked up in one
+ * statement, by the Breed key and the BreedFormerSlug key, so it reads the breeds found and
+ * nothing else. The current slug wins should a former slug ever equal another breed's current
+ * one.
  */
-export const findBreed = async (prisma: PrismaClient, slug: string): Promise<BreedRow | null> => {
-  const rows = await prisma.breed.findMany({
-    where: { OR: [{ slug }, { formerSlugs: { some: { formerSlug: slug } } }] },
-    take: 2,
+export const createBreedLookup = (prisma: PrismaClient): BreedLookup => {
+  const table = createTable<BreedRow>(async (slugs) => {
+    const rows = await prisma.$queryRaw<(BreedRow & { asked: string; isCurrent: unknown })[]>`
+      SELECT "slug" AS "asked", 1 AS "isCurrent", "slug", "heightMin", "heightMax", "weightMin",
+        "weightMax", "lifeExpectancy", "updatedAt"
+      FROM "Breed"
+      WHERE "slug" IN (SELECT value FROM json_each(${slugs}))
+      UNION ALL
+      SELECT f."formerSlug", 0, b."slug", b."heightMin", b."heightMax", b."weightMin",
+        b."weightMax", b."lifeExpectancy", b."updatedAt"
+      FROM "BreedFormerSlug" f JOIN "Breed" b ON b."slug" = f."breedSlug"
+      WHERE f."formerSlug" IN (SELECT value FROM json_each(${slugs}))
+    `;
+    const found = new Map<string, BreedRow>();
+    for (const { asked, isCurrent, ...breed } of rows)
+      if (isTrue(isCurrent) || !found.has(asked)) found.set(asked, breed);
+    return found;
   });
-  return rows.find((row) => row.slug === slug) ?? rows[0] ?? null;
+  return async (slug) => (await table([slug])).get(slug) ?? null;
 };

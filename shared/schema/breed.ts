@@ -14,7 +14,6 @@ import {
   type BreedView,
   breedUpdatedAt,
   breedView,
-  findBreed,
 } from "./breedRows";
 import type { GraphqlContext } from "./context";
 import { diseaseView } from "./diseases";
@@ -330,9 +329,9 @@ const breedResolvers = {
 const find = async (
   slug: string,
   locale: LocaleCode,
-  { prisma, reader }: GraphqlContext,
+  { reader }: GraphqlContext,
 ): Promise<BreedView | null> => {
-  const breed = await findBreed(prisma, slug);
+  const breed = await reader.findBreed(slug);
   if (!breed) return null;
   return breedView(breed, reader.breedRows([breed.slug]), reader.reference(locale));
 };

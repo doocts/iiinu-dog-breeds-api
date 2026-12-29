@@ -14,7 +14,12 @@ import {
   type RecognitionBreeds,
 } from "./breedLinks";
 import { type BreedListIndex, loadBreedList } from "./breedList";
-import { type BreedRowsLoader, createBreedRowsLoader } from "./breedRows";
+import {
+  type BreedLookup,
+  type BreedRowsLoader,
+  createBreedLookup,
+  createBreedRowsLoader,
+} from "./breedRows";
 import { once } from "./once";
 import { createReferenceLoader, type Reference } from "./reference";
 import { cachedOnce, type ValueCache } from "./valueCache";
@@ -39,6 +44,8 @@ export type RequestReader = Readonly<{
   breedList: (locale: LocaleCode) => Promise<BreedListIndex>;
   /** The rows of sets of breeds, every set of the request read in batches (breedRows.ts). */
   breedRows: BreedRowsLoader;
+  /** Breeds by slug, current or former, every slug of the request read in batches. */
+  findBreed: BreedLookup;
 }>;
 
 export type GraphqlContext = Readonly<{
@@ -74,6 +81,7 @@ export const createRequestReader = (prisma: PrismaClient, cache?: ValueCache): R
       return read();
     },
     breedRows: createBreedRowsLoader(prisma),
+    findBreed: createBreedLookup(prisma),
   };
 };
 

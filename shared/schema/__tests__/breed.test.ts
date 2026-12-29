@@ -329,6 +329,38 @@ const crowd = (data: SeedData) => {
   }
 };
 
+describe("finding a breed by slug", () => {
+  /** The statements since `start` that read the Breed table itself. */
+  const lookups = (start: number) =>
+    database.statements
+      .slice(start)
+      .filter(({ sql }) => /(FROM|JOIN)\s+([`"]main[`"]\.)?[`"]Breed[`"](\s|$)/.test(sql));
+
+  it.each([
+    ["its slug", "shiba-inu"],
+    ["a former slug", "akita-inu"],
+    ["a slug no breed has", "no-such-breed"],
+  ])("by %s reads the breed by its key, in one statement", async (_case, slug) => {
+    const start = database.statements.length;
+    await database.executeQuery(`{ breed(slug: "${slug}") { slug } }`);
+    expect(lookups(start)).toHaveLength(1);
+    expect(await database.costlyPlanSteps(start)).toEqual([]);
+  });
+
+  it("reads aliased breeds and nodes together", async () => {
+    const start = database.statements.length;
+    const data = await database.executeQuery(`{
+      a: breed(slug: "shiba-inu") { slug }
+      b: breed(slug: "akita-inu") { slug }
+      c: breed(slug: "no-such-breed") { slug }
+      d: node(id: "${encodeId("Breed", "affenpinscher")}") { id }
+    }`);
+    expect(data).toMatchObject({ a: { slug: "shiba-inu" }, b: { slug: "akita" }, c: null });
+    expect(data.d).not.toBeNull();
+    expect(lookups(start)).toHaveLength(1);
+  });
+});
+
 describe("statements a breed sends", () => {
   const crowded = createTestDatabase({ change: crowd });
   afterAll(() => crowded.close());

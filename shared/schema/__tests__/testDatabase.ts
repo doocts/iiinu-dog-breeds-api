@@ -27,7 +27,7 @@ const FIXTURE = join(__dirname, "../../data/__tests__/fixtures/data");
 const MIGRATIONS = join(__dirname, "../../../worker/migrations");
 
 /** One SQL statement Prisma sent, with the number of values bound to it. */
-export type Statement = { sql: string; boundValues: number };
+export type Statement = { sql: string; params: unknown[]; boundValues: number };
 
 export type MeasuredQuery = {
   data: Record<string, unknown>;
@@ -49,6 +49,11 @@ export type TestDatabase = {
     document: string,
     variables?: Record<string, unknown>,
   ) => Promise<Record<string, unknown>>;
+  /**
+   * SQLite's plan for each statement sent since `start`: the lines that read a table without
+   * a key (`SCAN …`, other than of a json_each list) or sort in a temporary B-tree.
+   */
+  costlyPlanSteps: (start: number) => Promise<string[]>;
   /** Runs a document and counts the statements it sent. */
   measureQuery: (document: string, variables?: Record<string, unknown>) => Promise<MeasuredQuery>;
   close: () => Promise<void>;
@@ -97,7 +102,7 @@ export const createTestDatabase = ({
   const statements: Statement[] = [];
   prisma.$on("query", (event) => {
     const params = JSON.parse(event.params) as unknown[];
-    statements.push({ sql: event.query, boundValues: params.length });
+    statements.push({ sql: event.query, params, boundValues: params.length });
   });
 
   const runQuery = (document: string, variables?: Record<string, unknown>) =>
@@ -126,10 +131,25 @@ export const createTestDatabase = ({
     };
   };
 
+  const costlyPlanSteps = async (start: number) => {
+    const steps: string[] = [];
+    for (const { sql, params } of statements.slice(start)) {
+      if (!/^\s*SELECT|^\s*WITH/i.test(sql)) continue;
+      const plan = await prisma.$queryRawUnsafe<{ detail: string }[]>(
+        `EXPLAIN QUERY PLAN ${sql}`,
+        ...params,
+      );
+      for (const { detail } of plan)
+        if ((/^SCAN /.test(detail) && !/json_each/.test(detail)) || /TEMP B-TREE/.test(detail))
+          steps.push(`${detail} in ${sql.replace(/\s+/g, " ").slice(0, 120)}`);
+    }
+    return steps;
+  };
+
   const close = async () => {
     await prisma.$disconnect();
     rmSync(directory, { recursive: true, force: true });
   };
 
-  return { prisma, statements, runQuery, executeQuery, measureQuery, close };
+  return { prisma, statements, runQuery, executeQuery, measureQuery, costlyPlanSteps, close };
 };
