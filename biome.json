@@ -2,7 +2,7 @@
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "extends": ["./.standards/biome.base.json"],
   "files": {
-    "includes": ["**", "!worker/migrations/**", "!data/schemas/**"]
+    "includes": ["**", "!worker/migrations/**", "!data/schemas/**", "!**/__snapshots__/**"]
   },
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true }
 }
