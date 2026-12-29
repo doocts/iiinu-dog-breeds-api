@@ -238,16 +238,28 @@ const LISTING_FIELDS: ReadonlyMap<string, string> = new Map(
   BREED_FIELDS.filter((field) => field.listsBreeds).map((field) => [field.field, field.kind]),
 );
 
-/** Builds a snapshot from the rows of the load, in SNAPSHOT_STATEMENTS order. */
-export const buildSnapshot = (results: readonly TableRows[]): Snapshot => {
+/** The load's rows by table. */
+const tablesOf = (results: readonly TableRows[]): Record<TableName, TableRows> => {
   if (results.length !== TABLE_NAMES.length)
     throw new Error(`The load returned ${results.length} tables, not ${TABLE_NAMES.length}`);
-  const rows = Object.fromEntries(
+  return Object.fromEntries(
     TABLE_NAMES.map((name, index) => [name, results[index] ?? []]),
   ) as Record<TableName, TableRows>;
+};
 
-  const metaValue = (key: string) =>
-    textOrNull(rows.meta.find((row) => row.key === key)?.value ?? null);
+const metaValue = (rows: TableRows, key: string) =>
+  textOrNull(rows.find((row) => row.key === key)?.value ?? null);
+
+/**
+ * Builds a snapshot from the rows of the load, in SNAPSHOT_STATEMENTS order. No function made
+ * here may name `results` or `rows`: the snapshot's lazy views would keep every raw row alive.
+ */
+export const buildSnapshot = (results: readonly TableRows[]): Snapshot => {
+  const rows = tablesOf(results);
+  const meta = {
+    dataVersion: metaValue(rows.meta, "dataVersion"),
+    releasedAt: metaValue(rows.meta, "releasedAt"),
+  };
 
   const locales = rows.locales
     .map(
@@ -524,7 +536,7 @@ export const buildSnapshot = (results: readonly TableRows[]): Snapshot => {
 
   const references = new Map<LocaleCode, Reference>();
   const snapshot: Snapshot = {
-    meta: { dataVersion: metaValue("dataVersion"), releasedAt: metaValue("releasedAt") },
+    meta,
     locales,
     breeds,
     findBreed: (slug) => {
