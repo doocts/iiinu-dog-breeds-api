@@ -1,0 +1,37 @@
+slug: alopekis
+heightCm: { min: 20, max: 30 }
+weightKg: { min: 3.5, max: 7.5 }
+lifeExpectancyYears: 15
+size: small
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: greece
+roles:
+  - hunt
+colors:
+  - black
+  - blue
+  - brown
+  - cream
+  - fawn
+  - gold
+  - white
+patterns:
+  - solid
+  - tan
+  - bicolor
+  - tricolor
+  - parti
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - sickle
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

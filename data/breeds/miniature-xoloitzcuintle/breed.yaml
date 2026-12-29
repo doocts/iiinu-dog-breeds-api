@@ -1,0 +1,59 @@
+slug: miniature-xoloitzcuintle
+heightCm: { min: 36, max: 46 }
+weightKg: { min: 7, max: 14 }
+lifeExpectancyYears: 14
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: hairless
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: mexico
+roles:
+  - other
+colors:
+  - black
+  - silver
+  - other
+  - red
+  - brown
+  - fawn
+patterns:
+  - solid
+  - spot
+eyeColors:
+  - brown
+earTypes:
+  - bat
+tailTypes:
+  - sickle
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: non-sporting-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-7-non-sporting
+    status: recognized
+  - kennelClub: ckc
+    group: non-sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-6-primitive-type
+    status: recognized
+    standardNumber: "234"
+  - kennelClub: jkc
+    group: group-5-spitz-and-primitive-types
+    status: recognized
+  - kennelClub: nzkc
+    group: non-sporting
+    status: recognized
+  - kennelClub: kc
+    group: utility
+    status: recognized
+  - kennelClub: ukc
+    group: sighthound-and-pariah
+    status: recognized
+updatedAt: "2026-12-22"

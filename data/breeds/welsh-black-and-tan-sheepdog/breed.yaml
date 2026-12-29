@@ -1,0 +1,34 @@
+slug: welsh-black-and-tan-sheepdog
+heightCm: { min: 46, max: 56 }
+weightKg: { min: 13, max: 20 }
+lifeExpectancyYears: 12
+size: medium
+breedType: landrace
+status: rare
+coatType: double
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: united-kingdom
+roles:
+  - sheep
+colors:
+  - black
+  - tan
+  - red
+  - white
+patterns:
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - semi-prick
+tailTypes:
+  - ring
+diseases:
+  - hip-dysplasia
+  - progressive-retinal-atrophy
+  - epilepsy
+recognitions: []
+updatedAt: "2026-10-02"

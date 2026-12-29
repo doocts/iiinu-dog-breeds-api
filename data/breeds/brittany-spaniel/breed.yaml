@@ -1,0 +1,67 @@
+slug: brittany-spaniel
+heightCm: { min: 47, max: 51 }
+weightKg: { min: 14, max: 20 }
+lifeExpectancyYears: 12
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: medium
+bodyShape: cobby
+headShape: mesocephalic
+legLength: long
+country: france
+roles:
+  - gun
+colors:
+  - fawn
+  - brown
+  - black
+  - white
+  - orange
+  - liver
+  - orange-roan
+  - liver-roan
+patterns:
+  - bicolor
+  - tricolor
+  - ticked
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - bob
+  - dock
+diseases:
+  - hip-dysplasia
+  - glaucoma
+  - cleft-palate
+  - hemophilia
+recognitions:
+  - kennelClub: akc
+    group: sporting-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-3-gundogs
+    status: recognized
+  - kennelClub: ckc
+    group: sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-continental-pointing-dogs
+    status: recognized
+    standardNumber: "095"
+  - kennelClub: jkc
+    group: group-7-pointing-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: gundogs
+    status: recognized
+  - kennelClub: kc
+    group: gundog
+    status: recognized
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-20"

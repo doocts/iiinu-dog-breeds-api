@@ -1,0 +1,25 @@
+slug: hapa-dog
+lifeExpectancyYears: 13
+size: small
+breedType: landrace
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: usa
+roles:
+  - other
+colors:
+  - other
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - straight
+diseases: []
+recognitions: []
+updatedAt: "2026-12-17"

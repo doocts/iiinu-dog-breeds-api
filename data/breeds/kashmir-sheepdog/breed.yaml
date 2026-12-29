@@ -1,0 +1,32 @@
+slug: kashmir-sheepdog
+heightCm: { min: 61, max: 76 }
+weightKg: { min: 39, max: 59 }
+size: giant
+breedType: landrace
+status: endangered
+coatType: long
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: long
+country: india
+roles:
+  - sheep
+colors:
+  - black
+  - fawn
+  - red
+  - tan
+patterns:
+  - solid
+  - tan
+  - tricolor
+  - parti
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - brush
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

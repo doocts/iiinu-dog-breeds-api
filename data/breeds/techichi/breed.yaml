@@ -1,0 +1,28 @@
+slug: techichi
+size: small
+breedType: landrace
+status: extinct
+coatType: short
+bodyShape: square
+headShape: brachycephalic
+legLength: short
+country: mexico
+roles:
+  - other
+colors:
+  - brown
+  - black
+  - white
+  - tan
+patterns:
+  - solid
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

@@ -1,0 +1,43 @@
+slug: carpathian-shepherd-dog
+heightCm: { min: 59, max: 73 }
+weightKg: { min: 32, max: 45 }
+lifeExpectancyYears: 12
+size: large
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: romania
+roles:
+  - livestock
+colors:
+  - silver
+  - black
+  - wolf-grey
+  - black-and-white
+  - white-and-brindle
+  - black-and-tan
+  - tan
+patterns:
+  - solid
+  - bicolor
+  - brindle
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-1-sheepdogs
+    status: recognized
+    standardNumber: "350"
+  - kennelClub: ukc
+    group: guardian-dog
+    status: recognized
+updatedAt: "2026-12-17"

@@ -1,0 +1,29 @@
+slug: combai
+heightCm: { min: 51, max: 62 }
+weightKg: { min: 23, max: 35 }
+size: large
+breedType: landrace
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: india
+roles:
+  - hunt
+colors:
+  - red
+  - tan
+  - brown
+patterns:
+  - mask
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - sickle
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

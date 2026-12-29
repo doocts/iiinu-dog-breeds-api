@@ -1,0 +1,31 @@
+slug: donggyeongi
+heightCm: { min: 30, max: 49 }
+weightKg: { min: 12, max: 18 }
+size: medium
+breedType: purebred
+status: endangered
+coatType: short
+bodyShape: other
+headShape: dolichocephalic
+legLength: moderate
+country: korea
+roles:
+  - other
+colors:
+  - white
+  - yellow
+  - black
+  - other
+patterns:
+  - solid
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - bob
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

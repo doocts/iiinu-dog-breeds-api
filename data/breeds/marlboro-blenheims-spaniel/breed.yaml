@@ -1,0 +1,32 @@
+slug: marlboro-blenheims-spaniel
+heightCm: { min: 30.5, max: 33 }
+weightKg: { min: 5.4, max: 8.2 }
+lifeExpectancyYears: 10
+size: small
+breedType: purebred
+status: unidentified
+coatType: silky
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: united-kingdom
+roles:
+  - spaniel
+colors:
+  - white
+  - red
+patterns:
+  - bicolor
+  - spot
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - other
+diseases:
+  - mitral-valve-disease
+  - syringomyelia
+  - hip-dysplasia
+recognitions: []
+updatedAt: "2026-12-20"

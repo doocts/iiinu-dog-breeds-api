@@ -1,0 +1,44 @@
+slug: blue-picardy-spaniel
+heightCm: { min: 56, max: 61 }
+weightKg: { min: 19.5, max: 20.5 }
+lifeExpectancyYears: 12
+size: medium
+breedType: purebred
+status: rare
+coatType: medium
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: france
+roles:
+  - spaniel
+colors:
+  - black
+  - blue
+  - silver
+patterns:
+  - roan
+  - ticked
+  - spot
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - straight
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: ckc
+    group: sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-continental-pointing-dogs
+    status: recognized
+    standardNumber: "106"
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-22"

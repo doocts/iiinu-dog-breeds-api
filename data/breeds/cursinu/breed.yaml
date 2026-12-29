@@ -1,0 +1,28 @@
+slug: cursinu
+heightCm: { min: 46, max: 58 }
+weightKg: { min: 15, max: 20 }
+size: medium
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: france
+roles:
+  - cur
+colors:
+  - black
+  - fawn
+patterns:
+  - solid
+  - brindle
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

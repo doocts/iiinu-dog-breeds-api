@@ -1,0 +1,30 @@
+slug: schnoodle
+weightKg: { min: 2.3, max: 32 }
+size: medium
+breedType: designer-cross
+status: existent
+coatType: curly
+bodyShape: other
+headShape: mesocephalic
+legLength: moderate
+country: usa
+roles:
+  - other
+colors:
+  - black
+  - white
+  - silver
+  - brown
+patterns:
+  - solid
+  - parti
+eyeColors:
+  - unknown
+earTypes:
+  - unknown
+tailTypes:
+  - other
+diseases:
+  - patellar-luxation
+recognitions: []
+updatedAt: "2026-12-22"

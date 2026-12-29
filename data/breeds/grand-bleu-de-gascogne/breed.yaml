@@ -1,0 +1,43 @@
+slug: grand-bleu-de-gascogne
+heightCm: { min: 62, max: 72 }
+weightKg: { min: 34, max: 54.5 }
+size: large
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: france
+roles:
+  - scent
+colors:
+  - white
+  - black
+  - blue
+  - tan
+patterns:
+  - ticked
+  - tricolor
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - hip-dysplasia
+  - gastric-dilatation-volvulus
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "022"
+  - kennelClub: kc
+    group: hound
+    status: recognized
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-17"

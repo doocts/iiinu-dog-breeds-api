@@ -1,0 +1,27 @@
+slug: roman-molossus
+heightCm: { min: 70, max: 90 }
+weightKg: { min: 60, max: 100 }
+size: giant
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: other
+headShape: brachycephalic
+legLength: moderate
+country: greece
+roles:
+  - mastiff
+colors:
+  - fawn
+  - other
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-12-17"

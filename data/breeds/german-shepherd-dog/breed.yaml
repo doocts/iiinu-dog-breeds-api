@@ -1,0 +1,65 @@
+slug: german-shepherd-dog
+heightCm: { min: 55, max: 65 }
+weightKg: { min: 22, max: 40 }
+lifeExpectancyYears: 12
+size: large
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: germany
+roles:
+  - work
+colors:
+  - black
+  - black-and-tan
+  - sable
+patterns:
+  - tan
+  - sable
+  - bicolor
+  - solid
+  - saddle
+  - mask
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - saber
+  - brush
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - degenerative-myelopathy
+  - gastric-dilatation-volvulus
+recognitions:
+  - kennelClub: akc
+    group: herding-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-5-working-dogs
+    status: recognized
+  - kennelClub: ckc
+    group: herding-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-sheepdogs
+    status: recognized
+    standardNumber: "166"
+  - kennelClub: jkc
+    group: group-1-sheepdogs-and-cattle-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: working
+    status: recognized
+  - kennelClub: kc
+    group: pastoral
+    status: recognized
+  - kennelClub: ukc
+    group: herding-dog
+    status: recognized
+updatedAt: "2026-12-22"

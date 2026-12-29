@@ -1,0 +1,27 @@
+slug: dalbo-dog
+heightCm: { min: 75, max: 80 }
+size: giant
+breedType: purebred
+status: extinct
+coatType: long
+bodyShape: other
+headShape: other
+legLength: long
+country: sweden
+roles:
+  - mastiff
+colors:
+  - brown
+  - white
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - unknown
+tailTypes:
+  - unknown
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "propertyNames": {
+    "type": "string",
+    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+  },
+  "additionalProperties": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "pattern": "^\\S(?:[^\\n\\r]*\\S)?$"
+      },
+      "reading": {
+        "not": {}
+      },
+      "description": {
+        "type": "string",
+        "minLength": 1
+      },
+      "source": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "title": {
+            "type": "string",
+            "pattern": "^\\S(?:[^\\n\\r]*\\S)?$"
+          },
+          "publisher": {
+            "type": "string",
+            "pattern": "^\\S(?:[^\\n\\r]*\\S)?$"
+          }
+        },
+        "required": [
+          "url",
+          "title",
+          "publisher"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "additionalProperties": false
+  }
+}

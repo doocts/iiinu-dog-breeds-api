@@ -1,0 +1,30 @@
+slug: swinford-bandog
+heightCm: { min: 61, max: 76 }
+weightKg: { min: 41, max: 50 }
+lifeExpectancyYears: 12
+size: giant
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: other
+headShape: brachycephalic
+legLength: moderate
+country: usa
+roles:
+  - fight
+colors:
+  - fawn
+  - black
+patterns:
+  - solid
+  - brindle
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - straight
+diseases:
+  - hip-dysplasia
+recognitions: []
+updatedAt: "2026-12-22"

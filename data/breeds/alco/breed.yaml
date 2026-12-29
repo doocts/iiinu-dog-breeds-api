@@ -1,0 +1,28 @@
+slug: alco
+size: small
+breedType: landrace
+status: extinct
+coatType: long
+bodyShape: other
+headShape: other
+legLength: moderate
+country: peru
+roles:
+  - other
+colors:
+  - white
+  - black
+  - tan
+patterns:
+  - spot
+  - tan
+  - tricolor
+eyeColors:
+  - unknown
+earTypes:
+  - drop
+tailTypes:
+  - brush
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

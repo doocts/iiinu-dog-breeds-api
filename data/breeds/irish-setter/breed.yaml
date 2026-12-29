@@ -1,0 +1,59 @@
+slug: irish-setter
+heightCm: { min: 55, max: 67 }
+weightKg: { min: 25, max: 34 }
+lifeExpectancyYears: 12
+size: large
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: silky
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: ireland
+roles:
+  - gun
+colors:
+  - red
+  - chestnut
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - brush
+diseases:
+  - hip-dysplasia
+  - progressive-retinal-atrophy
+  - epilepsy
+  - otitis-externa
+  - skin-disease
+recognitions:
+  - kennelClub: akc
+    group: sporting-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-3-gundogs
+    status: recognized
+  - kennelClub: ckc
+    group: sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-2-british-and-irish-pointers-and-setters
+    status: recognized
+    standardNumber: "120"
+  - kennelClub: jkc
+    group: group-7-pointing-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: gundogs
+    status: recognized
+  - kennelClub: kc
+    group: gundog
+    status: recognized
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-20"

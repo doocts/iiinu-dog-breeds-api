@@ -1,0 +1,31 @@
+slug: briquet-de-provence
+heightCm: { min: 44, max: 55 }
+weightKg: { min: 18, max: 27 }
+lifeExpectancyYears: 12
+size: medium
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: france
+roles:
+  - scent
+colors:
+  - fawn
+  - red
+  - tan
+  - white
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

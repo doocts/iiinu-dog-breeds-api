@@ -1,0 +1,28 @@
+slug: kawakami-inu
+heightCm: { min: 35, max: 45 }
+size: small
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: japan
+roles:
+  - hunt
+colors:
+  - black
+  - brown
+  - red
+  - white
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

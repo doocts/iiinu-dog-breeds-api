@@ -1,0 +1,29 @@
+slug: satsuma-dog
+heightCm: { min: 36, max: 43 }
+weightKg: { min: 11, max: 16 }
+lifeExpectancyYears: 11
+size: medium
+breedType: landrace
+status: extinct
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: japan
+roles:
+  - hunt
+colors:
+  - black
+  - other
+  - red
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

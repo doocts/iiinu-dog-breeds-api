@@ -1,0 +1,28 @@
+slug: harzer-fuchs
+heightCm: { min: 50, max: 60 }
+weightKg: { min: 22, max: 28 }
+size: large
+breedType: landrace
+status: endangered
+coatType: long
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: germany
+roles:
+  - cattle
+colors:
+  - red
+  - tan
+patterns:
+  - mask
+  - other
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

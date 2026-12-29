@@ -1,0 +1,45 @@
+slug: norrbottenspets
+heightCm: { min: 40, max: 47 }
+weightKg: { min: 11, max: 15 }
+size: medium
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: square
+headShape: dolichocephalic
+legLength: moderate
+country: sweden
+roles:
+  - hunt
+colors:
+  - white
+  - yellow
+  - red
+  - cream
+  - tan
+  - black
+patterns:
+  - parti
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: miscellaneous-class
+    status: miscellaneous
+  - kennelClub: ckc
+    group: hounds
+    status: recognized
+  - kennelClub: fci
+    group: section-2-nordic-hunting-dogs
+    status: recognized
+    standardNumber: "276"
+  - kennelClub: ukc
+    group: northern-breed
+    status: recognized
+updatedAt: "2026-12-20"

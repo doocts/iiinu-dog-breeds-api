@@ -1,0 +1,54 @@
+slug: bolognese
+heightCm: { min: 25, max: 30 }
+weightKg: { min: 2.5, max: 4 }
+lifeExpectancyYears: 14
+size: toy
+kennelClubSize: toy
+breedType: purebred
+status: rare
+coatType: curly
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: italy
+roles:
+  - companion
+colors:
+  - white
+patterns:
+  - solid
+eyeColors:
+  - black
+earTypes:
+  - drop
+tailTypes:
+  - curl
+diseases:
+  - patellar-luxation
+  - eye-disease
+  - hip-dysplasia
+  - cryptorchidism
+recognitions:
+  - kennelClub: akc
+    group: miscellaneous-class
+    status: miscellaneous
+  - kennelClub: ankc
+    group: group-1-toys
+    status: recognized
+  - kennelClub: fci
+    group: section-1-bichons-and-related-breeds
+    status: recognized
+    standardNumber: "196"
+  - kennelClub: jkc
+    group: group-9-companion-and-toy-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: toys
+    status: recognized
+  - kennelClub: kc
+    group: toy
+    status: recognized
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-22"

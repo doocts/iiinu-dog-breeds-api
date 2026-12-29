@@ -1,0 +1,30 @@
+slug: mcnab-dog
+heightCm: { min: 40, max: 66 }
+weightKg: { min: 14, max: 30 }
+size: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: usa
+roles:
+  - cattle
+colors:
+  - black
+  - red
+  - other
+patterns:
+  - solid
+  - tricolor
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - saber
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

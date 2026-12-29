@@ -1,0 +1,63 @@
+slug: norwegian-elkhound-grey
+heightCm: { min: 49, max: 52 }
+weightKg: { min: 20, max: 23 }
+lifeExpectancyYears: 12.9
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: norway
+roles:
+  - hunt
+colors:
+  - silver
+  - white
+  - black
+patterns:
+  - other
+  - sable
+  - mask
+eyeColors:
+  - other
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases:
+  - fanconi-syndrome
+  - diabetes-mellitus
+  - chondrodysplasia
+  - glaucoma
+  - progressive-retinal-atrophy
+recognitions:
+  - kennelClub: akc
+    group: hound-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-4-hounds
+    status: recognized
+  - kennelClub: ckc
+    group: hounds
+    status: recognized
+  - kennelClub: fci
+    group: section-2-nordic-hunting-dogs
+    status: recognized
+    standardNumber: "242"
+  - kennelClub: jkc
+    group: group-5-spitz-and-primitive-types
+    status: recognized
+  - kennelClub: nzkc
+    group: hounds
+    status: recognized
+  - kennelClub: kc
+    group: hound
+    status: recognized
+  - kennelClub: ukc
+    group: northern-breed
+    status: recognized
+updatedAt: "2026-12-20"

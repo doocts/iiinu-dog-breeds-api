@@ -1,0 +1,62 @@
+slug: akita
+heightCm: { min: 58, max: 70 }
+weightKg: { min: 25, max: 34 }
+lifeExpectancyYears: 10
+size: large
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: japan
+roles:
+  - companion
+colors:
+  - red
+  - sesame
+  - brindle
+  - white
+patterns:
+  - solid
+  - brindle
+eyeColors:
+  - dark-brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases:
+  - hip-dysplasia
+  - gastric-dilatation-volvulus
+  - hypothyroidism
+  - progressive-retinal-atrophy
+  - uveodermatologic-syndrome
+recognitions:
+  - kennelClub: akc
+    group: miscellaneous-class
+    status: miscellaneous
+  - kennelClub: ankc
+    group: group-6-utility
+    status: recognized
+  - kennelClub: ckc
+    group: non-sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-5-asian-spitz-and-related-breeds
+    status: recognized
+    standardNumber: "255"
+  - kennelClub: jkc
+    group: group-5-spitz-and-primitive-types
+    status: recognized
+  - kennelClub: nzkc
+    group: utility
+    status: recognized
+  - kennelClub: kc
+    group: utility
+    status: recognized
+  - kennelClub: ukc
+    group: northern-breed
+    status: recognized
+updatedAt: "2026-12-23"

@@ -1,0 +1,26 @@
+slug: arkansas-giant-bulldog
+heightCm: { min: 45, max: 55 }
+weightKg: { min: 25, max: 30 }
+size: large
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: barrel
+headShape: brachycephalic
+legLength: short
+country: usa
+roles:
+  - mastiff
+colors:
+  - other
+patterns:
+  - brindle
+eyeColors:
+  - unknown
+earTypes:
+  - drop
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

@@ -1,0 +1,28 @@
+slug: pyrame-spaniel
+heightCm: { min: 23, max: 30 }
+weightKg: { min: 4, max: 7 }
+lifeExpectancyYears: 11
+size: small
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: united-kingdom
+roles:
+  - spaniel
+colors:
+  - black
+  - tan
+patterns:
+  - bicolor
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

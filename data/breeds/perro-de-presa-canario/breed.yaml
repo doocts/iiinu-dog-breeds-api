@@ -1,0 +1,51 @@
+slug: perro-de-presa-canario
+heightCm: { min: 57, max: 66 }
+weightKg: { min: 40, max: 57 }
+lifeExpectancyYears: 7.7
+size: giant
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: brachycephalic
+legLength: moderate
+country: spain
+roles:
+  - mastiff
+colors:
+  - black
+  - fawn
+patterns:
+  - solid
+  - brindle
+  - mask
+eyeColors:
+  - brown
+  - amber
+earTypes:
+  - drop
+  - rose
+  - cropped
+tailTypes:
+  - saber
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - glaucoma
+  - gastric-dilatation-volvulus
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: fci
+    group: section-2-molossian-type
+    status: recognized
+    standardNumber: "346"
+  - kennelClub: jkc
+    group: group-2-pinscher-and-schnauzer-molossoid-swiss-mountain-dogs
+    status: recognized
+  - kennelClub: ukc
+    group: guardian-dog
+    status: recognized
+updatedAt: "2026-12-22"

@@ -1,0 +1,32 @@
+slug: foo-greyhound
+heightCm: { min: 68, max: 76 }
+weightKg: { min: 27, max: 34 }
+lifeExpectancyYears: 12
+size: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: other
+headShape: dolichocephalic
+legLength: long
+country: united-kingdom
+roles:
+  - sight
+colors:
+  - black
+  - white
+  - red
+  - blue
+  - fawn
+patterns:
+  - solid
+  - brindle
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-12-19"

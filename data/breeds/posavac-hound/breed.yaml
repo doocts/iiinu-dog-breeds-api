@@ -1,0 +1,38 @@
+slug: posavac-hound
+heightCm: { min: 44, max: 58 }
+weightKg: { min: 15, max: 21 }
+lifeExpectancyYears: 13
+size: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: croatia
+roles:
+  - hound
+colors:
+  - red
+  - white
+  - tan
+patterns:
+  - solid
+  - bicolor
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - straight
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "154"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-10-02"

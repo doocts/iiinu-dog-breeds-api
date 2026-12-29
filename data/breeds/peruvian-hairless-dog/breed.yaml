@@ -1,0 +1,69 @@
+slug: peruvian-hairless-dog
+heightCm: { min: 23, max: 66 }
+weightKg: { min: 4, max: 25 }
+lifeExpectancyYears: 12
+size: medium
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: hairless
+bodyShape: square
+headShape: dolichocephalic
+legLength: long
+country: peru
+roles:
+  - sight
+colors:
+  - black
+  - blue
+  - brown
+  - cream
+  - fawn
+  - gold
+  - silver
+  - red
+  - tan
+  - white
+  - elephant-grey
+  - copper
+patterns:
+  - solid
+  - tan
+  - tricolor
+  - tuxedo
+  - spot
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - whip
+diseases:
+  - hip-dysplasia
+  - patellar-luxation
+  - dental-abnormalities
+  - dermatitis
+recognitions:
+  - kennelClub: akc
+    group: miscellaneous-class
+    status: miscellaneous
+  - kennelClub: ankc
+    group: group-7-non-sporting
+    status: recognized
+  - kennelClub: ckc
+    group: miscellaneous-and-other-breeds
+    status: recognized
+  - kennelClub: fci
+    group: section-6-primitive-type
+    status: recognized
+    standardNumber: "310"
+  - kennelClub: jkc
+    group: group-5-spitz-and-primitive-types
+    status: recognized
+  - kennelClub: nzkc
+    group: hounds
+    status: recognized
+  - kennelClub: ukc
+    group: sighthound-and-pariah
+    status: recognized
+updatedAt: "2026-12-20"

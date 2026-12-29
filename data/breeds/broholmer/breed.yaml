@@ -1,0 +1,47 @@
+slug: broholmer
+heightCm: { min: 70, max: 75 }
+weightKg: { min: 40, max: 70 }
+lifeExpectancyYears: 10
+size: giant
+kennelClubSize: giant
+breedType: purebred
+status: rare
+coatType: smooth
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: denmark
+roles:
+  - guard
+colors:
+  - yellow
+  - fawn
+  - red
+  - black
+  - gold
+patterns:
+  - solid
+  - mask
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - straight
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - heart-disease
+  - gastric-dilatation-volvulus
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: fci
+    group: section-2-molossian-type
+    status: recognized
+    standardNumber: "315"
+  - kennelClub: ukc
+    group: guardian-dog
+    status: recognized
+updatedAt: "2026-12-19"

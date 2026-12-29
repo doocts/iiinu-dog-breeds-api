@@ -1,0 +1,44 @@
+slug: volpino-italiano
+heightCm: { min: 25, max: 30 }
+weightKg: { min: 4, max: 5 }
+lifeExpectancyYears: 15
+size: small
+kennelClubSize: medium
+breedType: purebred
+status: rare
+coatType: long
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: italy
+roles:
+  - other
+colors:
+  - white
+  - red
+  - black
+  - fawn
+  - sable
+patterns:
+  - solid
+eyeColors:
+  - black
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - ring
+diseases:
+  - lens-luxation
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: fci
+    group: section-4-european-spitz
+    status: recognized
+    standardNumber: "195"
+  - kennelClub: ukc
+    group: northern-breed
+    status: recognized
+updatedAt: "2026-12-20"

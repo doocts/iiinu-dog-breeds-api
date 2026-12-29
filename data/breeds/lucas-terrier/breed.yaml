@@ -1,0 +1,32 @@
+slug: lucas-terrier
+heightCm: { min: 25, max: 30 }
+weightKg: { min: 5, max: 8 }
+lifeExpectancyYears: 12
+size: small
+breedType: purebred
+status: rare
+coatType: wire
+bodyShape: cobby
+headShape: mesocephalic
+legLength: short
+country: united-kingdom
+roles:
+  - terrier
+colors:
+  - black
+  - white
+  - tan
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - other
+tailTypes:
+  - other
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+updatedAt: "2026-12-19"

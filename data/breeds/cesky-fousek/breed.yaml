@@ -1,0 +1,45 @@
+slug: cesky-fousek
+heightCm: { min: 58, max: 66 }
+weightKg: { min: 22, max: 34 }
+lifeExpectancyYears: 13
+size: large
+breedType: purebred
+status: existent
+coatType: wire
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: czechia
+roles:
+  - pointer
+colors:
+  - brown
+  - roan
+  - white
+patterns:
+  - solid
+  - ticked
+  - spot
+eyeColors:
+  - brown
+  - amber
+earTypes:
+  - drop
+tailTypes:
+  - dock
+diseases:
+  - eye-disease
+  - hip-dysplasia
+  - joint-disease
+recognitions:
+  - kennelClub: fci
+    group: section-1-continental-pointing-dogs
+    status: recognized
+    standardNumber: "245"
+  - kennelClub: nzkc
+    group: gundogs
+    status: recognized
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-17"

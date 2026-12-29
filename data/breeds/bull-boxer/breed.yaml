@@ -1,0 +1,38 @@
+slug: bull-boxer
+heightCm: { min: 55, max: 70 }
+weightKg: { min: 23, max: 36 }
+size: large
+breedType: designer-cross
+status: rare
+coatType: short
+bodyShape: other
+headShape: brachycephalic
+legLength: other
+country: usa
+roles:
+  - other
+colors:
+  - black
+  - blue
+  - brown
+  - cream
+  - fawn
+  - gold
+  - silver
+  - red
+  - tan
+  - white
+patterns:
+  - solid
+  - tan
+  - tricolor
+  - tuxedo
+eyeColors:
+  - brown
+earTypes:
+  - other
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

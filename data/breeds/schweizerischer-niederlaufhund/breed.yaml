@@ -1,0 +1,39 @@
+slug: schweizerischer-niederlaufhund
+heightCm: { min: 33, max: 43 }
+weightKg: { min: 14, max: 20 }
+size: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: short
+country: switzerland
+roles:
+  - scent
+colors:
+  - black
+  - white
+  - tan
+  - red
+patterns:
+  - tricolor
+  - tan
+  - solid
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - straight
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "060"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-20"

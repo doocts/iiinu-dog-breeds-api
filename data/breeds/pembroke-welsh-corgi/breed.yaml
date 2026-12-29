@@ -1,0 +1,69 @@
+slug: pembroke-welsh-corgi
+heightCm: { min: 25, max: 30 }
+weightKg: { min: 10, max: 14 }
+lifeExpectancyYears: 13.2
+size: medium
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: cobby
+headShape: mesocephalic
+legLength: short
+country: united-kingdom
+roles:
+  - cattle
+colors:
+  - red
+  - fawn
+  - black
+  - tan
+  - white
+  - sable
+patterns:
+  - solid
+  - tan
+  - tricolor
+  - sable
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - bob
+  - dock
+diseases:
+  - hip-dysplasia
+  - degenerative-myelopathy
+  - intervertebral-disc-disease
+  - obesity
+  - cryptorchidism
+  - von-willebrand-disease
+  - progressive-retinal-atrophy
+recognitions:
+  - kennelClub: akc
+    group: herding-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-5-working-dogs
+    status: recognized
+  - kennelClub: ckc
+    group: herding-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-sheepdogs
+    status: recognized
+    standardNumber: "039"
+  - kennelClub: jkc
+    group: group-1-sheepdogs-and-cattle-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: working
+    status: recognized
+  - kennelClub: kc
+    group: pastoral
+    status: recognized
+  - kennelClub: ukc
+    group: herding-dog
+    status: recognized
+updatedAt: "2026-12-22"

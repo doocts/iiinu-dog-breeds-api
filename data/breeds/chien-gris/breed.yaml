@@ -1,0 +1,30 @@
+slug: chien-gris
+heightCm: { min: 51, max: 69 }
+weightKg: { min: 25, max: 43 }
+size: large
+breedType: purebred
+status: extinct
+coatType: wire
+bodyShape: other
+headShape: dolichocephalic
+legLength: long
+country: france
+roles:
+  - scent
+colors:
+  - silver
+  - red
+  - tan
+  - white
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

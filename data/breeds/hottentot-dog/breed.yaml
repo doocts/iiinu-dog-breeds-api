@@ -1,0 +1,26 @@
+slug: hottentot-dog
+size: small
+breedType: landrace
+status: extinct
+coatType: short
+bodyShape: other
+headShape: dolichocephalic
+legLength: short
+country: south-africa
+roles:
+  - hunt
+colors:
+  - silver
+  - brown
+  - fawn
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - other
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

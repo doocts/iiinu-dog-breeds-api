@@ -1,0 +1,28 @@
+slug: chrland-hound
+heightCm: { min: 40, max: 50 }
+weightKg: { min: 15, max: 25 }
+size: medium
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: latvia
+roles:
+  - scent
+colors:
+  - black
+  - tan
+  - other
+patterns:
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - whip
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

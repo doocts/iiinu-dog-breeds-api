@@ -1,0 +1,39 @@
+slug: mountain-cur
+heightCm: { min: 41, max: 66 }
+weightKg: { min: 14, max: 27 }
+lifeExpectancyYears: 15
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: usa
+roles:
+  - cur
+colors:
+  - black
+  - brown
+  - yellow
+  - blue
+patterns:
+  - solid
+  - brindle
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - curl
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-10-02"

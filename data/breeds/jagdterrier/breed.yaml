@@ -1,0 +1,50 @@
+slug: jagdterrier
+heightCm: { min: 33, max: 40 }
+weightKg: { min: 7.5, max: 10 }
+lifeExpectancyYears: 11
+size: small
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: wire
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: germany
+roles:
+  - terrier
+colors:
+  - black
+  - brown
+  - tan
+patterns:
+  - tan
+  - mask
+eyeColors:
+  - brown
+earTypes:
+  - button
+tailTypes:
+  - dock
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: ankc
+    group: group-2-terriers
+    status: recognized
+  - kennelClub: fci
+    group: section-1-large-and-medium-sized-terriers
+    status: recognized
+    standardNumber: "103"
+  - kennelClub: jkc
+    group: group-3-terriers
+    status: recognized
+  - kennelClub: nzkc
+    group: terriers
+    status: recognized
+  - kennelClub: ukc
+    group: terrier
+    status: recognized
+updatedAt: "2026-12-19"

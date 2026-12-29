@@ -1,0 +1,30 @@
+slug: english-water-spaniel
+heightCm: { min: 45, max: 56 }
+weightKg: { min: 16, max: 25 }
+size: medium
+breedType: purebred
+status: extinct
+coatType: curly
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: united-kingdom
+roles:
+  - spaniel
+colors:
+  - white
+  - brown
+  - tan
+  - black
+patterns:
+  - solid
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - whip
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,33 @@
+slug: small-spanish-hound
+heightCm: { min: 48, max: 57 }
+weightKg: { min: 20, max: 27 }
+lifeExpectancyYears: 12
+size: medium
+breedType: purebred
+status: endangered
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: short
+country: spain
+roles:
+  - scent
+colors:
+  - white
+  - fawn
+  - tan
+patterns:
+  - solid
+eyeColors:
+  - black
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases: []
+recognitions:
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-10-02"

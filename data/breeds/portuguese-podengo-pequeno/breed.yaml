@@ -1,0 +1,52 @@
+slug: portuguese-podengo-pequeno
+heightCm: { min: 20, max: 30 }
+weightKg: { min: 4, max: 6 }
+lifeExpectancyYears: 13.5
+size: small
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: short
+country: portugal
+roles:
+  - hunt
+colors:
+  - yellow
+  - fawn
+  - black
+  - brown
+  - white
+patterns:
+  - solid
+  - other
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - sickle
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: hound-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-4-hounds
+    status: recognized
+  - kennelClub: fci
+    group: section-7-primitive-type-hunting-dogs
+    status: recognized
+    standardNumber: 094a
+  - kennelClub: nzkc
+    group: hounds
+    status: recognized
+  - kennelClub: kc
+    group: hound
+    status: recognized
+  - kennelClub: ukc
+    group: sighthound-and-pariah
+    status: recognized
+updatedAt: "2026-12-20"

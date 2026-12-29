@@ -1,0 +1,40 @@
+slug: schwyz-hound
+heightCm: { min: 49, max: 59 }
+weightKg: { min: 15, max: 20 }
+lifeExpectancyYears: 13
+size: medium
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: switzerland
+roles:
+  - scent
+colors:
+  - white
+  - fawn
+  - tan
+  - red
+patterns:
+  - solid
+  - tan
+  - bicolor
+  - saddle
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - straight
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: 059d
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-20"

@@ -1,0 +1,49 @@
+slug: rat-terrier
+heightCm: { min: 25, max: 46 }
+weightKg: { min: 4.5, max: 11.3 }
+size: small
+kennelClubSize: small
+breedType: purebred
+status: rare
+coatType: smooth
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: short
+country: usa
+roles:
+  - terrier
+colors:
+  - black
+  - tan
+  - brown
+  - blue
+  - silver
+  - fawn
+  - white
+patterns:
+  - bicolor
+  - tricolor
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases:
+  - patellar-luxation
+  - hip-dysplasia
+  - deafness
+  - heart-disease
+  - pancreatitis
+  - legg-calve-perthes-disease
+recognitions:
+  - kennelClub: akc
+    group: terrier-group
+    status: recognized
+  - kennelClub: ckc
+    group: terriers
+    status: recognized
+  - kennelClub: ukc
+    group: terrier
+    status: recognized
+updatedAt: "2026-12-20"

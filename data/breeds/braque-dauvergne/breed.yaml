@@ -1,0 +1,45 @@
+slug: braque-dauvergne
+heightCm: { min: 53, max: 65 }
+weightKg: { min: 25, max: 30 }
+lifeExpectancyYears: 13
+size: large
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: long
+country: france
+roles:
+  - pointer
+colors:
+  - black
+  - white
+patterns:
+  - roan
+  - spot
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - dock
+diseases:
+  - hip-dysplasia
+  - progressive-retinal-atrophy
+recognitions:
+  - kennelClub: ckc
+    group: miscellaneous-and-other-breeds
+    status: recognized
+  - kennelClub: fci
+    group: section-1-continental-pointing-dogs
+    status: recognized
+    standardNumber: "180"
+  - kennelClub: kc
+    group: gundog
+    status: recognized
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-19"

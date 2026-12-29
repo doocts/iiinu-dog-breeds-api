@@ -1,0 +1,26 @@
+slug: albanian-wolfdog
+heightCm: { min: 69, max: 71 }
+size: giant
+breedType: purebred
+status: extinct
+coatType: smooth
+bodyShape: other
+headShape: dolichocephalic
+legLength: moderate
+country: albania
+roles:
+  - mastiff
+colors:
+  - fawn
+  - brown
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,36 @@
+slug: mucuchies
+heightCm: { min: 56, max: 71 }
+weightKg: { min: 30, max: 50 }
+lifeExpectancyYears: 11
+size: large
+breedType: purebred
+status: rare
+coatType: long
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: venezuela
+roles:
+  - mastiff
+colors:
+  - white
+  - other
+  - silver
+  - black
+  - honey
+patterns:
+  - solid
+  - tan
+  - other
+  - piebald
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - hip-dysplasia
+  - skin-disease
+recognitions: []
+updatedAt: "2026-12-17"

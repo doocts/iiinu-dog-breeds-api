@@ -1,0 +1,27 @@
+slug: cockhills-finnish-lapphund
+size: medium
+breedType: purebred
+status: extinct
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: finland
+roles:
+  - sheep
+colors:
+  - black
+  - brown
+  - cream
+  - other
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

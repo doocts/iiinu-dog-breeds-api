@@ -1,0 +1,71 @@
+slug: australian-terrier
+heightCm: { min: 23, max: 28 }
+weightKg: { min: 6, max: 7.5 }
+lifeExpectancyYears: 11.5
+size: small
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: wire
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: short
+country: australia
+roles:
+  - terrier
+colors:
+  - black
+  - blue
+  - brown
+  - red
+  - silver
+  - tan
+  - sandy
+patterns:
+  - solid
+  - tan
+  - bicolor
+eyeColors:
+  - brown
+  - black
+earTypes:
+  - prick
+tailTypes:
+  - dock
+diseases:
+  - patellar-luxation
+  - diabetes-mellitus
+  - cataracts
+  - hypothyroidism
+  - uveodermatologic-syndrome
+  - cancer
+  - otitis-externa
+  - flea-allergy-dermatitis
+  - cranial-cruciate-ligament-rupture
+recognitions:
+  - kennelClub: akc
+    group: terrier-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-2-terriers
+    status: recognized
+  - kennelClub: ckc
+    group: terriers
+    status: recognized
+  - kennelClub: fci
+    group: section-2-small-sized-terriers
+    status: recognized
+    standardNumber: "008"
+  - kennelClub: jkc
+    group: group-3-terriers
+    status: recognized
+  - kennelClub: nzkc
+    group: terriers
+    status: recognized
+  - kennelClub: kc
+    group: terrier
+    status: recognized
+  - kennelClub: ukc
+    group: terrier
+    status: recognized
+updatedAt: "2026-12-17"

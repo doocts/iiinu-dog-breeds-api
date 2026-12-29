@@ -1,0 +1,51 @@
+slug: maremma-sheepdog
+heightCm: { min: 60, max: 73 }
+weightKg: { min: 30, max: 45 }
+lifeExpectancyYears: 12
+size: large
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: long
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: italy
+roles:
+  - livestock
+colors:
+  - white
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - brush
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - entropion
+  - progressive-retinal-atrophy
+recognitions:
+  - kennelClub: ankc
+    group: group-5-working-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-sheepdogs
+    status: recognized
+    standardNumber: "201"
+  - kennelClub: jkc
+    group: group-1-sheepdogs-and-cattle-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: working
+    status: recognized
+  - kennelClub: kc
+    group: pastoral
+    status: recognized
+  - kennelClub: ukc
+    group: guardian-dog
+    status: recognized
+updatedAt: "2026-12-20"

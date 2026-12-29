@@ -1,0 +1,31 @@
+slug: rampur-greyhound
+heightCm: { min: 56, max: 76 }
+weightKg: { min: 23, max: 32 }
+lifeExpectancyYears: 12
+size: large
+breedType: landrace
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: india
+roles:
+  - sight
+colors:
+  - black
+  - silver
+  - fawn
+  - brown
+  - white
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - whip
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

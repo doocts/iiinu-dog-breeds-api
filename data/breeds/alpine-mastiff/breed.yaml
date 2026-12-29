@@ -1,0 +1,32 @@
+slug: alpine-mastiff
+heightCm: { min: 69, max: 79 }
+weightKg: { min: 54, max: 82 }
+size: giant
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: rectangular
+headShape: brachycephalic
+legLength: moderate
+country: switzerland
+roles:
+  - mastiff
+colors:
+  - white
+  - red
+  - silver
+  - brown
+patterns:
+  - solid
+  - tan
+  - brindle
+  - parti
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

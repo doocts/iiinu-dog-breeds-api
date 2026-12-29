@@ -1,0 +1,61 @@
+slug: scottish-deerhound
+heightCm: { min: 70, max: 81 }
+weightKg: { min: 34, max: 50 }
+lifeExpectancyYears: 10.5
+size: large
+kennelClubSize: giant
+breedType: purebred
+status: existent
+coatType: wire
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: united-kingdom
+roles:
+  - sight
+colors:
+  - blue
+  - fawn
+  - silver
+  - red
+  - yellow
+patterns:
+  - solid
+  - brindle
+eyeColors:
+  - brown
+  - hazel
+earTypes:
+  - rose
+tailTypes:
+  - straight
+diseases:
+  - dilated-cardiomyopathy
+  - osteosarcoma
+recognitions:
+  - kennelClub: akc
+    group: hound-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-4-hounds
+    status: recognized
+  - kennelClub: ckc
+    group: hounds
+    status: recognized
+  - kennelClub: fci
+    group: section-2-rough-haired-sighthounds
+    status: recognized
+    standardNumber: "164"
+  - kennelClub: jkc
+    group: group-10-sighthounds
+    status: recognized
+  - kennelClub: nzkc
+    group: hounds
+    status: recognized
+  - kennelClub: kc
+    group: hound
+    status: recognized
+  - kennelClub: ukc
+    group: sighthound-and-pariah
+    status: recognized
+updatedAt: "2026-12-22"

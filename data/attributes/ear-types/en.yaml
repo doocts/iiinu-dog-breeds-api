@@ -1,0 +1,44 @@
+unknown:
+  name: Unknown
+bat:
+  name: Bat Ears
+  description: |-
+    These ears are large, wide and stand fully erect. Seen in breeds like the French Bulldog.
+butterfly:
+  name: Butterfly Ears
+  description: |-
+    These ears stand erect and carry long fringes, so they look like butterfly wings. Seen in the Papillon.
+button:
+  name: Button Ears
+  description: |-
+    These ears fold forward, with the flap pointing toward the eyes. Seen in breeds like the Jack Russell Terrier.
+candle-flame:
+  name: Candle Flame Ears
+  description: |-
+    These ears taper toward the top, with the tips bending slightly. Seen in breeds like the Yorkshire Terrier.
+cropped:
+  name: Cropped Ears
+  description: |-
+    These ears have been surgically altered to stand upright. The practice is banned in some countries.
+drop:
+  name: Drop or Pendant Ears
+  description: |-
+    These ears hang down fully and lie flat against the sides of the head. Seen in breeds like the Basset Hound and the Beagle.
+folded:
+  name: Folded Ears
+  description: |-
+    These ears are folded flat against the sides of the head. Seen in breeds like the Shar Pei.
+prick:
+  name: Prick or Erect Ears
+  description: |-
+    These ears stand fully upright. Seen in breeds like the Siberian Husky and the German Shepherd.
+rose:
+  name: Rose Ears
+  description: |-
+    These ears fold backward, with the inside of the ear turned forward. Seen in breeds like the Bulldog and the Greyhound.
+semi-prick:
+  name: Semi-prick or Semi-erect Ears
+  description: |-
+    These ears stand partially upright with the tips folding over. Seen in breeds like the Border Collie.
+other:
+  name: Other

@@ -1,0 +1,67 @@
+slug: bulldog
+heightCm: { min: 31, max: 40 }
+weightKg: { min: 18, max: 25 }
+lifeExpectancyYears: 7.4
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: cobby
+headShape: brachycephalic
+legLength: short
+country: united-kingdom
+roles:
+  - companion
+colors:
+  - white
+  - red
+  - fawn
+  - brindle
+  - piebald
+patterns:
+  - brindle
+  - parti
+  - piebald
+  - mask
+eyeColors:
+  - brown
+  - black
+earTypes:
+  - rose
+tailTypes:
+  - screw
+diseases:
+  - brachycephalic-obstructive-airway-syndrome
+  - hip-dysplasia
+  - heatstroke
+  - skin-fold-dermatitis
+  - patellar-luxation
+  - atopic-dermatitis
+recognitions:
+  - kennelClub: akc
+    group: non-sporting-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-7-non-sporting
+    status: recognized
+  - kennelClub: ckc
+    group: non-sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-2-molossian-type
+    status: recognized
+    standardNumber: "149"
+  - kennelClub: jkc
+    group: group-2-pinscher-and-schnauzer-molossoid-swiss-mountain-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: non-sporting
+    status: recognized
+  - kennelClub: kc
+    group: utility
+    status: recognized
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-20"

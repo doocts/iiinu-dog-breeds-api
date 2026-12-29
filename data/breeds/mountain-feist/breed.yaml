@@ -1,0 +1,38 @@
+slug: mountain-feist
+heightCm: { min: 30, max: 46 }
+weightKg: { min: 5.4, max: 13.6 }
+lifeExpectancyYears: 12
+size: small
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: other
+legLength: long
+country: usa
+roles:
+  - feist
+colors:
+  - black
+  - white
+  - red
+  - blue
+  - tan
+patterns:
+  - solid
+  - tricolor
+  - brindle
+  - tan
+  - spot
+eyeColors:
+  - brown
+earTypes:
+  - other
+tailTypes:
+  - other
+diseases: []
+recognitions:
+  - kennelClub: ukc
+    group: terrier
+    status: recognized
+updatedAt: "2026-12-19"

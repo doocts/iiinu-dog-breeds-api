@@ -1,0 +1,71 @@
+slug: tibetan-spaniel
+heightCm: { min: 23, max: 28 }
+weightKg: { min: 4.1, max: 6.8 }
+lifeExpectancyYears: 15.2
+size: small
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: silky
+bodyShape: cobby
+headShape: mesocephalic
+legLength: short
+country: china
+roles:
+  - companion
+colors:
+  - other
+  - red
+  - fawn
+  - gold
+  - white
+  - cream
+  - black-and-tan
+  - black
+  - parti-color
+patterns:
+  - solid
+  - tan
+  - tricolor
+  - sable
+  - piebald
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - curl
+  - plume
+diseases:
+  - patellar-luxation
+  - progressive-retinal-atrophy
+  - heart-disease
+  - hydrocephalus
+  - glaucoma
+recognitions:
+  - kennelClub: akc
+    group: non-sporting-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-1-toys
+    status: recognized
+  - kennelClub: ckc
+    group: non-sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-5-tibetan-breeds
+    status: recognized
+    standardNumber: "231"
+  - kennelClub: jkc
+    group: group-9-companion-and-toy-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: non-sporting
+    status: recognized
+  - kennelClub: kc
+    group: utility
+    status: recognized
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-19"

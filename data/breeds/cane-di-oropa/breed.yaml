@@ -1,0 +1,30 @@
+slug: cane-di-oropa
+heightCm: { min: 45, max: 60 }
+weightKg: { min: 18, max: 27 }
+lifeExpectancyYears: 13
+size: medium
+breedType: purebred
+status: rare
+coatType: medium
+bodyShape: other
+headShape: mesocephalic
+legLength: moderate
+country: italy
+roles:
+  - sheep
+colors:
+  - black
+  - brown
+  - tan
+patterns:
+  - merle
+  - other
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-12-17"

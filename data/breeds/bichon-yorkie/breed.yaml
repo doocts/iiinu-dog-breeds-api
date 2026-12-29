@@ -1,0 +1,30 @@
+slug: bichon-yorkie
+heightCm: { min: 23, max: 31 }
+weightKg: { min: 2.3, max: 6 }
+lifeExpectancyYears: 14
+size: small
+breedType: designer-cross
+status: rare
+coatType: silky
+bodyShape: other
+headShape: other
+legLength: other
+country: united-kingdom
+roles:
+  - other
+colors:
+  - white
+  - black
+  - brown
+  - other
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - other
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

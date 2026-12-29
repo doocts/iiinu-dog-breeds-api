@@ -1,0 +1,27 @@
+slug: mino-shiba
+heightCm: { min: 36.5, max: 42.5 }
+weightKg: { min: 8, max: 12 }
+lifeExpectancyYears: 13
+size: medium
+breedType: landrace
+status: endangered
+coatType: double
+bodyShape: square
+headShape: dolichocephalic
+legLength: moderate
+country: japan
+roles:
+  - hunt
+colors:
+  - red
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

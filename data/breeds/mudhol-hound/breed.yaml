@@ -1,0 +1,31 @@
+slug: mudhol-hound
+heightCm: { min: 55, max: 74 }
+lifeExpectancyYears: 12
+size: large
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: india
+roles:
+  - sight
+colors:
+  - black
+  - brown
+  - fawn
+  - cream
+  - white
+patterns:
+  - solid
+  - brindle
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

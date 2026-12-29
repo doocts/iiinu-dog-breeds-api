@@ -1,0 +1,60 @@
+slug: american-akita
+heightCm: { min: 61, max: 71 }
+weightKg: { min: 38, max: 59 }
+lifeExpectancyYears: 11
+size: giant
+kennelClubSize: giant
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: usa
+roles:
+  - work
+colors:
+  - white
+  - red
+  - other
+patterns:
+  - brindle
+  - other
+  - mask
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - progressive-retinal-atrophy
+recognitions:
+  - kennelClub: akc
+    group: working-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-6-utility
+    status: recognized
+  - kennelClub: ckc
+    group: working-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-5-asian-spitz-and-related-breeds
+    status: recognized
+    standardNumber: "344"
+  - kennelClub: jkc
+    group: group-5-spitz-and-primitive-types
+    status: recognized
+  - kennelClub: nzkc
+    group: utility
+    status: recognized
+  - kennelClub: kc
+    group: utility
+    status: recognized
+  - kennelClub: ukc
+    group: northern-breed
+    status: recognized
+updatedAt: "2026-12-22"

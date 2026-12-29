@@ -1,0 +1,30 @@
+slug: bohemian-spotted-dog
+heightCm: { min: 43, max: 53 }
+weightKg: { min: 15, max: 22 }
+size: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: czechia
+roles:
+  - other
+colors:
+  - black
+  - brown
+  - tan
+  - white
+patterns:
+  - tricolor
+  - spot
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

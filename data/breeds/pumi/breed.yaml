@@ -1,0 +1,57 @@
+slug: pumi
+heightCm: { min: 40, max: 45 }
+weightKg: { min: 10, max: 13 }
+lifeExpectancyYears: 12
+size: medium
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: curly
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: hungary
+roles:
+  - sheep
+colors:
+  - black
+  - silver
+  - white
+  - fawn
+patterns:
+  - solid
+  - mask
+eyeColors:
+  - brown
+earTypes:
+  - semi-prick
+tailTypes:
+  - curl
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: herding-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-5-working-dogs
+    status: recognized
+  - kennelClub: ckc
+    group: miscellaneous-and-other-breeds
+    status: recognized
+  - kennelClub: fci
+    group: section-1-sheepdogs
+    status: recognized
+    standardNumber: "056"
+  - kennelClub: jkc
+    group: group-1-sheepdogs-and-cattle-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: working
+    status: recognized
+  - kennelClub: kc
+    group: pastoral
+    status: recognized
+  - kennelClub: ukc
+    group: herding-dog
+    status: recognized
+updatedAt: "2026-12-19"

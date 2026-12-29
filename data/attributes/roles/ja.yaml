@@ -1,0 +1,87 @@
+unknown:
+  name: 不明
+  reading: フメイ
+work:
+  name: 使役犬
+  reading: シエキケン
+hunt:
+  name: 猟犬
+  reading: リョウケン
+hound:
+  name: ハウンド
+  reading: ハウンド
+sight:
+  name: 視覚ハウンド
+  reading: シカクハウンド
+grey:
+  name: グレイハウンド
+  reading: グレイハウンド
+scent:
+  name: 嗅覚ハウンド
+  reading: キュウカクハウンド
+lurcher:
+  name: ラーチャー
+  reading: ラーチャー
+gun:
+  name: 狩猟犬
+  reading: シュリョウケン
+retriever:
+  name: レトリバー（回収犬）
+  reading: レトリバー
+setter:
+  name: セッター
+  reading: セッター
+spaniel:
+  name: スパニエル
+  reading: スパニエル
+pointer:
+  name: ポインター
+  reading: ポインター
+water:
+  name: ウォーター・ドッグ
+  reading: ウォーター・ドッグ
+tree:
+  name: ツリーイング・ドッグ
+  reading: ツリーイング・ドッグ
+feist:
+  name: フェイスト
+  reading: フェイスト
+terrier:
+  name: テリア
+  reading: テリア
+cur:
+  name: カー
+  reading: カー
+dachshund:
+  name: ダックスフンド
+  reading: ダックスフンド
+herding:
+  name: 牧畜犬
+  reading: ボクチクケン
+sheep:
+  name: 牧羊犬
+  reading: ボクヨウケン
+cattle:
+  name: 牧牛犬
+  reading: ボクギュウケン
+sled:
+  name: そり犬
+  reading: ソリイヌ
+fight:
+  name: 闘犬
+  reading: トウケン
+mastiff:
+  name: マスティフ
+  reading: マスティフ
+other:
+  name: その他
+  reading: ソノタ
+companion:
+  name: コンパニオン・ドッグ
+  reading: コンパニオン・ドッグ
+guard:
+  name: 番犬・護衛犬
+  reading: バンケン・ゴエイケン
+livestock:
+  name: 家畜護衛犬
+  reading: カチクゴエイケン

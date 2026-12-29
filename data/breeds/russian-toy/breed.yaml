@@ -1,0 +1,67 @@
+slug: russian-toy
+heightCm: { min: 20, max: 28 }
+weightKg: { min: 1.5, max: 3 }
+lifeExpectancyYears: 13
+size: toy
+kennelClubSize: toy
+breedType: purebred
+status: existent
+coatType: other
+bodyShape: square
+headShape: mesocephalic
+legLength: long
+country: russia
+roles:
+  - other
+colors:
+  - black
+  - blue
+  - brown
+  - tan
+  - black-and-tan
+  - blue-and-tan
+  - brown-and-tan
+  - red
+patterns:
+  - bicolor
+  - tan
+  - sable
+eyeColors:
+  - black
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - sickle
+diseases:
+  - patellar-luxation
+  - progressive-retinal-atrophy
+  - retained-deciduous-teeth
+  - bone-fractures
+recognitions:
+  - kennelClub: akc
+    group: toy-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-1-toys
+    status: recognized
+  - kennelClub: ckc
+    group: toy-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-9-continental-toy-spaniel-and-russian-toy
+    status: recognized
+    standardNumber: "352"
+  - kennelClub: jkc
+    group: group-9-companion-and-toy-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: toys
+    status: recognized
+  - kennelClub: kc
+    group: toy
+    status: recognized
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-20"

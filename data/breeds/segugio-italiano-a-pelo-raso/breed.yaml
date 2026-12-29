@@ -1,0 +1,49 @@
+slug: segugio-italiano-a-pelo-raso
+heightCm: { min: 48, max: 58 }
+weightKg: { min: 18, max: 28 }
+lifeExpectancyYears: 12
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: smooth
+bodyShape: square
+headShape: dolichocephalic
+legLength: long
+country: italy
+roles:
+  - scent
+colors:
+  - fawn
+  - tan
+  - black
+  - black-and-tan
+patterns:
+  - solid
+  - tan
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - hip-dysplasia
+  - joint-disease
+  - otitis-externa
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "337"
+  - kennelClub: kc
+    group: hound
+    status: recognized
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-20"

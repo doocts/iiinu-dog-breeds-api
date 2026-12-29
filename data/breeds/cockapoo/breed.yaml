@@ -1,0 +1,30 @@
+slug: cockapoo
+heightCm: { min: 36, max: 38 }
+weightKg: { min: 9.1, max: 10.9 }
+size: medium
+breedType: designer-cross
+status: existent
+coatType: curly
+bodyShape: other
+headShape: mesocephalic
+legLength: moderate
+country: usa
+roles:
+  - other
+colors:
+  - black
+  - white
+  - brown
+  - gold
+  - other
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

@@ -1,0 +1,33 @@
+slug: turnspit
+heightCm: { min: 20, max: 30 }
+weightKg: { min: 7, max: 11 }
+lifeExpectancyYears: 10
+size: small
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: short
+country: united-kingdom
+roles:
+  - work
+colors:
+  - black
+  - silver
+  - tan
+  - white
+  - other
+patterns:
+  - solid
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - other
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

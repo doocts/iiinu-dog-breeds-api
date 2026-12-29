@@ -1,0 +1,31 @@
+slug: dogo-sardesco
+heightCm: { min: 55, max: 68 }
+weightKg: { min: 30, max: 45 }
+size: large
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: brachycephalic
+legLength: moderate
+country: italy
+roles:
+  - mastiff
+colors:
+  - black
+  - brown
+  - red
+  - fawn
+  - silver
+patterns:
+  - solid
+  - brindle
+eyeColors:
+  - brown
+earTypes:
+  - cropped
+tailTypes:
+  - dock
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

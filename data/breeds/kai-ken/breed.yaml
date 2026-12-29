@@ -1,0 +1,45 @@
+slug: kai-ken
+heightCm: { min: 43, max: 56 }
+weightKg: { min: 11, max: 25 }
+lifeExpectancyYears: 14
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: rare
+coatType: double
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: japan
+roles:
+  - hunt
+colors:
+  - black
+  - red
+  - fawn
+patterns:
+  - brindle
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases:
+  - hip-dysplasia
+  - progressive-retinal-atrophy
+recognitions:
+  - kennelClub: akc
+    group: miscellaneous-class
+    status: miscellaneous
+  - kennelClub: fci
+    group: section-5-asian-spitz-and-related-breeds
+    status: recognized
+    standardNumber: "317"
+  - kennelClub: jkc
+    group: group-5-spitz-and-primitive-types
+    status: recognized
+  - kennelClub: ukc
+    group: northern-breed
+    status: recognized
+updatedAt: "2026-12-20"

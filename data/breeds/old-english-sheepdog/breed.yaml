@@ -1,0 +1,69 @@
+slug: old-english-sheepdog
+heightCm: { min: 56, max: 61 }
+weightKg: { min: 30, max: 46 }
+lifeExpectancyYears: 12.1
+size: large
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: united-kingdom
+roles:
+  - herding
+colors:
+  - silver
+  - black
+  - blue
+  - grizzle
+  - blue-merle
+patterns:
+  - solid
+  - bicolor
+eyeColors:
+  - brown
+  - blue
+earTypes:
+  - drop
+tailTypes:
+  - bob
+  - dock
+diseases:
+  - hip-dysplasia
+  - progressive-retinal-atrophy
+  - deafness
+  - hypothyroidism
+  - allergies
+  - demodicosis
+  - gastric-dilatation-volvulus
+  - dilated-cardiomyopathy
+  - mdr1-gene-mutation
+recognitions:
+  - kennelClub: akc
+    group: herding-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-5-working-dogs
+    status: recognized
+  - kennelClub: ckc
+    group: herding-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-sheepdogs
+    status: recognized
+    standardNumber: "016"
+  - kennelClub: jkc
+    group: group-1-sheepdogs-and-cattle-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: working
+    status: recognized
+  - kennelClub: kc
+    group: pastoral
+    status: recognized
+  - kennelClub: ukc
+    group: herding-dog
+    status: recognized
+updatedAt: "2026-12-19"

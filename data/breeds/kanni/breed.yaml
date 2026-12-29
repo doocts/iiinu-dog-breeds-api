@@ -1,0 +1,34 @@
+slug: kanni
+heightCm: { min: 64, max: 74 }
+weightKg: { min: 16, max: 22 }
+lifeExpectancyYears: 15
+size: medium
+breedType: landrace
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: india
+roles:
+  - sight
+colors:
+  - black
+  - brown
+  - cream
+  - red
+  - tan
+patterns:
+  - solid
+  - tan
+  - brindle
+eyeColors:
+  - other
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

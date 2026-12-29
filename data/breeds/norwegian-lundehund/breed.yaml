@@ -1,0 +1,52 @@
+slug: norwegian-lundehund
+heightCm: { min: 30, max: 40 }
+weightKg: { min: 6, max: 7 }
+lifeExpectancyYears: 15
+size: small
+kennelClubSize: small
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: other
+headShape: dolichocephalic
+legLength: short
+country: norway
+roles:
+  - hunt
+colors:
+  - other
+  - white
+  - black
+  - brown
+patterns:
+  - other
+  - tricolor
+  - solid
+eyeColors:
+  - other
+  - brown
+  - red-brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases:
+  - lundehund-syndrome
+  - protein-losing-enteropathy
+  - chronic-atrophic-gastritis
+  - stomach-cancer
+recognitions:
+  - kennelClub: akc
+    group: non-sporting-group
+    status: recognized
+  - kennelClub: ckc
+    group: hounds
+    status: recognized
+  - kennelClub: fci
+    group: section-2-nordic-hunting-dogs
+    status: recognized
+    standardNumber: "265"
+  - kennelClub: ukc
+    group: northern-breed
+    status: recognized
+updatedAt: "2026-12-22"

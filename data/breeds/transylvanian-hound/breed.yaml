@@ -1,0 +1,43 @@
+slug: transylvanian-hound
+heightCm: { min: 56, max: 66 }
+weightKg: { min: 30, max: 35 }
+lifeExpectancyYears: 13
+size: large
+kennelClubSize: medium
+breedType: purebred
+status: endangered
+coatType: short
+bodyShape: square
+headShape: dolichocephalic
+legLength: long
+country: hungary
+roles:
+  - scent
+colors:
+  - black
+  - red
+  - tan
+  - white
+patterns:
+  - tan
+  - tricolor
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - sickle
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "241"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-20"

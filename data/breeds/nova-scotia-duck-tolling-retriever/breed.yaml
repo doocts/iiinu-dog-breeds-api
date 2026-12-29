@@ -1,0 +1,61 @@
+slug: nova-scotia-duck-tolling-retriever
+heightCm: { min: 45, max: 51 }
+weightKg: { min: 17, max: 23 }
+lifeExpectancyYears: 12
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: canada
+roles:
+  - retriever
+colors:
+  - red
+  - golden-red
+  - copper-red
+patterns:
+  - other
+  - bicolor
+eyeColors:
+  - other
+  - amber
+  - dark-brown
+earTypes:
+  - drop
+tailTypes:
+  - brush
+diseases:
+  - hip-dysplasia
+  - progressive-retinal-atrophy
+  - hypothyroidism
+recognitions:
+  - kennelClub: akc
+    group: sporting-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-3-gundogs
+    status: recognized
+  - kennelClub: ckc
+    group: sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-retrievers
+    status: recognized
+    standardNumber: "312"
+  - kennelClub: jkc
+    group: group-8-retrievers-flushing-dogs-water-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: gundogs
+    status: recognized
+  - kennelClub: kc
+    group: gundog
+    status: recognized
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-10-02"

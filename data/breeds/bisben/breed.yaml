@@ -1,0 +1,38 @@
+slug: bisben
+heightCm: { min: 51, max: 76 }
+weightKg: { min: 18, max: 55 }
+lifeExpectancyYears: 14
+size: large
+breedType: landrace
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: india
+roles:
+  - mastiff
+colors:
+  - black
+  - tan
+  - fawn
+  - other
+patterns:
+  - brindle
+  - tricolor
+  - other
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - whip
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - arthritis
+  - entropion
+  - ectropion
+  - gastric-dilatation-volvulus
+recognitions: []
+updatedAt: "2026-10-02"

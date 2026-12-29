@@ -1,0 +1,62 @@
+slug: samoyed
+heightCm: { min: 46, max: 56 }
+weightKg: { min: 16, max: 30 }
+lifeExpectancyYears: 12
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: russia
+roles:
+  - sled
+colors:
+  - white
+  - cream
+  - biscuit
+  - white-and-biscuit
+patterns:
+  - solid
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+  - brush
+diseases:
+  - hip-dysplasia
+  - progressive-retinal-atrophy
+  - diabetes-mellitus
+  - hypothyroidism
+recognitions:
+  - kennelClub: akc
+    group: working-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-6-utility
+    status: recognized
+  - kennelClub: ckc
+    group: working-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-nordic-sledge-dogs
+    status: recognized
+    standardNumber: "212"
+  - kennelClub: jkc
+    group: group-5-spitz-and-primitive-types
+    status: recognized
+  - kennelClub: nzkc
+    group: utility
+    status: recognized
+  - kennelClub: kc
+    group: pastoral
+    status: recognized
+  - kennelClub: ukc
+    group: northern-breed
+    status: recognized
+updatedAt: "2026-12-20"

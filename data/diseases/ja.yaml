@@ -1,0 +1,1278 @@
+hip-dysplasia:
+  name: 股関節形成不全
+  reading: コカンセツケイセイフゼン
+  description: |-
+    股関節の骨頭と臼蓋の適合が不良なため、関節が不安定になり疼痛や進行性の変形性関節炎を引き起こす発育性疾患。大型・超大型犬に多い。
+  source:
+    url: https://uchihap-vetnote.ipet-ins.com/dog/diseases/hip-dysplasia
+    title: 股関節形成不全
+    publisher: うちの子おうちの医療事典
+elbow-dysplasia:
+  name: 肘関節形成不全
+  reading: チュウカンセツケイセイフゼン
+  description: |-
+    肘関節の発育異常を総称した疾患群で、剥離性骨軟骨症や肘突起の遊離骨片などが含まれ、跛行や関節炎を引き起こす。大型犬に多い。
+patellar-luxation:
+  name: 膝蓋骨脱臼
+  reading: シツガイコツダッキュウ
+  description: |-
+    膝蓋骨が正常な位置からずれて脱臼を繰り返す疾患で、間欠性跛行や長期的な関節障害を引き起こす。小型犬に多く見られる。
+  source:
+    url: https://uchihap-vetnote.ipet-ins.com/dog/diseases/patellar-luxation
+    title: 膝蓋骨脱臼
+    publisher: うちの子おうちの医療事典
+osteochondrosis:
+  name: 骨軟骨症
+  reading: コツナンコツショウ
+  description: |-
+    軟骨内骨化の障害により関節軟骨が異常発育する疾患で、疼痛や跛行を招く。肩・肘・飛節などに多く発生する。
+legg-calve-perthes-disease:
+  name: レッグ・カルベ・ペルテス病
+  reading: レッグ・カルベ・ペルテスビョウ
+  description: |-
+    大腿骨頭への血流が途絶えて骨が壊死・変形し、股関節の痛みや跛行を引き起こす疾患。若齢の小型犬・超小型犬に多い。
+  source:
+    url: https://uchihap-vetnote.ipet-ins.com/dog/diseases/legg-perthes-disease
+    title: 大腿骨頭壊死症
+    publisher: うちの子おうちの医療事典
+arthritis:
+  name: 関節炎
+  reading: カンセツエン
+  description: |-
+    関節に炎症が生じる状態で、多くは変性性の変形性関節症であり、痛みやこわばり、運動能力の低下を招く。高齢犬や関節疾患の既往がある犬、肥満の犬に多い。
+  source:
+    url: https://uchihap-vetnote.ipet-ins.com/dog/diseases/arthritis
+    title: 関節炎
+    publisher: うちの子おうちの医療事典
+joint-disease:
+  name: 関節疾患
+  reading: カンセツシッカン
+  description: |-
+    関節に生じる疾患の総称で、発育異常、靭帯損傷、脱臼、関節炎などを含み、一般に痛みや跛行、可動域の低下を引き起こす。
+  source:
+    url: https://www.anicom-sompo.co.jp/inu/4663.html
+    title: 犬の関節炎とは？ 症状や治療法を解説
+    publisher: 犬との暮らし大百科
+cranial-cruciate-ligament-rupture:
+  name: 前十字靭帯断裂
+  reading: ゼンジュウジジンタイダンレツ
+  description: |-
+    膝関節の前十字靭帯が部分的または完全に断裂し、関節が不安定になって後肢の跛行や二次的な関節炎を招く疾患。中型・大型犬に多くみられる。
+  source:
+    url: https://uchihap-vetnote.ipet-ins.com/dog/diseases/cclr
+    title: 前十字靭帯断裂
+    publisher: うちの子おうちの医療事典
+shoulder-luxation:
+  name: 肩関節脱臼
+  reading: カタカンセツダッキュウ
+  description: |-
+    上腕骨頭が肩関節から外れる状態で、先天性または外傷性に起こり、前肢の跛行や痛みを生じる。先天性のものは主に超小型犬・小型犬にみられる。
+craniomandibular-osteopathy:
+  name: 頭蓋下顎骨症
+  reading: トウガイカガクコツショウ
+  description: |-
+    成長期の子犬で下顎骨や頭蓋骨に非腫瘍性の骨増殖が起こり、顎の痛みや開口・採食の困難を引き起こす疾患。ウエスト・ハイランド・ホワイト・テリアなどのテリア種に多い。
+chondrodysplasia:
+  name: 軟骨異形成症
+  reading: ナンコツイケイセイショウ
+  description: |-
+    軟骨と骨の発育に関わる遺伝性疾患で、長骨の正常な成長が妨げられ、体に比べて四肢が短くなる。一部の短足犬種では犬種の特徴となっている。
+panosteitis:
+  name: 汎骨炎
+  reading: ハンコツエン
+  description: |-
+    成長期の若い犬の長骨に起こる自然治癒性の炎症性疾患で、肢を移りながら断続的な跛行を引き起こす。大型・超大型犬に多い。
+  source:
+    url: https://uchihap-vetnote.ipet-ins.com/dog/diseases/panosteitis
+    title: 汎骨炎
+    publisher: うちの子おうちの医療事典
+hypertrophic-osteodystrophy:
+  name: 肥大性骨異栄養症
+  reading: ヒダイセイコツイエイヨウショウ
+  description: |-
+    急速に成長する子犬の長骨の成長板付近に痛みを伴う腫脹が生じる発育性の骨疾患で、発熱や元気消失を伴うことが多い。大型・超大型犬にみられる。
+bone-fractures:
+  name: 骨折
+  reading: コッセツ
+  description: |-
+    落下や交通事故などの外傷によって骨が折れたりひびが入ったりする状態で、患部の痛みや腫れ、肢の機能喪失を生じる。四肢の骨が細い超小型犬で起こりやすい。
+  source:
+    url: https://uchihap-vetnote.ipet-ins.com/dog/diseases/fracture
+    title: 骨折
+    publisher: うちの子おうちの医療事典
+pituitary-dwarfism:
+  name: 下垂体性小人症
+  reading: カスイタイセイコビトショウ
+  description: |-
+    下垂体からの成長ホルモンが遺伝的に不足し、体型の釣り合いは保たれたまま成長が止まり、子犬の被毛の残存や脱毛、その他のホルモン異常を伴う疾患。ジャーマン・シェパード・ドッグでよく知られる。
+masticatory-muscle-myositis:
+  name: 咀嚼筋炎
+  reading: ソシャクキンエン
+  description: |-
+    咀嚼筋に免疫介在性の炎症が起こり、顎の痛みや開口障害を生じ、やがて頭部の筋肉が萎縮する疾患。中型・大型犬に多い傾向がある。
+persistent-fontanelle:
+  name: 泉門開存
+  reading: センモンカイゾン
+  description: |-
+    子犬期を過ぎても頭蓋骨の継ぎ目にある泉門が閉じずに残り、脳の保護が弱くなる状態。超小型犬に多く、水頭症を伴うこともある。
+dermoid-sinus:
+  name: 類皮洞
+  reading: ルイヒドウ
+  description: |-
+    背中の皮膚から深部組織へ管状につながる先天性の異常で、脊髄に達することもあり、感染すると神経症状を引き起こす。ローデシアン・リッジバックでよく知られる。
+intervertebral-disc-disease:
+  name: 椎間板ヘルニア
+  reading: ツイカンバンヘルニア
+  description: |-
+    椎間板が変性・脱出して脊髄や神経を圧迫する疾患。疼痛、筋力低下、重篤例では麻痺を引き起こす。軟骨異栄養性犬種に多い。
+  source:
+    url: https://uchihap-vetnote.ipet-ins.com/dog/diseases/ivdd
+    title: 椎間板ヘルニア
+    publisher: うちの子おうちの医療事典
+epilepsy:
+  name: てんかん
+  reading: テンカン
+  description: |-
+    発作を繰り返す脳の疾患で、原因不明（遺伝性が多い）の特発性と、脳の病変による構造的なものがある。特発性てんかんは若い成犬で発症することが多く、多くの犬種に素因がある。
+  source:
+    url: https://uchihap-vetnote.ipet-ins.com/dog/diseases/epilepsy
+    title: てんかん
+    publisher: うちの子おうちの医療事典
+degenerative-myelopathy:
+  name: 変性性脊髄症
+  reading: ヘンセイセイセキズイショウ
+  description: |-
+    高齢犬で脊髄が進行性に変性する遺伝性疾患で、痛みを伴わない後肢の脱力やふらつきから始まり、やがて麻痺に至る。ジャーマン・シェパード・ドッグやウェルシュ・コーギー・ペンブロークで知られる。
+  source:
+    url: https://uchihap-vetnote.ipet-ins.com/dog/diseases/degenerative-myelopathy
+    title: 変性性脊髄症（DM）
+    publisher: うちの子おうちの医療事典
+hydrocephalus:
+  name: 水頭症
+  reading: スイトウショウ
+  description: |-
+    脳内に脳脊髄液が過剰に貯留して脳圧が高まり、ドーム状の頭部、行動異常、視覚障害、発作などを引き起こす疾患。超小型犬や短頭種に多い。
+  source:
+    url: https://uchihap-vetnote.ipet-ins.com/dog/diseases/hydrocephalus
+    title: 水頭症
+    publisher: うちの子おうちの医療事典
+syringomyelia:
+  name: 脊髄空洞症
+  reading: セキズイクウドウショウ
+  description: |-
+    脊髄内に液体の貯留した空洞が形成される疾患で、多くは頭蓋骨の形成異常に続発し、首の痛みや空を掻く動作、脱力を引き起こす。キャバリア・キング・チャールズ・スパニエルでよく知られる。
+cerebellar-abiotrophy:
+  name: 小脳アビオトロフィー（小脳変性症）
+  reading: ショウノウアビオトロフィー
+  description: |-
+    出生後に小脳の神経細胞が進行性に変性する遺伝性疾患で、悪化していく運動失調や開脚姿勢、頭部の震えを生じる。多くの犬種で報告されている。
+cerebellar-hypoplasia:
+  name: 小脳低形成
+  reading: ショウノウテイケイセイ
+  description: |-
+    生まれつき小脳が十分に発達していない状態で、子犬が歩き始める頃から非進行性の運動失調や震えがみられる。
+neuronal-ceroid-lipofuscinosis:
+  name: 神経セロイドリポフスチン症
+  reading: シンケイセロイドリポフスチンショウ
+  description: |-
+    神経細胞内に脂質色素が蓄積する遺伝性の蓄積病の一群で、進行性の視力低下、行動の変化、運動失調、発作を引き起こす。複数の犬種で報告されている。
+  source:
+    url: https://jvma-vet.jp/mag/06711/c2.pdf
+    title: 初期の臨床症状として視覚障害を呈した神経セロイドリポフスチン症のチワワの1例
+    publisher: 日本獣医師会雑誌
+polyneuropathy:
+  name: 多発性神経障害
+  reading: タハツセイシンケイショウガイ
+  description: |-
+    複数の末梢神経が同時に障害される疾患の総称で、遺伝性、代謝性、免疫介在性などさまざまな原因により、脱力や反射の低下、筋萎縮を招く。
+acral-mutilation-syndrome:
+  name: 肢端切断症候群
+  reading: シタンセツダンショウコウグン
+  description: |-
+    肢端の痛覚が失われる遺伝性の感覚神経障害で、子犬が自分の足先を舐めたり噛んだりして重度の自傷を起こす。主にポインター系や一部のスパニエル系で報告されている。
+laryngeal-paralysis:
+  name: 喉頭麻痺
+  reading: コウトウマヒ
+  description: |-
+    呼吸時に喉頭の軟骨が十分に開かなくなる状態で、呼吸音の異常や声の変化、運動不耐性、呼吸困難を引き起こす。ラブラドール・レトリーバーなど高齢の大型犬に多い。
+exercise-induced-collapse:
+  name: 運動誘発性虚脱
+  reading: ウンドウユウハツセイキョダツ
+  description: |-
+    普段は健康な犬が数分間の激しい運動の後に後肢の脱力や虚脱を起こし、通常は安静で回復する遺伝性の神経筋疾患。ラブラドール・レトリーバーでよく知られる。
+wobbler-syndrome:
+  name: ウォブラー症候群
+  reading: ウォブラーショウコウグン
+  description: |-
+    頸椎の形成異常や椎間板疾患によって首の部分の脊髄が圧迫され、ふらつき歩行や首の痛み、四肢の脱力を引き起こす疾患。ドーベルマンやグレート・デーンに多い。
+vestibular-disease:
+  name: 前庭疾患
+  reading: ゼンテイシッカン
+  description: |-
+    平衡感覚を司る前庭系の障害で、斜頸、ふらつき、旋回、眼振などを引き起こす。特発性のものは高齢犬に多く、自然に改善することが多い。
+  source:
+    url: https://uchihap-vetnote.ipet-ins.com/dog/diseases/vestibular-disease
+    title: 前庭障害
+    publisher: うちの子おうちの医療事典
+necrotizing-meningoencephalitis:
+  name: 壊死性髄膜脳炎
+  reading: エシセイズイマクノウエン
+  description: |-
+    脳組織が壊死する重度の進行性炎症性疾患で、発作や行動の変化、旋回、失明などを引き起こす。パグでよく知られ、その他の小型犬種でもみられる。
+myasthenia-gravis:
+  name: 重症筋無力症
+  reading: ジュウショウキンムリョクショウ
+  description: |-
+    神経から筋肉への伝達が障害される疾患で、多くは免疫介在性であり、運動で悪化する筋力低下を生じ、巨大食道症による吐出を伴うことが多い。
+neuroaxonal-dystrophy:
+  name: 神経軸索ジストロフィー
+  reading: シンケイジクサクジストロフィー
+  description: |-
+    脳や脊髄の神経線維に腫大が生じる遺伝性の変性疾患で、進行性の運動失調などの神経症状を引き起こす。ロットワイラーやパピヨンなど一部の犬種で報告されている。
+globoid-cell-leukodystrophy:
+  name: グロボイド細胞白質ジストロフィー（クラッベ病）
+  reading: グロボイドサイボウハクシツジストロフィー
+  description: |-
+    酵素の遺伝的欠損により神経系の髄鞘が破壊され、若い犬で進行性の脱力や運動失調、震えを引き起こす疾患。主にウエスト・ハイランド・ホワイト・テリアやケアーン・テリアで報告されている。
+l-2-hydroxyglutaric-aciduria:
+  name: L-2-ヒドロキシグルタル酸尿症
+  reading: エルツーヒドロキシグルタルサンニョウショウ
+  description: |-
+    L-2-ヒドロキシグルタル酸が体内に蓄積して脳を障害する遺伝性代謝疾患で、発作、震え、運動失調、行動の変化を引き起こす。スタッフォードシャー・ブル・テリアでよく知られる。
+hypomyelination:
+  name: 髄鞘形成不全
+  reading: ズイショウケイセイフゼン
+  description: |-
+    神経線維を覆う髄鞘が十分に形成されない先天性疾患で、幼い子犬に全身の震えを生じ、犬種によっては成長とともに改善することがある。
+spinal-dysraphism:
+  name: 脊髄形成異常
+  reading: セキズイケイセイイジョウ
+  description: |-
+    神経管の閉鎖不全による先天性の脊髄形成異常で、幼少期から後肢をそろえて跳ねるような歩様や姿勢の異常がみられる。ワイマラナーでよく知られる。
+dandy-walker-like-malformation:
+  name: ダンディー・ウォーカー様奇形
+  reading: ダンディー・ウォーカーヨウキケイ
+  description: |-
+    小脳の一部が低形成で第四脳室が拡大する先天性の脳奇形で、子犬期から非進行性の運動失調を引き起こす。
+canine-epileptoid-cramping-syndrome:
+  name: 犬てんかん様痙攣症候群
+  reading: イヌテンカンヨウケイレンショウコウグン
+  description: |-
+    意識を保ったまま筋肉のけいれんや震え、歩行困難が発作的に起こる運動障害で、グルテン感受性との関連が指摘されている。ボーダー・テリアでよく知られる。
+scottie-cramp:
+  name: スコッティ・クランプ
+  reading: スコッティ・クランプ
+  description: |-
+    興奮や運動をきっかけに、意識を保ったまま筋肉のこわばりや背中の弯曲、硬直した歩様が発作的に現れる遺伝性の運動制御障害。スコティッシュ・テリアにみられる。
+white-dog-shaker-syndrome:
+  name: ホワイト・ドッグ・シェイカー症候群
+  reading: ホワイト・ドッグ・シェイカーショウコウグン
+  description: |-
+    神経系の免疫関連性の炎症により、興奮で悪化する全身性の震えが生じる疾患。小型の白い犬種で最初に報告されたが、毛色に関係なく発症しうる。
+cognitive-dysfunction:
+  name: 認知機能不全症候群
+  reading: ニンチキノウフゼンショウコウグン
+  description: |-
+    加齢に伴う脳機能の低下で、人の認知症に似ており、見当識障害や昼夜逆転、不適切な排泄、他者との関わり方の変化を引き起こす。高齢犬にみられる。
+  source:
+    url: https://www.anicom-sompo.co.jp/inu/4038.html
+    title: 犬の認知症ってどんな病気？原因や症状、対策法まで解説！
+    publisher: 犬との暮らし大百科
+cerebrovascular-disease:
+  name: 脳血管疾患
+  reading: ノウケッカンシッカン
+  description: |-
+    脳に血液を送る血管の障害の総称で、血管の閉塞や出血などを含み、斜頸や旋回、脱力などの神経症状を突然引き起こす。
+gm1-gangliosidosis:
+  name: GM1ガングリオシドーシス
+  reading: ジーエムワンガングリオシドーシス
+  description: |-
+    GM1ガングリオシドという脂質が神経細胞に蓄積する遺伝性のライソゾーム病で、若い犬に進行性の運動失調や震えなどの神経機能低下を引き起こす。柴犬やポーチュギーズ・ウォーター・ドッグで報告されている。
+  source:
+    url: https://jvma-vet.jp/mag/05408/03_2.htm
+    title: 白血球リソソーム酵素測定によりGM1ガングリオシドーシスと診断された柴犬の1例
+    publisher: 日本獣医師会雑誌
+mucopolysaccharidosis:
+  name: ムコ多糖症
+  reading: ムコタトウショウ
+  description: |-
+    酵素の遺伝的欠損によりムコ多糖が組織に蓄積する疾患群で、骨格の変形、関節の異常、角膜の混濁、場合により神経症状を引き起こす。
+pompe-disease:
+  name: ポンペ病（糖原病II型）
+  reading: ポンペビョウ
+  description: |-
+    ライソゾーム酵素の遺伝的欠損により筋肉にグリコーゲンが蓄積し、進行性の筋力低下や吐出、心臓の異常を引き起こす糖原病。フィニッシュ・ラップフンドやスウェディッシュ・ラップフンドで報告されている。
+progressive-retinal-atrophy:
+  name: 進行性網膜萎縮症
+  reading: シンコウセイモウマクイシュクショウ
+  description: |-
+    網膜の視細胞が徐々に変性する遺伝性疾患の一群で、夜盲から始まり最終的には失明に至る。多くの犬種で発生する。
+  source:
+    url: https://www.anicom-sompo.co.jp/inu/5334.html
+    title: 犬の視力も低下するの？ 意外と知らない、犬の目の話
+    publisher: 犬との暮らし大百科
+cataracts:
+  name: 白内障
+  reading: ハクナイショウ
+  description: |-
+    眼の水晶体が白く濁り、光が網膜に届きにくくなることで視覚障害を生じ、進行すると失明に至る疾患。遺伝性、加齢性、糖尿病に続発するものなどがある。
+  source:
+    url: https://www.vmth.ous.ac.jp/medical/clinical-departments/ophthalmology/cataract/
+    title: 白内障について
+    publisher: 岡山理科大学獣医学教育病院
+glaucoma:
+  name: 緑内障
+  reading: リョクナイショウ
+  description: |-
+    眼圧の上昇により網膜や視神経が障害され、痛みと進行性の視力低下を引き起こす疾患。原発性の遺伝的なタイプはアメリカン・コッカー・スパニエル、バセット・ハウンド、柴犬などに見られる。
+  source:
+    url: https://www.vmth.ous.ac.jp/medical/clinical-departments/ophthalmology/glaucoma/
+    title: 緑内障について
+    publisher: 岡山理科大学獣医学教育病院
+entropion:
+  name: 眼瞼内反症
+  reading: ガンケンナイハンショウ
+  description: |-
+    まぶたの縁が内側に巻き込まれ、被毛やまつ毛が角膜に接触して刺激・流涙・角膜潰瘍を招く眼瞼の異常。シャー・ペイやチャウ・チャウなど顔のしわが多い犬種に多い。
+ectropion:
+  name: 眼瞼外反症
+  reading: ガンケンガイハンショウ
+  description: |-
+    下まぶたが垂れ下がったり外側にめくれたりして結膜が露出し、乾燥や慢性結膜炎を起こしやすくなる眼瞼の異常。ブラッドハウンドやセント・バーナードなど顔の皮膚がたるんだ犬種に多い。
+lens-luxation:
+  name: 水晶体脱臼
+  reading: スイショウタイダッキュウ
+  description: |-
+    水晶体を支える線維が弱くなり、水晶体が本来の位置からずれる疾患で、炎症や痛みを伴う続発性緑内障、視力低下の原因となる。原発性の遺伝的なタイプはテリア種に多い。
+collie-eye-anomaly:
+  name: コリー眼異常
+  reading: コリーガンイジョウ
+  description: |-
+    主に脈絡膜の低形成を特徴とする眼底の遺伝性発育異常で、コロボーマや網膜剥離を伴うこともある。症状は無症状から失明までさまざま。コリー系の牧羊犬種に見られる。
+retinal-dysplasia:
+  name: 網膜形成不全
+  reading: モウマクケイセイフゼン
+  description: |-
+    網膜の発育異常で、視覚にほとんど影響しない小さなひだから、網膜剥離や失明に至るものまで程度はさまざま。ラブラドール・レトリーバーやイングリッシュ・スプリンガー・スパニエルなど複数の犬種に遺伝性のものが見られる。
+retinal-detachment:
+  name: 網膜剥離
+  reading: モウマクハクリ
+  description: |-
+    網膜が眼球の下層から剥がれることで、部分的または完全な視力喪失を引き起こす状態。先天異常、炎症、高血圧、外傷などが原因となる。
+  source:
+    url: https://www.vmth.ous.ac.jp/medical/clinical-departments/ophthalmology/retinal-disease/
+    title: 網膜疾患について
+    publisher: 岡山理科大学獣医学教育病院
+congenital-stationary-night-blindness:
+  name: 先天性停止性夜盲症
+  reading: センテンセイテイシセイヤモウショウ
+  description: |-
+    生まれつき暗い場所での視力が低下する遺伝性の網膜疾患で、昼間の視力も低下していることが多く、通常は進行しない。ブリアードでよく知られる。
+corneal-dystrophy:
+  name: 角膜ジストロフィー
+  reading: カクマクジストロフィー
+  description: |-
+    角膜に脂質やミネラルが沈着し、通常は両眼に灰白色の混濁が生じる、炎症を伴わない遺伝性の疾患。視覚への影響は軽度であることが多い。
+corneal-ulcer:
+  name: 角膜潰瘍
+  reading: カクマクカイヨウ
+  description: |-
+    角膜の表層が欠損した状態で、痛み、目をしょぼつかせる、流涙などを引き起こし、深い潰瘍では眼球が危険にさらされる。眼球が突出した短頭種などで起こりやすい。
+  source:
+    url: https://www.vetmed.hokudai.ac.jp/VMTH/department/ophthalmology/
+    title: 眼科
+    publisher: 北海道大学動物医療センター
+pannus:
+  name: パンヌス（慢性表在性角膜炎）
+  reading: パンヌス
+  description: |-
+    角膜に慢性の免疫介在性炎症が起こり、血管や色素が角膜表面に広がる疾患で、進行すると視覚が損なわれる。紫外線で悪化し、ジャーマン・シェパード・ドッグに多い。
+keratoconjunctivitis-sicca:
+  name: 乾性角結膜炎（ドライアイ）
+  reading: カンセイカクケツマクエン
+  description: |-
+    涙の分泌不足により角膜と結膜に炎症が起こる疾患で、免疫介在性のことが多く、粘り気のある目やに、充血、角膜障害を招く。コッカー・スパニエルやウエスト・ハイランド・ホワイト・テリアなどに多い。
+  source:
+    url: https://www.anicom-sompo.co.jp/inu/9189.html
+    title: 【注目の最新治療】犬の乾性角結膜炎に血液を用いた再生医療（イヌ血小板由来成長因子療法）の効果とは？
+    publisher: 犬との暮らし大百科
+distichiasis:
+  name: 睫毛重生
+  reading: ショウモウジュウセイ
+  description: |-
+    まぶたの縁から余分なまつ毛が生える状態で、角膜に触れると刺激、流涙、角膜潰瘍の原因となる。コッカー・スパニエルやシー・ズーなど多くの犬種に見られる。
+cherry-eye:
+  name: チェリーアイ（第三眼瞼腺脱出）
+  reading: チェリーアイ
+  description: |-
+    第三眼瞼の腺が飛び出し、目頭に赤く丸い腫れとして見える状態。若い犬に多く、特に短頭種、ビーグル、コッカー・スパニエルで見られる。
+  source:
+    url: https://www.anicom-sompo.co.jp/inu/3450.html
+    title: 犬のチェリーアイ｜症状や原因、かかりやすい犬種や治療法など徹底解説！
+    publisher: 犬との暮らし大百科
+epiphora:
+  name: 流涙症
+  reading: リュウルイショウ
+  description: |-
+    涙の産生増加や涙管からの排出不良により、涙が顔にあふれ出る状態で、涙やけの原因となる。小型犬や短頭種に多い。
+  source:
+    url: https://www.anicom-sompo.co.jp/inu/2054.html
+    title: 犬の「涙やけ」…原因や対処法、予防法を解説
+    publisher: 犬との暮らし大百科
+iris-coloboma:
+  name: 虹彩欠損
+  reading: コウサイケッソン
+  description: |-
+    虹彩の一部が発育せず、切れ込みや欠損が生じる先天異常で、まぶしさを感じやすくなることがある。マール毛色との関連が知られる。
+microphthalmia:
+  name: 小眼球症
+  reading: ショウガンキュウショウ
+  description: |-
+    片眼または両眼が異常に小さい先天性の状態で、他の眼の異常や視力低下を伴うことが多い。マール遺伝子との関連があり、特にこれを2つ受け継いだ犬で見られる。
+persistent-pupillary-membranes:
+  name: 瞳孔膜遺残
+  reading: ドウコウマクイザン
+  description: |-
+    本来は出生後に消失する胎生期の膜が残り、瞳孔を横切る糸状の組織として見られる状態。多くは無害だが、角膜や水晶体に付着すると混濁の原因となる。バセンジーでよく知られる。
+ocular-melanosis:
+  name: 眼メラノーシス
+  reading: ガンメラノーシス
+  description: |-
+    色素を含む細胞が虹彩やその周囲の組織に蓄積する遺伝性の疾患で、眼房水の排出が妨げられて続発性緑内障に至ることがある。ケアーン・テリアでよく知られる。
+blindness:
+  name: 失明
+  reading: シツメイ
+  description: |-
+    白内障、網膜変性、緑内障、視神経疾患などさまざまな原因によって生じる、部分的または完全な視力の喪失。多くの犬は慣れた環境であればうまく適応できる。
+eye-disease:
+  name: 眼疾患
+  reading: ガンシッカン
+  description: |-
+    まぶた、角膜、水晶体、網膜など、眼とその周囲の組織に起こる疾患の総称。症状は軽い刺激や不快感から、痛みや視力喪失までさまざま。
+  source:
+    url: https://www.vetmed.hokudai.ac.jp/VMTH/department/ophthalmology/
+    title: 眼科
+    publisher: 北海道大学動物医療センター
+otitis-externa:
+  name: 外耳炎
+  reading: ガイジエン
+  description: |-
+    外耳道の炎症で、アレルギー、湿気、感染などが関わることが多く、かゆみ、頭を振る動作、においや耳だれを引き起こす。垂れ耳や耳道の毛が多い犬に多い。
+  source:
+    url: https://www.anicom-sompo.co.jp/inu/1566.html
+    title: 犬が頭を振る、耳が臭うのは外耳炎かも。 症状や治療法を解説
+    publisher: 犬との暮らし大百科
+deafness:
+  name: 難聴
+  reading: ナンチョウ
+  description: |-
+    部分的または完全な聴力の喪失で、先天性のものと、加齢・感染・外傷などによる後天性のものがある。先天性難聴は白い毛色やマールの遺伝子と関連し、ダルメシアンでよく知られる。
+mitral-valve-disease:
+  name: 僧帽弁疾患
+  reading: ソウボウベンシッカン
+  description: |-
+    僧帽弁の変性・肥厚による弁閉鎖不全で、進行性の心不全を招く。犬で最も多い心疾患であり、小型犬に特に多い。
+  source:
+    url: https://www.anicom-sompo.co.jp/inu/4584.html
+    title: 犬の弁膜症ってどんな病気？原因や症状、対策法まで解説！
+    publisher: 犬との暮らし大百科
+dilated-cardiomyopathy:
+  name: 拡張型心筋症
+  reading: カクチョウガタシンキンショウ
+  description: |-
+    心筋の機能不全により心室が拡大し、ポンプ機能が低下する疾患。うっ血性心不全や不整脈を招き、大型犬に多く見られる。
+  source:
+    url: https://www.anicom-sompo.co.jp/inu/2520.html
+    title: 犬の心筋症とは？ 症状や治療法について
+    publisher: 犬との暮らし大百科
+patent-ductus-arteriosus:
+  name: 動脈管開存症
+  reading: ドウミャクカンカイゾンショウ
+  description: |-
+    胎生期に大動脈と肺動脈をつなぐ動脈管が出生後も開存し続ける先天性疾患で、左心系への容量負荷をきたす。
+subaortic-stenosis:
+  name: 大動脈弁下狭窄症
+  reading: ダイドウミャクベンカキョウサクショウ
+  description: |-
+    大動脈弁のすぐ下が生まれつき狭くなり、左心室からの血液の流出が妨げられる疾患で、心雑音を生じ、重症例では失神、心不全、突然死を招く。ニューファンドランドやボクサーなどの大型犬に見られる。
+  source:
+    url: https://www.jstage.jst.go.jp/article/jsvc/35/1/35_1_58/_article/-char/ja/
+    title: 経皮的バルーン弁口拡大術を行った大動脈弁下狭窄症の犬の2例
+    publisher: 動物の循環器
+pulmonic-stenosis:
+  name: 肺動脈狭窄症
+  reading: ハイドウミャクキョウサクショウ
+  description: |-
+    肺動脈弁やその周辺が生まれつき狭く、右心室から肺への血流が妨げられる疾患で、心雑音を生じ、重症例では運動不耐性や心不全を引き起こす。ブルドッグやボクサーなどに多い。
+  source:
+    url: https://www.jstage.jst.go.jp/article/jsvc/45/2/45_35/_article/-char/ja/
+    title: 肺動脈狭窄症に対する外科治療
+    publisher: 動物の循環器
+tetralogy-of-fallot:
+  name: ファロー四徴症
+  reading: ファローシチョウショウ
+  description: |-
+    肺動脈狭窄、心室中隔欠損、大動脈騎乗、右心室肥大の4つの異常が組み合わさった先天性心奇形で、酸素の乏しい血液が全身に流れ、歯茎が青紫色になるチアノーゼや運動不耐性を招く。キースホンドでの報告が知られる。
+congenital-heart-disease:
+  name: 先天性心疾患
+  reading: センテンセイシンシッカン
+  description: |-
+    動脈管開存症、弁の狭窄、中隔欠損など、生まれつき存在する心臓の構造異常の総称。影響は無害な心雑音のみのものから心不全に至るものまでさまざま。
+heart-disease:
+  name: 心疾患
+  reading: シンシッカン
+  description: |-
+    先天性の奇形、弁膜症、心筋症、不整脈など、心臓に起こる疾患の総称。進行すると咳、運動不耐性、心不全などを招く。
+von-willebrand-disease:
+  name: フォン・ヴィレブランド病
+  reading: フォン・ヴィレブランドビョウ
+  description: |-
+    血小板による止血を助けるフォン・ヴィレブランド因子の不足や異常によって起こる、犬で最も多い遺伝性の出血性疾患で、けがや手術後の出血が止まりにくくなる。ドーベルマンでよく知られる。
+hemophilia:
+  name: 血友病
+  reading: ケツユウビョウ
+  description: |-
+    血液凝固第VIII因子（血友病A）または第IX因子（血友病B）の欠乏による遺伝性の出血性疾患で、関節、筋肉、組織内への出血が長引いたり自然に起きたりする。X連鎖性のため、主にオスが発症する。
+factor-vii-deficiency:
+  name: 第VII因子欠乏症
+  reading: ダイナナインシケツボウショウ
+  description: |-
+    血液凝固第VII因子が遺伝的に不足する疾患で、出血傾向は通常軽度であり、手術やけがの際まで気づかれないことも多い。ビーグルでよく知られる。
+  source:
+    url: https://www.jstage.jst.go.jp/article/expanim1978/36/4/36_4_423/_article/-char/ja/
+    title: イヌの先天性第VII因子低下症例
+    publisher: Experimental Animals
+thrombopathia:
+  name: 血小板機能異常症
+  reading: ケッショウバンキノウイジョウショウ
+  description: |-
+    血小板の数は正常でも機能が正しく働かない遺伝性の疾患で、歯肉や鼻からの出血、皮下出血、けが後の出血の長期化を引き起こす。バセット・ハウンドなどで報告がある。
+cyclic-neutropenia:
+  name: 周期性好中球減少症
+  reading: シュウキセイコウチュウキュウゲンショウショウ
+  description: |-
+    好中球の数が周期的に減少する遺伝性の疾患で、発症した子犬は発熱や重い感染症を繰り返しやすい。グレーの毛色のコリーに見られ、グレーコリー症候群とも呼ばれる。
+canine-leukocyte-adhesion-deficiency:
+  name: 犬白血球接着不全症
+  reading: イヌハッケッキュウセッチャクフゼンショウ
+  description: |-
+    白血球が血管外へ出て感染部位に到達できない遺伝性の免疫疾患で、子犬期から重い感染症を繰り返す。アイリッシュ・セターやアイリッシュ・レッド・アンド・ホワイト・セターに見られる。
+anemia:
+  name: 貧血
+  reading: ヒンケツ
+  description: |-
+    赤血球やヘモグロビンが減少し、血液の酸素運搬能力が低下した状態で、歯茎の蒼白、虚弱、疲れやすさを引き起こす。出血、赤血球の破壊、産生の低下などが原因となる。
+  source:
+    url: https://www.anicom-sompo.co.jp/inu/4595.html
+    title: 犬の貧血｜原因や症状、治療法を解説！
+    publisher: 犬との暮らし大百科
+immune-mediated-hemolytic-anemia:
+  name: 免疫介在性溶血性貧血
+  reading: メンエキカイザイセイヨウケツセイヒンケツ
+  description: |-
+    免疫系が自身の赤血球を攻撃・破壊することで貧血を起こす疾患で、急激に進行して命に関わることがある。コッカー・スパニエルは発症の多い犬種のひとつ。
+  source:
+    url: https://www.anicom-sompo.co.jp/inu/2857.html
+    title: 犬の免疫介在性溶血性貧血（IMHA)って？ 症状や治療法を解説
+    publisher: 犬との暮らし大百科
+pyruvate-kinase-deficiency:
+  name: ピルビン酸キナーゼ欠損症
+  reading: ピルビンサンキナーゼケッソンショウ
+  description: |-
+    赤血球の酵素が遺伝的に欠損して赤血球の寿命が短くなり、慢性の溶血性貧血を起こす疾患で、経過とともに骨が異常に硬くなる。バセンジー、ビーグル、ウエスト・ハイランド・ホワイト・テリアなどで報告がある。
+hereditary-stomatocytosis:
+  name: 遺伝性有口赤血球症
+  reading: イデンセイユウコウセッケッキュウショウ
+  description: |-
+    赤血球が中央に口のような裂け目状の淡い部分を持つ形となり、壊れやすくなる遺伝性の赤血球疾患で、通常は軽度の貧血を起こす。アラスカン・マラミュートやミニチュア・シュナウザーで報告がある。
+autoimmune-disease:
+  name: 自己免疫疾患
+  reading: ジコメンエキシッカン
+  description: |-
+    免疫系が誤って赤血球、皮膚、関節、腺など自分自身の組織を攻撃してしまう疾患の総称。症状は攻撃される臓器によって異なる。
+histiocytosis:
+  name: 組織球症
+  reading: ソシキキュウショウ
+  description: |-
+    免疫細胞の一種である組織球が異常に増殖する疾患群で、反応性の炎症性のものから悪性の組織球肉腫までを含む。バーニーズ・マウンテン・ドッグやフラットコーテッド・レトリーバーで特に多い。
+  source:
+    url: https://www.jstage.jst.go.jp/article/jjvd/12/1/12_1_7/_article/-char/ja/
+    title: バーニーズ・マウンテン・ドッグの全身性組織球症の1例
+    publisher: 獣医臨床皮膚科
+familial-shar-pei-fever:
+  name: 家族性シャー・ペイ熱
+  reading: カゾクセイシャー・ペイネツ
+  description: |-
+    シャー・ペイに見られる遺伝性の自己炎症性疾患で、飛節やマズルの腫れを伴う発熱を繰り返す。発症犬は特に腎臓でのアミロイドーシスを起こす危険がある。
+amyloidosis:
+  name: アミロイドーシス
+  reading: アミロイドーシス
+  description: |-
+    アミロイドと呼ばれる異常な不溶性たんぱく質が臓器、特に腎臓や肝臓に沈着し、徐々にその機能を損なう疾患。家族性のものはシャー・ペイに見られる。
+uveodermatologic-syndrome:
+  name: ぶどう膜皮膚症候群（VKH様症候群）
+  reading: ブドウマクヒフショウコウグン
+  description: |-
+    免疫系が色素を作る細胞を攻撃する免疫介在性の疾患で、眼内の重いぶどう膜炎と、鼻・唇・まぶたの色素脱失を引き起こし、早期の対応がなければ失明に至ることがある。秋田犬やシベリアン・ハスキーに多い。
+  source:
+    url: https://jvma-vet.jp/mag/06701/c1.pdf
+    title: 眼球病変の免疫組織化学的検索を実施したぶどう膜皮膚症候群の秋田犬の1例
+    publisher: 日本獣医師会雑誌
+pemphigus-foliaceus:
+  name: 落葉状天疱瘡
+  reading: ラクヨウジョウテンポウソウ
+  description: |-
+    免疫系が皮膚細胞同士の結合を攻撃する自己免疫性の皮膚疾患で、主に顔、耳、肉球に膿疱、かさぶた、脱毛を生じる。秋田犬やチャウ・チャウで起こりやすい。
+  source:
+    url: https://jvma-vet.jp/mag/05501/sou-inu1.htm
+    title: 犬の天疱瘡自己抗体の標的抗原
+    publisher: 日本獣医師会雑誌
+hypothyroidism:
+  name: 甲状腺機能低下症
+  reading: コウジョウセンキノウテイカショウ
+  description: |-
+    甲状腺ホルモンの分泌が不足して代謝が低下する内分泌疾患で、元気消失、体重増加、脱毛、皮膚トラブルなどを引き起こす。ゴールデン・レトリーバーやドーベルマンなど中型〜大型犬に多い。
+  source:
+    url: https://www.anicom-sompo.co.jp/inu/4010.html
+    title: 犬の甲状腺機能低下症って？ 症状や原因、治療法を解説
+    publisher: 犬との暮らし大百科
+diabetes-mellitus:
+  name: 糖尿病
+  reading: トウニョウビョウ
+  description: |-
+    インスリンの分泌不足や作用低下により血糖値が慢性的に高くなり、多飲多尿や体重減少を引き起こす代謝性疾患。中高齢の犬に多い。
+  source:
+    url: https://www.anicom-sompo.co.jp/inu/2526.html
+    title: 犬の糖尿病とは？ 症状や治療法について
+    publisher: 犬との暮らし大百科
+addisons-disease:
+  name: アジソン病（副腎皮質機能低下症）
+  reading: アジソンビョウ
+  description: |-
+    副腎皮質からのコルチゾールやアルドステロンの分泌が不足し、元気消失・嘔吐・脱力を招き、重症例では命に関わる急性発作を起こす内分泌疾患。若齢から中年齢の犬に多い。
+  source:
+    url: https://www.jstage.jst.go.jp/article/jvma1951/52/11/52_11_711/_article/-char/ja/
+    title: ヒドロコルチゾンと低用量の酢酸フルドロコルチゾンで維持された犬の原発性副腎皮質機能低下症の1例
+    publisher: 日本獣医師会雑誌
+hypoglycemia:
+  name: 低血糖症
+  reading: テイケットウショウ
+  description: |-
+    血糖値が異常に低下し、脱力・震え・ふらつき、重症例では発作を引き起こす状態。超小型犬の子犬に起こりやすい。
+  source:
+    url: https://www.anicom-sompo.co.jp/inu/4059.html
+    title: 犬の低血糖症ってどんな病気？原因や症状、対策法まで解説！
+    publisher: 犬との暮らし大百科
+endocrine-disease:
+  name: 内分泌疾患
+  reading: ナイブンピツシッカン
+  description: |-
+    甲状腺・副腎・膵臓などホルモンを分泌する器官の異常の総称。ホルモンの過剰や不足により代謝をはじめ全身のさまざまな機能に影響が及ぶ。
+gastric-dilatation-volvulus:
+  name: 胃拡張・胃捻転症候群
+  reading: イカクチョウ・イネンテンショウコウグン
+  description: |-
+    胃がガスで膨張してねじれ、血流が遮断されてショック状態に陥る緊急性の高い疾患。胸の深い大型・超大型犬に多い。
+  source:
+    url: https://www.anicom-sompo.co.jp/inu/4683.html
+    title: 犬の胃捻転ってどんな病気？原因や症状、対策法まで解説！
+    publisher: 犬との暮らし大百科
+exocrine-pancreatic-insufficiency:
+  name: 膵外分泌不全
+  reading: スイガイブンピツフゼン
+  description: |-
+    膵臓から分泌される消化酵素が不足し、消化不良を起こして食欲があるのに痩せ、量の多い脂肪便が出る疾患。ジャーマン・シェパード・ドッグに多い。
+pancreatitis:
+  name: 膵炎
+  reading: スイエン
+  description: |-
+    膵臓に急性または慢性の炎症が起こり、嘔吐や腹痛、食欲不振を引き起こす疾患。ミニチュア・シュナウザーなどの小型犬に多い。
+  source:
+    url: https://www.anicom-sompo.co.jp/inu/2775.html
+    title: 何度も吐く、お腹が痛そうなのは膵炎の可能性。症状や治療法を解説
+    publisher: 犬との暮らし大百科
+inflammatory-bowel-disease:
+  name: 炎症性腸疾患
+  reading: エンショウセイチョウシッカン
+  description: |-
+    消化管の粘膜に炎症細胞が浸潤する慢性疾患の総称。持続的な嘔吐や下痢、体重減少を引き起こす。
+  source:
+    url: https://www.anicom-sompo.co.jp/inu/5406.html
+    title: 犬の慢性腸症。初期症状は？ 治療法は？
+    publisher: 犬との暮らし大百科
+protein-losing-enteropathy:
+  name: 蛋白漏出性腸症
+  reading: タンパクロウシュツセイチョウショウ
+  description: |-
+    腸から血中の蛋白質が過剰に漏れ出し、低蛋白血症となって下痢や体重減少、腹水やむくみを引き起こす症候群。
+  source:
+    url: https://www.jstage.jst.go.jp/article/jvma1951/58/4/58_4_257/_article/-char/ja/
+    title: 免疫抑制剤を中心とした治療を試みた蛋白喪失性腸症の犬の1例
+    publisher: 日本獣医師会雑誌
+chronic-atrophic-gastritis:
+  name: 慢性萎縮性胃炎
+  reading: マンセイイシュクセイイエン
+  description: |-
+    胃の慢性的な炎症により粘膜が薄くなり胃腺が失われる疾患。断続的な嘔吐や食欲不振を引き起こす。
+lundehund-syndrome:
+  name: ルンデフンド症候群
+  reading: ルンデフンドショウコウグン
+  description: |-
+    蛋白漏出性腸症やリンパ管拡張症などが複合した消化器疾患で、下痢や体重減少、腹水などを引き起こす。ノルウェジアン・ルンデフンドに特有の疾患。
+portosystemic-shunt:
+  name: 門脈体循環シャント
+  reading: モンミャクタイジュンカンシャント
+  description: |-
+    腸からの血液が肝臓を経由せずに全身へ流れる異常血管により、毒素が解毒されず発育不良や神経症状を引き起こす疾患。先天性のものはヨークシャー・テリアなどの小型犬に多い。
+  source:
+    url: https://www.jstage.jst.go.jp/article/dobutsurinshoigaku/21/4/21_157/_article/-char/ja/
+    title: 外科療法を施した肝外型門脈体循環シャント罹患犬55例の臨床と病理
+    publisher: 動物臨床医学
+liver-disease:
+  name: 肝疾患
+  reading: カンシッカン
+  description: |-
+    炎症や血管の異常、物質の蓄積など肝臓に生じる疾患の総称。解毒や代謝の機能が損なわれ、黄疸や嘔吐、元気消失などを引き起こす。
+  source:
+    url: https://www.jstage.jst.go.jp/article/jpan1998/6/3/6_147/_article/-char/ja/
+    title: 肝疾患と栄養
+    publisher: ペット栄養学会誌
+chronic-hepatitis:
+  name: 慢性肝炎
+  reading: マンセイカンエン
+  description: |-
+    肝臓に長期的な炎症が続いて肝細胞が徐々に障害され、線維化や肝硬変へ進行しうる疾患。進行するまで症状がはっきりしないことが多い。ドーベルマンやラブラドール・レトリーバーなどに多い。
+  source:
+    url: https://www.anicom-sompo.co.jp/inu/2671.html
+    title: 犬の肝炎とは？ 原因や症状、治療法について徹底解説！
+    publisher: 犬との暮らし大百科
+copper-associated-hepatopathy:
+  name: 銅蓄積性肝障害
+  reading: ドウチクセキセイカンショウガイ
+  description: |-
+    肝細胞に銅が異常に蓄積し、炎症と進行性の肝障害を引き起こす疾患。ベドリントン・テリアの遺伝性疾患としてよく知られる。
+  source:
+    url: https://www.jstage.jst.go.jp/article/dobutsurinshoigaku/32/4/32_141/_article/-char/ja
+    title: 日本で発生したダルメシアンの銅関連性肝炎7症例の臨床的特徴
+    publisher: 動物臨床医学
+gallbladder-mucocele:
+  name: 胆嚢粘液嚢腫
+  reading: タンノウネンエキノウシュ
+  description: |-
+    胆嚢内に粘稠な粘液が貯留して胆汁の流れを妨げ、胆嚢破裂の危険もある疾患。シェットランド・シープドッグやミニチュア・シュナウザーに多い。
+  source:
+    url: https://www.jstage.jst.go.jp/article/dobutsurinshoigaku/16/1/16_1_15/_article/-char/ja/
+    title: 胆嚢粘液嚢腫の犬5症例でみられた臨床的特徴と予後
+    publisher: 動物臨床医学
+cholangitis:
+  name: 胆管炎
+  reading: タンカンエン
+  description: |-
+    細菌感染などにより胆管に炎症が起こる疾患。発熱や嘔吐、腹痛、黄疸を引き起こすことがある。
+anal-sac-disease:
+  name: 肛門嚢疾患
+  reading: コウモンノウシッカン
+  description: |-
+    肛門の両脇にある肛門嚢に分泌物の貯留や感染、膿瘍が起こる疾患。お尻を床にこすりつける、舐めるなどの不快感を示す。小型犬に多い。
+  source:
+    url: https://www.jbvp.org/family/dog/urology/05.html
+    title: 肛門嚢炎
+    publisher: 日本臨床獣医学フォーラム
+cleft-palate:
+  name: 口蓋裂
+  reading: コウガイレツ
+  description: |-
+    口蓋が閉鎖せずに口腔と鼻腔がつながったまま生まれる先天異常。哺乳困難や誤嚥性肺炎を引き起こす。短頭種に多い。
+bronchoesophageal-fistula:
+  name: 気管支食道瘻
+  reading: キカンシショクドウロウ
+  description: |-
+    先天的または異物などが原因で食道と気管支の間に異常な交通が生じ、飲食物が気道へ流れ込んで食後の咳や肺炎を引き起こす疾患。
+umbilical-hernia:
+  name: 臍ヘルニア
+  reading: サイヘルニア
+  description: |-
+    へその部分の腹壁が閉じきらず、脂肪や腹腔内臓器が柔らかい膨らみとして突出する先天性疾患。小さいものは問題ないことが多いが、大きいものは腸が嵌頓するおそれがある。
+  source:
+    url: https://uchihap-vetnote.ipet-ins.com/dog/diseases/umbilical-hernia
+    title: 臍ヘルニア
+    publisher: うちの子おうちの医療事典
+abdominal-hernia:
+  name: 腹壁ヘルニア
+  reading: フクヘキヘルニア
+  description: |-
+    先天的または外傷により腹壁に欠損が生じ、腹腔内の臓器や脂肪が皮下へ突出する疾患。突出した組織が嵌頓して障害を受けるおそれがある。
+dental-disease:
+  name: 歯科疾患
+  reading: シカシッカン
+  description: |-
+    歯周病や歯の破折、歯の形成異常など、歯とその周囲組織に生じる疾患の総称。痛みや歯の脱落、食べにくさを引き起こす。
+  source:
+    url: https://uchihap-vetnote.ipet-ins.com/dog/diseases/periodontal-disease
+    title: 歯周病
+    publisher: うちの子おうちの医療事典
+periodontal-disease:
+  name: 歯周病
+  reading: シシュウビョウ
+  description: |-
+    歯垢や歯石の蓄積により歯肉や歯を支える組織に炎症と感染が起こり、口臭や歯肉の後退、歯の脱落を招く疾患。小型・超小型犬に多い。
+  source:
+    url: https://uchihap-vetnote.ipet-ins.com/dog/diseases/periodontal-disease
+    title: 歯周病
+    publisher: うちの子おうちの医療事典
+dental-abnormalities:
+  name: 歯の異常
+  reading: ハノイジョウ
+  description: |-
+    歯の欠如や過剰歯、形態異常、不正咬合など、歯の発生・形成に関わる異常の総称。咀嚼や口腔の健康に影響することがある。
+retained-deciduous-teeth:
+  name: 乳歯遺残
+  reading: ニュウシイザン
+  description: |-
+    永久歯が生えても乳歯が抜けずに残り、歯の密集や歯並びの異常、歯垢の蓄積を招く状態。小型・超小型犬に多い。
+  source:
+    url: https://uchihap-vetnote.ipet-ins.com/dog/diseases/persistent-deciduous-teeth
+    title: 乳歯遺残
+    publisher: うちの子おうちの医療事典
+kidney-disease:
+  name: 腎臓病
+  reading: ジンゾウビョウ
+  description: |-
+    先天性、炎症性、加齢性などにより腎臓の機能が損なわれる疾患の総称。老廃物の蓄積や多飲多尿、体重減少を引き起こす。
+  source:
+    url: https://www.jbvp.org/family/dog/urology/02.html
+    title: 腎不全
+    publisher: 日本臨床獣医学フォーラム
+renal-dysplasia:
+  name: 腎異形成
+  reading: ジンイケイセイ
+  description: |-
+    腎臓が正常に発育しない先天性疾患。若齢で腎不全に陥り、多飲多尿や発育不良、嘔吐などを引き起こす。
+protein-losing-nephropathy:
+  name: 蛋白漏出性腎症
+  reading: タンパクロウシュツセイジンショウ
+  description: |-
+    主に糸球体の障害により尿中へ蛋白質が漏れ出し、低蛋白血症を招いて腎不全へ進行しうる疾患。ソフトコーテッド・ウィートン・テリアに多い。
+  source:
+    url: https://uchihap-vetnote.ipet-ins.com/dog/diseases/glomerulonephritis
+    title: 糸球体腎炎
+    publisher: うちの子おうちの医療事典
+fanconi-syndrome:
+  name: ファンコーニ症候群
+  reading: ファンコーニショウコウグン
+  description: |-
+    腎尿細管の再吸収機能が障害され、糖や電解質などの栄養素が尿中に失われる疾患。多飲多尿や体重減少を招き、やがて腎不全に至る。バセンジーの遺伝性疾患として知られる。
+  source:
+    url: https://www.jstage.jst.go.jp/article/dobutsurinshoigaku/19/1/19_1_21/_article/-char/ja/
+    title: 重炭酸療法を行ったファンコーニ症候群のバセンジーの1例
+    publisher: 動物臨床医学
+urolithiasis:
+  name: 尿石症
+  reading: ニョウセキショウ
+  description: |-
+    腎臓や膀胱、尿道にミネラルの結石ができ、血尿や排尿困難、命に関わる尿路閉塞を引き起こす疾患。犬種により特定の結石ができやすい。
+  source:
+    url: https://uchihap-vetnote.ipet-ins.com/dog/diseases/urolithiasis
+    title: 尿石症
+    publisher: うちの子おうちの医療事典
+cystitis:
+  name: 膀胱炎
+  reading: ボウコウエン
+  description: |-
+    主に細菌感染により膀胱に炎症が起こり、頻尿や排尿困難、血尿を引き起こす疾患。雌に多い。
+  source:
+    url: https://www.jbvp.org/family/dog/urology/03.html
+    title: 膀胱炎
+    publisher: 日本臨床獣医学フォーラム
+brachycephalic-obstructive-airway-syndrome:
+  name: 短頭種気道症候群
+  reading: タントウシュキドウショウコウグン
+  description: |-
+    外鼻孔狭窄や軟口蓋過長などの上気道の異常が重なって呼吸が妨げられ、いびきや運動不耐性、暑さへの弱さを引き起こす症候群。短頭種に多い。
+  source:
+    url: https://uchihap-vetnote.ipet-ins.com/dog/diseases/bas
+    title: 短頭種気道症候群
+    publisher: うちの子おうちの医療事典
+elongated-soft-palate:
+  name: 軟口蓋過長症
+  reading: ナンコウガイカチョウショウ
+  description: |-
+    軟口蓋が長すぎて喉頭の入口を部分的に塞ぎ、いびきや喘鳴、呼吸困難を引き起こす疾患。短頭種に多い。
+  source:
+    url: https://uchihap-vetnote.ipet-ins.com/dog/diseases/elongated-soft-palate
+    title: 軟口蓋過長症
+    publisher: うちの子おうちの医療事典
+stenotic-nares:
+  name: 外鼻孔狭窄
+  reading: ガイビコウキョウサク
+  description: |-
+    生まれつき外鼻孔が狭く鼻からの空気の流れが制限され、口呼吸や呼吸困難の原因となる疾患。短頭種に多い。
+  source:
+    url: https://uchihap-vetnote.ipet-ins.com/dog/diseases/nostril-stenosis
+    title: 外鼻孔狭窄症
+    publisher: うちの子おうちの医療事典
+tracheal-collapse:
+  name: 気管虚脱
+  reading: キカンキョダツ
+  description: |-
+    気管の軟骨が弱くなって気管が扁平につぶれ、ガーガーという特徴的な咳や呼吸困難を引き起こす進行性の疾患。超小型・小型犬に多い。
+  source:
+    url: https://uchihap-vetnote.ipet-ins.com/dog/diseases/tracheal-collapse
+    title: 気管虚脱
+    publisher: うちの子おうちの医療事典
+norwich-terrier-upper-airway-syndrome:
+  name: ノーリッチ・テリア上気道症候群
+  reading: ノーリッチ・テリアジョウキドウショウコウグン
+  description: |-
+    ノーリッチ・テリアにみられる遺伝性の上気道疾患で、喉頭の狭窄などの異常により喘鳴や運動不耐性、呼吸困難を引き起こす。
+respiratory-disease:
+  name: 呼吸器疾患
+  reading: コキュウキシッカン
+  description: |-
+    構造的な異常や感染症、炎症など、気道や肺に生じる疾患の総称。咳や喘鳴、呼吸困難を引き起こす。
+  source:
+    url: https://www.jbvp.org/family/dog/respiratory/03.html
+    title: 気管と気管支の病気
+    publisher: 日本臨床獣医学フォーラム
+allergies:
+  name: アレルギー
+  reading: アレルギー
+  description: |-
+    花粉やハウスダストマイト、食物、ノミの唾液などに対して免疫が過剰に反応する状態の総称。主に皮膚のかゆみや外耳炎、ときに消化器症状を引き起こす。
+atopic-dermatitis:
+  name: アトピー性皮膚炎
+  reading: アトピーセイヒフエン
+  description: |-
+    環境中のアレルゲンに対してアレルギー性の皮膚炎を起こしやすい遺伝的素因による慢性疾患。顔や足先、耳、腹部などにかゆみが生じる。柴犬やラブラドール・レトリーバー、テリア種などに多い。
+  source:
+    url: https://www.jbvp.org/family/dog/skin/01.html
+    title: アトピー
+    publisher: 日本臨床獣医学フォーラム
+flea-allergy-dermatitis:
+  name: ノミアレルギー性皮膚炎
+  reading: ノミアレルギーセイヒフエン
+  description: |-
+    ノミの唾液に含まれる成分に対するアレルギー反応で、少数の吸血でも強いかゆみや脱毛、かさぶたを生じる皮膚炎。腰背部から尾の付け根に多くみられる。
+  source:
+    url: https://www.jbvp.org/family/dog/skin/03.html
+    title: ノミアレルギー
+    publisher: 日本臨床獣医学フォーラム
+dermatitis:
+  name: 皮膚炎
+  reading: ヒフエン
+  description: |-
+    アレルギーや感染、寄生虫、刺激物などが原因で皮膚に炎症が起こり、赤み・かゆみ・脱毛・皮膚病変を生じる状態。
+  source:
+    url: https://uchihap-vetnote.ipet-ins.com/dog/diseases/skin-disease
+    title: 皮膚病
+    publisher: うちの子おうちの医療事典
+skin-disease:
+  name: 皮膚疾患
+  reading: ヒフシッカン
+  description: |-
+    アレルギー性、感染性、寄生虫性、ホルモン性など、皮膚や被毛に生じる疾患の総称。かゆみや脱毛、皮膚病変を伴うことが多い。
+  source:
+    url: https://uchihap-vetnote.ipet-ins.com/dog/diseases/skin-disease
+    title: 皮膚病
+    publisher: うちの子おうちの医療事典
+pyoderma:
+  name: 膿皮症
+  reading: ノウヒショウ
+  description: |-
+    アレルギーなどの基礎疾患に続発することが多い皮膚の細菌感染症。膿疱やかさぶた、円形のフケ、脱毛を引き起こす。
+  source:
+    url: https://www.jbvp.org/family/dog/skin/05.html
+    title: 膿皮症（皮膚の細菌感染）
+    publisher: 日本臨床獣医学フォーラム
+skin-fold-dermatitis:
+  name: 皺壁性皮膚炎
+  reading: シュウヘキセイヒフエン
+  description: |-
+    深い皮膚のしわに湿気や摩擦がこもって細菌や酵母が増殖し、赤みや悪臭、分泌物を生じる皮膚炎。顔や体にしわの多い犬種に多い。
+demodicosis:
+  name: 毛包虫症（ニキビダニ症）
+  reading: モウホウチュウショウ
+  description: |-
+    毛包内に寄生するニキビダニ（デモデックス）が異常に増殖し、脱毛やフケ、時に二次感染を引き起こす皮膚疾患。免疫が未熟な若齢犬や免疫力の低下した犬に多い。
+  source:
+    url: https://www.jbvp.org/family/dog/skin/06.html
+    title: ニキビダニ症（毛包虫症、デモデックス症）
+    publisher: 日本臨床獣医学フォーラム
+malassezia-dermatitis:
+  name: マラセチア皮膚炎
+  reading: マラセチアヒフエン
+  description: |-
+    皮膚の常在菌であるマラセチア（酵母様真菌）が過剰に増殖して起こる皮膚炎。かゆみや赤み、べたつくフケ、独特の脂臭さを伴い、アレルギーなど他の皮膚疾患に続発することが多い。
+  source:
+    url: https://uchihap-vetnote.ipet-ins.com/dog/diseases/malassezia-dermatitis
+    title: マラセチア症
+    publisher: うちの子おうちの医療事典
+seborrhea:
+  name: 脂漏症
+  reading: シロウショウ
+  description: |-
+    皮膚の角化異常により、過剰なフケや乾燥、または皮膚・被毛のべたつきが生じる疾患。においや二次感染を伴うことが多く、遺伝性のものと他の疾患に続発するものがある。
+  source:
+    url: https://www.jbvp.org/family/dog/skin/04.html
+    title: 脂漏症
+    publisher: 日本臨床獣医学フォーラム
+color-dilution-alopecia:
+  name: 淡色被毛脱毛症
+  reading: タンショクヒモウダツモウショウ
+  description: |-
+    ブルーやフォーンなどの淡色（ダイリュート）被毛をもつ犬にみられる遺伝性の毛包異常。淡色部分の被毛が徐々に薄くなり、脱毛やフケを生じる。
+  source:
+    url: https://uchihap-vetnote.ipet-ins.com/dog/diseases/cda
+    title: 淡色被毛脱毛症
+    publisher: うちの子おうちの医療事典
+black-hair-follicular-dysplasia:
+  name: 黒色被毛毛包形成異常
+  reading: コクショクヒモウモウホウケイセイイジョウ
+  description: |-
+    二色または三色の被毛をもつ犬で、黒い毛の部分だけに脱毛が起こるまれな遺伝性の毛包形成異常。通常は幼齢期に発症する。
+alopecia-x:
+  name: 脱毛症X
+  reading: ダツモウショウエックス
+  description: |-
+    頭部や四肢の被毛は残したまま、体幹や大腿部に左右対称の脱毛が生じる、かゆみを伴わない毛周期の異常。ポメラニアンや北方系のダブルコートの犬種に多い。
+  source:
+    url: https://www.jbvp.org/family/dog/skin/08.html
+    title: ポメラニアンの脱毛症
+    publisher: 日本臨床獣医学フォーラム
+seasonal-flank-alopecia:
+  name: 季節性側腹部脱毛症
+  reading: キセツセイソクフクブダツモウショウ
+  description: |-
+    両側の脇腹に境界明瞭な脱毛が生じ、皮膚の色素沈着を伴うことが多い、かゆみのない疾患。季節に応じて脱毛と発毛を繰り返す傾向がある。ボクサーやブルドッグ、エアデール・テリアに多い。
+ichthyosis:
+  name: 魚鱗癬
+  reading: ギョリンセン
+  description: |-
+    皮膚の角化異常により、魚のうろこのようなフケや皮膚の肥厚が若齢期から持続する遺伝性疾患。ゴールデン・レトリーバーやアメリカン・ブルドッグで知られている。
+hyperkeratosis:
+  name: 角化亢進症
+  reading: カクカコウシンショウ
+  description: |-
+    皮膚の角質層が過剰に厚くなる状態で、主に鼻や肉球が乾燥して硬くなり、ひび割れを起こす。遺伝性のもののほか、加齢や他の疾患に伴うものがある。
+hyperplastic-dermatosis:
+  name: 過形成性皮膚症
+  reading: カケイセイセイヒフショウ
+  description: |-
+    表皮が過剰に増殖して厚くなり、皮膚のべたつきや色素沈着、かゆみを生じる皮膚疾患。マラセチアの感染を併発することが多い。ウエスト・ハイランド・ホワイト・テリアで遺伝性のものが知られている。
+lethal-acrodermatitis:
+  name: 致死性先端皮膚炎
+  reading: チシセイセンタンヒフエン
+  description: |-
+    発育不良、足先や顔面の痂皮を伴う皮膚病変、免疫力の低下を引き起こすまれな遺伝性疾患で、多くは若齢で死に至る。ブル・テリアに特有である。
+ectodermal-dysplasia:
+  name: 外胚葉形成不全
+  reading: ガイハイヨウケイセイフゼン
+  description: |-
+    外胚葉に由来する組織の先天的な形成異常で、被毛の欠如や脱毛のほか、歯の欠損や形態異常を伴うことが多い。チャイニーズ・クレステッド・ドッグなど無毛犬種の無毛形質もこの一種である。
+zinc-responsive-dermatosis:
+  name: 亜鉛反応性皮膚症
+  reading: アエンハンノウセイヒフショウ
+  description: |-
+    亜鉛の不足や吸収障害に関連して起こる皮膚疾患で、主に目や口の周り、耳に痂皮やフケ、脱毛を生じる。シベリアン・ハスキーやアラスカン・マラミュートに多い。
+solar-dermatitis:
+  name: 日光皮膚炎
+  reading: ニッコウヒフエン
+  description: |-
+    鼻や腹部など色素が薄く毛の少ない皮膚が紫外線を浴びて起こる炎症で、赤みやフケ、瘢痕を生じる。慢性化すると皮膚がんにつながることがある。皮膚の色が薄い短毛の犬に多い。
+vitiligo:
+  name: 白斑
+  reading: ハクハン
+  description: |-
+    色素をつくる細胞が失われ、主に鼻や唇、目の周りの皮膚や被毛が白く抜ける疾患。見た目の変化のみで、痛みやかゆみは伴わない。
+dalmatian-bronzing-syndrome:
+  name: ダルメシアン・ブロンジング症候群
+  reading: ダルメシアン・ブロンジングショウコウグン
+  description: |-
+    ダルメシアンにみられる皮膚疾患で、主に背中の白い被毛が赤褐色やブロンズ色に変色し、部分的な脱毛や毛包炎を伴うことが多い。
+follicular-cysts:
+  name: 毛包嚢胞
+  reading: モウホウノウホウ
+  description: |-
+    毛包内に角質などがたまって形成される良性の袋状病変で、皮膚内や皮下に硬く丸いしこりとして現れる。破裂すると周囲に炎症を起こすことがある。
+onychodystrophy:
+  name: 爪ジストロフィー
+  reading: ツメジストロフィー
+  description: |-
+    爪の形成や成長に異常が生じ、爪がもろくなる、変形する、割れる、脱落するなどの症状を示す疾患で、痛みを伴うこともある。遺伝性や免疫介在性のものがあり、ジャーマン・シェパード・ドッグやゴードン・セターで知られている。
+spiculosis:
+  name: スピキュロシス
+  reading: スピキュロシス
+  description: |-
+    主に飛節や四肢に、太く硬いとげ状の毛が生じるまれな被毛の異常。主にケリー・ブルー・テリアで報告されている。
+cutaneous-histiocytoma:
+  name: 皮膚組織球腫
+  reading: ヒフソシキキュウシュ
+  description: |-
+    頭部や耳、四肢などに、小さく丸い無毛の赤いしこりとして現れる一般的な良性の皮膚腫瘍。多くは自然に退縮する。若齢犬に多い。
+cancer:
+  name: がん（悪性腫瘍）
+  reading: ガン
+  description: |-
+    異常な細胞が無秩序に増殖し、周囲の組織に浸潤したり他の臓器へ転移したりする悪性腫瘍の総称。高齢犬の主要な死因の一つである。
+osteosarcoma:
+  name: 骨肉腫
+  reading: コツニクシュ
+  description: |-
+    犬で最も多い原発性骨腫瘍で、悪性度が高く転移しやすい。大型・超大型犬の四肢骨に好発し、激しい疼痛と腫脹を引き起こす。
+  source:
+    url: https://www.vetmed.hokudai.ac.jp/VMTH/content/files/department/oncology/HUVTH-5_OSA.pdf
+    title: 犬の骨肉腫
+    publisher: 北海道大学動物医療センター
+lymphoma:
+  name: リンパ腫
+  reading: リンパシュ
+  description: |-
+    リンパ球由来の犬で多い悪性腫瘍で、リンパ節腫大として現れることが多い。化学療法への反応性は高いが完治はまれ。多くの犬種に発生する。
+  source:
+    url: https://www.vetmed.hokudai.ac.jp/VMTH/content/files/department/oncology/HUVTH-2_LSA.pdf
+    title: 犬と猫のリンパ腫
+    publisher: 北海道大学動物医療センター
+hemangiosarcoma:
+  name: 血管肉腫
+  reading: ケッカンニクシュ
+  description: |-
+    血管内皮細胞由来の悪性腫瘍で、脾臓・心臓・肝臓に好発し突然の内出血として現れることが多い高悪性度腫瘍。ゴールデンやシェパードに多い。
+mast-cell-tumor:
+  name: 肥満細胞腫
+  reading: ヒマンサイボウシュ
+  description: |-
+    肥満細胞由来の犬で最も多い悪性皮膚腫瘍で、良性から高悪性度まで幅広い。ヒスタミン放出により全身症状を引き起こすことがある。
+  source:
+    url: https://www.vetmed.hokudai.ac.jp/VMTH/content/files/department/oncology/HUVTH-1_MCT.pdf
+    title: 犬の肥満細胞腫
+    publisher: 北海道大学動物医療センター
+melanoma:
+  name: メラノーマ（悪性黒色腫）
+  reading: メラノーマ
+  description: |-
+    色素をつくるメラノサイトから発生する腫瘍。口腔内や爪床に生じるものは悪性で転移しやすいことが多い一方、有毛部の皮膚にできるものは良性であることが多い。
+  source:
+    url: https://www.fujifilm.com/jp/ja/healthcare/veterinary/column/ca-ve-k9-oral-melanoma
+    title: 病理・細胞診 診断医コラム 第2回：犬の口腔の悪性黒色腫（獣医療従事者向け）
+    publisher: 富士フイルムVETシステムズ
+squamous-cell-carcinoma:
+  name: 扁平上皮癌
+  reading: ヘンペイジョウヒガン
+  description: |-
+    皮膚や粘膜の扁平上皮細胞から発生する悪性腫瘍で、口腔、爪床、日光にさらされる皮膚に多い。局所的に浸潤して周囲の組織を破壊する傾向がある。
+soft-tissue-sarcoma:
+  name: 軟部組織肉腫
+  reading: ナンブソシキニクシュ
+  description: |-
+    脂肪、筋肉、神経、線維組織などの結合組織から発生する悪性腫瘍の総称。硬いしこりとして局所に浸潤しながら増大し、切除後に再発しやすい傾向がある。
+bladder-cancer:
+  name: 膀胱がん
+  reading: ボウコウガン
+  description: |-
+    膀胱に発生する悪性腫瘍で、多くは移行上皮癌である。血尿や排尿困難、頻尿を引き起こす。スコティッシュ・テリアで発生リスクが高いことが知られている。
+  source:
+    url: https://www.vetmed.hokudai.ac.jp/VMTH/content/files/department/oncology/HUVTH-4_TCC.pdf
+    title: 犬の膀胱腫瘍
+    publisher: 北海道大学動物医療センター
+stomach-cancer:
+  name: 胃がん
+  reading: イガン
+  description: |-
+    胃に発生する悪性腫瘍で、多くは腺癌である。慢性的な嘔吐や体重減少、食欲不振を引き起こす。主に高齢犬にみられる。
+hair-follicle-tumors:
+  name: 毛包腫瘍
+  reading: モウホウシュヨウ
+  description: |-
+    毛包を構成する細胞から発生する腫瘍の総称で、皮膚内や皮下の硬いしこりとして現れる。多くは良性だが、局所で再発するものもある。
+cryptorchidism:
+  name: 停留精巣
+  reading: テイリュウセイソウ
+  description: |-
+    片側または両側の精巣が陰嚢内に下降せず、腹腔内や鼠径部にとどまる状態。停留した精巣は腫瘍化や捻転のリスクが高い。
+pyometra:
+  name: 子宮蓄膿症
+  reading: シキュウチクノウショウ
+  description: |-
+    子宮内に細菌感染が起こり膿がたまる、命に関わることもある疾患。発情後の数週間に発症することが多く、避妊手術を受けていない中高齢の雌犬に多い。
+  source:
+    url: https://jamc.co.jp/dog_colum/849/
+    title: 犬の緊急疾患：当院で多い病気１０選
+    publisher: 日本動物医療センター
+dystocia:
+  name: 難産
+  reading: ナンザン
+  description: |-
+    母体側または胎子側の要因により、正常に分娩できない状態。ブルドッグなどの短頭種で特に起こりやすい。
+  source:
+    url: https://jamc.co.jp/dog_colum/%e7%8a%ac%e3%81%ae%e5%87%ba%e7%94%a3%e3%80%80%e3%81%93%e3%82%8c%e3%81%af%e9%9b%a3%e7%94%a3%ef%bc%9f%e5%b8%9d%e7%8e%8b%e5%88%87%e9%96%8b%e3%81%af%e5%bf%85%e8%a6%81%ef%bc%9f/
+    title: 犬の出産 これは難産？帝王切開は必要？
+    publisher: 日本動物医療センター
+vaginal-hyperplasia:
+  name: 膣過形成
+  reading: チツカケイセイ
+  description: |-
+    発情期のエストロジェンの影響で膣粘膜が過剰に腫れ、外陰部から塊状に突出することがある状態。通常は発情の終了とともに退縮する。若齢の大型犬や短頭種に多い。
+disorders-of-sex-development:
+  name: 性分化疾患
+  reading: セイブンカシッカン
+  description: |-
+    染色体、性腺、外見上の性の発達が非典型的に進む先天性疾患の総称で、外生殖器の形態異常や生殖機能の異常を生じる。
+fetal-anasarca:
+  name: 胎子水腫
+  reading: タイシスイシュ
+  description: |-
+    胎子の全身の皮下に重度の水分貯留が生じる先天性の異常で、難産の原因となることが多く、子犬は多くの場合助からない。ブルドッグなどの短頭種で多くみられる。
+mdr1-gene-mutation:
+  name: MDR1遺伝子変異（薬剤感受性）
+  reading: エムディーアールワンイデンシヘンイ
+  description: |-
+    薬物を排出するタンパク質をつくるMDR1（ABCB1）遺伝子の遺伝性変異で、イベルメクチンなど特定の薬剤に対して重い副作用を起こしやすくなる。コリーやオーストラリアン・シェパードなどの牧羊犬種に多い。
+anesthesia-sensitivity:
+  name: 麻酔感受性
+  reading: マスイカンジュセイ
+  description: |-
+    体組成や薬物代謝、遺伝的要因などにより、麻酔薬に対して副作用や覚醒の遅れが起こりやすい状態。グレーハウンドなどの視覚ハウンドがよく知られている。
+malignant-hyperthermia:
+  name: 悪性高熱症
+  reading: アクセイコウネツショウ
+  description: |-
+    特定の吸入麻酔薬やストレスが引き金となり、急激な体温上昇、筋肉の硬直、代謝異常を起こすまれな遺伝性の筋疾患。
+heatstroke:
+  name: 熱中症
+  reading: ネッチュウショウ
+  description: |-
+    高温多湿の環境や運動により体温が過度に上昇し、虚脱や多臓器障害を引き起こす命に関わる状態。短頭種や被毛の厚い犬、肥満の犬で特に起こりやすい。
+  source:
+    url: https://jamc.co.jp/dog_colum/1294/
+    title: 犬の熱中症 知っておきたいこと
+    publisher: 日本動物医療センター
+obesity:
+  name: 肥満
+  reading: ヒマン
+  description: |-
+    主に過食や運動不足により体脂肪が過剰に蓄積した状態で、関節疾患や糖尿病、呼吸器の問題、寿命の短縮のリスクを高める。
+separation-anxiety:
+  name: 分離不安
+  reading: ブンリフアン
+  description: |-
+    ひとりで残されたり飼い主と離れたりした際に強い不安を示す行動障害で、過剰な吠え、破壊行動、不適切な排泄などがみられる。
+compulsive-disorder:
+  name: 常同障害（強迫性障害）
+  reading: ジョウドウショウガイ
+  description: |-
+    尾追い、脇腹吸い、舐め行動など本来の行動を過剰かつ場面に合わず繰り返し、日常生活に支障をきたす行動障害。ブル・テリアの尾追いなど犬種に関連するものもある。
+double-merle-syndrome:
+  name: ダブルマール症候群
+  reading: ダブルマールショウコウグン
+  description: |-
+    主にマール同士の交配により、マール遺伝子を2つ受け継いだ子犬にみられる状態。被毛の大部分が白くなり、聴覚障害や眼の形成異常のリスクが高い。
+distemper:
+  name: 犬ジステンパー
+  reading: イヌジステンパー
+  description: |-
+    呼吸器、消化器、神経系を侵す感染力の強いウイルス性疾患で、発熱、咳、下痢、けいれんなどを引き起こす。致死率が高く、ワクチンで予防できる。
+ehrlichiosis:
+  name: エーリキア症
+  reading: エーリキアショウ
+  description: |-
+    マダニが媒介するエーリキア属の細菌が白血球に感染して起こる疾患で、発熱、元気消失、血小板減少、出血傾向を引き起こす。慢性化することがある。

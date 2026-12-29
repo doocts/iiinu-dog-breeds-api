@@ -1,0 +1,36 @@
+slug: alapaha-blue-blood-bulldog
+heightCm: { min: 51, max: 64 }
+weightKg: { min: 23, max: 41 }
+lifeExpectancyYears: 13
+size: large
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: square
+headShape: brachycephalic
+legLength: moderate
+country: usa
+roles:
+  - mastiff
+colors:
+  - white
+  - black
+  - blue
+  - brown
+  - cream
+patterns:
+  - parti
+eyeColors:
+  - brown
+  - blue
+earTypes:
+  - drop
+tailTypes:
+  - whip
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - allergies
+  - entropion
+recognitions: []
+updatedAt: "2026-10-02"

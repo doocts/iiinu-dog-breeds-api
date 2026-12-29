@@ -1,0 +1,66 @@
+slug: flat-coated-retriever
+heightCm: { min: 56, max: 64 }
+weightKg: { min: 25, max: 36 }
+lifeExpectancyYears: 11
+size: large
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: long
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: united-kingdom
+roles:
+  - retriever
+colors:
+  - black
+  - brown
+  - yellow
+patterns:
+  - solid
+eyeColors:
+  - brown
+  - hazel
+earTypes:
+  - drop
+tailTypes:
+  - straight
+  - feathered
+diseases:
+  - hip-dysplasia
+  - epilepsy
+  - hypothyroidism
+  - cancer
+  - cataracts
+  - progressive-retinal-atrophy
+  - allergies
+  - soft-tissue-sarcoma
+  - cutaneous-histiocytoma
+recognitions:
+  - kennelClub: akc
+    group: sporting-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-3-gundogs
+    status: recognized
+  - kennelClub: ckc
+    group: sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-retrievers
+    status: recognized
+    standardNumber: "121"
+  - kennelClub: jkc
+    group: group-8-retrievers-flushing-dogs-water-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: gundogs
+    status: recognized
+  - kennelClub: kc
+    group: gundog
+    status: recognized
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-19"

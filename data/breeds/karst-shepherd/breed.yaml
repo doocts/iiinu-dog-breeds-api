@@ -1,0 +1,37 @@
+slug: karst-shepherd
+heightCm: { min: 54, max: 63 }
+weightKg: { min: 25, max: 42 }
+size: large
+breedType: purebred
+status: rare
+coatType: long
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: slovenia
+roles:
+  - sheep
+colors:
+  - silver
+  - iron-grey
+  - wolf
+  - bronze
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - hip-dysplasia
+recognitions:
+  - kennelClub: fci
+    group: section-2-molossian-type
+    status: recognized
+    standardNumber: "278"
+  - kennelClub: ukc
+    group: guardian-dog
+    status: recognized
+updatedAt: "2026-12-20"

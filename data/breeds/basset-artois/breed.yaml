@@ -1,0 +1,29 @@
+slug: basset-artois
+heightCm: { min: 28, max: 36 }
+weightKg: { min: 11, max: 18 }
+size: medium
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: short
+country: france
+roles:
+  - scent
+colors:
+  - fawn
+  - white
+  - black
+patterns:
+  - tricolor
+  - bicolor
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

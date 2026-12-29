@@ -1,0 +1,41 @@
+slug: poitevin
+heightCm: { min: 60, max: 72 }
+weightKg: { min: 20.5, max: 30.5 }
+lifeExpectancyYears: 11
+size: large
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: france
+roles:
+  - hound
+colors:
+  - black
+  - white
+  - tan
+  - white-and-orange
+  - orange
+patterns:
+  - tricolor
+  - saddle
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - other
+diseases:
+  - hip-dysplasia
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "024"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-17"

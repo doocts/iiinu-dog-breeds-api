@@ -1,0 +1,40 @@
+slug: styrian-coarse-haired-hound
+heightCm: { min: 48, max: 58 }
+weightKg: { min: 15, max: 18 }
+lifeExpectancyYears: 12
+size: medium
+breedType: purebred
+status: rare
+coatType: wire
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: austria
+roles:
+  - scent
+colors:
+  - fawn
+  - red
+  - white
+  - wheaten
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - sickle
+diseases:
+  - hip-dysplasia
+  - otitis-externa
+  - allergies
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "062"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-17"

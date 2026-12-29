@@ -1,0 +1,28 @@
+slug: ecuadorian-hairless-dog
+heightCm: { min: 40, max: 51 }
+weightKg: { min: 11, max: 18 }
+lifeExpectancyYears: 13
+size: medium
+breedType: landrace
+status: endangered
+coatType: hairless
+bodyShape: other
+headShape: dolichocephalic
+legLength: moderate
+country: ecuador
+roles:
+  - hunt
+colors:
+  - brown
+  - silver
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,30 @@
+slug: west-greenland-dog
+heightCm: { min: 52, max: 62 }
+weightKg: { min: 25, max: 36 }
+size: large
+breedType: landrace
+status: extinct
+coatType: double
+bodyShape: other
+headShape: other
+legLength: moderate
+country: north-europe
+roles:
+  - sled
+colors:
+  - white
+  - black
+  - brown
+  - silver
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

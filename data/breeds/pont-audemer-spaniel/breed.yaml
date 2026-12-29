@@ -1,0 +1,41 @@
+slug: pont-audemer-spaniel
+heightCm: { min: 50, max: 58 }
+weightKg: { min: 20, max: 27 }
+lifeExpectancyYears: 13
+size: medium
+breedType: purebred
+status: rare
+coatType: curly
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: france
+roles:
+  - spaniel
+colors:
+  - brown
+patterns:
+  - solid
+  - roan
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - other
+diseases:
+  - hip-dysplasia
+  - otitis-externa
+  - skin-disease
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: fci
+    group: section-1-continental-pointing-dogs
+    status: recognized
+    standardNumber: "114"
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-20"

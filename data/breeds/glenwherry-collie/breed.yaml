@@ -1,0 +1,23 @@
+slug: glenwherry-collie
+breedType: landrace
+status: extinct
+coatType: wire
+country: united-kingdom
+roles:
+  - sheep
+colors:
+  - blue
+  - white
+  - tan
+patterns:
+  - merle
+eyeColors:
+  - blue
+  - heterochromia
+earTypes:
+  - unknown
+tailTypes:
+  - unknown
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

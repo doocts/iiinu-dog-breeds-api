@@ -1,0 +1,40 @@
+slug: chinook
+heightCm: { min: 58, max: 69 }
+weightKg: { min: 25, max: 41 }
+lifeExpectancyYears: 14
+size: large
+kennelClubSize: large
+breedType: purebred
+status: rare
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: usa
+roles:
+  - sled
+colors:
+  - gold
+  - fawn
+  - tan
+  - red
+  - silver
+  - other
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - brush
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: working-group
+    status: recognized
+  - kennelClub: ukc
+    group: northern-breed
+    status: recognized
+updatedAt: "2026-10-02"

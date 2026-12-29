@@ -1,0 +1,27 @@
+slug: larye
+heightCm: { min: 53, max: 69 }
+weightKg: { min: 20, max: 30 }
+lifeExpectancyYears: 13
+size: large
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: france
+roles:
+  - scent
+colors:
+  - other
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - whip
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

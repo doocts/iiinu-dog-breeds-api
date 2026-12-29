@@ -1,0 +1,31 @@
+slug: mountain-view-cur
+heightCm: { min: 46, max: 66 }
+weightKg: { min: 16, max: 25 }
+lifeExpectancyYears: 14
+size: medium
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: usa
+roles:
+  - tree
+colors:
+  - yellow
+  - black
+  - white
+patterns:
+  - solid
+  - brindle
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - bob
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

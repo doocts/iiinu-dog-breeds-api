@@ -1,0 +1,37 @@
+slug: armenian-gampr
+heightCm: { min: 56, max: 75 }
+weightKg: { min: 40, max: 65 }
+lifeExpectancyYears: 12
+size: giant
+breedType: landrace
+status: rare
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: armenia
+roles:
+  - mastiff
+colors:
+  - cream
+  - fawn
+  - silver
+  - red
+  - tan
+  - white
+  - yellow
+patterns:
+  - solid
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,52 @@
+slug: german-longhaired-pointer
+heightCm: { min: 58, max: 70 }
+weightKg: { min: 27, max: 32 }
+lifeExpectancyYears: 10
+size: large
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: long
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: germany
+roles:
+  - pointer
+colors:
+  - brown
+  - white
+patterns:
+  - solid
+  - roan
+  - spot
+  - ticked
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - hip-dysplasia
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: ckc
+    group: sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-continental-pointing-dogs
+    status: recognized
+    standardNumber: "117"
+  - kennelClub: nzkc
+    group: gundogs
+    status: recognized
+  - kennelClub: kc
+    group: gundog
+    status: recognized
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-19"

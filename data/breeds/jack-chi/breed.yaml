@@ -1,0 +1,33 @@
+slug: jack-chi
+heightCm: { min: 30, max: 38 }
+weightKg: { min: 3.6, max: 8.2 }
+size: small
+breedType: designer-cross
+status: existent
+coatType: short
+bodyShape: other
+headShape: other
+legLength: moderate
+country: usa
+roles:
+  - companion
+colors:
+  - white
+  - black
+  - brown
+  - tan
+patterns:
+  - solid
+  - bicolor
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - prick
+  - button
+tailTypes:
+  - other
+diseases:
+  - patellar-luxation
+recognitions: []
+updatedAt: "2026-10-02"

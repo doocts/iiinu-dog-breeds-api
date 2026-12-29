@@ -1,0 +1,43 @@
+slug: taiwan-dog
+heightCm: { min: 43, max: 52 }
+weightKg: { min: 12, max: 18 }
+lifeExpectancyYears: 12
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: taiwan
+roles:
+  - hunt
+colors:
+  - black
+  - brown
+  - fawn
+  - white
+  - yellow
+patterns:
+  - solid
+  - brindle
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - sickle
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: fci
+    group: section-7-primitive-type-hunting-dogs
+    status: recognized
+    standardNumber: "348"
+  - kennelClub: jkc
+    group: group-5-spitz-and-primitive-types
+    status: recognized
+updatedAt: "2026-10-02"

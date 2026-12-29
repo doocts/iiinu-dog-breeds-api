@@ -1,0 +1,63 @@
+slug: greyhound
+heightCm: { min: 68, max: 76 }
+weightKg: { min: 25, max: 40 }
+lifeExpectancyYears: 11.5
+size: large
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: united-kingdom
+roles:
+  - sight
+colors:
+  - black
+  - fawn
+  - white
+  - red
+  - blue
+  - silver
+patterns:
+  - solid
+  - brindle
+eyeColors:
+  - brown
+earTypes:
+  - rose
+tailTypes:
+  - whip
+diseases:
+  - hip-dysplasia
+  - gastric-dilatation-volvulus
+  - osteosarcoma
+  - anesthesia-sensitivity
+recognitions:
+  - kennelClub: akc
+    group: hound-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-4-hounds
+    status: recognized
+  - kennelClub: ckc
+    group: hounds
+    status: recognized
+  - kennelClub: fci
+    group: section-3-short-haired-sighthounds
+    status: recognized
+    standardNumber: "158"
+  - kennelClub: jkc
+    group: group-10-sighthounds
+    status: recognized
+  - kennelClub: nzkc
+    group: hounds
+    status: recognized
+  - kennelClub: kc
+    group: hound
+    status: recognized
+  - kennelClub: ukc
+    group: sighthound-and-pariah
+    status: recognized
+updatedAt: "2026-12-17"

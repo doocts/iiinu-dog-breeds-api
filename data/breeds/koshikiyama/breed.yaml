@@ -1,0 +1,31 @@
+slug: koshikiyama
+heightCm: { min: 30, max: 45 }
+weightKg: { min: 8, max: 15 }
+lifeExpectancyYears: 12
+size: medium
+breedType: landrace
+status: extinct
+coatType: short
+bodyShape: square
+headShape: mesocephalic
+legLength: short
+country: japan
+roles:
+  - hunt
+colors:
+  - black
+  - brown
+  - fawn
+  - red
+  - white
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - whip
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

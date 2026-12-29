@@ -1,0 +1,24 @@
+slug: colima-dog
+size: small
+breedType: landrace
+status: extinct
+coatType: hairless
+bodyShape: cobby
+headShape: mesocephalic
+legLength: short
+country: mexico
+roles:
+  - other
+colors:
+  - other
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - straight
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

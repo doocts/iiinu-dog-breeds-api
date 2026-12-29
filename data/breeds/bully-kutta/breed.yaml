@@ -1,0 +1,33 @@
+slug: bully-kutta
+heightCm: { min: 75, max: 84 }
+weightKg: { min: 60, max: 90 }
+lifeExpectancyYears: 10
+size: giant
+breedType: landrace
+status: existent
+coatType: short
+bodyShape: barrel
+headShape: brachycephalic
+legLength: long
+country: pakistan
+roles:
+  - mastiff
+colors:
+  - white
+  - black
+  - fawn
+  - red
+patterns:
+  - solid
+  - brindle
+  - harlequin
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - straight
+diseases:
+  - hip-dysplasia
+recognitions: []
+updatedAt: "2026-12-20"

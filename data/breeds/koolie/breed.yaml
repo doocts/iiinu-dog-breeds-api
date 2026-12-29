@@ -1,0 +1,39 @@
+slug: koolie
+heightCm: { min: 41, max: 60 }
+weightKg: { min: 15, max: 25 }
+lifeExpectancyYears: 16
+size: medium
+breedType: landrace
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: australia
+roles:
+  - sheep
+colors:
+  - black
+  - red
+  - blue
+  - tan
+  - white
+patterns:
+  - merle
+  - tricolor
+  - bicolor
+eyeColors:
+  - blue
+  - brown
+  - grey
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases:
+  - hip-dysplasia
+  - progressive-retinal-atrophy
+  - deafness
+  - epilepsy
+recognitions: []
+updatedAt: "2026-10-02"

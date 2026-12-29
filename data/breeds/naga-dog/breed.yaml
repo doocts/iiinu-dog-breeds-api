@@ -1,0 +1,24 @@
+slug: naga-dog
+size: large
+breedType: landrace
+status: rare
+coatType: long
+bodyShape: other
+headShape: other
+legLength: other
+country: india
+roles:
+  - hunt
+colors:
+  - other
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,48 @@
+slug: biewer-terrier
+heightCm: { min: 18, max: 28 }
+weightKg: { min: 1.8, max: 3.6 }
+lifeExpectancyYears: 12
+size: toy
+kennelClubSize: toy
+breedType: purebred
+status: existent
+coatType: silky
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: short
+country: germany
+roles:
+  - terrier
+colors:
+  - black
+  - blue
+  - gold
+  - tan
+  - white
+patterns:
+  - tricolor
+eyeColors:
+  - black
+earTypes:
+  - prick
+tailTypes:
+  - sickle
+diseases:
+  - patellar-luxation
+  - epilepsy
+  - cataracts
+  - entropion
+recognitions:
+  - kennelClub: akc
+    group: toy-group
+    status: recognized
+  - kennelClub: ckc
+    group: miscellaneous-and-other-breeds
+    status: recognized
+  - kennelClub: nzkc
+    group: toys
+    status: recognized
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-19"

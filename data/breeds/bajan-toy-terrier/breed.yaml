@@ -1,0 +1,29 @@
+slug: bajan-toy-terrier
+heightCm: { min: 25, max: 30 }
+weightKg: { min: 2.5, max: 3.5 }
+lifeExpectancyYears: 13
+size: toy
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: other
+headShape: mesocephalic
+legLength: long
+country: barbados
+roles:
+  - terrier
+colors:
+  - black
+  - tan
+patterns:
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - drop
+diseases:
+  - patellar-luxation
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,54 @@
+slug: wirehaired-pointing-griffon
+heightCm: { min: 51, max: 61 }
+weightKg: { min: 16, max: 32 }
+lifeExpectancyYears: 12
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: wire
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: france
+roles:
+  - pointer
+colors:
+  - silver
+  - brown
+  - white
+  - steel-grey
+  - chestnut-brown
+  - brown-and-white
+  - white-and-orange
+patterns:
+  - roan
+  - other
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - dock
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - progressive-retinal-atrophy
+recognitions:
+  - kennelClub: akc
+    group: sporting-group
+    status: recognized
+  - kennelClub: ckc
+    group: sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-continental-pointing-dogs
+    status: recognized
+    standardNumber: "107"
+  - kennelClub: kc
+    group: gundog
+    status: recognized
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-20"

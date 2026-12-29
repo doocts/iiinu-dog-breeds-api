@@ -1,0 +1,25 @@
+slug: cuban-cattle-dog
+size: large
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: unknown
+headShape: unknown
+legLength: unknown
+country: cuba
+roles:
+  - cattle
+colors:
+  - unknown
+patterns:
+  - unknown
+eyeColors:
+  - unknown
+earTypes:
+  - drop
+tailTypes:
+  - unknown
+diseases:
+  - hip-dysplasia
+recognitions: []
+updatedAt: "2026-10-02"

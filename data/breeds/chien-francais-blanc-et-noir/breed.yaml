@@ -1,0 +1,35 @@
+slug: chien-francais-blanc-et-noir
+heightCm: { min: 62, max: 72 }
+weightKg: { min: 25, max: 32 }
+lifeExpectancyYears: 14
+size: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: square
+headShape: dolichocephalic
+legLength: long
+country: france
+roles:
+  - scent
+colors:
+  - black
+  - white
+patterns:
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "220"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-10-02"

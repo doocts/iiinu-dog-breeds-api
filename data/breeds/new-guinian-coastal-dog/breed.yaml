@@ -1,0 +1,27 @@
+slug: new-guinian-coastal-dog
+heightCm: { min: 51, max: 66 }
+weightKg: { min: 20, max: 45 }
+lifeExpectancyYears: 12
+size: large
+breedType: landrace
+status: endangered
+coatType: short
+bodyShape: other
+headShape: dolichocephalic
+legLength: moderate
+country: papua-new-guinea
+roles:
+  - hunt
+colors:
+  - other
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - other
+tailTypes:
+  - brush
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

@@ -1,0 +1,44 @@
+slug: pudelpointer
+heightCm: { min: 53, max: 66 }
+weightKg: { min: 20, max: 30 }
+size: large
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: wire
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: germany
+roles:
+  - pointer
+colors:
+  - brown
+  - black
+  - liver
+  - chestnut
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - dock
+  - saber
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: ckc
+    group: sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-continental-pointing-dogs
+    status: recognized
+    standardNumber: "216"
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-17"

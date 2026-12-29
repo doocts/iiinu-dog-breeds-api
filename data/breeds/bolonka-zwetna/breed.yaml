@@ -1,0 +1,38 @@
+slug: bolonka-zwetna
+heightCm: { min: 18, max: 26 }
+weightKg: { min: 3, max: 5 }
+lifeExpectancyYears: 14
+size: small
+kennelClubSize: toy
+breedType: purebred
+status: existent
+coatType: curly
+bodyShape: square
+headShape: brachycephalic
+legLength: short
+country: russia
+roles:
+  - other
+colors:
+  - black
+  - brown
+  - white
+  - silver
+  - red
+  - wolf-grey
+  - blue
+patterns:
+  - solid
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - unknown
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: toy-group
+    status: recognized
+updatedAt: "2026-12-22"

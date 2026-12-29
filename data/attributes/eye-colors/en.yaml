@@ -1,0 +1,38 @@
+unknown:
+  name: Unknown
+black:
+  name: Black
+blue:
+  name: Blue
+brown:
+  name: Brown
+green:
+  name: Green
+grey:
+  name: Grey
+other:
+  name: Other
+amber:
+  name: Amber
+blue-grey:
+  name: Blue Grey
+chestnut:
+  name: Chestnut
+dark-brown:
+  name: Dark Brown
+gold:
+  name: Gold
+hazel:
+  name: Hazel
+heterochromia:
+  name: Heterochromia
+liver:
+  name: Liver
+opal:
+  name: Opal
+orange:
+  name: Orange
+red-brown:
+  name: Red Brown
+yellow:
+  name: Yellow

@@ -1,0 +1,44 @@
+slug: istrian-shorthaired-hound
+heightCm: { min: 48, max: 56 }
+weightKg: { min: 16, max: 20 }
+lifeExpectancyYears: 11
+size: medium
+breedType: purebred
+status: existent
+coatType: smooth
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: croatia
+roles:
+  - hound
+colors:
+  - white
+  - fawn
+  - cream
+  - yellow
+  - orange
+  - lemon
+patterns:
+  - solid
+  - tan
+  - piebald
+eyeColors:
+  - brown
+  - blue
+earTypes:
+  - drop
+tailTypes:
+  - whip
+diseases:
+  - joint-disease
+  - deafness
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "151"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-20"

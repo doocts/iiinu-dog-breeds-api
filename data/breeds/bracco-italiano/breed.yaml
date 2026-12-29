@@ -1,0 +1,68 @@
+slug: bracco-italiano
+heightCm: { min: 55, max: 67 }
+weightKg: { min: 25, max: 40 }
+lifeExpectancyYears: 12
+size: large
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: square
+headShape: dolichocephalic
+legLength: moderate
+country: italy
+roles:
+  - pointer
+colors:
+  - white
+  - fawn
+  - brown
+  - orange
+  - amber
+  - chestnut
+  - lemon
+  - red
+patterns:
+  - roan
+  - solid
+  - parti
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - dock
+  - straight
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - gastric-dilatation-volvulus
+  - otitis-externa
+  - entropion
+recognitions:
+  - kennelClub: akc
+    group: sporting-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-3-gundogs
+    status: recognized
+  - kennelClub: ckc
+    group: miscellaneous-and-other-breeds
+    status: recognized
+  - kennelClub: fci
+    group: section-1-continental-pointing-dogs
+    status: recognized
+    standardNumber: "202"
+  - kennelClub: jkc
+    group: group-7-pointing-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: gundogs
+    status: recognized
+  - kennelClub: kc
+    group: gundog
+    status: recognized
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-19"

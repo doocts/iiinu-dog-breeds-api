@@ -1,0 +1,34 @@
+slug: old-english-spaniel
+heightCm: { min: 38, max: 46 }
+weightKg: { min: 11, max: 14 }
+size: medium
+breedType: purebred
+status: extinct
+coatType: long
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: united-kingdom
+roles:
+  - spaniel
+colors:
+  - black
+  - brown
+  - white
+patterns:
+  - solid
+  - bicolor
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - whip
+diseases:
+  - hip-dysplasia
+  - otitis-externa
+  - cataracts
+  - progressive-retinal-atrophy
+recognitions: []
+updatedAt: "2026-10-02"

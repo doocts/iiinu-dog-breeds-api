@@ -1,0 +1,51 @@
+slug: ruby-cavalier
+heightCm: { min: 30.5, max: 33 }
+weightKg: { min: 5.4, max: 8.2 }
+lifeExpectancyYears: 10
+size: small
+breedType: purebred
+status: existent
+coatType: silky
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: united-kingdom
+roles:
+  - companion
+colors:
+  - red
+  - blenheim
+  - tricolor
+  - black-and-tan
+patterns:
+  - solid
+  - bicolor
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - brush
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: toy-group
+    status: recognized
+  - kennelClub: ckc
+    group: toy-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-7-english-toy-spaniels
+    status: recognized
+    standardNumber: "136"
+  - kennelClub: nzkc
+    group: toys
+    status: recognized
+  - kennelClub: kc
+    group: toy
+    status: recognized
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-17"

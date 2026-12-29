@@ -1,0 +1,32 @@
+slug: new-guinea-singing-dog
+heightCm: { min: 35, max: 46 }
+weightKg: { min: 8, max: 14 }
+size: medium
+breedType: purebred
+status: endangered
+coatType: short
+bodyShape: square
+headShape: dolichocephalic
+legLength: moderate
+country: papua-new-guinea
+roles:
+  - other
+colors:
+  - black
+  - tan
+  - other
+patterns:
+  - solid
+  - tan
+  - sable
+  - other
+eyeColors:
+  - brown
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

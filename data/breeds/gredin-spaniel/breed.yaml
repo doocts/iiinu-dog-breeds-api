@@ -1,0 +1,28 @@
+slug: gredin-spaniel
+heightCm: { min: 40, max: 50 }
+weightKg: { min: 10, max: 30 }
+lifeExpectancyYears: 12
+size: medium
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: rectangular
+headShape: other
+legLength: moderate
+country: united-kingdom
+roles:
+  - spaniel
+colors:
+  - black
+  - tan
+patterns:
+  - bicolor
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - whip
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

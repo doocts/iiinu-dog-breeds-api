@@ -1,0 +1,31 @@
+slug: bowsy-terrier
+heightCm: { min: 20, max: 30 }
+weightKg: { min: 7, max: 11 }
+lifeExpectancyYears: 9
+size: small
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: rectangular
+headShape: other
+legLength: short
+country: united-kingdom
+roles:
+  - terrier
+colors:
+  - red
+  - brown
+  - silver
+  - white
+  - other
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - other
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

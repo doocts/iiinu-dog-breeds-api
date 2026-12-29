@@ -1,0 +1,32 @@
+slug: lyme-mastiff
+heightCm: { min: 70, max: 86 }
+weightKg: { min: 68, max: 102 }
+lifeExpectancyYears: 9
+size: giant
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: rectangular
+headShape: brachycephalic
+legLength: moderate
+country: united-kingdom
+roles:
+  - mastiff
+colors:
+  - fawn
+  - black
+patterns:
+  - mask
+  - brindle
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - other
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - gastric-dilatation-volvulus
+recognitions: []
+updatedAt: "2026-10-02"

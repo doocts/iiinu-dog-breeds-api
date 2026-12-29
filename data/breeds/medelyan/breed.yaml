@@ -1,0 +1,29 @@
+slug: medelyan
+heightCm: { min: 68, max: 102 }
+weightKg: { min: 90, max: 100 }
+size: giant
+breedType: purebred
+status: extinct
+coatType: medium
+bodyShape: other
+headShape: other
+legLength: other
+country: russia
+roles:
+  - mastiff
+colors:
+  - red
+  - brown
+  - white
+  - black
+  - silver
+patterns:
+  - mask
+eyeColors: []
+earTypes:
+  - other
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

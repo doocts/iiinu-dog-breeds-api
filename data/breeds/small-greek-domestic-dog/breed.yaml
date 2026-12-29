@@ -1,0 +1,27 @@
+slug: small-greek-domestic-dog
+heightCm: { min: 24, max: 28 }
+weightKg: { min: 4, max: 8 }
+size: small
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: greece
+roles:
+  - other
+colors:
+  - other
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

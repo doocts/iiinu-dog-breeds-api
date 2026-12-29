@@ -1,0 +1,28 @@
+slug: australian-barb
+heightCm: { min: 45, max: 51 }
+weightKg: { min: 11, max: 21 }
+lifeExpectancyYears: 14
+size: medium
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: australia
+roles:
+  - sheep
+colors:
+  - black
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - drop
+diseases:
+  - hip-dysplasia
+recognitions: []
+updatedAt: "2026-10-02"

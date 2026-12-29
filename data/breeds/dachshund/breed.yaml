@@ -1,0 +1,73 @@
+slug: dachshund
+heightCm: { min: 20, max: 23 }
+weightKg: { min: 7, max: 14 }
+lifeExpectancyYears: 14
+size: medium
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: smooth
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: short
+country: germany
+roles:
+  - hunt
+colors:
+  - black
+  - red
+  - brown
+  - tan
+  - other
+  - chocolate-and-tan
+  - black-and-cream
+  - cream
+  - wild-boar
+patterns:
+  - solid
+  - bicolor
+  - merle
+  - brindle
+  - sable
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - straight
+diseases:
+  - intervertebral-disc-disease
+  - progressive-retinal-atrophy
+  - patellar-luxation
+  - deafness
+  - epilepsy
+  - hip-dysplasia
+  - otitis-externa
+recognitions:
+  - kennelClub: akc
+    group: hound-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-4-hounds
+    status: recognized
+  - kennelClub: ckc
+    group: hounds
+    status: recognized
+  - kennelClub: fci
+    group: group-4-dachshunds
+    status: recognized
+    standardNumber: "148"
+  - kennelClub: jkc
+    group: group-4-dachshunds
+    status: recognized
+  - kennelClub: nzkc
+    group: hounds
+    status: recognized
+  - kennelClub: kc
+    group: hound
+    status: recognized
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-22"

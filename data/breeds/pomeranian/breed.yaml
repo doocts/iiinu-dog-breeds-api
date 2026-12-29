@@ -1,0 +1,84 @@
+slug: pomeranian
+heightCm: { min: 18, max: 30 }
+weightKg: { min: 1.4, max: 3.2 }
+lifeExpectancyYears: 14
+size: toy
+kennelClubSize: toy
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: germany
+roles:
+  - other
+colors:
+  - black
+  - blue
+  - brown
+  - cream
+  - fawn
+  - gold
+  - silver
+  - red
+  - tan
+  - white
+  - orange
+  - black-and-tan
+patterns:
+  - solid
+  - tan
+  - tricolor
+  - tuxedo
+  - parti
+  - brindle
+  - sable
+  - merle
+eyeColors:
+  - brown
+  - black
+earTypes:
+  - prick
+tailTypes:
+  - curl
+  - fan
+  - plume
+diseases:
+  - patellar-luxation
+  - dental-disease
+  - heart-disease
+  - cataracts
+  - progressive-retinal-atrophy
+  - tracheal-collapse
+  - alopecia-x
+  - cryptorchidism
+  - deafness
+  - glaucoma
+recognitions:
+  - kennelClub: akc
+    group: toy-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-1-toys
+    status: recognized
+  - kennelClub: ckc
+    group: toy-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-4-european-spitz
+    status: recognized
+    standardNumber: 097e
+  - kennelClub: jkc
+    group: group-5-spitz-and-primitive-types
+    status: recognized
+  - kennelClub: nzkc
+    group: toys
+    status: recognized
+  - kennelClub: kc
+    group: toy
+    status: recognized
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-19"

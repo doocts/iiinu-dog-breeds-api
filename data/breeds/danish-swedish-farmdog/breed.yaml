@@ -1,0 +1,46 @@
+slug: danish-swedish-farmdog
+heightCm: { min: 30, max: 39 }
+weightKg: { min: 7, max: 12 }
+lifeExpectancyYears: 13.5
+size: small
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: smooth
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: sweden
+roles:
+  - terrier
+colors:
+  - white
+  - black
+  - tan
+  - brown
+  - fawn
+patterns:
+  - parti
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - button
+  - rose
+tailTypes:
+  - straight
+  - sickle
+  - bob
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: working-group
+    status: recognized
+  - kennelClub: fci
+    group: section-1-pinscher-and-schnauzer-type
+    status: recognized
+    standardNumber: "356"
+  - kennelClub: ukc
+    group: terrier
+    status: recognized
+updatedAt: "2026-12-20"

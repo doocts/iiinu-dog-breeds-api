@@ -1,0 +1,58 @@
+slug: bavarian-mountain-hound
+heightCm: { min: 44, max: 52 }
+weightKg: { min: 20, max: 27 }
+lifeExpectancyYears: 12
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: germany
+roles:
+  - scent
+colors:
+  - red
+  - tan
+  - fawn
+  - brindle
+  - mahogany
+patterns:
+  - other
+  - brindle
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - hip-dysplasia
+  - joint-disease
+  - intervertebral-disc-disease
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: ankc
+    group: group-4-hounds
+    status: recognized
+  - kennelClub: ckc
+    group: miscellaneous-and-other-breeds
+    status: recognized
+  - kennelClub: fci
+    group: section-2-leash-scent-hounds
+    status: recognized
+    standardNumber: "217"
+  - kennelClub: nzkc
+    group: hounds
+    status: recognized
+  - kennelClub: kc
+    group: hound
+    status: recognized
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-19"

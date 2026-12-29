@@ -1,0 +1,60 @@
+slug: canadian-eskimo-dog
+heightCm: { min: 50, max: 70 }
+weightKg: { min: 18, max: 40 }
+lifeExpectancyYears: 12
+size: large
+kennelClubSize: medium
+breedType: purebred
+status: endangered
+coatType: double
+bodyShape: square
+headShape: dolichocephalic
+legLength: moderate
+country: canada
+roles:
+  - sled
+colors:
+  - black
+  - white
+  - silver
+  - red
+  - brown
+  - cream
+  - yellow
+  - tan
+patterns:
+  - solid
+  - piebald
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+  - brush
+diseases:
+  - hip-dysplasia
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: ankc
+    group: group-6-utility
+    status: recognized
+  - kennelClub: ckc
+    group: working-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-nordic-sledge-dogs
+    status: recognized
+    standardNumber: "211"
+  - kennelClub: nzkc
+    group: utility
+    status: recognized
+  - kennelClub: kc
+    group: working
+    status: recognized
+  - kennelClub: ukc
+    group: northern-breed
+    status: recognized
+updatedAt: "2026-12-20"

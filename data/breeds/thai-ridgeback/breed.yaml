@@ -1,0 +1,51 @@
+slug: thai-ridgeback
+heightCm: { min: 51, max: 61 }
+weightKg: { min: 16, max: 34 }
+lifeExpectancyYears: 12
+size: large
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: thailand
+roles:
+  - hunt
+colors:
+  - red
+  - black
+  - blue
+  - fawn
+  - silver
+patterns:
+  - solid
+  - mask
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - sickle
+diseases:
+  - hip-dysplasia
+  - dermatitis
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: fci
+    group: section-7-primitive-type-hunting-dogs
+    status: recognized
+    standardNumber: "338"
+  - kennelClub: jkc
+    group: group-5-spitz-and-primitive-types
+    status: recognized
+  - kennelClub: nzkc
+    group: hounds
+    status: recognized
+  - kennelClub: ukc
+    group: sighthound-and-pariah
+    status: recognized
+updatedAt: "2026-12-22"

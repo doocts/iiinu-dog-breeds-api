@@ -1,0 +1,41 @@
+slug: kromfohrlander
+heightCm: { min: 38, max: 46 }
+weightKg: { min: 9, max: 16 }
+lifeExpectancyYears: 14
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: rare
+coatType: wire
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: germany
+roles:
+  - companion
+colors:
+  - white
+  - brown
+  - black
+patterns:
+  - parti
+  - spot
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - sickle
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: fci
+    group: section-10-kromfohrlander
+    status: recognized
+    standardNumber: "192"
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-10-02"

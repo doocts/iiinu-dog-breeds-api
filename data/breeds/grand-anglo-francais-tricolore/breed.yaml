@@ -1,0 +1,38 @@
+slug: grand-anglo-francais-tricolore
+heightCm: { min: 60, max: 70 }
+weightKg: { min: 34.5, max: 35.5 }
+size: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: france
+roles:
+  - scent
+colors:
+  - black
+  - white
+  - tan
+patterns:
+  - tricolor
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - straight
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - degenerative-myelopathy
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "322"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-10-02"

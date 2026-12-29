@@ -1,0 +1,43 @@
+slug: bosnian-coarse-haired-hound
+heightCm: { min: 46, max: 56 }
+weightKg: { min: 16, max: 27 }
+lifeExpectancyYears: 12
+size: medium
+breedType: purebred
+status: existent
+coatType: wire
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: bosnia-herzegovina
+roles:
+  - scent
+colors:
+  - yellow
+  - silver
+  - black
+  - wheaten
+  - red
+  - black-and-white
+  - yellow-and-black
+patterns:
+  - solid
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - pyoderma
+  - eye-disease
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "155"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-17"

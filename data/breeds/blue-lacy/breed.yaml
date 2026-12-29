@@ -1,0 +1,32 @@
+slug: blue-lacy
+heightCm: { min: 43, max: 56 }
+weightKg: { min: 11, max: 25 }
+lifeExpectancyYears: 14
+size: medium
+breedType: purebred
+status: existent
+coatType: smooth
+bodyShape: square
+headShape: dolichocephalic
+legLength: moderate
+country: usa
+roles:
+  - cur
+colors:
+  - blue
+  - red
+  - cream
+  - silver
+patterns:
+  - solid
+  - tricolor
+eyeColors:
+  - brown
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - dock
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

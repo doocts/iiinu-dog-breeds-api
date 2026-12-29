@@ -1,0 +1,30 @@
+slug: chorkie
+size: toy
+breedType: designer-cross
+status: existent
+coatType: other
+bodyShape: unknown
+headShape: unknown
+legLength: unknown
+country: usa
+roles:
+  - companion
+colors:
+  - black
+  - tan
+  - brown
+  - gold
+  - black-and-tan
+patterns:
+  - solid
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - other
+diseases:
+  - patellar-luxation
+recognitions: []
+updatedAt: "2026-10-02"

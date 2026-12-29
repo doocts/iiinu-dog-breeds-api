@@ -1,0 +1,55 @@
+slug: hokkaido
+heightCm: { min: 46, max: 55 }
+weightKg: { min: 15, max: 25 }
+lifeExpectancyYears: 12
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: square
+headShape: dolichocephalic
+legLength: moderate
+country: japan
+roles:
+  - hunt
+colors:
+  - black
+  - red
+  - tan
+  - white
+  - other
+  - brindle
+  - sesame
+  - wolf-grey
+patterns:
+  - solid
+  - sable
+  - brindle
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+  - sickle
+diseases:
+  - collie-eye-anomaly
+  - hip-dysplasia
+  - patellar-luxation
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: fci
+    group: section-5-asian-spitz-and-related-breeds
+    status: recognized
+    standardNumber: "261"
+  - kennelClub: jkc
+    group: group-5-spitz-and-primitive-types
+    status: recognized
+  - kennelClub: ukc
+    group: northern-breed
+    status: recognized
+updatedAt: "2026-12-20"

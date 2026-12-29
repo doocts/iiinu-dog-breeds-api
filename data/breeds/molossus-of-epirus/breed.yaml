@@ -1,0 +1,31 @@
+slug: molossus-of-epirus
+heightCm: { min: 60, max: 71 }
+weightKg: { min: 40, max: 54 }
+size: giant
+breedType: landrace
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: brachycephalic
+legLength: moderate
+country: greece
+roles:
+  - mastiff
+colors:
+  - black
+  - brown
+  - fawn
+  - tan
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - hip-dysplasia
+recognitions: []
+updatedAt: "2026-12-22"

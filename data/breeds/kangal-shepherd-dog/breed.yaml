@@ -1,0 +1,54 @@
+slug: kangal-shepherd-dog
+heightCm: { min: 63, max: 80 }
+weightKg: { min: 40, max: 60 }
+lifeExpectancyYears: 12
+size: giant
+kennelClubSize: large
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: long
+country: turkey
+roles:
+  - mastiff
+colors:
+  - fawn
+  - cream
+  - tan
+  - wolf-grey
+  - brindle
+patterns:
+  - solid
+  - mask
+  - brindle
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - curl
+diseases:
+  - hip-dysplasia
+recognitions:
+  - kennelClub: ankc
+    group: group-6-utility
+    status: recognized
+  - kennelClub: fci
+    group: section-2-molossian-type
+    status: recognized
+    standardNumber: "331"
+  - kennelClub: jkc
+    group: group-2-pinscher-and-schnauzer-molossoid-swiss-mountain-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: utility
+    status: recognized
+  - kennelClub: kc
+    group: pastoral
+    status: recognized
+  - kennelClub: ukc
+    group: guardian-dog
+    status: recognized
+updatedAt: "2026-12-19"

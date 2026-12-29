@@ -1,0 +1,24 @@
+unknown:
+  name: Unknown
+barrel:
+  name: Barrel-chested
+  description: |-
+    Refers to dog breeds with a broad and barrel-shaped chest
+cobby:
+  name: Cobby build
+  description: |-
+    Refers to dog breeds with a short
+rectangular:
+  name: Rectangular build
+  description: |-
+    Refers to dog breeds with a body length that is longer than their height
+slab-side:
+  name: Slab-sided
+  description: |-
+    Refers to dog breeds with a wide-bodied
+square:
+  name: Square build
+  description: |-
+    Refers to dog breeds with a body length and height that are approximately the same
+other:
+  name: Other

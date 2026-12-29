@@ -1,0 +1,69 @@
+slug: bloodhound
+heightCm: { min: 58, max: 72 }
+weightKg: { min: 40, max: 54 }
+lifeExpectancyYears: 9.3
+size: giant
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: belgium
+roles:
+  - scent
+colors:
+  - black
+  - brown
+  - red
+  - tan
+  - liver
+patterns:
+  - tan
+  - solid
+  - saddle
+  - bicolor
+eyeColors:
+  - brown
+  - other
+  - hazel
+  - yellow
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - hip-dysplasia
+  - gastric-dilatation-volvulus
+  - entropion
+  - ectropion
+  - von-willebrand-disease
+  - cancer
+recognitions:
+  - kennelClub: akc
+    group: hound-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-4-hounds
+    status: recognized
+  - kennelClub: ckc
+    group: hounds
+    status: recognized
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "084"
+  - kennelClub: jkc
+    group: group-6-scenthounds-and-related-breeds
+    status: recognized
+  - kennelClub: nzkc
+    group: hounds
+    status: recognized
+  - kennelClub: kc
+    group: hound
+    status: recognized
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-22"

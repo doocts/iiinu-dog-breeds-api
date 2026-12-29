@@ -1,0 +1,24 @@
+unknown:
+  name: 不明
+barrel:
+  name: バレル型
+  description: |-
+    胴体が広く、胸部が強調されており、まるい形状を持つ犬種が該当する。
+cobby:
+  name: コビー型
+  description: |-
+    体が短く、脚が短くて太い、コンパクトな形状を持つ犬種が該当する。
+rectangular:
+  name: 長方形型
+  description: |-
+    体の長さが高さよりも長く、長方形の形状を持つ犬種が該当する。
+slab-side:
+  name: スラブサイド型
+  description: |-
+    体が幅広く、胴体が平らで筋肉質な形状を持つ犬種が該当する。
+square:
+  name: 正方形型
+  description: |-
+    体の長さと高さがほぼ同じくらいで、四角い形状を持つ犬種が該当する。
+other:
+  name: その他

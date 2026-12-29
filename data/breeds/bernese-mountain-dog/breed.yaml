@@ -1,0 +1,64 @@
+slug: bernese-mountain-dog
+heightCm: { min: 58, max: 70 }
+weightKg: { min: 34, max: 55 }
+lifeExpectancyYears: 8.4
+size: large
+kennelClubSize: giant
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: switzerland
+roles:
+  - work
+colors:
+  - black
+  - tan
+  - white
+patterns:
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - brush
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - cancer
+  - degenerative-myelopathy
+  - protein-losing-nephropathy
+  - mast-cell-tumor
+  - histiocytosis
+  - von-willebrand-disease
+  - gastric-dilatation-volvulus
+recognitions:
+  - kennelClub: akc
+    group: working-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-6-utility
+    status: recognized
+  - kennelClub: ckc
+    group: working-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-3-swiss-mountain-and-cattledogs
+    status: recognized
+    standardNumber: "045"
+  - kennelClub: jkc
+    group: group-2-pinscher-and-schnauzer-molossoid-swiss-mountain-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: utility
+    status: recognized
+  - kennelClub: kc
+    group: working
+    status: recognized
+  - kennelClub: ukc
+    group: guardian-dog
+    status: recognized
+updatedAt: "2026-12-20"

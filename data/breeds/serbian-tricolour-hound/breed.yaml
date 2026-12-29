@@ -1,0 +1,36 @@
+slug: serbian-tricolour-hound
+heightCm: { min: 44, max: 55 }
+weightKg: { min: 20, max: 25 }
+size: medium
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: serbia
+roles:
+  - scent
+colors:
+  - red
+  - black
+  - white
+  - tan
+patterns:
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "229"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-20"

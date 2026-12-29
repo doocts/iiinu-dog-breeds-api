@@ -1,0 +1,24 @@
+slug: garm
+size: giant
+status: legendary
+coatType: double
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: north-europe
+roles:
+  - work
+colors:
+  - black
+  - red
+patterns:
+  - solid
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - straight
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

@@ -1,0 +1,30 @@
+slug: maltipoo
+size: small
+breedType: designer-cross
+status: existent
+coatType: other
+bodyShape: unknown
+headShape: unknown
+legLength: unknown
+country: usa
+roles:
+  - companion
+colors:
+  - white
+  - cream
+  - apricot
+  - black
+  - silver
+patterns:
+  - solid
+  - other
+eyeColors:
+  - unknown
+earTypes:
+  - drop
+tailTypes:
+  - unknown
+diseases:
+  - patellar-luxation
+recognitions: []
+updatedAt: "2026-12-17"

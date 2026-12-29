@@ -1,0 +1,24 @@
+slug: cheshire-terrier
+size: small
+breedType: purebred
+status: extinct
+coatType: wire
+bodyShape: other
+headShape: other
+legLength: short
+country: united-kingdom
+roles:
+  - terrier
+colors:
+  - white
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - other
+tailTypes:
+  - whip
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,52 @@
+slug: czechoslovakian-wolfdog
+heightCm: { min: 60, max: 65 }
+weightKg: { min: 20, max: 30 }
+lifeExpectancyYears: 14
+size: large
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: slovakia
+roles:
+  - work
+colors:
+  - silver
+  - yellow-grey
+  - dark-grey
+patterns:
+  - solid
+  - other
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - saber
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+recognitions:
+  - kennelClub: akc
+    group: miscellaneous-class
+    status: miscellaneous
+  - kennelClub: ckc
+    group: miscellaneous-and-other-breeds
+    status: recognized
+  - kennelClub: fci
+    group: section-1-sheepdogs
+    status: recognized
+    standardNumber: "332"
+  - kennelClub: jkc
+    group: group-1-sheepdogs-and-cattle-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: working
+    status: recognized
+  - kennelClub: ukc
+    group: herding-dog
+    status: recognized
+updatedAt: "2026-12-19"

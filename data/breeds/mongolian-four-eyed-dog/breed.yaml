@@ -1,0 +1,30 @@
+slug: mongolian-four-eyed-dog
+heightCm: { min: 70, max: 75 }
+weightKg: { min: 50, max: 60 }
+lifeExpectancyYears: 16
+size: giant
+breedType: landrace
+status: rare
+coatType: double
+bodyShape: rectangular
+headShape: other
+legLength: moderate
+country: mongolia
+roles:
+  - mastiff
+colors:
+  - red
+  - black
+  - tan
+patterns:
+  - tan
+  - other
+eyeColors:
+  - brown
+earTypes:
+  - other
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

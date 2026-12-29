@@ -1,0 +1,38 @@
+slug: anglo-francais-de-petite-venerie
+heightCm: { min: 48, max: 56 }
+weightKg: { min: 16, max: 25 }
+lifeExpectancyYears: 12
+size: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: france
+roles:
+  - scent
+colors:
+  - white
+  - black
+  - fawn
+  - tan
+patterns:
+  - bicolor
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - straight
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "325"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-20"

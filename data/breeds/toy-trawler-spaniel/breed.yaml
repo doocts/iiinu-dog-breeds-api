@@ -1,0 +1,30 @@
+slug: toy-trawler-spaniel
+heightCm: { min: 23, max: 33 }
+weightKg: { min: 4.5, max: 6.8 }
+size: small
+breedType: purebred
+status: extinct
+coatType: long
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: united-kingdom
+roles:
+  - spaniel
+colors:
+  - brown
+  - white
+  - tan
+patterns:
+  - solid
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - drop
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

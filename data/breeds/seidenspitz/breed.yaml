@@ -1,0 +1,27 @@
+slug: seidenspitz
+heightCm: { min: 20, max: 30 }
+weightKg: { min: 1.4, max: 6.4 }
+size: toy
+breedType: purebred
+status: extinct
+coatType: silky
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: germany
+roles:
+  - other
+colors:
+  - white
+  - black
+patterns:
+  - solid
+eyeColors:
+  - black
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

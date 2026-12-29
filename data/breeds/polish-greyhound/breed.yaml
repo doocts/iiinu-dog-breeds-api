@@ -1,0 +1,45 @@
+slug: polish-greyhound
+heightCm: { min: 68, max: 81 }
+weightKg: { min: 27, max: 40 }
+lifeExpectancyYears: 12
+size: large
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: poland
+roles:
+  - sight
+colors:
+  - black
+  - blue
+  - brown
+  - cream
+  - fawn
+  - gold
+  - silver
+  - red
+  - tan
+  - white
+  - beige
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - folded
+tailTypes:
+  - sickle
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-3-short-haired-sighthounds
+    status: recognized
+    standardNumber: "333"
+  - kennelClub: ukc
+    group: sighthound-and-pariah
+    status: recognized
+updatedAt: "2026-10-02"

@@ -1,0 +1,30 @@
+slug: phu-quoc-ridgeback
+heightCm: { min: 48, max: 55 }
+weightKg: { min: 12, max: 20 }
+size: medium
+breedType: landrace
+status: rare
+coatType: short
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: vietnam
+roles:
+  - hunt
+colors:
+  - black
+  - fawn
+patterns:
+  - solid
+  - brindle
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - sickle
+diseases:
+  - dermoid-sinus
+recognitions: []
+updatedAt: "2026-10-02"

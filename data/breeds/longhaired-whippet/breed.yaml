@@ -1,0 +1,26 @@
+slug: longhaired-whippet
+heightCm: { min: 44, max: 56 }
+weightKg: { min: 11, max: 18 }
+size: medium
+breedType: purebred
+status: existent
+coatType: medium
+bodyShape: other
+headShape: dolichocephalic
+legLength: long
+country: usa
+roles:
+  - sight
+colors:
+  - other
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - folded
+tailTypes:
+  - whip
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

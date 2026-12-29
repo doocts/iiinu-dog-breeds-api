@@ -1,0 +1,57 @@
+slug: medium-poodle
+heightCm: { min: 38, max: 45 }
+weightKg: { min: 8, max: 15 }
+lifeExpectancyYears: 14
+size: medium
+breedType: purebred
+status: existent
+coatType: curly
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: france
+roles:
+  - water
+colors:
+  - black
+  - white
+  - fawn
+  - brown
+  - cream
+  - red
+  - silver
+  - tan
+  - apricot
+patterns:
+  - solid
+  - parti
+  - tan
+  - tricolor
+  - brindle
+eyeColors:
+  - brown
+  - black
+earTypes:
+  - drop
+tailTypes: []
+diseases:
+  - hip-dysplasia
+  - progressive-retinal-atrophy
+  - degenerative-myelopathy
+  - von-willebrand-disease
+  - patellar-luxation
+  - legg-calve-perthes-disease
+  - otitis-externa
+  - epilepsy
+recognitions:
+  - kennelClub: akc
+    group: non-sporting-group
+    status: recognized
+  - kennelClub: fci
+    group: section-2-poodle
+    status: recognized
+    standardNumber: 172b
+  - kennelClub: jkc
+    group: group-9-companion-and-toy-dogs
+    status: recognized
+updatedAt: "2026-12-19"

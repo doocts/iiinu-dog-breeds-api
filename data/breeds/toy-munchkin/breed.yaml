@@ -1,0 +1,28 @@
+slug: toy-munchkin
+heightCm: { min: 10, max: 15 }
+weightKg: { min: 0.9, max: 2 }
+size: toy
+breedType: designer-cross
+status: rare
+coatType: short
+bodyShape: other
+headShape: other
+legLength: short
+country: usa
+roles:
+  - other
+colors:
+  - other
+patterns:
+  - solid
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - other
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

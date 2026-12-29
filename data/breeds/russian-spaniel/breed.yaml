@@ -1,0 +1,33 @@
+slug: russian-spaniel
+heightCm: { min: 38, max: 45 }
+weightKg: { min: 9, max: 16 }
+lifeExpectancyYears: 14
+size: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: russia
+roles:
+  - spaniel
+colors:
+  - black
+  - brown
+  - white
+  - other
+patterns:
+  - bicolor
+  - parti
+  - roan
+  - other
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - straight
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

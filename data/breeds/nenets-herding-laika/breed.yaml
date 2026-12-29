@@ -1,0 +1,31 @@
+slug: nenets-herding-laika
+heightCm: { min: 40, max: 50 }
+weightKg: { min: 10, max: 15 }
+size: medium
+breedType: landrace
+status: rare
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: long
+country: russia
+roles:
+  - sheep
+colors:
+  - silver
+  - red
+  - brown
+  - white
+  - black
+patterns:
+  - sable
+  - parti
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - sickle
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

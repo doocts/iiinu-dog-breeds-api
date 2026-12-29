@@ -1,0 +1,31 @@
+slug: karelo-finnish-laika
+heightCm: { min: 38, max: 50 }
+weightKg: { min: 14, max: 16 }
+size: medium
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: russia
+roles:
+  - hunt
+colors:
+  - red
+  - fawn
+  - black
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases: []
+recognitions:
+  - kennelClub: fci
+    status: recognized
+    standardNumber: "049"
+updatedAt: "2026-12-17"

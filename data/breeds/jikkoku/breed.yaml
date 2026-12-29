@@ -1,0 +1,29 @@
+slug: jikkoku
+heightCm: { max: 40 }
+weightKg: { max: 11 }
+size: medium
+breedType: landrace
+status: endangered
+coatType: double
+bodyShape: other
+headShape: mesocephalic
+legLength: moderate
+country: japan
+roles:
+  - hunt
+colors:
+  - red
+  - brown
+  - black
+patterns:
+  - sable
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

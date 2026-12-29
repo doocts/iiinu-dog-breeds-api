@@ -1,0 +1,32 @@
+slug: skoll
+heightCm: { min: 60, max: 75 }
+weightKg: { min: 35, max: 50 }
+lifeExpectancyYears: 11
+size: large
+status: legendary
+coatType: double
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: norway
+roles:
+  - work
+colors:
+  - black
+  - silver
+  - other
+patterns:
+  - solid
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+recognitions: []
+updatedAt: "2026-12-20"

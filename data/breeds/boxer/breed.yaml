@@ -1,0 +1,61 @@
+slug: boxer
+heightCm: { min: 53, max: 63 }
+weightKg: { min: 25, max: 32 }
+lifeExpectancyYears: 10
+size: large
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: square
+headShape: brachycephalic
+legLength: moderate
+country: germany
+roles:
+  - mastiff
+colors:
+  - fawn
+  - white
+patterns:
+  - solid
+  - brindle
+  - mask
+eyeColors:
+  - brown
+earTypes:
+  - cropped
+  - drop
+tailTypes:
+  - dock
+  - gay
+diseases:
+  - hip-dysplasia
+  - dilated-cardiomyopathy
+  - cancer
+recognitions:
+  - kennelClub: akc
+    group: working-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-6-utility
+    status: recognized
+  - kennelClub: ckc
+    group: working-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-2-molossian-type
+    status: recognized
+    standardNumber: "144"
+  - kennelClub: jkc
+    group: group-2-pinscher-and-schnauzer-molossoid-swiss-mountain-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: utility
+    status: recognized
+  - kennelClub: kc
+    group: working
+    status: recognized
+  - kennelClub: ukc
+    group: guardian-dog
+    status: recognized
+updatedAt: "2026-12-19"

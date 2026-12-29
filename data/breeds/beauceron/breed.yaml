@@ -1,0 +1,63 @@
+slug: beauceron
+heightCm: { min: 61, max: 70 }
+weightKg: { min: 30, max: 45 }
+lifeExpectancyYears: 11
+size: large
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: france
+roles:
+  - sheep
+colors:
+  - black
+  - tan
+  - silver
+patterns:
+  - tan
+  - harlequin
+  - bicolor
+  - tricolor
+  - merle
+eyeColors:
+  - brown
+earTypes:
+  - cropped
+  - drop
+  - semi-prick
+tailTypes:
+  - hook
+diseases:
+  - hip-dysplasia
+  - joint-disease
+recognitions:
+  - kennelClub: akc
+    group: herding-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-5-working-dogs
+    status: recognized
+  - kennelClub: ckc
+    group: miscellaneous-and-other-breeds
+    status: recognized
+  - kennelClub: fci
+    group: section-1-sheepdogs
+    status: recognized
+    standardNumber: "044"
+  - kennelClub: jkc
+    group: group-1-sheepdogs-and-cattle-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: working
+    status: recognized
+  - kennelClub: kc
+    group: pastoral
+    status: recognized
+  - kennelClub: ukc
+    group: herding-dog
+    status: recognized
+updatedAt: "2026-12-19"

@@ -1,0 +1,28 @@
+slug: belgrade-terrier
+size: small
+breedType: landrace
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: unknown
+legLength: short
+country: serbia
+roles:
+  - terrier
+colors:
+  - fawn
+  - black
+  - white
+patterns:
+  - saddle
+  - solid
+  - piebald
+eyeColors:
+  - unknown
+earTypes:
+  - drop
+tailTypes:
+  - unknown
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

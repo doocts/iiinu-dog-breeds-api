@@ -1,0 +1,29 @@
+slug: timons-biter
+heightCm: { min: 45, max: 55 }
+weightKg: { min: 15, max: 25 }
+size: medium
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: australia
+roles:
+  - cattle
+colors:
+  - tan
+  - other
+patterns:
+  - solid
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - semi-prick
+tailTypes:
+  - whip
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

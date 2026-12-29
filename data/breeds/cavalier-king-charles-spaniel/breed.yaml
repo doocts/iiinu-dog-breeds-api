@@ -1,0 +1,66 @@
+slug: cavalier-king-charles-spaniel
+heightCm: { min: 30, max: 33 }
+weightKg: { min: 5.4, max: 8.2 }
+lifeExpectancyYears: 11.5
+size: small
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: silky
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: united-kingdom
+roles:
+  - spaniel
+colors:
+  - black
+  - red
+  - tan
+  - white
+  - blenheim
+  - black-and-tan
+  - ruby
+patterns:
+  - solid
+  - bicolor
+  - tricolor
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - dock
+  - feathered
+diseases:
+  - mitral-valve-disease
+  - syringomyelia
+  - otitis-externa
+recognitions:
+  - kennelClub: akc
+    group: toy-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-1-toys
+    status: recognized
+  - kennelClub: ckc
+    group: toy-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-7-english-toy-spaniels
+    status: recognized
+    standardNumber: "136"
+  - kennelClub: jkc
+    group: group-9-companion-and-toy-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: toys
+    status: recognized
+  - kennelClub: kc
+    group: toy
+    status: recognized
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-17"

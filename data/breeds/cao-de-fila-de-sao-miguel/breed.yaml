@@ -1,0 +1,34 @@
+slug: cao-de-fila-de-sao-miguel
+heightCm: { min: 48, max: 61 }
+weightKg: { min: 21, max: 35 }
+lifeExpectancyYears: 14
+size: large
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: square
+headShape: mesocephalic
+legLength: long
+country: portugal
+roles:
+  - cattle
+colors:
+  - fawn
+  - black
+  - silver
+patterns:
+  - brindle
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - dock
+diseases:
+  - gastric-dilatation-volvulus
+recognitions:
+  - kennelClub: fci
+    group: section-1-sheepdogs
+    status: recognized
+    standardNumber: "340"
+updatedAt: "2026-12-17"

@@ -1,0 +1,35 @@
+slug: patterdale-terrier
+heightCm: { min: 25, max: 38 }
+weightKg: { min: 5.5, max: 6 }
+lifeExpectancyYears: 10
+size: small
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: square
+headShape: dolichocephalic
+legLength: moderate
+country: united-kingdom
+roles:
+  - terrier
+colors:
+  - black
+  - red
+  - brown
+  - tan
+  - black-and-tan
+patterns:
+  - other
+  - bicolor
+eyeColors:
+  - other
+earTypes:
+  - folded
+tailTypes:
+  - dock
+diseases: []
+recognitions:
+  - kennelClub: ukc
+    group: terrier
+    status: recognized
+updatedAt: "2026-12-17"

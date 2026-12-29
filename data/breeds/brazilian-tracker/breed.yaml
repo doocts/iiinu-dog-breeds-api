@@ -1,0 +1,36 @@
+slug: brazilian-tracker
+heightCm: { min: 56, max: 65 }
+weightKg: { min: 21, max: 33 }
+lifeExpectancyYears: 13
+size: large
+breedType: purebred
+status: rare
+coatType: smooth
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: long
+country: brazil
+roles:
+  - scent
+colors:
+  - black
+  - blue
+  - brown
+  - white
+patterns:
+  - roan
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "275"
+updatedAt: "2026-10-02"

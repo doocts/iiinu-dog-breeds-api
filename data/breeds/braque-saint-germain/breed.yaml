@@ -1,0 +1,40 @@
+slug: braque-saint-germain
+heightCm: { min: 56, max: 62 }
+weightKg: { min: 18, max: 25 }
+lifeExpectancyYears: 13
+size: medium
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: france
+roles:
+  - pointer
+colors:
+  - white
+  - fawn
+  - lemon
+patterns:
+  - tan
+  - spot
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - straight
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: fci
+    group: section-1-continental-pointing-dogs
+    status: recognized
+    standardNumber: "115"
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-22"

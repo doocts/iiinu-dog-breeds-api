@@ -1,0 +1,31 @@
+slug: villanuco-de-las-encartaciones
+heightCm: { min: 30, max: 40 }
+weightKg: { min: 4, max: 8.5 }
+size: small
+breedType: purebred
+status: endangered
+coatType: short
+bodyShape: other
+headShape: mesocephalic
+legLength: moderate
+country: spain
+roles:
+  - terrier
+colors:
+  - black
+  - white
+  - tan
+  - other
+patterns:
+  - solid
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

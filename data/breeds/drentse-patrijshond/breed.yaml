@@ -1,0 +1,44 @@
+slug: drentse-patrijshond
+heightCm: { min: 55, max: 63 }
+weightKg: { min: 25, max: 33.1 }
+size: large
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: medium
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: netherlands
+roles:
+  - pointer
+colors:
+  - white
+  - brown
+  - brown-and-white
+patterns:
+  - tan
+  - piebald
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - progressive-retinal-atrophy
+  - hereditary-stomatocytosis
+  - hip-dysplasia
+  - elbow-dysplasia
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: fci
+    group: section-1-continental-pointing-dogs
+    status: recognized
+    standardNumber: "224"
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-22"

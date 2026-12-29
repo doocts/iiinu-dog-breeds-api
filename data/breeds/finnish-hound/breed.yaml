@@ -1,0 +1,43 @@
+slug: finnish-hound
+heightCm: { min: 52, max: 61 }
+weightKg: { min: 20, max: 25 }
+lifeExpectancyYears: 12
+size: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: finland
+roles:
+  - scent
+colors:
+  - black
+  - tan
+  - white
+patterns:
+  - tricolor
+  - saddle
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - cerebellar-abiotrophy
+  - hip-dysplasia
+  - dilated-cardiomyopathy
+  - lymphoma
+  - black-hair-follicular-dysplasia
+  - atopic-dermatitis
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "051"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-22"

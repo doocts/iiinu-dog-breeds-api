@@ -1,0 +1,72 @@
+unknown:
+  name: Unknown
+bicolor:
+  name: Bicolor
+  description: |-
+    A coat made up of two distinct colors.
+brindle:
+  name: Brindle
+  description: |-
+    Dark, tiger-like stripes over a lighter base color.
+grizzle:
+  name: Grizzle
+  description: |-
+    Hairs with a different color at the root and the tip, giving the coat a grayed look.
+harlequin:
+  name: Harlequin
+  description: |-
+    Irregular, torn-edged black patches on a white background, seen mainly in the Great Dane.
+mask:
+  name: Mask
+  description: |-
+    A face, especially the muzzle, that is darker than the rest of the body.
+merle:
+  name: Merle
+  description: |-
+    A base color diluted unevenly, with irregular patches of the full color left in it. Called dapple in Dachshunds.
+parti:
+  name: Parti
+  description: |-
+    A mostly white coat with patches of another color.
+roan:
+  name: Roan
+  description: |-
+    White and colored hairs mixed together, giving an overall lighter appearance.
+sable:
+  name: Sable
+  description: |-
+    Light-colored hairs with black tips.
+saddle:
+  name: Saddle
+  description: |-
+    A dark area over the back and sides, shaped like a saddle.
+solid:
+  name: Solid
+  description: |-
+    A coat of a single color over the whole body.
+spot:
+  name: Spot
+  description: |-
+    Distinct spots scattered over the base color.
+tan:
+  name: Tan
+  description: |-
+    A dark base color with tan markings above the eyes and on the muzzle, chest and legs.
+tricolor:
+  name: Tricolor
+  description: |-
+    A coat made up of three colors, most often black, white and tan.
+tuxedo:
+  name: Tuxedo
+  description: |-
+    A mostly black or dark coat with white on areas such as the chest and feet.
+piebald:
+  name: Piebald
+  description: |-
+    Large, clearly edged patches of color on a white background.
+ticked:
+  name: Ticked
+  description: |-
+    Small flecks of color scattered over the white areas of the coat.
+other:
+  name: Other

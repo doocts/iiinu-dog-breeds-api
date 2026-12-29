@@ -1,0 +1,27 @@
+slug: paisley-terrier
+heightCm: { min: 25, max: 30 }
+weightKg: { min: 7, max: 7.3 }
+size: small
+breedType: purebred
+status: extinct
+coatType: silky
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: short
+country: united-kingdom
+roles:
+  - terrier
+colors:
+  - blue
+  - tan
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

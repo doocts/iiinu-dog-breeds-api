@@ -1,0 +1,37 @@
+slug: texas-heeler
+heightCm: { min: 43, max: 56 }
+weightKg: { min: 11, max: 30 }
+lifeExpectancyYears: 14
+size: medium
+breedType: designer-cross
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: usa
+roles:
+  - herding
+colors:
+  - black
+  - blue
+  - tan
+  - white
+  - other
+patterns:
+  - solid
+  - tan
+  - tricolor
+  - merle
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - bob
+diseases:
+  - hip-dysplasia
+  - deafness
+  - blindness
+recognitions: []
+updatedAt: "2026-10-02"

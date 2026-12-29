@@ -1,0 +1,28 @@
+slug: dropper
+size: large
+breedType: designer-cross
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: long
+country: united-kingdom
+roles:
+  - pointer
+colors:
+  - white
+  - tan
+  - brown
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - whip
+diseases:
+  - hip-dysplasia
+recognitions: []
+updatedAt: "2026-12-17"

@@ -1,0 +1,32 @@
+slug: mulins-feist
+heightCm: { min: 38, max: 45 }
+weightKg: { min: 6.8, max: 14 }
+lifeExpectancyYears: 14
+size: medium
+breedType: purebred
+status: rare
+coatType: smooth
+bodyShape: other
+headShape: other
+legLength: long
+country: usa
+roles:
+  - tree
+colors:
+  - black
+  - yellow
+  - white
+  - tan
+patterns:
+  - solid
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - drop
+diseases:
+  - patellar-luxation
+recognitions: []
+updatedAt: "2026-10-02"

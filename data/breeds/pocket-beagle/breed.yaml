@@ -1,0 +1,25 @@
+slug: pocket-beagle
+heightCm: { min: 20, max: 25 }
+size: toy
+breedType: purebred
+status: extinct
+coatType: unknown
+bodyShape: unknown
+headShape: unknown
+legLength: unknown
+country: united-kingdom
+roles:
+  - scent
+colors:
+  - unknown
+patterns:
+  - unknown
+eyeColors:
+  - unknown
+earTypes:
+  - drop
+tailTypes:
+  - unknown
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

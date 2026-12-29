@@ -1,0 +1,47 @@
+slug: teddy-roosevelt-terrier
+heightCm: { min: 20.3, max: 38.1 }
+weightKg: { min: 3.6, max: 11.3 }
+lifeExpectancyYears: 14
+size: small
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: short
+country: usa
+roles:
+  - terrier
+colors:
+  - white
+  - black
+  - tan
+  - brown
+  - other
+patterns:
+  - solid
+  - bicolor
+  - tricolor
+  - tan
+  - piebald
+eyeColors:
+  - brown
+earTypes:
+  - button
+tailTypes:
+  - bob
+diseases:
+  - cataracts
+  - progressive-retinal-atrophy
+  - patellar-luxation
+  - heart-disease
+  - allergies
+recognitions:
+  - kennelClub: akc
+    group: terrier-group
+    status: recognized
+  - kennelClub: ukc
+    group: terrier
+    status: recognized
+updatedAt: "2026-12-20"

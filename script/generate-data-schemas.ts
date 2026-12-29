@@ -1,7 +1,8 @@
 /**
- * pnpm data:schemas [root]: writes the JSON Schemas of the seed data files to `<root>/schemas/` (default `data/schemas/`), from the
- * zod definitions in shared/data/schema.ts. Slugs come from the values files, so editors can
- * complete them. CI regenerates the schemas and fails when the committed ones differ.
+ * pnpm data:schemas [root]: writes the JSON Schemas of the seed data files to `<root>/schemas/`
+ * (default `data/schemas/`), from the zod definitions in shared/data/schema.ts. Slugs come from
+ * the values files, so editors can complete them. CI regenerates the schemas and fails when the
+ * committed ones differ.
  */
 import { existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -27,7 +28,8 @@ const ROOT = process.argv[2] ?? "data";
 const OUTPUT = join(ROOT, "schemas");
 
 if (!existsSync(ROOT)) {
-  console.log(`data:schemas: no ${ROOT}/ folder, nothing to generate.`);
+  console.error(`data:schemas: the data folder ${ROOT}/ does not exist.`);
+  process.exitCode = 1;
 } else {
   const slugs = readSlugSets(ROOT);
   const schemas: Record<string, z.ZodType> = {

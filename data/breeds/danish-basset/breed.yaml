@@ -1,0 +1,29 @@
+slug: danish-basset
+heightCm: { min: 32, max: 38 }
+weightKg: { min: 8, max: 16 }
+lifeExpectancyYears: 12
+size: medium
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: short
+country: denmark
+roles:
+  - scent
+colors:
+  - other
+patterns:
+  - solid
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - brush
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

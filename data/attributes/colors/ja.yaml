@@ -1,0 +1,492 @@
+unknown:
+  name: 不明
+  reading: フメイ
+black:
+  name: ブラック
+  reading: ブラック
+  description: |-
+    犬の被毛が黒全体となる色。一部の品種では、黒の被毛は毛先まで深く色づいています。
+blue:
+  name: ブルー
+  reading: ブルー
+  description: |-
+    実際には青ではなく、淡い灰色から深い鼠色までの範囲を指します。
+brown:
+  name: ブラウン（チョコレート）
+  reading: ブラウン
+  description: |-
+    茶色の被毛で、その色合いは淡いキャラメル色から深いチョコレート色までさまざまです。
+cream:
+  name: クリーム
+  reading: クリーム
+  description: |-
+    薄い黄色から淡い茶色に近い色で、ホワイトよりも色味がついているものの、それほど濃くない色。
+fawn:
+  name: フォーン
+  reading: フォーン
+  description: |-
+    淡黄色から淡茶色、淡い赤褐色を指す。これらの色は一般的にかなり淡い。
+gold:
+  name: ゴールド
+  reading: ゴールド
+  description: |-
+    黄金色の毛色で、イエローよりも色が濃い傾向があります。
+silver:
+  name: グレー（シルバー）
+  reading: グレー
+  description: |-
+    シルバーや灰色の毛色は、ブルーよりも明るい色を指します。
+red:
+  name: レッド
+  reading: レッド
+  description: |-
+    赤または赤褐色の被毛を指し、色は淡いシナモン色から深い銅色まで変化します。
+tan:
+  name: タン
+  reading: タン
+  description: |-
+    黄褐色の被毛を指し、その色合いは淡いから濃いまでさまざまです。
+white:
+  name: ホワイト
+  reading: ホワイト
+  description: |-
+    犬の被毛が白全体となる色。完全に白い犬もいれば、部分的に白い犬もいます。
+yellow:
+  name: イエロー
+  reading: イエロー
+  description: |-
+    黄色の被毛で、その色合いは淡いクリーム色から濃いゴールド色までさまざまです。
+other:
+  name: その他
+  reading: ソノタ
+  description: |-
+    その他の被毛の色。
+agouti:
+  name: アグーチ
+  reading: アグーチ
+amber:
+  name: アンバー
+  reading: アンバー
+apricot:
+  name: アプリコット
+  reading: アプリコット
+apricot-fawn:
+  name: アプリコット・フォーン
+  reading: アプリコット・フォーン
+badger:
+  name: バジャー
+  reading: バジャー
+beige:
+  name: ベージュ
+  reading: ベージュ
+biscuit:
+  name: ビスケット
+  reading: ビスケット
+black-and-blue:
+  name: ブラック・アンド・ブルー
+  reading: ブラック・アンド・ブルー
+black-and-cream:
+  name: ブラック・アンド・クリーム
+  reading: ブラック・アンド・クリーム
+black-and-gold:
+  name: ブラック・アンド・ゴールド
+  reading: ブラック・アンド・ゴールド
+black-and-grey:
+  name: ブラック・アンド・グレー
+  reading: ブラック・アンド・グレー
+black-and-mahogany:
+  name: ブラック・アンド・マホガニー
+  reading: ブラック・アンド・マホガニー
+black-and-reddish:
+  name: ブラック・アンド・レディッシュ
+  reading: ブラック・アンド・レディッシュ
+black-and-silver:
+  name: ブラック・アンド・シルバー
+  reading: ブラック・アンド・シルバー
+black-and-tan:
+  name: ブラック・アンド・タン
+  reading: ブラック・アンド・タン
+black-and-white:
+  name: ブラック・アンド・ホワイト
+  reading: ブラック・アンド・ホワイト
+black-brindle:
+  name: ブラック・ブリンドル
+  reading: ブラック・ブリンドル
+black-sesame:
+  name: ブラック・ゴマ
+  reading: ブラック・ゴマ
+black-white-and-tan:
+  name: ブラック・ホワイト・アンド・タン
+  reading: ブラック・ホワイト・アンド・タン
+black-with-brindle-trim:
+  name: ブラック・ウィズ・ブリンドル・トリム
+  reading: ブラック・ウィズ・ブリンドル・トリム
+black-with-gray-hairs:
+  name: ブラック・ウィズ・グレー・ヘアーズ
+  reading: ブラック・ウィズ・グレー・ヘアーズ
+blenheim:
+  name: ブレンハイム
+  reading: ブレンハイム
+blonde:
+  name: ブロンド
+  reading: ブロンド
+blue-and-tan:
+  name: ブルー・アンド・タン
+  reading: ブルー・アンド・タン
+blue-fawn:
+  name: ブルー・フォーン
+  reading: ブルー・フォーン
+blue-merle:
+  name: ブルー・マール
+  reading: ブルー・マール
+blue-roan:
+  name: ブルー・ローン
+  reading: ブルー・ローン
+bluetick:
+  name: ブルーティック
+  reading: ブルーティック
+boar-grey:
+  name: ボアグレー
+  reading: ボアグレー
+brindle:
+  name: ブリンドル
+  reading: ブリンドル
+bronze:
+  name: ブロンズ
+  reading: ブロンズ
+brown-and-tan:
+  name: ブラウン・アンド・タン
+  reading: ブラウン・アンド・タン
+brown-and-white:
+  name: ブラウン・アンド・ホワイト
+  reading: ブラウン・アンド・ホワイト
+brown-roan:
+  name: ブラウン・ローン
+  reading: ブラウン・ローン
+buff:
+  name: バフ
+  reading: バフ
+cafe-au-lait:
+  name: カフェ・オ・レ
+  reading: カフェ・オ・レ
+chestnut:
+  name: チェスナット
+  reading: チェスナット
+chestnut-brown:
+  name: チェスナット・ブラウン
+  reading: チェスナット・ブラウン
+chestnut-red:
+  name: チェスナット・レッド
+  reading: チェスナット・レッド
+chocolate-and-tan:
+  name: チョコレート・アンド・タン
+  reading: チョコレート・アンド・タン
+chocolate-and-white:
+  name: チョコレート・アンド・ホワイト
+  reading: チョコレート・アンド・ホワイト
+color-headed-white:
+  name: カラー・ヘッデッド・ホワイト
+  reading: カラー・ヘッデッド・ホワイト
+copper:
+  name: コッパー
+  reading: コッパー
+copper-red:
+  name: コッパー・レッド
+  reading: コッパー・レッド
+dark-grey:
+  name: ダーク・グレー
+  reading: ダーク・グレー
+dark-grizzle:
+  name: ダーク・グリズル
+  reading: ダーク・グリズル
+dark-wheaten:
+  name: ダーク・ウィートン
+  reading: ダーク・ウィートン
+dead-leaf:
+  name: デッド・リーフ
+  reading: デッド・リーフ
+dove-grey:
+  name: ドーヴ・グレー
+  reading: ドーヴ・グレー
+elephant-grey:
+  name: エレファント・グレー
+  reading: エレファント・グレー
+fawn-and-tan:
+  name: フォーン・アンド・タン
+  reading: フォーン・アンド・タン
+fulvous:
+  name: フルバス
+  reading: フルバス
+ginger:
+  name: ジンジャー
+  reading: ジンジャー
+golden-liver:
+  name: ゴールデン・レバー
+  reading: ゴールデン・レバー
+golden-red:
+  name: ゴールデン・レッド
+  reading: ゴールデン・レッド
+grey-and-white:
+  name: グレー・アンド・ホワイト
+  reading: グレー・アンド・ホワイト
+grey-blue:
+  name: グレー・ブルー
+  reading: グレー・ブルー
+grey-brindle:
+  name: グレー・ブリンドル
+  reading: グレー・ブリンドル
+grey-shaded:
+  name: グレー・シェーデッド
+  reading: グレー・シェーデッド
+greyish-brown:
+  name: グレイッシュ・ブラウン
+  reading: グレイッシュ・ブラウン
+greyish-yellow:
+  name: グレイッシュ・イエロー
+  reading: グレイッシュ・イエロー
+grizzle:
+  name: グリズル
+  reading: グリズル
+grizzle-and-tan:
+  name: グリズル・アンド・タン
+  reading: グリズル・アンド・タン
+hare-coat:
+  name: ヘア・コート
+  reading: ヘア・コート
+havana-brown:
+  name: ハバナ・ブラウン
+  reading: ハバナ・ブラウン
+hazelnut:
+  name: ヘーゼルナット
+  reading: ヘーゼルナット
+honey:
+  name: ハニー
+  reading: ハニー
+iron-grey:
+  name: アイアン・グレー
+  reading: アイアン・グレー
+isabella:
+  name: イザベラ
+  reading: イザベラ
+isabella-and-tan:
+  name: イザベラ・アンド・タン
+  reading: イザベラ・アンド・タン
+ivory:
+  name: アイボリー
+  reading: アイボリー
+ivory-white:
+  name: アイボリー・ホワイト
+  reading: アイボリー・ホワイト
+leaden:
+  name: レデン
+  reading: レデン
+lemon:
+  name: レモン
+  reading: レモン
+lemon-belton:
+  name: レモン・ベルトン
+  reading: レモン・ベルトン
+light-grey:
+  name: ライト・グレー
+  reading: ライト・グレー
+lilac:
+  name: ライラック
+  reading: ライラック
+liver:
+  name: レバー
+  reading: レバー
+liver-and-tan:
+  name: レバー・アンド・タン
+  reading: レバー・アンド・タン
+liver-and-white:
+  name: レバー・アンド・ホワイト
+  reading: レバー・アンド・ホワイト
+liver-belton:
+  name: レバー・ベルトン
+  reading: レバー・ベルトン
+liver-red:
+  name: レバー・レッド
+  reading: レバー・レッド
+liver-roan:
+  name: レバー・ローン
+  reading: レバー・ローン
+liver-white-and-tan:
+  name: レバー・ホワイト・アンド・タン
+  reading: レバー・ホワイト・アンド・タン
+mahogany:
+  name: マホガニー
+  reading: マホガニー
+mantle:
+  name: マントル
+  reading: マントル
+mouse-grey:
+  name: マウス・グレー
+  reading: マウス・グレー
+mustard:
+  name: マスタード
+  reading: マスタード
+orange:
+  name: オレンジ
+  reading: オレンジ
+orange-belton:
+  name: オレンジ・ベルトン
+  reading: オレンジ・ベルトン
+orange-roan:
+  name: オレンジ・ローン
+  reading: オレンジ・ローン
+pale-ivory:
+  name: ペール・アイボリー
+  reading: ペール・アイボリー
+pale-yellow:
+  name: ペール・イエロー
+  reading: ペール・イエロー
+parti-color:
+  name: パルティ・カラー
+  reading: パルティ・カラー
+pepper:
+  name: ペッパー
+  reading: ペッパー
+piebald:
+  name: パイボールド
+  reading: パイボールド
+pied:
+  name: パイド
+  reading: パイド
+pink:
+  name: ピンク
+  reading: ピンク
+red-and-tan:
+  name: レッド・アンド・タン
+  reading: レッド・アンド・タン
+red-and-white:
+  name: レッド・アンド・ホワイト
+  reading: レッド・アンド・ホワイト
+red-gold:
+  name: レッド・ゴールド
+  reading: レッド・ゴールド
+red-grizzle:
+  name: レッド・グリズル
+  reading: レッド・グリズル
+red-merle:
+  name: レッド・マール
+  reading: レッド・マール
+red-sesame:
+  name: レッド・ゴマ
+  reading: レッド・ゴマ
+red-wheaten:
+  name: レッド・ウィートン
+  reading: レッド・ウィートン
+reddish-brown:
+  name: レディッシュ・ブラウン
+  reading: レディッシュ・ブラウン
+redtick:
+  name: レッドティック
+  reading: レッドティック
+roan:
+  name: ローン
+  reading: ローン
+roe-grey:
+  name: ロー・グレー
+  reading: ロー・グレー
+ruby:
+  name: ルビー
+  reading: ルビー
+russet:
+  name: ラセット
+  reading: ラセット
+sable:
+  name: セーブル
+  reading: セーブル
+sable-and-white:
+  name: セーブル・アンド・ホワイト
+  reading: セーブル・アンド・ホワイト
+sable-merle:
+  name: セーブル・マール
+  reading: セーブル・マール
+salt-and-pepper:
+  name: ソルト・アンド・ペッパー
+  reading: ソルト・アンド・ペッパー
+sandy:
+  name: サンディ
+  reading: サンディ
+seal:
+  name: シール
+  reading: シール
+sesame:
+  name: ゴマ
+  reading: ゴマ
+shower-of-hail:
+  name: シャワー・オブ・ヘール
+  reading: シャワー・オブ・ヘール
+silver-fawn:
+  name: シルバー・フォーン
+  reading: シルバー・フォーン
+silver-tipped:
+  name: シルバー・ティップド
+  reading: シルバー・ティップド
+slate-colored:
+  name: スレート・カラード
+  reading: スレート・カラード
+slate-grey:
+  name: スレート・グレー
+  reading: スレート・グレー
+smoke-colored:
+  name: スモーク・カラード
+  reading: スモーク・カラード
+stag-red:
+  name: スタッグ・レッド
+  reading: スタッグ・レッド
+steel-grey:
+  name: スチール・グレー
+  reading: スチール・グレー
+straw:
+  name: ストロー
+  reading: ストロー
+tan-and-white:
+  name: タン・アンド・ホワイト
+  reading: タン・アンド・ホワイト
+tricolor:
+  name: トライカラー
+  reading: トライカラー
+tricolor-with-ticking:
+  name: トライカラー・ウィズ・ティッキング
+  reading: トライカラー・ウィズ・ティッキング
+wheaten:
+  name: ウィートン
+  reading: ウィートン
+white-and-biscuit:
+  name: ホワイト・アンド・ビスケット
+  reading: ホワイト・アンド・ビスケット
+white-and-brindle:
+  name: ホワイト・アンド・ブリンドル
+  reading: ホワイト・アンド・ブリンドル
+white-and-gold:
+  name: ホワイト・アンド・ゴールド
+  reading: ホワイト・アンド・ゴールド
+white-and-lemon:
+  name: ホワイト・アンド・レモン
+  reading: ホワイト・アンド・レモン
+white-and-orange:
+  name: ホワイト・アンド・オレンジ
+  reading: ホワイト・アンド・オレンジ
+white-beige:
+  name: ホワイト・ベージュ
+  reading: ホワイト・ベージュ
+wild-boar:
+  name: ワイルド・ボア
+  reading: ワイルド・ボア
+wolf:
+  name: ウルフ
+  reading: ウルフ
+wolf-grey:
+  name: ウルフ・グレー
+  reading: ウルフ・グレー
+wolf-sable:
+  name: ウルフ・セーブル
+  reading: ウルフ・セーブル
+yellow-and-black:
+  name: イエロー・アンド・ブラック
+  reading: イエロー・アンド・ブラック
+yellow-grey:
+  name: イエロー・グレー
+  reading: イエロー・グレー

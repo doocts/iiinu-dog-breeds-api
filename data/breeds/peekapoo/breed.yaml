@@ -1,0 +1,34 @@
+slug: peekapoo
+heightCm: { min: 20, max: 28 }
+weightKg: { min: 2, max: 9 }
+lifeExpectancyYears: 12
+size: small
+breedType: designer-cross
+status: existent
+coatType: curly
+bodyShape: other
+headShape: brachycephalic
+legLength: short
+country: usa
+roles:
+  - other
+colors:
+  - black
+  - cream
+  - red
+  - fawn
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - other
+diseases:
+  - patellar-luxation
+  - eye-disease
+  - respiratory-disease
+  - hip-dysplasia
+recognitions: []
+updatedAt: "2026-12-22"

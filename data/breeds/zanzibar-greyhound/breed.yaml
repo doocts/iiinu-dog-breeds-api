@@ -1,0 +1,26 @@
+slug: zanzibar-greyhound
+heightCm: { min: 68, max: 68 }
+size: large
+breedType: landrace
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: tanzania
+roles:
+  - sight
+colors:
+  - black
+  - other
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - other
+tailTypes:
+  - whip
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,35 @@
+slug: murray-river-curly-coated-retriever
+heightCm: { min: 46, max: 53 }
+weightKg: { min: 25, max: 36 }
+lifeExpectancyYears: 11
+size: large
+breedType: purebred
+status: rare
+coatType: curly
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: australia
+roles:
+  - retriever
+colors:
+  - brown
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - sickle
+diseases:
+  - hip-dysplasia
+  - otitis-externa
+recognitions:
+  - kennelClub: ankc
+    group: group-3-gundogs
+    status: recognized
+  - kennelClub: nzkc
+    group: gundogs
+    status: recognized
+updatedAt: "2026-12-19"

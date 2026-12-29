@@ -1,0 +1,33 @@
+slug: continental-bulldog
+heightCm: { min: 40, max: 46 }
+weightKg: { min: 22, max: 30 }
+size: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: square
+headShape: brachycephalic
+legLength: short
+country: switzerland
+roles:
+  - other
+colors:
+  - fawn
+  - white
+patterns:
+  - solid
+  - brindle
+  - mask
+eyeColors:
+  - brown
+earTypes:
+  - other
+tailTypes:
+  - other
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-2-molossian-type
+    status: provisional
+    standardNumber: "369"
+updatedAt: "2026-12-22"

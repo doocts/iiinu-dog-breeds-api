@@ -1,0 +1,29 @@
+slug: cevennes-shepherd
+heightCm: { min: 38, max: 56 }
+size: medium
+breedType: landrace
+status: unknown
+coatType: short
+bodyShape: unknown
+headShape: dolichocephalic
+legLength: unknown
+country: france
+roles:
+  - sheep
+colors:
+  - red
+  - black
+  - tan
+  - fawn
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - unknown
+earTypes:
+  - unknown
+tailTypes:
+  - dock
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

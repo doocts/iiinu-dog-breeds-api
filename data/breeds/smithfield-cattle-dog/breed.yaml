@@ -1,0 +1,31 @@
+slug: smithfield-cattle-dog
+heightCm: { min: 46, max: 53 }
+weightKg: { min: 18, max: 25 }
+size: medium
+breedType: landrace
+status: extinct
+coatType: long
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: united-kingdom
+roles:
+  - cattle
+colors:
+  - black
+  - silver
+  - red
+  - white
+patterns:
+  - solid
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - bob
+diseases:
+  - hip-dysplasia
+recognitions: []
+updatedAt: "2026-12-22"

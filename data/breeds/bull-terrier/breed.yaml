@@ -1,0 +1,66 @@
+slug: bull-terrier
+heightCm: { min: 51, max: 61 }
+weightKg: { min: 20, max: 36 }
+lifeExpectancyYears: 12
+size: large
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: cobby
+headShape: mesocephalic
+legLength: moderate
+country: united-kingdom
+roles:
+  - terrier
+colors:
+  - black
+  - fawn
+  - red
+  - white
+patterns:
+  - solid
+  - tricolor
+  - brindle
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - straight
+diseases:
+  - deafness
+  - allergies
+  - heart-disease
+  - kidney-disease
+  - lethal-acrodermatitis
+  - cholangitis
+  - patellar-luxation
+  - compulsive-disorder
+recognitions:
+  - kennelClub: akc
+    group: terrier-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-2-terriers
+    status: recognized
+  - kennelClub: ckc
+    group: terriers
+    status: recognized
+  - kennelClub: fci
+    group: section-3-bull-type-terriers
+    status: recognized
+    standardNumber: "011"
+  - kennelClub: jkc
+    group: group-3-terriers
+    status: recognized
+  - kennelClub: nzkc
+    group: terriers
+    status: recognized
+  - kennelClub: kc
+    group: terrier
+    status: recognized
+  - kennelClub: ukc
+    group: terrier
+    status: recognized
+updatedAt: "2026-12-17"

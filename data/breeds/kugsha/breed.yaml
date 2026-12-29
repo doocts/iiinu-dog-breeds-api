@@ -1,0 +1,35 @@
+slug: kugsha
+heightCm: { min: 50, max: 70 }
+weightKg: { min: 27, max: 50 }
+lifeExpectancyYears: 13
+size: large
+breedType: purebred
+status: rare
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: long
+country: usa
+roles:
+  - sled
+colors:
+  - black
+  - brown
+  - silver
+  - white
+  - fawn
+patterns:
+  - solid
+  - brindle
+  - sable
+  - merle
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - drop
+diseases:
+  - hip-dysplasia
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,30 @@
+slug: rott-a-dor
+size: large
+breedType: designer-cross
+status: existent
+coatType: short
+bodyShape: other
+headShape: mesocephalic
+legLength: moderate
+country: usa
+roles:
+  - companion
+colors:
+  - black
+  - tan
+  - brown
+  - yellow
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - other
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+recognitions: []
+updatedAt: "2026-10-02"

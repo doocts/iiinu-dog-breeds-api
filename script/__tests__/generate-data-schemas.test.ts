@@ -28,3 +28,13 @@ it("replaces stale schema files and leaves other files in the schemas folder alo
   expect(existsSync(join(schemas, "README.md"))).toBe(true);
   expect(existsSync(join(schemas, "notes"))).toBe(true);
 });
+
+it("fails instead of writing nothing when the data folder does not exist", () => {
+  root = join(tmpdir(), "no-such-data-folder");
+  const result = spawnSync(process.execPath, ["--import", "tsx", SCRIPT, root], {
+    encoding: "utf8",
+  });
+
+  expect(result.status).toBe(1);
+  expect(existsSync(root)).toBe(false);
+});

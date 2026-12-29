@@ -1,0 +1,33 @@
+slug: terceira-mastiff
+heightCm: { min: 51, max: 58 }
+weightKg: { min: 40, max: 45 }
+lifeExpectancyYears: 10
+size: large
+breedType: purebred
+status: extinct
+coatType: smooth
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: portugal
+roles:
+  - mastiff
+colors:
+  - fawn
+  - yellow
+  - tan
+  - red
+  - black
+patterns:
+  - solid
+  - mask
+  - brindle
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - screw
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

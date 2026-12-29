@@ -1,0 +1,80 @@
+slug: tibetan-terrier
+heightCm: { min: 35, max: 41 }
+weightKg: { min: 8, max: 13.5 }
+lifeExpectancyYears: 13.8
+size: medium
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: long
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: china
+roles:
+  - other
+colors:
+  - black
+  - white
+  - gold
+  - brown
+  - cream
+  - fawn
+  - red
+  - silver
+  - tan
+  - other
+  - blue
+patterns:
+  - solid
+  - bicolor
+  - tricolor
+  - brindle
+  - tan
+  - other
+  - sable
+  - piebald
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - curl
+  - brush
+diseases:
+  - progressive-retinal-atrophy
+  - patellar-luxation
+  - distichiasis
+  - neuronal-ceroid-lipofuscinosis
+  - cataracts
+  - glaucoma
+  - diabetes-mellitus
+  - vestibular-disease
+  - hip-dysplasia
+recognitions:
+  - kennelClub: akc
+    group: non-sporting-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-7-non-sporting
+    status: recognized
+  - kennelClub: ckc
+    group: non-sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-5-tibetan-breeds
+    status: recognized
+    standardNumber: "209"
+  - kennelClub: jkc
+    group: group-9-companion-and-toy-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: non-sporting
+    status: recognized
+  - kennelClub: kc
+    group: utility
+    status: recognized
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-20"

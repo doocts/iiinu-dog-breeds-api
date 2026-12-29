@@ -1,0 +1,66 @@
+slug: weimaraner
+heightCm: { min: 57, max: 70 }
+weightKg: { min: 25, max: 40 }
+lifeExpectancyYears: 11
+size: large
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: germany
+roles:
+  - gun
+colors:
+  - silver
+  - mouse-grey
+  - roe-grey
+patterns:
+  - solid
+eyeColors:
+  - brown
+  - blue
+  - grey
+  - amber
+  - blue-grey
+earTypes:
+  - drop
+tailTypes:
+  - dock
+diseases:
+  - cerebellar-hypoplasia
+  - hypomyelination
+  - spinal-dysraphism
+  - corneal-dystrophy
+  - distichiasis
+  - entropion
+  - hemophilia
+recognitions:
+  - kennelClub: akc
+    group: sporting-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-3-gundogs
+    status: recognized
+  - kennelClub: ckc
+    group: sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-continental-pointing-dogs
+    status: recognized
+    standardNumber: "099"
+  - kennelClub: jkc
+    group: group-7-pointing-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: gundogs
+    status: recognized
+  - kennelClub: kc
+    group: gundog
+    status: recognized
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-20"

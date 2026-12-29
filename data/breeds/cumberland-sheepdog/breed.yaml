@@ -1,0 +1,30 @@
+slug: cumberland-sheepdog
+heightCm: { min: 46, max: 56 }
+weightKg: { min: 18, max: 22 }
+size: medium
+breedType: purebred
+status: extinct
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: united-kingdom
+roles:
+  - sheep
+colors:
+  - black
+  - brown
+  - tan
+  - white
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - other
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

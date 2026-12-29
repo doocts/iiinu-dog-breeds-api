@@ -1,0 +1,58 @@
+slug: pharaoh-hound
+heightCm: { min: 53, max: 64 }
+weightKg: { min: 20, max: 25 }
+lifeExpectancyYears: 13
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: malta
+roles:
+  - sight
+colors:
+  - tan
+  - brown
+  - fawn
+  - red
+patterns:
+  - solid
+eyeColors:
+  - brown
+  - amber
+earTypes:
+  - prick
+tailTypes:
+  - whip
+diseases:
+  - hip-dysplasia
+recognitions:
+  - kennelClub: akc
+    group: hound-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-4-hounds
+    status: recognized
+  - kennelClub: ckc
+    group: hounds
+    status: recognized
+  - kennelClub: fci
+    group: group-5-spitz-and-primitive-types
+    status: recognized
+    standardNumber: "248"
+  - kennelClub: jkc
+    group: group-5-spitz-and-primitive-types
+    status: recognized
+  - kennelClub: nzkc
+    group: hounds
+    status: recognized
+  - kennelClub: kc
+    group: hound
+    status: recognized
+  - kennelClub: ukc
+    group: sighthound-and-pariah
+    status: recognized
+updatedAt: "2026-12-19"

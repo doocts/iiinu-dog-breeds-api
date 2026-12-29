@@ -1,0 +1,47 @@
+slug: schweizer-laufhund
+heightCm: { min: 47, max: 59 }
+weightKg: { min: 15, max: 20 }
+lifeExpectancyYears: 12
+size: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: switzerland
+roles:
+  - hound
+colors:
+  - red
+  - white
+  - fawn
+  - tan
+  - black
+  - orange
+  - brown
+  - blue
+patterns:
+  - solid
+  - bicolor
+  - tricolor
+  - saddle
+  - ticked
+  - spot
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - hip-dysplasia
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "059"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-17"

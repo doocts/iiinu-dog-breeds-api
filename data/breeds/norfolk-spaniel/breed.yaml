@@ -1,0 +1,29 @@
+slug: norfolk-spaniel
+heightCm: { min: 43, max: 46 }
+weightKg: { min: 18, max: 18 }
+size: medium
+breedType: purebred
+status: extinct
+coatType: medium
+bodyShape: cobby
+headShape: mesocephalic
+legLength: moderate
+country: united-kingdom
+roles:
+  - spaniel
+colors:
+  - white
+  - brown
+  - black
+patterns:
+  - spot
+  - parti
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - unknown
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

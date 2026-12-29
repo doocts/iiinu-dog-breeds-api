@@ -1,0 +1,26 @@
+slug: kumaon-mastiff
+heightCm: { min: 53, max: 65 }
+weightKg: { min: 67, max: 81 }
+lifeExpectancyYears: 11
+size: giant
+breedType: landrace
+status: endangered
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: india
+roles:
+  - mastiff
+colors: []
+patterns:
+  - brindle
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

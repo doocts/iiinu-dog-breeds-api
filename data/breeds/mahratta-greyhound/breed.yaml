@@ -1,0 +1,32 @@
+slug: mahratta-greyhound
+heightCm: { min: 54, max: 56 }
+lifeExpectancyYears: 13
+size: medium
+breedType: landrace
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: india
+roles:
+  - sight
+colors:
+  - black
+  - fawn
+  - tan
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - sickle
+diseases:
+  - hip-dysplasia
+  - eye-disease
+  - gastric-dilatation-volvulus
+recognitions: []
+updatedAt: "2026-12-20"

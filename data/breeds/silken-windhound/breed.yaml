@@ -1,0 +1,57 @@
+slug: silken-windhound
+heightCm: { min: 47, max: 60 }
+weightKg: { min: 10, max: 25 }
+lifeExpectancyYears: 14
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: silky
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: usa
+roles:
+  - sight
+colors:
+  - black
+  - cream
+  - red
+  - silver
+  - tan
+  - white
+  - other
+patterns:
+  - solid
+  - brindle
+  - tan
+  - tricolor
+  - spot
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - folded
+tailTypes:
+  - brush
+diseases:
+  - heart-disease
+  - eye-disease
+  - mdr1-gene-mutation
+  - cryptorchidism
+  - umbilical-hernia
+  - deafness
+  - cataracts
+  - hip-dysplasia
+  - gastric-dilatation-volvulus
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: kc
+    group: hound
+    status: recognized
+  - kennelClub: ukc
+    group: sighthound-and-pariah
+    status: recognized
+updatedAt: "2026-12-19"

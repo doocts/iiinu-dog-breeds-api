@@ -1,0 +1,47 @@
+slug: lapponian-herder
+heightCm: { min: 46, max: 51 }
+weightKg: { min: 25, max: 30 }
+lifeExpectancyYears: 12
+size: large
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: finland
+roles:
+  - herding
+colors:
+  - black
+  - brown
+  - silver
+  - dark-grey
+  - reddish-brown
+patterns:
+  - bicolor
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases:
+  - hip-dysplasia
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: fci
+    group: section-3-nordic-watchdogs-and-herders
+    status: recognized
+    standardNumber: "284"
+  - kennelClub: jkc
+    group: group-5-spitz-and-primitive-types
+    status: recognized
+  - kennelClub: ukc
+    group: herding-dog
+    status: recognized
+updatedAt: "2026-12-22"

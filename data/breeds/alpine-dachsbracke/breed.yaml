@@ -1,0 +1,41 @@
+slug: alpine-dachsbracke
+heightCm: { min: 33, max: 41 }
+weightKg: { min: 15, max: 18 }
+size: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: short
+country: austria
+roles:
+  - scent
+colors:
+  - red
+  - black
+  - tan
+  - white
+patterns:
+  - solid
+  - tan
+  - other
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - unknown
+diseases:
+  - intervertebral-disc-disease
+  - joint-disease
+  - skin-disease
+recognitions:
+  - kennelClub: fci
+    group: section-2-leash-scent-hounds
+    status: recognized
+    standardNumber: "254"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-20"

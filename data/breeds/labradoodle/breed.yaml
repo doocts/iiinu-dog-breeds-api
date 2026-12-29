@@ -1,0 +1,33 @@
+slug: labradoodle
+heightCm: { min: 40, max: 65 }
+weightKg: { min: 13, max: 34 }
+lifeExpectancyYears: 12
+size: medium
+breedType: designer-cross
+status: existent
+coatType: curly
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: australia
+roles:
+  - other
+colors:
+  - black
+  - brown
+  - cream
+  - gold
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - hip-dysplasia
+  - progressive-retinal-atrophy
+  - otitis-externa
+recognitions: []
+updatedAt: "2026-12-22"

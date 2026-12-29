@@ -1,0 +1,28 @@
+slug: toganee
+heightCm: { min: 65, max: 66 }
+weightKg: { min: 39, max: 41 }
+size: large
+breedType: landrace
+status: rare
+coatType: double
+bodyShape: unknown
+headShape: mesocephalic
+legLength: moderate
+country: canada
+roles:
+  - sled
+colors:
+  - black
+  - tan
+  - white
+patterns:
+  - tricolor
+eyeColors:
+  - unknown
+earTypes:
+  - unknown
+tailTypes:
+  - unknown
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

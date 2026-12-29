@@ -1,0 +1,65 @@
+slug: eurasier
+heightCm: { min: 48, max: 60 }
+weightKg: { min: 18, max: 32 }
+lifeExpectancyYears: 12
+size: large
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: long
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: germany
+roles:
+  - other
+colors:
+  - other
+  - fawn
+  - red
+  - wolf-grey
+  - black
+  - black-and-tan
+patterns:
+  - other
+  - solid
+  - bicolor
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - curl
+  - brush
+diseases:
+  - hip-dysplasia
+  - patellar-luxation
+  - hypothyroidism
+  - distichiasis
+  - entropion
+  - ectropion
+  - dandy-walker-like-malformation
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: ankc
+    group: group-7-non-sporting
+    status: recognized
+  - kennelClub: ckc
+    group: working-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-5-asian-spitz-and-related-breeds
+    status: recognized
+    standardNumber: "291"
+  - kennelClub: nzkc
+    group: non-sporting
+    status: recognized
+  - kennelClub: kc
+    group: utility
+    status: recognized
+  - kennelClub: ukc
+    group: northern-breed
+    status: recognized
+updatedAt: "2026-12-22"

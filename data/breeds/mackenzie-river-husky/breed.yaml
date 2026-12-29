@@ -1,0 +1,33 @@
+slug: mackenzie-river-husky
+heightCm: { min: 66, max: 74 }
+weightKg: { min: 29, max: 47 }
+size: large
+breedType: landrace
+status: endangered
+coatType: double
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: canada
+roles:
+  - sled
+colors:
+  - black
+  - white
+  - silver
+  - tan
+  - red
+  - gold
+patterns:
+  - solid
+  - tan
+  - other
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases: []
+recognitions: []
+updatedAt: "2026-12-17"

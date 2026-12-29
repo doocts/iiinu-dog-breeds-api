@@ -1,0 +1,73 @@
+slug: spanish-water-dog
+heightCm: { min: 40, max: 50 }
+weightKg: { min: 14, max: 22 }
+lifeExpectancyYears: 14
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: curly
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: spain
+roles:
+  - water
+colors:
+  - black
+  - brown
+  - cream
+  - white
+  - beige
+patterns:
+  - solid
+  - bicolor
+eyeColors:
+  - brown
+  - hazel
+  - chestnut
+earTypes:
+  - drop
+tailTypes:
+  - bob
+  - dock
+diseases:
+  - hip-dysplasia
+  - eye-disease
+  - hypothyroidism
+  - liver-disease
+  - progressive-retinal-atrophy
+  - addisons-disease
+  - exocrine-pancreatic-insufficiency
+  - allergies
+  - cataracts
+  - distichiasis
+  - cherry-eye
+  - neuroaxonal-dystrophy
+recognitions:
+  - kennelClub: akc
+    group: herding-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-3-gundogs
+    status: recognized
+  - kennelClub: ckc
+    group: herding-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-3-water-dogs
+    status: recognized
+    standardNumber: "336"
+  - kennelClub: jkc
+    group: group-8-retrievers-flushing-dogs-water-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: gundogs
+    status: recognized
+  - kennelClub: kc
+    group: gundog
+    status: recognized
+  - kennelClub: ukc
+    group: herding-dog
+    status: recognized
+updatedAt: "2026-12-19"

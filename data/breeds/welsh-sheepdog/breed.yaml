@@ -1,0 +1,36 @@
+slug: welsh-sheepdog
+heightCm: { min: 43, max: 56 }
+weightKg: { min: 12, max: 20 }
+lifeExpectancyYears: 14
+size: medium
+breedType: landrace
+status: rare
+coatType: double
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: united-kingdom
+roles:
+  - sheep
+colors:
+  - black
+  - red
+  - white
+  - tan
+patterns:
+  - solid
+  - tricolor
+  - merle
+eyeColors:
+  - brown
+  - blue
+earTypes:
+  - prick
+tailTypes:
+  - drop
+diseases:
+  - hip-dysplasia
+  - collie-eye-anomaly
+  - neuronal-ceroid-lipofuscinosis
+recognitions: []
+updatedAt: "2026-10-02"

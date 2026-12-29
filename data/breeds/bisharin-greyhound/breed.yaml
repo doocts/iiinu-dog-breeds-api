@@ -1,0 +1,27 @@
+slug: bisharin-greyhound
+heightCm: { min: 55, max: 70 }
+weightKg: { min: 25, max: 40 }
+size: large
+breedType: landrace
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: sudan
+roles:
+  - sight
+colors:
+  - fawn
+  - other
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

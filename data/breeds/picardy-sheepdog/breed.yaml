@@ -1,0 +1,52 @@
+slug: picardy-sheepdog
+heightCm: { min: 54, max: 67 }
+weightKg: { min: 22, max: 33 }
+lifeExpectancyYears: 13
+size: large
+kennelClubSize: large
+breedType: purebred
+status: rare
+coatType: wire
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: france
+roles:
+  - herding
+colors:
+  - fawn
+  - brindle
+patterns:
+  - solid
+  - brindle
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - sickle
+diseases:
+  - hip-dysplasia
+  - eye-disease
+  - progressive-retinal-atrophy
+recognitions:
+  - kennelClub: akc
+    group: herding-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-5-working-dogs
+    status: recognized
+  - kennelClub: ckc
+    group: herding-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-sheepdogs
+    status: recognized
+    standardNumber: "176"
+  - kennelClub: kc
+    group: pastoral
+    status: recognized
+  - kennelClub: ukc
+    group: herding-dog
+    status: recognized
+updatedAt: "2026-12-20"

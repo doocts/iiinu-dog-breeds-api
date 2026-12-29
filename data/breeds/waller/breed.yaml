@@ -1,0 +1,36 @@
+slug: waller
+heightCm: { min: 50, max: 65 }
+weightKg: { min: 26, max: 30 }
+lifeExpectancyYears: 12
+size: large
+breedType: purebred
+status: existent
+coatType: medium
+bodyShape: other
+headShape: other
+legLength: moderate
+country: germany
+roles:
+  - sheep
+colors:
+  - cream
+  - fawn
+  - silver
+  - red
+  - tan
+  - white
+  - yellow
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - unknown
+tailTypes:
+  - unknown
+diseases:
+  - cataracts
+  - mdr1-gene-mutation
+recognitions: []
+updatedAt: "2026-12-22"

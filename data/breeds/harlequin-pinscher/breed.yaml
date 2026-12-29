@@ -1,0 +1,36 @@
+slug: harlequin-pinscher
+heightCm: { min: 25, max: 33 }
+weightKg: { min: 4, max: 6 }
+lifeExpectancyYears: 12
+size: small
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: germany
+roles:
+  - other
+colors:
+  - black
+  - white
+  - silver
+  - other
+patterns:
+  - merle
+  - brindle
+  - parti
+  - harlequin
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - dock
+diseases:
+  - deafness
+  - eye-disease
+  - patellar-luxation
+recognitions: []
+updatedAt: "2026-10-02"

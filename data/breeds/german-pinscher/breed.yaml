@@ -1,0 +1,66 @@
+slug: german-pinscher
+heightCm: { min: 45, max: 50 }
+weightKg: { min: 14, max: 20 }
+lifeExpectancyYears: 13
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: endangered
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: germany
+roles:
+  - terrier
+colors:
+  - red
+  - black
+  - tan
+  - black-and-tan
+  - isabella-and-tan
+  - blue-and-tan
+  - fawn-and-tan
+patterns:
+  - solid
+  - tan
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - button
+  - cropped
+  - prick
+tailTypes:
+  - dock
+  - saber
+  - sickle
+diseases:
+  - hip-dysplasia
+recognitions:
+  - kennelClub: akc
+    group: working-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-6-utility
+    status: recognized
+  - kennelClub: ckc
+    group: non-sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-pinscher-and-schnauzer-type
+    status: recognized
+    standardNumber: "184"
+  - kennelClub: jkc
+    group: group-2-pinscher-and-schnauzer-molossoid-swiss-mountain-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: utility
+    status: recognized
+  - kennelClub: kc
+    group: working
+    status: recognized
+  - kennelClub: ukc
+    group: terrier
+    status: recognized
+updatedAt: "2026-12-20"

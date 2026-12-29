@@ -1,0 +1,32 @@
+slug: thornburg-feist
+heightCm: { min: 25, max: 46 }
+weightKg: { min: 5.4, max: 11.3 }
+size: small
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: other
+headShape: other
+legLength: long
+country: usa
+roles:
+  - feist
+colors:
+  - white
+  - black
+  - brown
+  - red
+  - tan
+patterns:
+  - solid
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - bob
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,42 @@
+slug: deutsche-bracke
+heightCm: { min: 40, max: 53 }
+weightKg: { min: 15, max: 23 }
+lifeExpectancyYears: 12
+size: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: germany
+roles:
+  - scent
+colors:
+  - red
+  - yellow
+  - black
+  - white
+patterns:
+  - tricolor
+  - tan
+  - saddle
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - straight
+diseases:
+  - hip-dysplasia
+  - otitis-externa
+  - skin-disease
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "299"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-20"

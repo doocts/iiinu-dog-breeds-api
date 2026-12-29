@@ -1,0 +1,45 @@
+slug: japanese-terrier
+heightCm: { min: 30, max: 33 }
+weightKg: { min: 4.5, max: 5.5 }
+lifeExpectancyYears: 14
+size: small
+kennelClubSize: toy
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: japan
+roles:
+  - companion
+colors:
+  - black
+  - white
+  - tan
+patterns:
+  - spot
+  - tricolor
+eyeColors:
+  - dark-brown
+earTypes:
+  - button
+  - rose
+tailTypes:
+  - dock
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: fci
+    group: section-2-small-sized-terriers
+    status: recognized
+    standardNumber: "259"
+  - kennelClub: jkc
+    group: group-3-terriers
+    status: recognized
+  - kennelClub: ukc
+    group: terrier
+    status: recognized
+updatedAt: "2026-12-23"

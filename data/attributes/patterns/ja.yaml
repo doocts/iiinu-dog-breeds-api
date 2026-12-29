@@ -1,0 +1,91 @@
+unknown:
+  name: 不明
+  reading: フメイ
+bicolor:
+  name: バイカラー
+  reading: バイカラー
+  description: |-
+    体が2つの異なる色で構成されるパターン。
+brindle:
+  name: ブリンドル
+  reading: ブリンドル
+  description: |-
+    地色に、虎のような縞模様が入るパターン。
+grizzle:
+  name: グリズル
+  reading: グリズル
+  description: |-
+    1本の毛の根元と先で色が異なり、全体がくすんだ色合いに見えるパターン。
+harlequin:
+  name: ハーレクイン
+  reading: ハーレクイン
+  description: |-
+    白地に、輪郭の不規則な黒い斑が散らばるパターン。主にグレート・デーンで見られる。
+mask:
+  name: マスク
+  reading: マスク
+  description: |-
+    顔、とくに口のまわりが、体のほかの部分より暗い色になるパターン。
+merle:
+  name: マール
+  reading: マール
+  description: |-
+    地色がまだらに薄まり、濃い色の斑が不規則に残るパターン。ダックスフンドでは「ダップル」と呼ばれる。
+parti:
+  name: パーティ
+  reading: パーティ
+  description: |-
+    体の大部分が白く、そこにほかの色の斑が入るパターン。
+roan:
+  name: ローン
+  reading: ローン
+  description: |-
+    白い毛と色のついた毛が混ざり合い、全体が淡い色合いに見えるパターン。
+sable:
+  name: セーブル
+  reading: セーブル
+  description: |-
+    明るい色の毛の先だけが黒いパターン。
+saddle:
+  name: サドル
+  reading: サドル
+  description: |-
+    背中から脇腹にかけて、馬の鞍をのせたように濃い色が広がるパターン。
+solid:
+  name: ソリッド
+  reading: ソリッド
+  description: |-
+    体全体が一色のパターン。
+spot:
+  name: スポット
+  reading: スポット
+  description: |-
+    地色の上に、はっきりした斑点が散らばるパターン。
+tan:
+  name: タン
+  reading: タン
+  description: |-
+    黒や茶色などの地色に、目の上、口のまわり、胸、足などへ黄褐色の模様が入るパターン。
+tricolor:
+  name: トライカラー
+  reading: トライカラー
+  description: |-
+    3つの色で構成されるパターン。黒、白、茶色の組み合わせが多い。
+tuxedo:
+  name: タキシード
+  reading: タキシード
+  description: |-
+    体の大部分が黒などの濃い色で、胸や足先などが白いパターン。
+piebald:
+  name: パイボールド
+  reading: パイボールド
+  description: |-
+    白地に、輪郭のはっきりした大きな色の斑が入るパターン。
+ticked:
+  name: ティッキング
+  reading: ティッキング
+  description: |-
+    白い部分に、細かい色の斑点が散らばるパターン。
+other:
+  name: その他
+  reading: ソノタ

@@ -1,0 +1,26 @@
+slug: bohemian-mountain-dog
+heightCm: { min: 51, max: 69 }
+weightKg: { min: 16, max: 34 }
+size: large
+breedType: purebred
+status: rare
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: czechia
+roles:
+  - work
+colors:
+  - black
+patterns:
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

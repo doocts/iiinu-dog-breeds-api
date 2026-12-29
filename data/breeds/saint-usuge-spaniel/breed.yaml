@@ -1,0 +1,32 @@
+slug: saint-usuge-spaniel
+heightCm: { min: 41, max: 53 }
+weightKg: { min: 3, max: 10 }
+lifeExpectancyYears: 12
+size: small
+breedType: purebred
+status: rare
+coatType: medium
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: france
+roles:
+  - spaniel
+colors:
+  - brown
+  - white
+patterns:
+  - solid
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - sickle
+diseases:
+  - hip-dysplasia
+  - otitis-externa
+  - legg-calve-perthes-disease
+recognitions: []
+updatedAt: "2026-12-22"

@@ -1,0 +1,18 @@
+name: カナディアン・ケネル・クラブ
+groups:
+  sporting-dogs:
+    name: Sporting Dogs
+  hounds:
+    name: Hounds
+  working-dogs:
+    name: Working Dogs
+  terriers:
+    name: Terriers
+  toy-dogs:
+    name: Toy Dogs
+  non-sporting-dogs:
+    name: Non-Sporting Dogs
+  herding-dogs:
+    name: Herding Dogs
+  miscellaneous-and-other-breeds:
+    name: Miscellaneous & Other Breeds

@@ -1,0 +1,31 @@
+slug: labrahuahua
+heightCm: { min: 25, max: 55 }
+weightKg: { min: 4, max: 29 }
+lifeExpectancyYears: 12
+size: medium
+breedType: designer-cross
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: united-kingdom
+roles:
+  - other
+colors:
+  - black
+  - brown
+  - cream
+  - white
+  - other
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - other
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

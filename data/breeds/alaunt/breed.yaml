@@ -1,0 +1,31 @@
+slug: alaunt
+heightCm: { min: 66, max: 74 }
+weightKg: { min: 45, max: 68 }
+size: giant
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: central-asia
+roles:
+  - mastiff
+colors:
+  - black
+  - brown
+  - tan
+  - white
+patterns:
+  - solid
+  - brindle
+  - spot
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - straight
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,55 @@
+slug: toy-manchester-terrier
+heightCm: { min: 25, max: 30 }
+weightKg: { min: 2.7, max: 5.4 }
+lifeExpectancyYears: 13
+size: small
+kennelClubSize: toy
+breedType: purebred
+status: existent
+coatType: smooth
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: usa
+roles:
+  - terrier
+colors:
+  - black
+  - tan
+  - black-and-mahogany
+patterns:
+  - tan
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - whip
+diseases:
+  - patellar-luxation
+  - legg-calve-perthes-disease
+  - von-willebrand-disease
+recognitions:
+  - kennelClub: akc
+    group: toy-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-1-toys
+    status: recognized
+  - kennelClub: ckc
+    group: toy-dogs
+    status: recognized
+  - kennelClub: jkc
+    group: group-3-terriers
+    status: recognized
+  - kennelClub: nzkc
+    group: toys
+    status: recognized
+  - kennelClub: kc
+    group: toy
+    status: recognized
+  - kennelClub: ukc
+    group: terrier
+    status: recognized
+updatedAt: "2026-12-22"

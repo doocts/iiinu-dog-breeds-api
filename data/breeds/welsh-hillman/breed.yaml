@@ -1,0 +1,30 @@
+slug: welsh-hillman
+heightCm: { min: 60, max: 64 }
+size: large
+breedType: landrace
+status: extinct
+coatType: smooth
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: long
+country: united-kingdom
+roles:
+  - sheep
+colors:
+  - fawn
+  - red
+  - other
+  - white
+patterns:
+  - saddle
+  - solid
+  - other
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - whip
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

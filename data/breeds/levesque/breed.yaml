@@ -1,0 +1,28 @@
+slug: levesque
+heightCm: { min: 50, max: 65 }
+weightKg: { min: 20, max: 30 }
+size: large
+breedType: purebred
+status: endangered
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: france
+roles:
+  - scent
+colors:
+  - other
+  - black-and-white
+patterns:
+  - other
+  - bicolor
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - whip
+diseases: []
+recognitions: []
+updatedAt: "2026-12-17"

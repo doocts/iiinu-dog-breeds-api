@@ -1,0 +1,44 @@
+unknown:
+  name: Unknown
+curly:
+  name: Curly Coat
+  description: |-
+    Dogs with curly or wavy hair. Can require regular grooming.
+double:
+  name: Double Coat
+  description: |-
+    Dogs with a dense undercoat and longer outer coat. Can be seasonal shedders.
+hairless:
+  name: Hairless
+  description: |-
+    Dogs with virtually no hair or fur. Can be ideal for allergy sufferers.
+long:
+  name: Long Coat
+  description: |-
+    "Dogs with lengthy
+medium:
+  name: Medium Coat
+  description: |-
+    Dogs with moderate-length fur. Grooming needs can vary.
+short:
+  name: Short Coat
+  description: |-
+    "Dogs with short
+silky:
+  name: Silky Coat
+  description: |-
+    "Dogs with smooth
+smooth:
+  name: Smooth Coat
+  description: |-
+    "Dogs with short
+wire:
+  name: Wire Coat (Rough Coat)
+  description: |-
+    "Dogs with hard
+other:
+  name: Other
+corded:
+  name: Corded
+wavy:
+  name: Wavy

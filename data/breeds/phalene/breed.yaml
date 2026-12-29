@@ -1,0 +1,69 @@
+slug: phalene
+heightCm: { min: 20, max: 28 }
+weightKg: { min: 1.5, max: 5 }
+lifeExpectancyYears: 14.5
+size: toy
+breedType: purebred
+status: existent
+coatType: silky
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: france
+roles:
+  - other
+colors:
+  - black
+  - white
+  - cream
+  - fawn
+  - gold
+  - red
+  - tan
+patterns:
+  - solid
+  - parti
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - squirrel
+diseases:
+  - patellar-luxation
+  - eye-disease
+  - otitis-externa
+  - epilepsy
+  - dental-disease
+  - progressive-retinal-atrophy
+  - intervertebral-disc-disease
+  - allergies
+recognitions:
+  - kennelClub: akc
+    group: toy-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-1-toys
+    status: recognized
+  - kennelClub: ckc
+    group: toy-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-9-continental-toy-spaniel-and-russian-toy
+    status: recognized
+    standardNumber: 077b
+  - kennelClub: jkc
+    group: group-9-companion-and-toy-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: toys
+    status: recognized
+  - kennelClub: kc
+    group: toy
+    status: recognized
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-19"

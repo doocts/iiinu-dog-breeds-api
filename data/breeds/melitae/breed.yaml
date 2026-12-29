@@ -1,0 +1,30 @@
+slug: melitae
+heightCm: { min: 20, max: 23 }
+weightKg: { min: 1.8, max: 4 }
+lifeExpectancyYears: 14
+size: toy
+breedType: purebred
+status: extinct
+coatType: silky
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: malta
+roles:
+  - other
+colors:
+  - white
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - sickle
+diseases:
+  - patellar-luxation
+  - entropion
+  - epiphora
+recognitions: []
+updatedAt: "2026-10-02"

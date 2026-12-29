@@ -1,0 +1,45 @@
+slug: hanoverian-hound
+heightCm: { min: 48, max: 55 }
+weightKg: { min: 25, max: 40 }
+lifeExpectancyYears: 12
+size: large
+kennelClubSize: large
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: germany
+roles:
+  - scent
+colors:
+  - red
+  - brown
+  - tan
+  - fawn
+  - sable
+patterns:
+  - brindle
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - straight
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: ckc
+    group: miscellaneous-and-other-breeds
+    status: recognized
+  - kennelClub: fci
+    group: section-2-leash-scent-hounds
+    status: recognized
+    standardNumber: "213"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-19"

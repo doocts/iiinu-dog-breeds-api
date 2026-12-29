@@ -1,0 +1,38 @@
+slug: slovak-cuvac
+heightCm: { min: 59, max: 70 }
+weightKg: { min: 31, max: 44 }
+size: large
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: long
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: long
+country: slovakia
+roles:
+  - livestock
+colors:
+  - white
+  - cream
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - straight
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: fci
+    group: section-1-sheepdogs
+    status: recognized
+    standardNumber: "142"
+  - kennelClub: ukc
+    group: guardian-dog
+    status: recognized
+updatedAt: "2026-12-20"

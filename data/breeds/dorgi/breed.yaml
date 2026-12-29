@@ -1,0 +1,36 @@
+slug: dorgi
+heightCm: { min: 23, max: 31 }
+weightKg: { min: 7, max: 13 }
+lifeExpectancyYears: 14
+size: medium
+breedType: designer-cross
+status: existent
+coatType: short
+bodyShape: cobby
+headShape: brachycephalic
+legLength: short
+country: united-kingdom
+roles:
+  - other
+colors:
+  - black
+  - tan
+  - red
+  - brown
+  - other
+patterns:
+  - solid
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - bob
+diseases:
+  - intervertebral-disc-disease
+  - hip-dysplasia
+  - patent-ductus-arteriosus
+recognitions: []
+updatedAt: "2026-12-22"

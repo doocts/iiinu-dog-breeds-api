@@ -1,0 +1,58 @@
+slug: small-munsterlander
+heightCm: { min: 48, max: 58 }
+weightKg: { min: 14, max: 20 }
+lifeExpectancyYears: 12
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: medium
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: long
+country: germany
+roles:
+  - pointer
+colors:
+  - white
+  - black
+  - brown
+  - tan
+patterns:
+  - bicolor
+  - tricolor
+  - roan
+  - parti
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - drop
+diseases:
+  - hip-dysplasia
+  - otitis-externa
+  - cataracts
+  - progressive-retinal-atrophy
+  - skin-disease
+recognitions:
+  - kennelClub: akc
+    group: miscellaneous-class
+    status: miscellaneous
+  - kennelClub: fci
+    group: section-1-continental-pointing-dogs
+    status: recognized
+    standardNumber: "102"
+  - kennelClub: jkc
+    group: group-7-pointing-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: gundogs
+    status: recognized
+  - kennelClub: kc
+    group: gundog
+    status: recognized
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-20"

@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^\\S(?:[^\\n\\r]*\\S)?$"
+    },
+    "reading": {
+      "type": "string",
+      "pattern": "^\\S(?:[^\\n\\r]*\\S)?$"
+    },
+    "alternativeNames": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^\\S(?:[^\\n\\r]*\\S)?$"
+          },
+          {
+            "type": "string",
+            "enum": [
+              " 풍산개"
+            ]
+          }
+        ]
+      }
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "history": {
+      "type": "string",
+      "minLength": 1
+    },
+    "features": {
+      "type": "string",
+      "minLength": 1
+    },
+    "traits": {
+      "type": "string",
+      "minLength": 1
+    },
+    "health": {
+      "type": "string",
+      "minLength": 1
+    },
+    "notes": {
+      "type": "string",
+      "minLength": 1
+    },
+    "origin": {
+      "type": "string",
+      "minLength": 1
+    },
+    "isHumanReviewed": {
+      "type": "boolean"
+    },
+    "updatedAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    }
+  },
+  "required": [
+    "name",
+    "alternativeNames",
+    "isHumanReviewed",
+    "updatedAt"
+  ],
+  "additionalProperties": false
+}

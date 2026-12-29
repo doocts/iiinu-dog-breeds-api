@@ -1,0 +1,33 @@
+slug: andalusian-mouse-hunting-terrier
+heightCm: { min: 35, max: 43 }
+weightKg: { min: 6, max: 13 }
+lifeExpectancyYears: 13
+size: small
+breedType: purebred
+status: existent
+coatType: smooth
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: spain
+roles:
+  - terrier
+colors:
+  - white
+  - black
+  - tan
+patterns:
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - button
+tailTypes:
+  - bob
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-1-large-and-medium-sized-terriers
+    status: provisional
+    standardNumber: "371"
+updatedAt: "2026-12-22"

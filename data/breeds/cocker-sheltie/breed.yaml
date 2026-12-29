@@ -1,0 +1,31 @@
+slug: cocker-sheltie
+heightCm: { min: 33, max: 41 }
+weightKg: { min: 6.8, max: 13.6 }
+size: medium
+breedType: designer-cross
+status: existent
+coatType: medium
+headShape: mesocephalic
+legLength: moderate
+country: usa
+roles:
+  - companion
+colors:
+  - black
+  - brown
+  - white
+patterns:
+  - sable
+  - tricolor
+eyeColors:
+  - unknown
+earTypes:
+  - drop
+  - semi-prick
+tailTypes:
+  - unknown
+diseases:
+  - hip-dysplasia
+  - patent-ductus-arteriosus
+recognitions: []
+updatedAt: "2026-12-22"

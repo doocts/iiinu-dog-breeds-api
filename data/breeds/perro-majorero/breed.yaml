@@ -1,0 +1,30 @@
+slug: perro-majorero
+heightCm: { min: 55, max: 63 }
+weightKg: { min: 25, max: 45 }
+size: large
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: square
+headShape: dolichocephalic
+legLength: moderate
+country: spain
+roles:
+  - cattle
+colors:
+  - black
+  - brown
+  - fawn
+  - white
+patterns:
+  - solid
+  - brindle
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - brush
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

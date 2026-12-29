@@ -1,0 +1,46 @@
+slug: alaskan-klee-kai
+heightCm: { min: 33, max: 43 }
+weightKg: { min: 2.3, max: 10 }
+lifeExpectancyYears: 18
+size: small
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: usa
+roles:
+  - companion
+colors:
+  - black
+  - silver
+  - red
+  - white
+  - red-and-white
+  - black-and-white
+  - grey-and-white
+patterns:
+  - bicolor
+eyeColors:
+  - blue
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases:
+  - cataracts
+  - liver-disease
+  - factor-vii-deficiency
+  - heart-disease
+  - hypothyroidism
+recognitions:
+  - kennelClub: akc
+    group: miscellaneous-class
+    status: miscellaneous
+  - kennelClub: ukc
+    group: northern-breed
+    status: recognized
+updatedAt: "2026-12-22"

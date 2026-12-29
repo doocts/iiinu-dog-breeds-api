@@ -1,0 +1,27 @@
+slug: norman-hound
+heightCm: { min: 66, max: 76 }
+size: large
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: other
+headShape: dolichocephalic
+legLength: moderate
+country: france
+roles:
+  - scent
+colors:
+  - white
+  - other
+  - black
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

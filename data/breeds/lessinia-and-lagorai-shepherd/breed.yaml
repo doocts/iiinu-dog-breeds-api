@@ -1,0 +1,40 @@
+slug: lessinia-and-lagorai-shepherd
+heightCm: { min: 49, max: 63 }
+size: large
+breedType: purebred
+status: rare
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: italy
+roles:
+  - sheep
+colors:
+  - black
+  - brown
+  - fawn
+  - blue-merle
+  - red-merle
+  - sable-merle
+patterns:
+  - solid
+  - merle
+  - tan
+  - mask
+  - saddle
+eyeColors:
+  - dark-brown
+  - hazel
+  - amber
+  - heterochromia
+earTypes:
+  - prick
+  - semi-prick
+  - drop
+tailTypes:
+  - drop
+  - saber
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

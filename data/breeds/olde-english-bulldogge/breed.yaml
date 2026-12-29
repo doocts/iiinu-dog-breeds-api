@@ -1,0 +1,39 @@
+slug: olde-english-bulldogge
+heightCm: { min: 41, max: 51 }
+weightKg: { min: 23, max: 36 }
+lifeExpectancyYears: 12
+size: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: brachycephalic
+legLength: moderate
+country: usa
+roles:
+  - guard
+colors:
+  - black
+  - red
+  - fawn
+  - white
+patterns:
+  - brindle
+  - solid
+  - parti
+eyeColors:
+  - brown
+earTypes:
+  - rose
+tailTypes:
+  - bob
+diseases:
+  - hip-dysplasia
+  - brachycephalic-obstructive-airway-syndrome
+  - allergies
+  - otitis-externa
+recognitions:
+  - kennelClub: ukc
+    group: guardian-dog
+    status: recognized
+updatedAt: "2026-10-02"

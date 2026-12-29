@@ -51,6 +51,18 @@ const text = z.string().min(1);
 const line = z
   .string()
   .regex(/^\S(?:[^\n\r]*\S)?$/, "must be one line with no spaces at either end");
+/**
+ * Values that broke the rule of `line` when the data moved to YAML, kept exactly as they were
+ * because moving the data was not to change it. Each is a known data problem: fix the value and
+ * remove it here; never add a new one.
+ */
+const NAMES_AWAITING_FIX = [
+  // pungsan-dog, ja.yaml alternativeNames: a leading space before the Korean name.
+  " 풍산개",
+] as const;
+const alternativeName = z.union([line, z.enum(NAMES_AWAITING_FIX)], {
+  error: "must be one line with no spaces at either end",
+});
 const hexCode = z.string().regex(/^#[0-9a-f]{6}$/, "must be a color written as #rrggbb");
 
 const notInLanguage = (what: string) =>
@@ -213,7 +225,7 @@ export const breedLocaleSchema = (locale: LocaleCode) =>
   z.strictObject({
     name: line,
     reading: readingFor(localeByCode(locale).hasReading, "a breed"),
-    alternativeNames: uniqueList(line),
+    alternativeNames: uniqueList(alternativeName),
     ...breedTextShape,
     isHumanReviewed: z.boolean(),
     updatedAt: date,

@@ -1,0 +1,36 @@
+slug: large-spanish-hound
+heightCm: { min: 48, max: 57 }
+weightKg: { min: 20, max: 25 }
+size: medium
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: spain
+roles:
+  - scent
+colors:
+  - white
+  - fawn
+  - other
+  - lemon
+  - orange
+  - reddish-brown
+patterns:
+  - bicolor
+  - piebald
+eyeColors:
+  - other
+  - amber
+earTypes:
+  - drop
+tailTypes:
+  - brush
+diseases: []
+recognitions:
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-17"

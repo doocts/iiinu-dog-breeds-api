@@ -1,0 +1,48 @@
+slug: wetterhoun
+heightCm: { min: 55, max: 59 }
+weightKg: { min: 25, max: 35 }
+lifeExpectancyYears: 13
+size: large
+kennelClubSize: medium
+breedType: purebred
+status: rare
+coatType: curly
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: netherlands
+roles:
+  - water
+colors:
+  - black
+  - brown
+  - white
+  - black-and-white
+  - brown-and-white
+patterns:
+  - solid
+  - bicolor
+  - ticked
+eyeColors:
+  - brown
+  - amber
+earTypes:
+  - drop
+tailTypes:
+  - curl
+diseases:
+  - hip-dysplasia
+  - otitis-externa
+  - skin-disease
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: fci
+    group: section-3-water-dogs
+    status: recognized
+    standardNumber: "221"
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-22"

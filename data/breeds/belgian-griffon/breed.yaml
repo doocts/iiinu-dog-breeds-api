@@ -1,0 +1,67 @@
+slug: belgian-griffon
+heightCm: { min: 20, max: 28 }
+weightKg: { min: 3, max: 6 }
+lifeExpectancyYears: 13.3
+size: small
+breedType: purebred
+status: existent
+coatType: wire
+bodyShape: cobby
+headShape: brachycephalic
+legLength: moderate
+country: belgium
+roles:
+  - terrier
+colors:
+  - black
+  - red
+  - tan
+  - black-and-tan
+  - black-and-reddish
+patterns:
+  - solid
+  - tan
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - button
+tailTypes: []
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - subaortic-stenosis
+  - syringomyelia
+  - cleft-palate
+  - cataracts
+  - lens-luxation
+  - heart-disease
+  - elongated-soft-palate
+  - heatstroke
+recognitions:
+  - kennelClub: akc
+    group: toy-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-1-toys
+    status: recognized
+  - kennelClub: ckc
+    group: toy-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-3-small-belgian-dogs
+    status: recognized
+    standardNumber: "081"
+  - kennelClub: jkc
+    group: group-9-companion-and-toy-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: toys
+    status: recognized
+  - kennelClub: kc
+    group: toy
+    status: recognized
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-19"

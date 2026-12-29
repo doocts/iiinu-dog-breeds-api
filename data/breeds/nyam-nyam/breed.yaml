@@ -1,0 +1,24 @@
+slug: nyam-nyam
+size: unknown
+breedType: landrace
+status: rare
+coatType: short
+bodyShape: other
+headShape: dolichocephalic
+legLength: short
+country: congo
+roles:
+  - hunt
+colors:
+  - other
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - whip
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

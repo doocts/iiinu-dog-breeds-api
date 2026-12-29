@@ -1,0 +1,30 @@
+slug: cock-a-chon
+heightCm: { min: 28, max: 41 }
+weightKg: { min: 5.4, max: 10.9 }
+size: small
+breedType: designer-cross
+status: existent
+coatType: curly
+headShape: mesocephalic
+legLength: moderate
+country: usa
+roles:
+  - companion
+colors:
+  - brown
+  - tan
+  - cream
+  - white
+  - black
+patterns:
+  - unknown
+eyeColors:
+  - unknown
+earTypes:
+  - drop
+tailTypes:
+  - unknown
+diseases:
+  - hip-dysplasia
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,29 @@
+slug: black-and-tan-virginia-foxhound
+heightCm: { min: 53, max: 64 }
+weightKg: { min: 25, max: 32 }
+lifeExpectancyYears: 11
+size: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: usa
+roles:
+  - scent
+colors:
+  - black
+  - tan
+  - white
+patterns:
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - brush
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

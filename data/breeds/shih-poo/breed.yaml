@@ -1,0 +1,29 @@
+slug: shih-poo
+heightCm: { min: 23, max: 36 }
+weightKg: { min: 4.1, max: 7.3 }
+size: small
+breedType: designer-cross
+status: existent
+coatType: other
+country: usa
+roles:
+  - companion
+colors:
+  - black
+  - white
+  - brown
+  - cream
+  - silver
+patterns:
+  - solid
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - unknown
+diseases:
+  - patellar-luxation
+recognitions: []
+updatedAt: "2026-10-02"

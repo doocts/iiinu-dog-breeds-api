@@ -1,0 +1,48 @@
+slug: appenzeller-sennenhund
+heightCm: { min: 50, max: 56 }
+weightKg: { min: 22, max: 32 }
+lifeExpectancyYears: 13
+size: large
+kennelClubSize: medium
+breedType: purebred
+status: endangered
+coatType: short
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: switzerland
+roles:
+  - cattle
+colors:
+  - black
+  - brown
+  - white
+  - havana-brown
+  - tan
+patterns:
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - curl
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - progressive-retinal-atrophy
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: ckc
+    group: miscellaneous-and-other-breeds
+    status: recognized
+  - kennelClub: fci
+    group: section-3-swiss-mountain-and-cattledogs
+    status: recognized
+    standardNumber: "046"
+  - kennelClub: ukc
+    group: guardian-dog
+    status: recognized
+updatedAt: "2026-12-22"

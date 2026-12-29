@@ -1,0 +1,30 @@
+slug: kings-white-hound
+heightCm: { min: 55, max: 65 }
+weightKg: { min: 25, max: 28 }
+lifeExpectancyYears: 12
+size: large
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: france
+roles:
+  - scent
+colors:
+  - white
+patterns:
+  - solid
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - hip-dysplasia
+  - otitis-externa
+  - skin-disease
+recognitions: []
+updatedAt: "2026-12-22"

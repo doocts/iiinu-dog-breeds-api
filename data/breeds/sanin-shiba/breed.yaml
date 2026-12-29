@@ -1,0 +1,25 @@
+slug: sanin-shiba
+heightCm: { min: 35, max: 41 }
+size: small
+breedType: landrace
+status: endangered
+coatType: double
+bodyShape: square
+headShape: dolichocephalic
+legLength: moderate
+country: japan
+roles:
+  - hunt
+colors:
+  - red
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,58 @@
+slug: icelandic-sheepdog
+heightCm: { min: 42, max: 46 }
+weightKg: { min: 9, max: 14 }
+lifeExpectancyYears: 12
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: iceland
+roles:
+  - herding
+colors:
+  - tan
+  - black
+  - brown
+  - silver
+  - white
+  - fawn
+  - cream
+  - reddish-brown
+patterns:
+  - other
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: herding-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-5-working-dogs
+    status: recognized
+  - kennelClub: ckc
+    group: herding-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-3-nordic-watchdogs-and-herders
+    status: recognized
+    standardNumber: "289"
+  - kennelClub: nzkc
+    group: working
+    status: recognized
+  - kennelClub: kc
+    group: pastoral
+    status: recognized
+  - kennelClub: ukc
+    group: herding-dog
+    status: recognized
+updatedAt: "2026-12-19"

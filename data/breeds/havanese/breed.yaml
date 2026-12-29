@@ -1,0 +1,64 @@
+slug: havanese
+heightCm: { min: 28, max: 32 }
+weightKg: { min: 3, max: 6 }
+lifeExpectancyYears: 15
+size: small
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: long
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: cuba
+roles:
+  - companion
+colors:
+  - other
+  - white
+  - cream
+  - gold
+  - silver
+  - blue
+  - brown
+  - black
+patterns:
+  - other
+  - solid
+  - bicolor
+  - tan
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - curl
+diseases:
+  - cataracts
+recognitions:
+  - kennelClub: akc
+    group: toy-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-1-toys
+    status: recognized
+  - kennelClub: ckc
+    group: toy-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-bichons-and-related-breeds
+    status: recognized
+    standardNumber: "250"
+  - kennelClub: jkc
+    group: group-9-companion-and-toy-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: toys
+    status: recognized
+  - kennelClub: kc
+    group: toy
+    status: recognized
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-20"

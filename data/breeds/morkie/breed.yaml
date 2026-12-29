@@ -1,0 +1,41 @@
+slug: morkie
+heightCm: { min: 15, max: 28 }
+weightKg: { min: 1.8, max: 4.5 }
+lifeExpectancyYears: 12
+size: toy
+breedType: designer-cross
+status: existent
+coatType: silky
+bodyShape: other
+headShape: other
+legLength: short
+country: usa
+roles:
+  - other
+colors:
+  - black
+  - brown
+  - tan
+  - white
+  - gold
+  - cream
+patterns:
+  - solid
+  - bicolor
+  - tan
+  - parti
+  - other
+eyeColors:
+  - brown
+  - black
+earTypes:
+  - other
+tailTypes:
+  - other
+diseases:
+  - patellar-luxation
+  - eye-disease
+  - tracheal-collapse
+  - dental-disease
+recognitions: []
+updatedAt: "2026-10-02"

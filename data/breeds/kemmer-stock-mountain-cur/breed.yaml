@@ -1,0 +1,30 @@
+slug: kemmer-stock-mountain-cur
+heightCm: { min: 44, max: 66 }
+weightKg: { min: 18, max: 45 }
+lifeExpectancyYears: 12
+size: large
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: usa
+roles:
+  - tree
+colors:
+  - yellow
+  - black
+  - blue
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases:
+  - hip-dysplasia
+recognitions: []
+updatedAt: "2026-12-22"

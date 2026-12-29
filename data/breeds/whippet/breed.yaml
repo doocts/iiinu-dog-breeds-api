@@ -1,0 +1,66 @@
+slug: whippet
+heightCm: { min: 44, max: 51 }
+weightKg: { min: 11, max: 14 }
+lifeExpectancyYears: 14
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: united-kingdom
+roles:
+  - sight
+colors:
+  - black
+  - blue
+  - cream
+  - fawn
+  - red
+  - silver
+  - tan
+  - white
+patterns:
+  - solid
+  - brindle
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+  - black
+earTypes:
+  - rose
+tailTypes:
+  - whip
+diseases:
+  - eye-disease
+  - cleft-palate
+recognitions:
+  - kennelClub: akc
+    group: hound-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-4-hounds
+    status: recognized
+  - kennelClub: ckc
+    group: hounds
+    status: recognized
+  - kennelClub: fci
+    group: section-3-short-haired-sighthounds
+    status: recognized
+    standardNumber: "162"
+  - kennelClub: jkc
+    group: group-10-sighthounds
+    status: recognized
+  - kennelClub: nzkc
+    group: hounds
+    status: recognized
+  - kennelClub: kc
+    group: hound
+    status: recognized
+  - kennelClub: ukc
+    group: sighthound-and-pariah
+    status: recognized
+updatedAt: "2026-12-19"

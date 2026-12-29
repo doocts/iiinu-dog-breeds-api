@@ -1,0 +1,35 @@
+slug: burgos-pointer
+heightCm: { min: 59, max: 67 }
+weightKg: { min: 25, max: 30 }
+size: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: spain
+roles:
+  - pointer
+colors:
+  - brown
+  - white
+patterns:
+  - spot
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - dock
+diseases:
+  - hip-dysplasia
+recognitions:
+  - kennelClub: fci
+    group: section-1-continental-pointing-dogs
+    status: recognized
+    standardNumber: "090"
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-17"

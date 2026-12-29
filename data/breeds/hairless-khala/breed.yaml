@@ -1,0 +1,33 @@
+slug: hairless-khala
+heightCm: { min: 36, max: 51 }
+weightKg: { min: 7, max: 14 }
+lifeExpectancyYears: 16
+size: medium
+breedType: landrace
+status: rare
+coatType: hairless
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: bolivia
+roles:
+  - hound
+colors:
+  - silver
+  - other
+  - brown
+  - white
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - bob
+diseases:
+  - dental-abnormalities
+  - ectodermal-dysplasia
+  - hip-dysplasia
+recognitions: []
+updatedAt: "2026-12-20"

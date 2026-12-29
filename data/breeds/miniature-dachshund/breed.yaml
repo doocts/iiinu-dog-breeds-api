@@ -1,0 +1,73 @@
+slug: miniature-dachshund
+heightCm: { min: 14, max: 18 }
+weightKg: { min: 4, max: 5 }
+lifeExpectancyYears: 13
+size: small
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: smooth
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: short
+country: germany
+roles:
+  - dachshund
+colors:
+  - black
+  - red
+  - brown
+  - tan
+  - cream
+  - black-and-tan
+  - chocolate-and-tan
+  - black-and-cream
+  - wild-boar
+  - dead-leaf
+  - salt-and-pepper
+patterns:
+  - solid
+  - tan
+  - merle
+  - brindle
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - straight
+diseases:
+  - intervertebral-disc-disease
+  - patellar-luxation
+  - progressive-retinal-atrophy
+  - epilepsy
+  - hip-dysplasia
+  - otitis-externa
+recognitions:
+  - kennelClub: akc
+    group: hound-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-4-hounds
+    status: recognized
+  - kennelClub: ckc
+    group: hounds
+    status: recognized
+  - kennelClub: fci
+    group: group-4-dachshunds
+    status: recognized
+    standardNumber: 148b
+  - kennelClub: jkc
+    group: group-4-dachshunds
+    status: recognized
+  - kennelClub: nzkc
+    group: hounds
+    status: recognized
+  - kennelClub: kc
+    group: hound
+    status: recognized
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-17"

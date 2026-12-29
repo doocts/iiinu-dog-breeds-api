@@ -1,0 +1,74 @@
+slug: toy-poodle
+heightCm: { min: 25, max: 28 }
+weightKg: { min: 2, max: 3 }
+lifeExpectancyYears: 14
+size: toy
+kennelClubSize: toy
+breedType: purebred
+status: existent
+coatType: curly
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: france
+roles:
+  - other
+colors:
+  - black
+  - white
+  - red
+  - brown
+  - cream
+  - gold
+  - silver
+  - other
+  - apricot
+  - cafe-au-lait
+patterns:
+  - solid
+  - parti
+  - tan
+  - tricolor
+  - brindle
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - dock
+  - straight
+diseases:
+  - patellar-luxation
+  - progressive-retinal-atrophy
+  - legg-calve-perthes-disease
+  - von-willebrand-disease
+  - epilepsy
+  - otitis-externa
+  - epiphora
+recognitions:
+  - kennelClub: akc
+    group: toy-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-7-non-sporting
+    status: recognized
+  - kennelClub: ckc
+    group: toy-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-2-poodle
+    status: recognized
+    standardNumber: 172d
+  - kennelClub: jkc
+    group: group-9-companion-and-toy-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: non-sporting
+    status: recognized
+  - kennelClub: kc
+    group: utility
+    status: recognized
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-20"

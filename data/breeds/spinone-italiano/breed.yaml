@@ -1,0 +1,69 @@
+slug: spinone-italiano
+heightCm: { min: 58, max: 70 }
+weightKg: { min: 28, max: 37 }
+lifeExpectancyYears: 12
+size: large
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: wire
+bodyShape: square
+headShape: dolichocephalic
+legLength: moderate
+country: italy
+roles:
+  - pointer
+colors:
+  - white
+  - brown
+  - fawn
+  - other
+  - white-and-orange
+  - brown-and-white
+  - brown-roan
+  - orange-roan
+patterns:
+  - solid
+  - roan
+  - ticked
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - dock
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - keratoconjunctivitis-sicca
+  - cerebellar-abiotrophy
+  - epilepsy
+  - dermatitis
+  - otitis-externa
+recognitions:
+  - kennelClub: akc
+    group: sporting-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-3-gundogs
+    status: recognized
+  - kennelClub: ckc
+    group: sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-continental-pointing-dogs
+    status: recognized
+    standardNumber: "165"
+  - kennelClub: jkc
+    group: group-7-pointing-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: gundogs
+    status: recognized
+  - kennelClub: kc
+    group: gundog
+    status: recognized
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-19"

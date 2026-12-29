@@ -1,0 +1,16 @@
+unknown:
+  name: Unknown
+extinct:
+  name: Extinct
+existent:
+  name: Existent
+endangered:
+  name: Endangered
+rare:
+  name: Rare
+unidentified:
+  name: Unidentified
+legendary:
+  name: Legendary
+  description: |-
+    A dog known from myth, folklore or legend rather than as a real breed.

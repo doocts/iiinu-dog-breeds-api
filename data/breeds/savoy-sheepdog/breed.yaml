@@ -1,0 +1,35 @@
+slug: savoy-sheepdog
+heightCm: { min: 45, max: 53 }
+weightKg: { min: 15, max: 25 }
+size: medium
+breedType: landrace
+status: endangered
+coatType: wire
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: france
+roles:
+  - sheep
+colors:
+  - black
+  - red
+  - blue
+  - fawn
+patterns:
+  - merle
+  - sable
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - semi-prick
+tailTypes:
+  - brush
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - gastric-dilatation-volvulus
+recognitions: []
+updatedAt: "2026-10-02"

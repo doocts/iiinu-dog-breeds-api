@@ -1,0 +1,27 @@
+slug: tsugaru
+heightCm: { min: 60, max: 75 }
+weightKg: { min: 30, max: 50 }
+size: large
+breedType: landrace
+status: extinct
+coatType: double
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: japan
+roles:
+  - hunt
+colors:
+  - red
+  - white
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - saber
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

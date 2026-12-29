@@ -1,0 +1,39 @@
+slug: old-danish-pointer
+heightCm: { min: 50, max: 60 }
+weightKg: { min: 26, max: 35 }
+lifeExpectancyYears: 13
+size: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: denmark
+roles:
+  - pointer
+colors:
+  - white
+  - brown
+patterns:
+  - bicolor
+  - parti
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - dock
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: fci
+    group: section-1-continental-pointing-dogs
+    status: recognized
+    standardNumber: "281"
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-22"

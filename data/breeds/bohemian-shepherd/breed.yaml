@@ -1,0 +1,38 @@
+slug: bohemian-shepherd
+heightCm: { min: 48, max: 55 }
+weightKg: { min: 15, max: 25 }
+lifeExpectancyYears: 13
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: long
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: czechia
+roles:
+  - herding
+colors:
+  - black
+  - tan
+patterns:
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases:
+  - hip-dysplasia
+  - joint-disease
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: fci
+    group: section-1-sheepdogs
+    status: provisional
+    standardNumber: "364"
+updatedAt: "2026-10-02"

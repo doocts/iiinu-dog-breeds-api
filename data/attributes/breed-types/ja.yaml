@@ -1,0 +1,16 @@
+unknown:
+  name: 不明
+  description: |-
+    記録がほとんどなく、どのような種類の犬だったのか分からないものです。
+purebred:
+  name: 純血種
+  description: |-
+    計画的な繁殖によって姿や性質が固定され、多くは犬種標準をもつ犬種です。
+landrace:
+  name: 在来犬
+  description: |-
+    閉鎖的な血統登録よりも、土地の用途や環境によって形づくられてきた地域の犬です。
+designer-cross:
+  name: デザイナークロス
+  description: |-
+    既存の2犬種を意図的に掛け合わせたミックスで、正式な犬種としては認められていません。

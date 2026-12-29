@@ -1,0 +1,26 @@
+slug: kuchi
+heightCm: { min: 61, max: 74 }
+weightKg: { min: 38, max: 80 }
+size: giant
+breedType: landrace
+status: rare
+coatType: long
+bodyShape: square
+headShape: other
+legLength: moderate
+country: afghanistan
+roles:
+  - mastiff
+colors:
+  - other
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

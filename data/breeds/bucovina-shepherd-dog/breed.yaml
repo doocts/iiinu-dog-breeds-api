@@ -1,0 +1,40 @@
+slug: bucovina-shepherd-dog
+heightCm: { min: 64, max: 78 }
+weightKg: { min: 50, max: 90 }
+size: giant
+breedType: purebred
+status: existent
+coatType: long
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: romania
+roles:
+  - mastiff
+colors:
+  - white
+  - cream
+  - silver
+  - black
+  - fawn
+  - white-beige
+patterns:
+  - solid
+  - parti
+  - ticked
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - unknown
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - gastric-dilatation-volvulus
+recognitions:
+  - kennelClub: fci
+    group: section-2-molossian-type
+    status: recognized
+    standardNumber: "357"
+updatedAt: "2026-12-17"

@@ -1,0 +1,38 @@
+slug: perro-de-presa-mallorquin
+heightCm: { min: 52, max: 58 }
+weightKg: { min: 30, max: 38 }
+lifeExpectancyYears: 11
+size: large
+breedType: purebred
+status: existent
+coatType: smooth
+bodyShape: rectangular
+headShape: brachycephalic
+legLength: moderate
+country: spain
+roles:
+  - guard
+colors:
+  - black
+  - brown
+  - fawn
+patterns:
+  - solid
+  - brindle
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - dock
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-2-molossian-type
+    status: recognized
+    standardNumber: "249"
+  - kennelClub: ukc
+    group: guardian-dog
+    status: recognized
+updatedAt: "2026-12-22"

@@ -1,0 +1,66 @@
+slug: american-cocker-spaniel
+heightCm: { min: 36, max: 39 }
+weightKg: { min: 9, max: 13 }
+lifeExpectancyYears: 14
+size: medium
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: silky
+bodyShape: cobby
+headShape: mesocephalic
+legLength: moderate
+country: usa
+roles:
+  - gun
+colors:
+  - black
+  - brown
+  - fawn
+  - silver
+  - red
+  - tan
+  - white
+patterns:
+  - solid
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - dock
+diseases:
+  - otitis-externa
+  - glaucoma
+  - cataracts
+  - seborrhea
+  - skin-disease
+recognitions:
+  - kennelClub: akc
+    group: sporting-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-3-gundogs
+    status: recognized
+  - kennelClub: ckc
+    group: sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-2-flushing-dogs
+    status: recognized
+    standardNumber: "167"
+  - kennelClub: jkc
+    group: group-8-retrievers-flushing-dogs-water-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: gundogs
+    status: recognized
+  - kennelClub: kc
+    group: gundog
+    status: recognized
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-22"

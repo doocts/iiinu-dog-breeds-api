@@ -1,0 +1,60 @@
+slug: standard-schnauzer
+heightCm: { min: 43, max: 51 }
+weightKg: { min: 14, max: 26 }
+lifeExpectancyYears: 14
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: wire
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: germany
+roles:
+  - work
+colors:
+  - black
+  - salt-and-pepper
+  - grizzle
+patterns:
+  - solid
+  - other
+  - mask
+eyeColors:
+  - brown
+earTypes:
+  - button
+  - cropped
+tailTypes:
+  - dock
+  - saber
+  - sickle
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: working-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-6-utility
+    status: recognized
+  - kennelClub: ckc
+    group: working-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-pinscher-and-schnauzer-type
+    status: recognized
+    standardNumber: "182"
+  - kennelClub: jkc
+    group: group-2-pinscher-and-schnauzer-molossoid-swiss-mountain-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: utility
+    status: recognized
+  - kennelClub: kc
+    group: utility
+    status: recognized
+  - kennelClub: ukc
+    group: guardian-dog
+    status: recognized
+updatedAt: "2026-12-19"

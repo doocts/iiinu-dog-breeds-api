@@ -1,0 +1,77 @@
+slug: cairn-terrier
+heightCm: { min: 28, max: 31 }
+weightKg: { min: 6, max: 7.5 }
+lifeExpectancyYears: 14
+size: small
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: wire
+bodyShape: cobby
+headShape: mesocephalic
+legLength: short
+country: united-kingdom
+roles:
+  - terrier
+colors:
+  - cream
+  - red
+  - silver
+  - black
+  - wheaten
+  - sandy
+patterns:
+  - other
+  - brindle
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - straight
+diseases:
+  - bronchoesophageal-fistula
+  - cataracts
+  - corneal-dystrophy
+  - craniomandibular-osteopathy
+  - diabetes-mellitus
+  - entropion
+  - hip-dysplasia
+  - hypothyroidism
+  - globoid-cell-leukodystrophy
+  - legg-calve-perthes-disease
+  - lens-luxation
+  - patellar-luxation
+  - ocular-melanosis
+  - portosystemic-shunt
+  - progressive-retinal-atrophy
+  - soft-tissue-sarcoma
+  - von-willebrand-disease
+  - atopic-dermatitis
+recognitions:
+  - kennelClub: akc
+    group: terrier-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-2-terriers
+    status: recognized
+  - kennelClub: ckc
+    group: terriers
+    status: recognized
+  - kennelClub: fci
+    group: section-2-small-sized-terriers
+    status: recognized
+    standardNumber: "004"
+  - kennelClub: jkc
+    group: group-3-terriers
+    status: recognized
+  - kennelClub: nzkc
+    group: terriers
+    status: recognized
+  - kennelClub: kc
+    group: terrier
+    status: recognized
+  - kennelClub: ukc
+    group: terrier
+    status: recognized
+updatedAt: "2026-12-20"

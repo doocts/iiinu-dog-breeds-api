@@ -1,0 +1,32 @@
+slug: canadian-cur
+heightCm: { min: 53, max: 61 }
+weightKg: { min: 24, max: 32 }
+lifeExpectancyYears: 14
+size: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: other
+headShape: other
+legLength: other
+country: canada
+roles:
+  - cur
+colors:
+  - black
+  - brown
+  - silver
+  - red
+  - tan
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

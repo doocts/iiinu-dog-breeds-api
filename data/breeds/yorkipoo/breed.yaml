@@ -1,0 +1,31 @@
+slug: yorkipoo
+size: toy
+breedType: designer-cross
+status: existent
+coatType: other
+bodyShape: unknown
+headShape: unknown
+legLength: unknown
+country: usa
+roles:
+  - companion
+colors:
+  - black
+  - tan
+  - silver
+  - cream
+  - brown
+  - black-and-tan
+patterns:
+  - solid
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - other
+tailTypes:
+  - other
+diseases:
+  - patellar-luxation
+recognitions: []
+updatedAt: "2026-10-02"

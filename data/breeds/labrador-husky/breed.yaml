@@ -1,0 +1,31 @@
+slug: labrador-husky
+heightCm: { min: 55, max: 66 }
+weightKg: { min: 27, max: 45 }
+lifeExpectancyYears: 12
+size: large
+breedType: landrace
+status: rare
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: long
+country: canada
+roles:
+  - sled
+colors:
+  - black
+  - white
+  - silver
+patterns:
+  - other
+eyeColors:
+  - brown
+  - blue
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases:
+  - hip-dysplasia
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,35 @@
+slug: belgian-short-haired-pointer
+heightCm: { min: 58, max: 71 }
+weightKg: { min: 23, max: 28 }
+lifeExpectancyYears: 10
+size: large
+breedType: purebred
+status: extinct
+coatType: smooth
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: belgium
+roles:
+  - pointer
+colors:
+  - brown
+  - fawn
+  - white
+  - brindle
+patterns:
+  - solid
+  - roan
+  - piebald
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - dock
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - progressive-retinal-atrophy
+recognitions: []
+updatedAt: "2026-10-02"

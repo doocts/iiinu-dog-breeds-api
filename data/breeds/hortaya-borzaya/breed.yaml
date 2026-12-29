@@ -1,0 +1,32 @@
+slug: hortaya-borzaya
+heightCm: { min: 62, max: 75 }
+weightKg: { min: 18, max: 35 }
+lifeExpectancyYears: 12
+size: large
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: russia
+roles:
+  - sight
+colors:
+  - black
+  - white
+  - cream
+  - fawn
+  - tan
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

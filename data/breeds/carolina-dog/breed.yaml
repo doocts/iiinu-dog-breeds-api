@@ -1,0 +1,44 @@
+slug: carolina-dog
+heightCm: { min: 45.1, max: 49.5 }
+weightKg: { min: 14, max: 25 }
+lifeExpectancyYears: 14
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: usa
+roles:
+  - sight
+colors:
+  - red
+  - tan
+  - white
+  - buff
+  - fawn
+  - black-and-tan
+  - ginger
+patterns:
+  - tan
+  - piebald
+  - bicolor
+eyeColors:
+  - brown
+  - orange
+earTypes:
+  - prick
+tailTypes:
+  - hook
+diseases:
+  - hip-dysplasia
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: ukc
+    group: sighthound-and-pariah
+    status: recognized
+updatedAt: "2026-10-02"

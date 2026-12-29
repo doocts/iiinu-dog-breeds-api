@@ -1,0 +1,56 @@
+slug: kaninchen-dachshund
+heightCm: { min: 11, max: 15 }
+weightKg: { min: 3, max: 4 }
+lifeExpectancyYears: 15
+size: toy
+breedType: purebred
+status: existent
+coatType: smooth
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: short
+country: germany
+roles:
+  - dachshund
+colors:
+  - black
+  - brown
+  - silver
+  - red
+  - tan
+  - black-and-tan
+  - chocolate-and-tan
+  - cream
+  - wild-boar
+patterns:
+  - solid
+  - tan
+  - merle
+  - brindle
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - straight
+diseases:
+  - progressive-retinal-atrophy
+  - epilepsy
+  - hip-dysplasia
+  - otitis-externa
+recognitions:
+  - kennelClub: ankc
+    group: group-4-hounds
+    status: recognized
+  - kennelClub: fci
+    group: group-4-dachshunds
+    status: recognized
+    standardNumber: 148c
+  - kennelClub: jkc
+    group: group-4-dachshunds
+    status: recognized
+  - kennelClub: nzkc
+    group: hounds
+    status: recognized
+updatedAt: "2026-12-22"

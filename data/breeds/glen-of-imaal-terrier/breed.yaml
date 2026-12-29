@@ -1,0 +1,60 @@
+slug: glen-of-imaal-terrier
+heightCm: { min: 30, max: 36 }
+weightKg: { min: 14, max: 18 }
+lifeExpectancyYears: 13.5
+size: medium
+kennelClubSize: small
+breedType: purebred
+status: rare
+coatType: wire
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: short
+country: ireland
+roles:
+  - terrier
+colors:
+  - blue
+  - fawn
+  - red
+  - wheaten
+patterns:
+  - solid
+  - brindle
+eyeColors:
+  - brown
+earTypes:
+  - semi-prick
+  - rose
+tailTypes:
+  - dock
+diseases:
+  - canine-leukocyte-adhesion-deficiency
+  - progressive-retinal-atrophy
+  - hip-dysplasia
+  - allergies
+  - intervertebral-disc-disease
+recognitions:
+  - kennelClub: akc
+    group: terrier-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-2-terriers
+    status: recognized
+  - kennelClub: ckc
+    group: terriers
+    status: recognized
+  - kennelClub: fci
+    group: section-1-large-and-medium-sized-terriers
+    status: recognized
+    standardNumber: "302"
+  - kennelClub: nzkc
+    group: terriers
+    status: recognized
+  - kennelClub: kc
+    group: terrier
+    status: recognized
+  - kennelClub: ukc
+    group: terrier
+    status: recognized
+updatedAt: "2026-12-17"

@@ -1,0 +1,53 @@
+slug: boerboel
+heightCm: { min: 55, max: 70 }
+weightKg: { min: 70, max: 90 }
+lifeExpectancyYears: 11
+size: giant
+kennelClubSize: giant
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: other
+headShape: brachycephalic
+legLength: moderate
+country: south-africa
+roles:
+  - guard
+colors:
+  - red
+  - brown
+  - yellow
+  - cream
+  - fawn
+  - black
+patterns:
+  - brindle
+  - solid
+  - mask
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - straight
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - gastric-dilatation-volvulus
+  - vaginal-hyperplasia
+  - ectropion
+  - entropion
+  - epilepsy
+  - patellar-luxation
+  - glaucoma
+  - heart-disease
+  - hypothyroidism
+  - allergies
+recognitions:
+  - kennelClub: akc
+    group: working-group
+    status: recognized
+  - kennelClub: ukc
+    group: guardian-dog
+    status: recognized
+updatedAt: "2026-12-19"

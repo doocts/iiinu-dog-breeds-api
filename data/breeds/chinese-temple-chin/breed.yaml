@@ -1,0 +1,30 @@
+slug: chinese-temple-chin
+heightCm: { min: 20, max: 28 }
+weightKg: { min: 2, max: 5 }
+size: toy
+breedType: purebred
+status: rare
+coatType: silky
+bodyShape: cobby
+headShape: brachycephalic
+legLength: short
+country: usa
+roles:
+  - other
+colors:
+  - black
+  - white
+  - red
+  - cream
+patterns:
+  - bicolor
+  - solid
+eyeColors:
+  - black
+earTypes:
+  - drop
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

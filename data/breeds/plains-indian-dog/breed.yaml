@@ -1,0 +1,31 @@
+slug: plains-indian-dog
+heightCm: { min: 46, max: 53 }
+weightKg: { min: 16, max: 16 }
+size: medium
+breedType: landrace
+status: rare
+coatType: double
+bodyShape: other
+headShape: mesocephalic
+legLength: moderate
+country: north-america-continent
+roles:
+  - work
+colors:
+  - yellow
+  - black
+  - brown
+  - white
+  - tan
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

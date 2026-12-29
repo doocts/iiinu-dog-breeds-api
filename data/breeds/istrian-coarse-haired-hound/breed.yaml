@@ -1,0 +1,43 @@
+slug: istrian-coarse-haired-hound
+heightCm: { min: 43, max: 58 }
+weightKg: { min: 18, max: 25 }
+lifeExpectancyYears: 12
+size: medium
+breedType: purebred
+status: existent
+coatType: wire
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: croatia
+roles:
+  - scent
+colors:
+  - white
+  - fawn
+  - yellow
+  - orange
+  - lemon
+patterns:
+  - solid
+  - tan
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - hip-dysplasia
+  - joint-disease
+  - skin-disease
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "152"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-20"

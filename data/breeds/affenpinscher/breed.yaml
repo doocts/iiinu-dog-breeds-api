@@ -1,0 +1,68 @@
+slug: affenpinscher
+heightCm: { min: 25, max: 30 }
+weightKg: { min: 4, max: 6 }
+lifeExpectancyYears: 9.3
+size: small
+kennelClubSize: toy
+breedType: purebred
+status: existent
+coatType: wire
+bodyShape: square
+headShape: brachycephalic
+legLength: moderate
+country: germany
+roles:
+  - companion
+colors:
+  - black
+  - silver
+  - red
+  - black-and-tan
+  - beige
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - button
+  - prick
+  - semi-prick
+  - cropped
+tailTypes:
+  - dock
+  - saber
+  - sickle
+diseases:
+  - patellar-luxation
+  - hip-dysplasia
+  - tracheal-collapse
+  - cataracts
+  - syringomyelia
+  - seasonal-flank-alopecia
+recognitions:
+  - kennelClub: akc
+    group: toy-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-1-toys
+    status: recognized
+  - kennelClub: ckc
+    group: toy-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-pinscher-and-schnauzer-type
+    status: recognized
+    standardNumber: "186"
+  - kennelClub: jkc
+    group: group-2-pinscher-and-schnauzer-molossoid-swiss-mountain-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: toys
+    status: recognized
+  - kennelClub: kc
+    group: toy
+    status: recognized
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-22"

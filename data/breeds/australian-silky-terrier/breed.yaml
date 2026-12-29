@@ -1,0 +1,62 @@
+slug: australian-silky-terrier
+heightCm: { min: 23, max: 26 }
+weightKg: { min: 3.5, max: 4.5 }
+lifeExpectancyYears: 13.3
+size: small
+kennelClubSize: toy
+breedType: purebred
+status: existent
+coatType: silky
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: short
+country: australia
+roles:
+  - terrier
+colors:
+  - blue
+  - tan
+  - grey-and-white
+patterns:
+  - tan
+  - saddle
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases:
+  - legg-calve-perthes-disease
+  - patellar-luxation
+  - progressive-retinal-atrophy
+  - tracheal-collapse
+  - hydrocephalus
+  - diabetes-mellitus
+recognitions:
+  - kennelClub: akc
+    group: toy-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-1-toys
+    status: recognized
+  - kennelClub: ckc
+    group: toy-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-4-toy-terriers
+    status: recognized
+    standardNumber: "236"
+  - kennelClub: jkc
+    group: group-3-terriers
+    status: recognized
+  - kennelClub: nzkc
+    group: toys
+    status: recognized
+  - kennelClub: kc
+    group: toy
+    status: recognized
+  - kennelClub: ukc
+    group: terrier
+    status: recognized
+updatedAt: "2026-12-19"

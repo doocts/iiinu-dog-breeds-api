@@ -1,0 +1,32 @@
+slug: moscow-watchdog
+heightCm: { min: 72, max: 78 }
+weightKg: { min: 45, max: 55 }
+lifeExpectancyYears: 10
+size: giant
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: russia
+roles:
+  - mastiff
+colors:
+  - white
+  - red
+  - black
+patterns:
+  - spot
+  - sable
+  - mask
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - hip-dysplasia
+recognitions: []
+updatedAt: "2026-10-02"

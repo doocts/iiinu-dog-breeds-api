@@ -1,0 +1,29 @@
+slug: gran-mastin-de-borinquen
+heightCm: { min: 68, max: 71 }
+weightKg: { min: 41, max: 59 }
+lifeExpectancyYears: 10
+size: giant
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: square
+headShape: brachycephalic
+legLength: moderate
+country: caribbean
+roles:
+  - mastiff
+colors:
+  - black
+  - fawn
+patterns:
+  - brindle
+eyeColors:
+  - other
+earTypes:
+  - other
+tailTypes:
+  - other
+diseases:
+  - hip-dysplasia
+recognitions: []
+updatedAt: "2026-10-02"

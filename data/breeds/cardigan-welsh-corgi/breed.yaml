@@ -1,0 +1,70 @@
+slug: cardigan-welsh-corgi
+heightCm: { min: 27, max: 32 }
+weightKg: { min: 11, max: 17 }
+lifeExpectancyYears: 13.1
+size: medium
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: short
+country: united-kingdom
+roles:
+  - herding
+colors:
+  - red
+  - other
+  - black
+  - white
+  - tan
+  - sable
+  - blue-merle
+patterns:
+  - solid
+  - tricolor
+  - brindle
+  - merle
+  - tan
+  - sable
+  - ticked
+eyeColors:
+  - brown
+  - blue
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases:
+  - degenerative-myelopathy
+  - hip-dysplasia
+  - intervertebral-disc-disease
+  - progressive-retinal-atrophy
+recognitions:
+  - kennelClub: akc
+    group: herding-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-5-working-dogs
+    status: recognized
+  - kennelClub: ckc
+    group: herding-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-sheepdogs
+    status: recognized
+    standardNumber: "038"
+  - kennelClub: jkc
+    group: group-1-sheepdogs-and-cattle-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: working
+    status: recognized
+  - kennelClub: kc
+    group: pastoral
+    status: recognized
+  - kennelClub: ukc
+    group: herding-dog
+    status: recognized
+updatedAt: "2026-12-22"

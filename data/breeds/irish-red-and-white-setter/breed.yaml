@@ -1,0 +1,59 @@
+slug: irish-red-and-white-setter
+heightCm: { min: 57, max: 66 }
+weightKg: { min: 23, max: 32 }
+lifeExpectancyYears: 12
+size: large
+kennelClubSize: large
+breedType: purebred
+status: rare
+coatType: silky
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: ireland
+roles:
+  - setter
+colors:
+  - red
+  - white
+  - shower-of-hail
+patterns:
+  - parti
+  - ticked
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - brush
+diseases:
+  - hip-dysplasia
+  - progressive-retinal-atrophy
+  - von-willebrand-disease
+recognitions:
+  - kennelClub: akc
+    group: sporting-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-3-gundogs
+    status: recognized
+  - kennelClub: ckc
+    group: sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-2-british-and-irish-pointers-and-setters
+    status: recognized
+    standardNumber: "330"
+  - kennelClub: jkc
+    group: group-7-pointing-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: gundogs
+    status: recognized
+  - kennelClub: kc
+    group: gundog
+    status: recognized
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-20"

@@ -1,0 +1,31 @@
+slug: miniature-shar-pei
+heightCm: { min: 38, max: 43 }
+weightKg: { min: 11, max: 17 }
+lifeExpectancyYears: 10
+size: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: cobby
+headShape: brachycephalic
+legLength: short
+country: usa
+roles:
+  - other
+colors:
+  - tan
+  - white
+  - brown
+  - silver
+  - black
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - other
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

@@ -1,0 +1,42 @@
+slug: redbone-coonhound
+heightCm: { min: 53, max: 69 }
+weightKg: { min: 20, max: 32 }
+lifeExpectancyYears: 11
+size: large
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: usa
+roles:
+  - scent
+colors:
+  - red
+patterns:
+  - solid
+  - saddle
+eyeColors:
+  - brown
+  - hazel
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - hip-dysplasia
+  - otitis-externa
+  - joint-disease
+recognitions:
+  - kennelClub: akc
+    group: hound-group
+    status: recognized
+  - kennelClub: nzkc
+    group: hounds
+    status: recognized
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-20"
