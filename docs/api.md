@@ -357,7 +357,7 @@ query {
 }
 ```
 
-The server caches successful results of POST and GET queries until the data or the code changes, and marks an answer from the cache with `X-Cache: HIT`. Other URL parameters, such as a cache buster, don't change the cache key. The `Accept` header does, because it decides whether the response is `application/json` or `application/graphql-response+json`. Responses with `errors` are not cached.
+The server caches successful results of POST and GET queries until the data or the code changes, and marks an answer from the cache with `X-Cache: HIT`. Other URL parameters, such as a cache buster, don't change the cache key. The `Accept` header does, because it decides whether the response is `application/json` or `application/graphql-response+json`. Responses with `errors` are not cached, and neither are results over about 8 MB.
 
 ---
 
@@ -406,15 +406,25 @@ The API has no rate limit and no key; Cloudflare serves and caches it. Instead, 
 
 The server also rejects a fragment that spreads itself and a document that defines two fragments with the same name.
 
-**Cost** estimates how much work a document asks for, in the common way (as graphql-query-complexity's simple estimator and GitHub's node limit do): every field costs 1 plus what it selects; a `breeds` connection multiplies what it selects by its page size (`first` or `last`, or 100 when neither is given), and a list without a page size (a breed's colors, a value's children, the attribute lists) multiplies by 5. A page size passed as a variable counts with its value. So nesting connections multiplies their page sizes, as it multiplies what the server returns. For scale:
+**Cost** estimates how much work a document asks for, in the common way (as graphql-query-complexity's simple estimator, GitHub's node limit and the `@listSize` of the GraphQL cost directives do): every field costs 1 plus what it selects, and a list multiplies what it selects by the number of items it is assumed to return.
+
+- A `breeds` connection returns its page size: `first` or `last`, or 100 when neither is given, and never more than 1,200, a little above the number of breeds. Inside a list, such as each breed's `country { breeds }` or each group's `breeds`, it is assumed to return at most 200: one value's or one group's breeds.
+- A list without a page size has an assumed size: 50 for `breedIds`, 10 for a club's `groups`, 3 for a breed's `recognitions` and `alternativeNames`, one per language for `translations`, and 5 for the others (a breed's colors, a value's `children`, the attribute lists). A list of scalars, such as `breedIds`, costs one per item.
+- A page size passed as a variable counts with its value.
+
+So nesting lists multiplies their sizes, as it multiplies what the server returns. For scale:
 
 | Document | Cost |
 |---|---|
-| One breed with every field, in every language | about 800 |
-| Every attribute list with `breedIds`, the diseases, and the kennel clubs with their groups | about 6,000 |
-| Every breed on one page (`first: 2000`) with a dozen fields | about 52,000 |
-| The same page with every field of every breed | about 1,600,000: page by about 200 instead |
-| A page of breeds that lists the breeds of each breed's country | millions: ask for the countries' `breedIds` once instead |
+| One breed with every field, in every language | about 740 |
+| Every breed on one page (`first: 2000`) with a dozen fields | about 31,000 |
+| Every attribute list with `breedIds`, the diseases, and the kennel clubs with their groups | about 92,000 |
+| A club's page with every breed of each group and section | about 84,000 |
+| Every breed with the slug of each of its values and its other names | about 120,000 |
+| Every breed on one page with every attribute list and the kennel clubs | about 123,000 |
+| Every breed with every field | about 890,000: page by about 200 instead |
+| Every breed with the `breedIds` of each of its values | about 2,700,000: ask for the values' `breedIds` once, from the attribute lists |
+| A page of breeds that lists the breeds of each breed's country | about 480,000 |
 
 Every example in this guide fits within the limits, and so does the full introspection query.
 

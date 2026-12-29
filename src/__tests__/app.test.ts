@@ -92,7 +92,7 @@ describe("Node GraphQL app", () => {
   it("rejects a document over the cost limit before it runs", async () => {
     const query = `query ($size: Int) { ${Array.from(
       { length: 20 },
-      (_, i) => `a${i}: breeds(first: $size) { nodes { slug name size { name } } }`,
+      (_, i) => `a${i}: breeds(first: $size) { nodes { size { breedIds } } }`,
     ).join(" ")} }`;
     const res = await post(JSON.stringify({ query, variables: { size: 2000 } }));
     const json = (await res.json()) as {

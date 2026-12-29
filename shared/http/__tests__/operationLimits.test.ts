@@ -12,6 +12,7 @@ import { createResolvers } from "../../schema/resolvers";
 import { createTypeDefs } from "../../schema/typeDefs";
 import { GRAPHQL_DEPTH_LIMIT } from "../graphqlServer";
 import {
+  BREED_COUNT_ESTIMATE,
   estimateCost,
   GRAPHQL_MAX_COST,
   GRAPHQL_MAX_FIELDS,
@@ -19,7 +20,14 @@ import {
   OPERATION_LIMIT_ERROR_CODE,
   useOperationLimits,
 } from "../operationLimits";
-import { EVERY_LIST, FULL_BREED_LIST, WHOLE_BREED } from "./clientDocuments";
+import {
+  BREED_IDS_OF_EVERY_VALUE,
+  CLUB_PAGE,
+  EVERY_BREED_FACETS,
+  EVERY_LIST,
+  FULL_BREED_LIST,
+  WHOLE_BREED,
+} from "./clientDocuments";
 
 // Use the CommonJS graphql instance @graphql-tools built the schema with.
 const graphql = createRequire(__filename)("graphql") as typeof import("graphql");
@@ -211,6 +219,8 @@ const LARGEST_DOCUMENTS = {
   "one breed with every field": WHOLE_BREED,
   "every breed on one page": FULL_BREED_LIST,
   "every list with its breed ids": EVERY_LIST,
+  "a kennel club's page with every breed of each group": CLUB_PAGE,
+  "every breed with the slugs of its values and its other names": EVERY_BREED_FACETS,
 };
 
 /** The body of a document's only operation, to put several in one document. */
@@ -222,11 +232,11 @@ const aliased = (count: number, field: string) =>
 
 describe("the cost limit", () => {
   it.each(Object.entries(LARGEST_DOCUMENTS))(
-    "admits and answers %s, with room for a third as much again",
+    "admits and answers %s, with room for half as much again",
     async (_, source) => {
       const { errors } = await run(source, { slug: "shiba-inu" });
       expect(errors).toBeUndefined();
-      expect(costOf(source, { slug: "shiba-inu" }) * 3).toBeLessThan(GRAPHQL_MAX_COST);
+      expect(costOf(source, { slug: "shiba-inu" }) * 1.5).toBeLessThan(GRAPHQL_MAX_COST);
       expect(measureDocument(graphql.parse(source)).fields * 2).toBeLessThan(GRAPHQL_MAX_FIELDS);
     },
   );
@@ -234,7 +244,7 @@ describe("the cost limit", () => {
   it("admits the page of every breed and every list in one document", async () => {
     const source = `{ ${bodyOf(FULL_BREED_LIST)} ${bodyOf(EVERY_LIST)} }`;
     expect(await run(source)).not.toHaveProperty("errors");
-    expect(costOf(source) * 3).toBeLessThan(GRAPHQL_MAX_COST);
+    expect(costOf(source) * 1.5).toBeLessThan(GRAPHQL_MAX_COST);
   });
 
   it("rejects 20 aliases of a full page with every field of each breed before reading anything", async () => {
@@ -251,7 +261,10 @@ describe("the cost limit", () => {
   });
 
   it("rejects 20 aliases of a full page that stay within the field and alias limits", async () => {
-    const source = aliased(20, "breeds(first: 2000) { nodes { slug name size { name } } }");
+    const source = aliased(
+      20,
+      "breeds(first: 2000) { nodes { slug name reading size { name } country { name } status { name } } }",
+    );
     expect(measureDocument(graphql.parse(source)).fields).toBeLessThan(GRAPHQL_MAX_FIELDS);
     const start = database.statements.length;
     const result = await run(source);
@@ -284,8 +297,20 @@ describe("the cost limit", () => {
     expect(result.errors?.[0]?.extensions).toMatchObject({ code: OPERATION_LIMIT_ERROR_CODE });
   });
 
+  it("rejects a page of every breed that lists the breed ids of each breed's values", async () => {
+    const start = database.statements.length;
+    const result = await run(BREED_IDS_OF_EVERY_VALUE);
+    expect(result.errors?.[0]?.extensions).toMatchObject({ code: OPERATION_LIMIT_ERROR_CODE });
+    expect(database.statements.length).toBe(start);
+  });
+
+  it("assumes no fewer breeds than the data holds", () => {
+    const breeds = readdirSync(join(__dirname, "../../../data/breeds"));
+    expect(breeds.length).toBeLessThanOrEqual(BREED_COUNT_ESTIMATE);
+  });
+
   it("takes a page size given in a variable", async () => {
-    const source = `query ($size: Int) ${aliased(20, "breeds(first: $size) { nodes { slug name size { name } } }")}`;
+    const source = `query ($size: Int) ${aliased(20, "breeds(first: $size) { nodes { size { breedIds } } }")}`;
     expect((await run(source, { size: 2000 })).errors?.[0]?.extensions).toMatchObject({
       code: OPERATION_LIMIT_ERROR_CODE,
     });

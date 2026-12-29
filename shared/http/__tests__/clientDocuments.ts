@@ -90,3 +90,44 @@ export const EVERY_LIST = `query EveryList {
     }
   }
 }`;
+
+const pageOfBreeds = "breeds(first: 2000) { totalCount nodes { slug name reading image { url } } }";
+
+/** (d) A kennel club's page: each group and section with every breed in it. */
+export const CLUB_PAGE = `query ClubPage {
+  kennelClub(slug: "fci", locale: JA) {
+    slug abbreviation name websiteUrl
+    groups {
+      slug name description breedCount ${pageOfBreeds}
+      children { slug name description breedCount ${pageOfBreeds} }
+    }
+  }
+}`;
+
+/**
+ * (e) Every breed with the slug of each of its values and its other names in every language:
+ * a whole catalogue to search and filter on the client.
+ */
+export const EVERY_BREED_FACETS = `query EveryBreedFacets {
+  breeds(first: 2000, locale: JA) {
+    totalCount
+    nodes {
+      slug name reading indexHeading image { url width height }
+      alternativeNames(locales: ${EVERY_LOCALE}) { name locale }
+      ${BREED_FIELDS.map(({ field }) => `${field} { slug }`).join(" ")}
+      diseases { slug }
+      heightCm { min max } weightKg { min max } lifeExpectancyYears
+      recognitions { kennelClub { slug } group { slug } status }
+    }
+  }
+}`;
+
+/** Every breed with the breed ids of each of its values: megabytes of repeated ids. */
+export const BREED_IDS_OF_EVERY_VALUE = `{
+  breeds(first: 2000, locale: JA) {
+    nodes {
+      ${BREED_FIELDS.map(({ field }) => `${field} { breedIds }`).join(" ")}
+      diseases { breedIds }
+    }
+  }
+}`;

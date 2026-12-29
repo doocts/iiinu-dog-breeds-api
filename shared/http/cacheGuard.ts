@@ -94,11 +94,20 @@ export const readCacheKey = async (request: Request): Promise<string | null> => 
     : null;
 };
 
+/**
+ * The longest result the response cache stores, in UTF-16 code units (about bytes for JSON).
+ * The largest documents a client sends return about 1 MB; storing a result means parsing it
+ * once more and holding a second copy, which for a result of tens of megabytes would take a
+ * large share of a Worker's memory. Such a result is answered, just not stored.
+ */
+export const MAX_CACHED_RESPONSE_LENGTH = 8_000_000;
+
 /** Whether a response is a successful JSON GraphQL result that may be stored. */
 export const isCacheableResponseBody = (
   contentType: string | null | undefined,
   body: string,
 ): boolean => {
+  if (body.length > MAX_CACHED_RESPONSE_LENGTH) return false;
   if (!JSON_RESPONSE_TYPES.includes(mediaType(contentType ?? ""))) return false;
   try {
     const parsed: unknown = JSON.parse(body);

@@ -36,7 +36,8 @@ import type {
   SelectionSetNode,
   ValueNode,
 } from "graphql";
-import { DEFAULT_PAGE_SIZE, MAX_PAGE_SIZE } from "../schema/breedList";
+import { LOCALES } from "../registry/locales";
+import { DEFAULT_PAGE_SIZE } from "../schema/breedList";
 
 /** Maximum lexical tokens per document, enforced by graphql's parser. */
 const GRAPHQL_MAX_TOKENS = 2_000;
@@ -56,22 +57,62 @@ export const GRAPHQL_MAX_REPEATED_FIELDS = 20;
 
 /**
  * Maximum estimated cost of the operation that runs (see estimateCost). One unit is about one
- * field the server resolves. Measured on the largest documents a client realistically sends
- * (shared/http/__tests__/clientDocuments.ts): every breed on one page with what a list shows,
- * about 52,000; that page with every attribute list and the kennel clubs in one document,
- * about 58,000; one breed with every field, about 800. The limit leaves 3.4x headroom over the
- * largest and rejects 20 aliases of that page, or a page of breeds that lists the breeds of
- * each breed's values. Every field of every breed takes pages of up to about 240 breeds.
+ * field the server resolves. The largest documents a client realistically sends
+ * (shared/http/__tests__/clientDocuments.ts) cost: every breed on one page with every
+ * attribute list and the kennel clubs, about 123,000; every breed with the slug of each value
+ * and its other names, about 120,000; a club's page with every breed of each group, about
+ * 84,000; every attribute list, about 92,000; one breed with every field, about 740. The
+ * limit leaves 1.6x headroom over the largest. It rejects a page of breeds that lists the
+ * breeds or the breed ids of each breed's values (225,000 to millions), and pages of breeds
+ * nested in the values of other pages. Every field of every breed takes pages of about 200.
  */
 export const GRAPHQL_MAX_COST = 200_000;
 
 /**
- * How many items the cost estimate assumes a list without a page size returns: a breed's
- * colors, a value's children, the attribute lists. A breed holds a handful of each; the root
- * lists hold up to a few hundred values, but what each value selects is cheap unless it nests
- * a connection, and then this factor is what makes nesting cost more than not nesting.
+ * How many items the cost estimate assumes a list without a page size returns, by field name,
+ * in the manner of the `@listSize(assumedSize:)` of the GraphQL cost directives. Every list the
+ * schema returns, of objects or of scalars, takes its size from here, so a list that can be long
+ * cannot hide inside a page of breeds. Each size is about the mean in the data:
+ * - `breedIds`: a value, disease or group lists about 35 breeds, more with its descendants.
+ * - `groups`, `children`: a club has up to 10 top-level groups; a group or region a few more.
+ * - `recognitions`: one per club.
+ * - the lists that hold one item per language.
+ * Any other list (a breed's colors, roles or diseases, a picture list, the root lists of
+ * values) counts as DEFAULT_LIST_SIZE_ESTIMATE. The root lists hold up to a few hundred
+ * values, but they are not nested in anything, and what each value selects is cheap unless it
+ * nests a connection, which this factor then multiplies.
  */
-export const GRAPHQL_LIST_SIZE_ESTIMATE = 5;
+export const LIST_SIZE_ESTIMATES: Readonly<Record<string, number>> = {
+  breedIds: 50,
+  groups: 10,
+  ancestors: 3,
+  recognitions: 3,
+  alternativeNames: 3,
+  translations: LOCALES.length,
+  translatedLocales: LOCALES.length,
+  locales: LOCALES.length,
+  hexCodes: 3,
+  images: 2,
+  sources: 2,
+};
+
+export const DEFAULT_LIST_SIZE_ESTIMATE = 5;
+
+/**
+ * The most breeds the estimate assumes a connection returns, whatever its page size: no page
+ * holds more breeds than the data has. A little above the number of breeds today, so that
+ * the data can grow; `shared/http/__tests__/operationLimits.test.ts` checks it covers them.
+ */
+export const BREED_COUNT_ESTIMATE = 1_200;
+
+/**
+ * The most breeds the estimate assumes a connection inside a list returns: the breeds of each
+ * breed's country, of each group of a club, of each size. Such a connection lists one value's
+ * or one group's breeds, and while most hold a few dozen, the largest hold a few hundred. With
+ * the breed count instead, a club's page with every breed of each of its 50 groups and sections
+ * would look as costly as the breeds of every color of every size, which returns 100 times more.
+ */
+export const NESTED_CONNECTION_SIZE_ESTIMATE = 200;
 
 export const OPERATION_LIMIT_ERROR_CODE = "OPERATION_TOO_LARGE";
 
@@ -244,10 +285,11 @@ type CostInput = {
  * An upper estimate of the work an operation asks for, in the manner of the common
  * complexity analyses (graphql-query-complexity's simple estimator, GitHub's node limit):
  * every field costs 1 plus what it selects, a field with `first`/`last` (a connection)
- * multiplies what it selects by its page size, `first` or `last` or the default page size,
- * and a list of objects that has no page size multiplies by GRAPHQL_LIST_SIZE_ESTIMATE.
- * The `edges` and `nodes` of a connection are already counted by its page size. So nesting
- * connections multiplies their page sizes, as it multiplies the rows the server returns.
+ * multiplies what it selects by its page size (`first` or `last` or the default page size, at
+ * most BREED_COUNT_ESTIMATE), and a list without a page size, of objects or of scalars,
+ * multiplies by its assumed size (LIST_SIZE_ESTIMATES). The `edges` and `nodes` of a connection
+ * are already counted by its page size. So nesting lists multiplies their sizes, as it
+ * multiplies what the server returns.
  *
  * It runs on a validated document with its variables: a page size given as a variable is
  * that variable's value. Both branches of `@skip`/`@include` count, and so does every type
@@ -287,7 +329,7 @@ export const estimateCost = ({
     return undefined;
   };
 
-  const pageSize = (field: FieldNode): number => {
+  const pageSize = (field: FieldNode, inList: boolean): number => {
     const argument = (name: string) =>
       intOf(field.arguments?.find((candidate) => candidate.name.value === name)?.value);
     const first = argument("first");
@@ -297,7 +339,10 @@ export const estimateCost = ({
         ? DEFAULT_PAGE_SIZE
         : Math.max(first ?? 0, last ?? 0);
     // A size outside the range fails in the resolver with a clearer message.
-    return Math.min(Math.max(size, 0), MAX_PAGE_SIZE);
+    return Math.min(
+      Math.max(size, 0),
+      inList ? NESTED_CONNECTION_SIZE_ESTIMATE : BREED_COUNT_ESTIMATE,
+    );
   };
 
   // Type names, not graphql's own type guards: each runtime builds the schema with its own copy
@@ -313,6 +358,7 @@ export const estimateCost = ({
     set: SelectionSetNode,
     typeName: string,
     expanding: Set<string>,
+    inList: boolean,
   ): number => {
     let cost = 0;
     for (const selection of set.selections) {
@@ -321,6 +367,7 @@ export const estimateCost = ({
           selection.selectionSet,
           selection.typeCondition?.name.value ?? typeName,
           expanding,
+          inList,
         );
         continue;
       }
@@ -333,6 +380,7 @@ export const estimateCost = ({
           fragment.selectionSet,
           fragment.typeCondition.name.value,
           expanding,
+          inList,
         );
         expanding.delete(name);
         continue;
@@ -340,15 +388,28 @@ export const estimateCost = ({
       cost += 1;
       const name = selection.name.value;
       const definition = name.startsWith("__") ? undefined : fieldsOf(typeName)?.[name];
-      if (!definition || !selection.selectionSet) continue;
+      if (!definition) continue;
       const typeText = String(definition.type);
-      const childType = typeText.replace(/[[\]!]/g, "");
-      const childCost = selectionSetCost(selection.selectionSet, childType, expanding);
-      let multiplier = 1;
-      if (definition.args.some((argument) => argument.name === "first" || argument.name === "last"))
-        multiplier = pageSize(selection);
-      else if (typeText.startsWith("[") && !isConnectionType(typeName))
-        multiplier = GRAPHQL_LIST_SIZE_ESTIMATE;
+      let multiplier = 0;
+      let many = false;
+      if (
+        definition.args.some((argument) => argument.name === "first" || argument.name === "last")
+      ) {
+        multiplier = pageSize(selection, inList);
+        many = true;
+      } else if (typeText.startsWith("[") && !isConnectionType(typeName)) {
+        multiplier = LIST_SIZE_ESTIMATES[name] ?? DEFAULT_LIST_SIZE_ESTIMATE;
+        many = true;
+      } else if (selection.selectionSet) multiplier = 1;
+      // A scalar costs nothing beyond its field, but a list of scalars costs one per item.
+      const childCost = selection.selectionSet
+        ? selectionSetCost(
+            selection.selectionSet,
+            typeText.replace(/[[\]!]/g, ""),
+            expanding,
+            inList || many,
+          )
+        : 1;
       cost += multiplier * childCost;
     }
     return cost;
@@ -360,7 +421,7 @@ export const estimateCost = ({
       : operation.operation === "mutation"
         ? "Mutation"
         : "Subscription";
-  return selectionSetCost(operation.selectionSet, rootType, new Set());
+  return selectionSetCost(operation.selectionSet, rootType, new Set(), false);
 };
 
 type GraphQLErrorClass = new (
