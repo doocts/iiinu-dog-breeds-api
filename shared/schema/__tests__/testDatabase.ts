@@ -80,6 +80,9 @@ export const createTestDatabase = ({
   const directory = mkdtempSync(join(tmpdir(), "iiinu-schema-"));
   const file = join(directory, "test.db");
   const database = new Database(file);
+  // A throwaway file: waiting for the disk after each of the schema's statements took seconds.
+  database.pragma("journal_mode = MEMORY");
+  database.pragma("synchronous = OFF");
   database.exec(readFileSync(join(MIGRATIONS, "0000_meta.sql"), "utf8"));
   database.exec(readFileSync(join(MIGRATIONS, "0001_init.sql"), "utf8"));
   const data = loadSeedData(FIXTURE);
