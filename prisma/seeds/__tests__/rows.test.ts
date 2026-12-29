@@ -1,0 +1,213 @@
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { loadSeedData } from "../../../shared/data/load";
+import { LOCALES } from "../../../shared/registry/locales";
+import { buildRows } from "../rows";
+
+const FIXTURE = join(__dirname, "../../../shared/data/__tests__/fixtures/data");
+const rows = buildRows(loadSeedData(FIXTURE));
+
+const breedTranslation = (breedSlug: string, locale: string) =>
+  rows.BreedTranslation.find((row) => row.breedSlug === breedSlug && row.locale === locale);
+
+/** The slugs of one kind in a language, in the order of their sortOrder. */
+const attributeOrder = (kind: string, locale: string) =>
+  rows.AttributeTranslation.filter((row) => row.kind === kind && row.locale === locale)
+    .sort((left, right) => left.sortOrder - right.sortOrder)
+    .map((row) => row.slug);
+
+describe("buildRows", () => {
+  it("fills a language without a breed file with the English texts, marked as a fallback", () => {
+    expect(breedTranslation("akita", "ja")).toMatchObject({
+      name: "Akita",
+      reading: null,
+      isFallback: true,
+    });
+    expect(breedTranslation("shiba-inu", "ja")).toMatchObject({
+      name: "柴犬",
+      reading: "シバイヌ",
+      description: "柴犬は日本原産の小型犬種です。",
+      notes: null,
+      isFallback: false,
+      isHumanReviewed: true,
+    });
+    expect(breedTranslation("shiba-inu", "en")?.isFallback).toBe(false);
+  });
+
+  it("gives alternative names only in the languages that list them, in their order", () => {
+    expect(
+      rows.BreedAlternativeName.filter((row) => row.breedSlug === "shiba-inu").map(
+        ({ locale, name, position }) => ({ locale, name, position }),
+      ),
+    ).toEqual([
+      { locale: "en", name: "Shiba", position: 0 },
+      { locale: "ja", name: "しばけん", position: 0 },
+    ]);
+    expect(rows.BreedAlternativeName.filter((row) => row.breedSlug === "akita")).toEqual([]);
+  });
+
+  it("leaves a disease's source empty in a language that cites none, rather than copying English", () => {
+    const disease = (locale: string) =>
+      rows.DiseaseTranslation.find(
+        (row) => row.diseaseSlug === "patellar-luxation" && row.locale === locale,
+      );
+    expect(disease("en")).toMatchObject({
+      sourceUrl: "https://example.org/patellar-luxation",
+      sourceTitle: "Patellar Luxation in Dogs",
+      sourcePublisher: "Example Veterinary College",
+    });
+    expect(disease("ja")).toMatchObject({
+      name: "膝蓋骨脱臼",
+      sourceUrl: null,
+      sourceTitle: null,
+      sourcePublisher: null,
+    });
+  });
+
+  it("keeps the order of a multi-valued field in position, and the field's kind and cardinality", () => {
+    expect(
+      rows.BreedAttribute.filter((row) => row.breedSlug === "shiba-inu" && row.field === "colors"),
+    ).toEqual([
+      expect.objectContaining({ slug: "red", position: 0, kind: "colors", cardinality: "many" }),
+      expect.objectContaining({ slug: "black", position: 1, kind: "colors", cardinality: "many" }),
+    ]);
+    expect(
+      rows.BreedAttribute.find(
+        (row) => row.breedSlug === "shiba-inu" && row.field === "kennelClubSize",
+      ),
+    ).toMatchObject({ slug: "small", kind: "sizes", cardinality: "one" });
+  });
+
+  it("writes what the data does not give as null and leaves out a field without a value", () => {
+    expect(
+      rows.BreedAttribute.filter(
+        (row) => row.breedSlug === "akita" && row.field === "kennelClubSize",
+      ),
+    ).toEqual([]);
+    expect(rows.Breed.find((breed) => breed.slug === "akita")).toMatchObject({
+      heightMin: 64,
+      heightMax: null,
+      weightMin: null,
+      weightMax: null,
+      lifeExpectancy: null,
+    });
+    expect(rows.Breed.find((breed) => breed.slug === "shiba-inu")).toMatchObject({
+      heightMin: 35,
+      heightMax: 41,
+      lifeExpectancy: 13.5,
+    });
+    const country = (slug: string) =>
+      rows.Attribute.find((row) => row.kind === "countries" && row.slug === slug);
+    expect(country("unknown")).toMatchObject({ countryKind: null, isoCode: null, hexCodes: null });
+    expect(country("norway")).toMatchObject({
+      countryKind: "country",
+      isoCode: "NO",
+      parentSlug: "europe-continent",
+    });
+    expect(rows.Attribute.find((row) => row.kind === "colors" && row.slug === "red")).toMatchObject(
+      { hexCodes: '["#b9814d"]' },
+    );
+  });
+
+  it("files a recognition without a group under no group, and keeps both a group and a status", () => {
+    const recognition = (kennelClubSlug: string) =>
+      rows.BreedRecognition.find(
+        (row) => row.breedSlug === "akita" && row.kennelClubSlug === kennelClubSlug,
+      );
+    expect(recognition("fci")).toMatchObject({
+      groupSlug: null,
+      status: "recognized",
+      standardNumber: "255",
+    });
+    expect(recognition("akc")).toMatchObject({
+      groupSlug: "foundation-stock-service",
+      status: "foundation-stock",
+      standardNumber: null,
+    });
+  });
+
+  it("orders Japanese by reading, English by name, and kinds without readings by position", () => {
+    expect(attributeOrder("colors", "ja")).toEqual(["unknown", "black", "red"]);
+    expect(attributeOrder("colors", "en")).toEqual(["black", "red", "unknown"]);
+    expect(attributeOrder("sizes", "en")).toEqual(["unknown", "small", "large"]);
+    expect(attributeOrder("sizes", "ja")).toEqual(["unknown", "small", "large"]);
+  });
+
+  it("orders and heads a fallback row by the rules of its own language", () => {
+    const order = (locale: string) =>
+      rows.BreedTranslation.filter((row) => row.locale === locale)
+        .sort((left, right) => left.sortOrder - right.sortOrder)
+        .map((row) => [row.breedSlug, row.indexHeading]);
+    expect(order("en")).toEqual([
+      ["affenpinscher", "A"],
+      ["akita", "A"],
+      ["shiba-inu", "S"],
+    ]);
+    // Japanese sorts the English name of the fallback row before every reading in kana.
+    expect(order("ja")).toEqual([
+      ["akita", "A"],
+      ["affenpinscher", "ア"],
+      ["shiba-inu", "サ"],
+    ]);
+  });
+
+  it("makes an image row for each picture present, with the size in its PNG header", () => {
+    expect(rows.BreedImage).toEqual([
+      {
+        breedSlug: "shiba-inu",
+        view: "side",
+        path: "breeds/shiba-inu/side.png",
+        width: 4,
+        height: 3,
+        contentType: "image/png",
+      },
+      {
+        breedSlug: "shiba-inu",
+        view: "front",
+        path: "breeds/shiba-inu/front.png",
+        width: 3,
+        height: 5,
+        contentType: "image/png",
+      },
+    ]);
+  });
+
+  it("records a breed's former slugs", () => {
+    expect(rows.BreedFormerSlug).toEqual([{ formerSlug: "akita-inu", breedSlug: "akita" }]);
+  });
+
+  it("gives every row of every translated table one row in each registered language", () => {
+    /** `parent@locale` for each parent and language, sorted. */
+    const everyLanguage = (parents: string[]) =>
+      parents.flatMap((key) => LOCALES.map((locale) => `${key}@${locale.code}`)).sort();
+    const present = (translations: Array<{ locale: string }>, keyOf: (row: never) => string) =>
+      translations.map((row) => `${keyOf(row as never)}@${row.locale}`).sort();
+
+    expect(present(rows.BreedTranslation, (row: { breedSlug: string }) => row.breedSlug)).toEqual(
+      everyLanguage(rows.Breed.map((row) => row.slug)),
+    );
+    expect(
+      present(rows.AttributeTranslation, (row: { kind: string; slug: string }) =>
+        [row.kind, row.slug].join("/"),
+      ),
+    ).toEqual(everyLanguage(rows.Attribute.map((row) => [row.kind, row.slug].join("/"))));
+    expect(
+      present(rows.DiseaseTranslation, (row: { diseaseSlug: string }) => row.diseaseSlug),
+    ).toEqual(everyLanguage(rows.Disease.map((row) => row.slug)));
+    expect(
+      present(rows.KennelClubTranslation, (row: { kennelClubSlug: string }) => row.kennelClubSlug),
+    ).toEqual(everyLanguage(rows.KennelClub.map((row) => row.slug)));
+    expect(
+      present(
+        rows.KennelClubGroupTranslation,
+        (row: { kennelClubSlug: string; groupSlug: string }) =>
+          [row.kennelClubSlug, row.groupSlug].join("/"),
+      ),
+    ).toEqual(
+      everyLanguage(rows.KennelClubGroup.map((row) => [row.kennelClubSlug, row.slug].join("/"))),
+    );
+    expect(
+      rows.KennelClubTranslation.find((row) => row.kennelClubSlug === "akc" && row.locale === "ja"),
+    ).toMatchObject({ name: "American Kennel Club", isFallback: true });
+  });
+});

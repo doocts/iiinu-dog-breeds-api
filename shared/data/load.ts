@@ -8,13 +8,16 @@ import { join } from "node:path";
 import type { z } from "zod";
 import { ATTRIBUTE_KINDS, type AttributeKindName } from "../registry/attributes";
 import { DEFAULT_LOCALE, LOCALES, type Locale, type LocaleCode } from "../registry/locales";
+import { readPngSize } from "./png";
 import {
   type AttributeLocaleEntry,
   type AttributeValue,
   attributeLocaleSchema,
   attributeValuesSchema,
+  BREED_IMAGE_VIEWS,
   BREED_TEXT_FIELDS,
   type BreedFile,
+  type BreedImageView,
   type BreedLocaleFile,
   breedLocaleSchema,
   breedSchema,
@@ -39,7 +42,13 @@ export type { DataProblem } from "./yaml";
 /** A language's version of a row; a language without a file has no key. */
 export type Translations<T> = Partial<Record<LocaleCode, T>>;
 
-export type SeedBreed = BreedFile & { translations: Translations<BreedLocaleFile> };
+/** A picture in the breed's `images/` folder, with the size its PNG header gives. */
+export type SeedBreedImage = { view: BreedImageView; width: number; height: number };
+export type SeedBreed = BreedFile & {
+  translations: Translations<BreedLocaleFile>;
+  /** In the order of BREED_IMAGE_VIEWS; a view without a file is left out. */
+  images: SeedBreedImage[];
+};
 export type SeedAttribute = AttributeValue & { translations: Translations<AttributeLocaleEntry> };
 export type SeedDisease = { slug: string; translations: Translations<DiseaseLocaleEntry> };
 export type SeedKennelClubGroup = KennelClubGroupValue & {
@@ -408,7 +417,38 @@ export function loadSeedData(root: string): SeedData {
     }
   }
 
+  /** The pictures in `folder`; any other file there is a problem. */
+  const readImages = (folder: string): SeedBreedImage[] => {
+    const imageFile = (view: BreedImageView) => `${view}.png`;
+    const expected = BREED_IMAGE_VIEWS.map(imageFile);
+    for (const entry of entriesOf(folder)) {
+      if (!expected.includes(entry)) {
+        report(
+          `${folder}/${entry}`,
+          `unexpected file '${entry}'; the pictures are ${expected.join(", ")}`,
+        );
+      }
+    }
+    return BREED_IMAGE_VIEWS.flatMap((view) => {
+      const file = `${folder}/${imageFile(view)}`;
+      if (!exists(file)) return [];
+      const size = readPngSize(absolute(file));
+      if (!size) {
+        report(file, "this is not a PNG file");
+        return [];
+      }
+      return [{ view, ...size }];
+    });
+  };
+
   const breeds: SeedBreed[] = [];
+  /** Where each breed's formerSlugs are written, to check them against every breed. */
+  const formerSlugLists: {
+    breed: string;
+    file: string;
+    parsed: ParsedDataFile;
+    slugs: string[];
+  }[] = [];
   const breedFileSchema = breedSchema(slugSets);
   checkFolderNames("breeds", foldersIn("breeds"), "unexpected file");
   for (const folderName of foldersIn("breeds")) {
@@ -437,9 +477,41 @@ export function loadSeedData(root: string): SeedData {
       [["updatedAt"]],
     );
     checkComplete(locales);
+    const images = readImages(`${folder}/images`);
     if (breedFile) {
-      breeds.push({ ...breedFile.value, translations: translationsOf(locales, (file) => file) });
+      breeds.push({
+        ...breedFile.value,
+        translations: translationsOf(locales, (file) => file),
+        images,
+      });
+      formerSlugLists.push({
+        breed: breedFile.value.slug,
+        file: `${folder}/breed.yaml`,
+        parsed: breedFile.parsed,
+        slugs: breedFile.value.formerSlugs ?? [],
+      });
     }
+  }
+
+  // A former slug sends its links to one breed: it cannot be a breed's slug or another's former.
+  const breedSlugs = new Set(breeds.map((breed) => breed.slug));
+  const formerSlugOwners = new Map<string, string>();
+  for (const { breed, file, parsed, slugs } of formerSlugLists) {
+    slugs.forEach((former, index) => {
+      const position = positionArguments(parsed, ["formerSlugs", index]);
+      const owner = formerSlugOwners.get(former);
+      if (breedSlugs.has(former)) {
+        report(
+          file,
+          `'${former}' is the slug of a breed, so it cannot be a former slug`,
+          ...position,
+        );
+      } else if (owner !== undefined) {
+        report(file, `'${former}' is also a former slug of ${owner}`, ...position);
+      } else {
+        formerSlugOwners.set(former, breed);
+      }
+    });
   }
 
   checkFolderEntries("locales", []);

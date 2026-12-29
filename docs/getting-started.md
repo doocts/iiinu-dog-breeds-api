@@ -42,8 +42,6 @@ pnpm prisma:push       # Create the tables from the schema
 pnpm prisma:seed       # Load the seed data
 ```
 
-On this branch the seed loads nothing yet (see the [README](../README.md#this-branch-is-being-rebuilt)).
-
 ## Start the server
 
 ```bash

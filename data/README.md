@@ -12,7 +12,7 @@ data/
 │   ├── breed.yaml              # values that do not depend on the language
 │   ├── en.yaml                 # names and texts in English (required)
 │   ├── ja.yaml                 # names and texts in Japanese
-│   └── images/                 # side.png and front.png, when the breed has them
+│   └── images/                 # side.png and front.png, when the breed has them (nothing else)
 ├── attributes/<kind>/          # sizes, breed-types, statuses, roles, coat-types, body-shapes,
 │   │                           # head-shapes, leg-lengths, countries, colors, patterns,
 │   │                           # eye-colors, ear-types, tail-types
@@ -90,6 +90,8 @@ updatedAt: "2026-12-22"
 - `unknown` is a value, meaning "looked into, not known". It is different from leaving the key out, which means "not recorded".
 - Every slug must exist: attribute slugs in `attributes/<kind>/values.yaml`, diseases in `diseases/values.yaml`, a recognition's `group` in that club's `groups.yaml`.
 - `recognitions` follow the order of `kennel-clubs/values.yaml`, one per club. `status` is `recognized`, `provisional`, `foundation-stock` or `miscellaneous`. `standardNumber` is the club's standard number (FCI) and is always written in double quotes, so `"015"` keeps its zero; `lint:data` reports one that is not.
+- `formerSlugs` (optional, after `slug`) lists slugs the breed had before, so that links to them still find it. A former slug is never the slug of a breed, and only one breed may list it.
+- `images/` holds only `side.png` and `front.png`, as PNG files. The API reads each picture's width and height from the file.
 - `updatedAt` is the day the breed's data last changed, written in double quotes as `"YYYY-MM-DD"` (here and in the language files).
 
 ### `breeds/<slug>/<tag>.yaml`

@@ -6,7 +6,7 @@
     "types": []
   },
   "include": ["worker-configuration.d.ts", "src/**/*", "../shared/**/*"],
-  // Shared tests run in the root (Node) suite and may use Node APIs, and so does the seed data
-  // loader, which reads files and only ever runs in Node.
-  "exclude": ["../shared/**/__tests__/**", "../shared/data/load.ts"]
+  // Shared tests run in the root (Node) suite and may use Node APIs, and so do the seed data
+  // loader and its PNG reader, which read files and only ever run in Node.
+  "exclude": ["../shared/**/__tests__/**", "../shared/data/load.ts", "../shared/data/png.ts"]
 }

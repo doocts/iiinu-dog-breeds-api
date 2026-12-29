@@ -299,24 +299,59 @@ describe("loadSeedData", () => {
     );
   });
 
-  it("lists the kennel clubs in the order of their values file", () => {
-    const root = copyFixture();
-    cpSync(join(root, "kennel-clubs/fci"), join(root, "kennel-clubs/akc"), { recursive: true });
-    replaceIn(root, "kennel-clubs/akc/club.yaml", "slug: fci", "slug: akc");
-    writeFileSync(join(root, "kennel-clubs/values.yaml"), "- slug: fci\n- slug: akc\n");
-    expect(loadSeedData(root).kennelClubs.map((club) => club.slug)).toEqual(["fci", "akc"]);
+  it("lists the kennel clubs in the order of their values file, not of their folders", () => {
+    expect(loadSeedData(FIXTURE).kennelClubs.map((club) => club.slug)).toEqual(["fci", "akc"]);
   });
 
   it("reports a kennel club folder the values file lacks, and a listed club without a folder", () => {
     const root = copyFixture();
     cpSync(join(root, "kennel-clubs/fci"), join(root, "kennel-clubs/kc"), { recursive: true });
     replaceIn(root, "kennel-clubs/kc/club.yaml", "slug: fci", "slug: kc");
-    writeFileSync(join(root, "kennel-clubs/values.yaml"), "- slug: fci\n- slug: akc\n");
+    writeFileSync(
+      join(root, "kennel-clubs/values.yaml"),
+      "- slug: fci\n- slug: akc\n- slug: jkc\n",
+    );
     expect(problemsOf(root)).toEqual(
       expect.arrayContaining([
         problem("kennel-clubs/kc", "'kc'"),
-        problem("kennel-clubs/values.yaml", "'akc'", 2),
+        problem("kennel-clubs/values.yaml", "'jkc'", 3),
       ]),
     );
+  });
+
+  it("reports a former slug that is the slug of a breed, which would make the link ambiguous", () => {
+    const root = copyFixture();
+    const file = "breeds/akita/breed.yaml";
+    replaceIn(root, file, "  - akita-inu", "  - shiba-inu");
+    expect(problemsOf(root)).toEqual([
+      problem(file, "'shiba-inu' is the slug of a breed", lineOf(root, file, "- shiba-inu")),
+    ]);
+  });
+
+  it("reports a former slug that two breeds claim", () => {
+    const root = copyFixture();
+    const file = "breeds/shiba-inu/breed.yaml";
+    replaceIn(root, file, "slug: shiba-inu", "slug: shiba-inu\nformerSlugs:\n  - akita-inu");
+    expect(problemsOf(root)).toEqual([
+      problem(
+        file,
+        "'akita-inu' is also a former slug of akita",
+        lineOf(root, file, "- akita-inu"),
+      ),
+    ]);
+  });
+
+  it("reports a file in a breed's images folder that is not one of its pictures", () => {
+    const root = copyFixture();
+    const file = "breeds/shiba-inu/images/side.jpg";
+    writeFileSync(join(root, file), "");
+    expect(problemsOf(root)).toEqual([problem(file, "unexpected file")]);
+  });
+
+  it("reports a picture that is not a PNG file", () => {
+    const root = copyFixture();
+    const file = "breeds/shiba-inu/images/front.png";
+    writeFileSync(join(root, file), "<html>not found</html>");
+    expect(problemsOf(root)).toEqual([problem(file, "PNG")]);
   });
 });

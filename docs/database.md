@@ -37,9 +37,9 @@ pnpm prisma:push
 
 ## Seed data
 
-This branch is being rebuilt (see the [README](../README.md#this-branch-is-being-rebuilt)): the new tables are in `prisma/schema.prisma`, but `prisma/seeds/seed.ts` loads nothing yet. The seed that fills them from `data/` comes next.
-
 `data/` holds the data as YAML: breeds, attribute values, diseases and kennel clubs, one file per language beside the files of values that do not depend on the language, and each breed's images. `shared/data/load.ts` reads the whole tree into memory (`loadSeedData`) and checks it against the definitions in `shared/data/schema.ts`; it does not touch the database. `pnpm lint:data` runs the check and `pnpm data:schemas` writes the JSON Schemas editors use. The files and their rules are described in [data/README.md](../data/README.md).
+
+`pnpm prisma:seed` (`prisma/seeds/seed.ts`) loads the tree, turns it into the rows of every table with `buildRows` (`prisma/seeds/rows.ts`, which does not touch the database either) and replaces every table's rows with them in one transaction, one `createMany` per table, parents first. It leaves `_meta` alone. `buildRows` takes the values as the data writes them: what the data leaves out is NULL, a language without its own file gets a copy of the English row with `isFallback` set, and each language's `sortOrder` and `indexHeading` are computed by that language's rules (`prisma/seeds/collation.ts`).
 
 ## The `_meta` table
 

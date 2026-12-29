@@ -33,6 +33,9 @@ export const RECOGNITION_STATUSES = [
   "miscellaneous",
 ] as const;
 
+/** The pictures a breed can have, each `data/breeds/<slug>/images/<view>.png`, in this order. */
+export const BREED_IMAGE_VIEWS = ["side", "front"] as const;
+
 export const COUNTRY_KINDS = ["continent", "region", "country", "subdivision"] as const;
 
 const slug = z
@@ -198,6 +201,8 @@ const attributeFieldShape = (slugs: SlugSets) =>
 export const breedSchema = (slugs: SlugSets) =>
   z.strictObject({
     slug,
+    /** Slugs the breed had before, so that links to them still find it. */
+    formerSlugs: uniqueList(slug).optional(),
     heightCm: range.optional(),
     weightKg: range.optional(),
     lifeExpectancyYears: z.number().positive().optional(),
@@ -294,7 +299,12 @@ export const kennelClubLocaleSchema = z.strictObject({
 
 /** `data/locales/<tag>.yaml`: the words the API puts together for a language. */
 export const localeWordsSchema = z.strictObject({
-  imageViews: z.strictObject({ side: line, front: line }),
+  imageViews: z.strictObject(
+    Object.fromEntries(BREED_IMAGE_VIEWS.map((view) => [view, line])) as Record<
+      BreedImageView,
+      typeof line
+    >,
+  ),
   imageAlt: line,
 });
 
@@ -310,3 +320,4 @@ export type KennelClubLocaleFile = z.infer<typeof kennelClubLocaleSchema>;
 export type LocaleWords = z.infer<typeof localeWordsSchema>;
 export type RecognitionStatus = (typeof RECOGNITION_STATUSES)[number];
 export type CountryKind = (typeof COUNTRY_KINDS)[number];
+export type BreedImageView = (typeof BREED_IMAGE_VIEWS)[number];
