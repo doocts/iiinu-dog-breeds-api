@@ -64,7 +64,7 @@ Each breed has its names, description, history, features, temperament and health
 - Its group in eight kennel clubs, including the FCI, the AKC, The Kennel Club and the Japan Kennel Club
 - Pictures
 
-Part of the data was written with the help of AI. A person has checked the breeds whose `isHumanReviewed` is `true`; treat the rest with care. If you find a mistake, please [open an issue](https://github.com/doocts/iiinu-dog-breeds-api/issues/new) or send a pull request: the data lives in [`prisma/seeds/`](./prisma/seeds/).
+Part of the data was written with the help of AI. A person has checked the breeds whose `isHumanReviewed` is `true`; treat the rest with care. If you find a mistake, please [open an issue](https://github.com/doocts/iiinu-dog-breeds-api/issues/new) or send a pull request that edits [`data/`](./data/README.md). The running API is still built from [`prisma/seeds/`](./prisma/seeds/), which is frozen while the API moves to a new database built from `data/`; a correction in `data/` reaches the API with that database.
 
 ## Run it locally
 

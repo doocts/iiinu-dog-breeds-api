@@ -58,7 +58,7 @@ export default {
 };
 ```
 
-The loader skips folders whose names start with `_`, such as `_example`. To add or edit a breed, follow the [breed seed guide](../prisma/seeds/breeds/README.md).
+The loader skips folders whose names start with `_`, such as `_example`. These files are frozen while the API moves to the YAML data below; to add or correct a breed, edit `data/` (see [data/README.md](../data/README.md)).
 
 ## YAML data
 

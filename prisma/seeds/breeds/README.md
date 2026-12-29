@@ -1,6 +1,6 @@
 # Breed Seed Files
 
-> **These files still build the current API.** The same breeds also exist as YAML in [`data/breeds/`](../../../data/README.md), which becomes the source of the new database in a later release. These TypeScript files are removed in that release; until then the running API is built from them, and a change made only in `data/` does not reach it.
+> **Frozen: send corrections to [`data/`](../../../data/README.md) instead.** These files still build the running API, and only maintainers change them, for urgent fixes, while the API moves to a new database built from `data/`. They are removed when that database replaces the old one.
 
 Each breed lives in `prisma/seeds/breeds/<slug>/index.ts` and exports a single object with **`export default`**. The directory name must equal the breed's `slug` (the tests check this). Directories whose names start with `_` (such as [`_example`](./_example/index.ts)) are skipped by the loader, [`../breed.ts`](../breed.ts).
 

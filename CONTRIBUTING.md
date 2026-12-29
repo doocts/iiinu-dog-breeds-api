@@ -56,12 +56,9 @@ See [docs/getting-started.md](./docs/getting-started.md) for the full local setu
 
 ## Breed data
 
-The data exists in two forms while the API moves to a new database:
+To add or correct a breed, edit the YAML files in `data/`, following the [data guide](./data/README.md). `pnpm lint:data` checks them, and `pnpm lint` runs it too.
 
-- **TypeScript seed files** in `prisma/seeds/`. The API that runs today is built from these. The [breed seed guide](./prisma/seeds/breeds/README.md) describes every field, the allowed master slugs and the steps. Bilingual fields always come in pairs, such as `nameEn` and `nameJa`.
-- **YAML files** in `data/`, which hold the same values and become the source of the new database in a later release, when the TypeScript seed files are removed. A change made only in `data/` does not reach the running API until then. The [data guide](./data/README.md) describes the files and their rules. `pnpm lint:data` checks them, and `pnpm lint` runs it too.
-
-If you are not sure which one a correction belongs in, open an issue first.
+`data/` is the source for the next database. The running API is still built from the TypeScript seed files in `prisma/seeds/` (see the [breed seed guide](./prisma/seeds/breeds/README.md)), which are frozen while the API moves: only maintainers change them, for urgent fixes. A correction made in `data/` reaches the API when the new database replaces the old one, and the TypeScript seed files are removed then.
 
 ---
 

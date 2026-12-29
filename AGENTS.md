@@ -30,7 +30,7 @@ Run `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm test:worker` before ope
 - **Additive schema changes**: the endpoint is public, so add fields rather than rename or remove them.
 - **Schema changes**: after editing `prisma/schema.prisma`, run `pnpm prisma:generate` at the root and in `worker/`. A new master table needs a Prisma model, a seed using `seedMaster` and one entry in `shared/types/masters.ts`; the schema snapshot test then changes on purpose.
 - **One name per concept**: the same English term in the Prisma model, the GraphQL type, the seed file and the slug (`breedType` / `BreedType` / `breed-types`). Bilingual fields always come in pairs: `xxxEn` / `xxxJa`.
-- **Breed data**: follow the [breed seed guide](prisma/seeds/breeds/README.md). Each breed file is a default-exported data literal. `isHumanReviewed: true` is set only after a person has read the change.
+- **Breed data**: edit the YAML in `data/` and follow the [data guide](data/README.md); run `pnpm lint:data`. `prisma/seeds/` still builds the running API but is frozen while the API moves; only maintainers change it. `isHumanReviewed: true` is set only after a person has read the change.
 - **Tests**: write a test when you can name the realistic bug it catches. Test behaviour through public entry points (a GraphQL request, an exported helper), not internals. Test logic in `shared/` once there, and only the wiring in each runtime.
 - **Names are spelled out** (`response`, not `res`), except terms that are words themselves (`id`, `url`, `api`, `db`, `sql`, `json`) and Hono's `c`.
 - **No secrets in the repository.** Configuration comes from `.env` (see `.env.example`) and, for the Worker, from Wrangler secrets.
