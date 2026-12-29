@@ -13,47 +13,44 @@
     "alternativeNames": {
       "type": "array",
       "items": {
-        "anyOf": [
-          {
-            "type": "string",
-            "pattern": "^\\S(?:[^\\n\\r]*\\S)?$"
-          },
-          {
-            "type": "string",
-            "enum": [
-              " 풍산개"
-            ]
-          }
-        ]
+        "type": "string",
+        "pattern": "^\\S(?:[^\\n\\r]*\\S)?$"
       }
     },
     "description": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
     },
     "history": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
     },
     "features": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
     },
     "traits": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
     },
     "health": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
     },
     "notes": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
     },
     "origin": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
     },
     "isHumanReviewed": {
       "type": "boolean"

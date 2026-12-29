@@ -263,6 +263,21 @@ describe("loadSeedData", () => {
     expect(problemsOf(root)).toEqual([problem(file, "spaces", lineOf(root, file, '"Shiba "'))]);
   });
 
+  it("rejects a text that starts or ends with spaces, which a literal block keeps", () => {
+    const root = copyFixture();
+    const file = "breeds/shiba-inu/en.yaml";
+    replaceIn(root, file, "description: |-\n  The Shiba", "description: |2-\n     The Shiba");
+    replaceIn(root, file, "oldest breeds.", "oldest breeds.  ");
+    const problems = problemsOf(root);
+    expect(problems).toHaveLength(2);
+    expect(problems).toEqual(
+      expect.arrayContaining([
+        problem(file, "description: must not start or end with", lineOf(root, file, "description")),
+        problem(file, "history: must not start or end with", lineOf(root, file, "history")),
+      ]),
+    );
+  });
+
   it("rejects a date that is not on the calendar", () => {
     const root = copyFixture();
     const file = "breeds/akita/breed.yaml";
