@@ -15,7 +15,7 @@ import { requestLoader } from "./requestLoader";
  */
 
 /** Up to this many keys are read by key; more, and the language's rows are read whole. */
-const MAX_KEYS_PER_QUERY = 50;
+export const MAX_KEYS_PER_QUERY = 50;
 
 /** A breed's translation columns that are small enough to read with every breed. */
 const BREED_TRANSLATION_BASE_COLUMNS = ["name", "reading", "sortOrder", "indexHeading"] as const;

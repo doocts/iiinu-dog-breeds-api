@@ -15,6 +15,7 @@ import {
 } from "./delegates";
 import { logFailure } from "./errorLog";
 import { requestLoader } from "./requestLoader";
+import { MAX_KEYS_PER_QUERY } from "./translation";
 
 const RELATION_SELECT = {
   id: true,
@@ -259,7 +260,11 @@ export const resolveBreedChildren = (
     `breedChildren:${model}`,
     async (breedSlugs) => {
       const rows = await delegateOf<AnyDelegate<LocalizedRow>>(context.prisma, model).findMany({
-        where: { breedSlug: { in: breedSlugs } },
+        // A longer list of slugs exceeds the values one D1 query can bind, and splitting it
+        // would take more queries for more breeds: the whole table is one query.
+        ...(breedSlugs.length <= MAX_KEYS_PER_QUERY && {
+          where: { breedSlug: { in: breedSlugs } },
+        }),
         orderBy: model === "breedMedia" ? [{ order: "asc" }, { id: "asc" }] : { id: "asc" },
       });
       return groupByColumn(rows, "breedSlug");

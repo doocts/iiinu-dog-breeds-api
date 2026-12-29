@@ -62,8 +62,7 @@ const MASTER_QUERIES = {
   color: (texts: string) =>
     `{ color(slug: "black") { breeds(locale: "ja") { edges { node { slug ${texts} } } } } }`,
 };
-// Not aliases or media: their rows are read by breed slug, which fails beyond 100 breeds.
-const BREED_TEXTS = "name history translations { name }";
+const BREED_TEXTS = "name history translations { name } aliases { name } media { url alt }";
 
 /** How many more queries a master's breed list takes with the breeds' texts than without. */
 const textQueries = async (name: keyof typeof MASTER_QUERIES) =>
