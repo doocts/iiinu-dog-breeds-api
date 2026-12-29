@@ -36,19 +36,12 @@ jobs:
             eslint-cache-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'eslint.config.mjs') }}-
       - run: pnpm install --frozen-lockfile
       # Restored after pnpm install so install does not clear node_modules/.vite.
-      # Keyed on prisma/schema.prisma as well so schema changes always rebuild the Vite dep cache.
       - uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
         with:
           path: worker/node_modules/.vite
-          key: worker-vite-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'prisma/schema.prisma', 'worker/vitest.config.mts') }}
-      # The root suite also imports the Worker entry point, so both Prisma clients are needed.
-      # Skip the second generate when pnpm resolves both packages to the same virtual-store path.
-      - name: Generate Prisma clients
-        run: |
-          pnpm prisma:generate
-          if [ "$(readlink -f node_modules/@prisma/client)" != "$(readlink -f worker/node_modules/@prisma/client)" ]; then
-            pnpm --dir worker prisma:generate
-          fi
+          key: worker-vite-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'worker/vitest.config.mts') }}
+      - name: Generate the Prisma client
+        run: pnpm prisma:generate
       - name: Lint, typecheck, build and run Node tests
         run: |
           pnpm lint &

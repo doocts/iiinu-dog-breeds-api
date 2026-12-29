@@ -16,7 +16,7 @@ export default defineConfig({
       optimizer: {
         ssr: {
           enabled: true,
-          include: ["@prisma/client", "@prisma/adapter-d1", "graphql-depth-limit"],
+          include: ["graphql-depth-limit"],
           esbuildOptions: {
             conditions: ["workerd", "worker", "import", "default"],
           },

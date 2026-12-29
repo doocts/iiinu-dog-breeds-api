@@ -25,11 +25,10 @@ The command runs these steps:
 
 ## Change the schema
 
-After you edit `prisma/schema.prisma`, generate both Prisma clients and apply the schema:
+After you edit `prisma/schema.prisma`, generate the Prisma client and apply the schema:
 
 ```bash
 pnpm prisma:generate
-pnpm --dir worker prisma:generate
 pnpm prisma:push
 ```
 

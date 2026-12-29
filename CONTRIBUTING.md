@@ -48,7 +48,7 @@ See [docs/getting-started.md](./docs/getting-started.md) for the full local setu
 - **Comments**: Write a comment only to explain why the code doesn't take the obvious approach. Don't restate what the code does.
 - **Tests**: Write a test when you can name the realistic bug it catches. Test behavior through public entry points, such as a GraphQL request through `app.request()` or an exported helper. You don't need a running server.
 - **Two runtimes**: `src/` (Node.js) and `worker/` (Cloudflare Workers) share the GraphQL schema, the resolvers and the server settings in `shared/`. Change them once, in `shared/`. Only code for one runtime goes in `src/` or `worker/src/`: the database client, the response cache and start-up.
-- **Schema changes**: After you edit `prisma/schema.prisma`, run `pnpm prisma:generate` at the root and `pnpm --dir worker prisma:generate`, then `pnpm prisma:reset` and `pnpm worker:generate`, and commit the SQL in `worker/migrations/` with the change. CI fails when that SQL is out of date.
+- **Schema changes**: After you edit `prisma/schema.prisma`, run `pnpm prisma:generate`, then `pnpm prisma:reset` and `pnpm worker:generate`, and commit the SQL in `worker/migrations/` with the change. CI fails when that SQL is out of date.
 - **Registry**: The languages (`shared/registry/locales.ts`), the attribute kinds and the breed fields (`shared/registry/attributes.ts`) are each listed once. The GraphQL `Locale` enum and the data checks come from them.
 - **Images**: The image host is one constant, `IMAGE_BASE_URL` in `shared/schema/images.ts`. The tables hold each picture's path on the host, so moving the pictures changes that constant, not the data.
 
