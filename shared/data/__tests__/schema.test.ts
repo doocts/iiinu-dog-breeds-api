@@ -53,21 +53,17 @@ describe("breedSchema", () => {
   });
 
   it("reads a list it leaves out as empty, so a new list field needs no edit of every breed", () => {
-    const {
-      roles,
-      colors,
-      patterns,
-      eyeColors,
-      earTypes,
-      tailTypes,
-      diseases,
-      recognitions,
-      ...rest
-    } = breed();
-    const parsed = breedSchema(slugs).parse(rest);
-    for (const { field, cardinality } of BREED_FIELDS)
-      if (cardinality === "many") expect(parsed[field as keyof typeof parsed]).toEqual([]);
-    expect(parsed).toMatchObject({ diseases: [], recognitions: [], formerSlugs: [] });
+    const lists = [
+      ...BREED_FIELDS.filter(({ cardinality }) => cardinality === "many").map(({ field }) => field),
+      "diseases",
+      "recognitions",
+      "formerSlugs",
+    ];
+    const withoutLists = Object.fromEntries(
+      Object.entries(breed()).filter(([key]) => !lists.includes(key)),
+    );
+    const parsed: Record<string, unknown> = breedSchema(slugs).parse(withoutLists);
+    for (const list of lists) expect(parsed[list]).toEqual([]);
   });
 
   it("rejects a key it does not know, such as a misspelt field", () => {
@@ -104,8 +100,10 @@ describe("breedSchema", () => {
 
 describe("breedLocaleSchema", () => {
   it("reads other names it leaves out as none", () => {
-    const { alternativeNames, ...rest } = breedLocale();
-    expect(breedLocaleSchema("en").parse(rest).alternativeNames).toEqual([]);
+    const withoutNames = Object.fromEntries(
+      Object.entries(breedLocale()).filter(([key]) => key !== "alternativeNames"),
+    );
+    expect(breedLocaleSchema("en").parse(withoutNames).alternativeNames).toEqual([]);
   });
 
   it("allows a reading only in a language that has readings", () => {
