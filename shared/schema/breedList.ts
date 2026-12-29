@@ -2,11 +2,11 @@
  * The breed list: the root `breeds` connection with its search, filter and order, and the
  * connection every attribute value, disease, kennel club and group lists its breeds with.
  *
- * Everything is worked out in memory. A language's list keys (breedListSql.ts) and the breeds
- * of every value (breedLinks.ts) are read whole, once per request or, on the Worker, once per
- * isolate; a filter is the intersection of those breed lists, a search is a substring test of
- * the keys, and a page is a slice of the ordered list. Only the page's own rows are then read
- * (breedRows.ts), with a fixed number of statements, however large the filter or the page.
+ * Everything is worked out in the snapshot's memory (snapshot.ts). Each language's list is
+ * built once, ordered both ways; a value's breeds are kept in each order once first asked for,
+ * so its connection walks only its own breeds; a filter is the intersection of the breeds of
+ * the values it names, and a search a substring test of the folded names. A page is a slice
+ * found by binary search from its cursor.
  */
 
 import {
@@ -19,16 +19,20 @@ import {
   searchTextOf,
 } from "../collation";
 import { type AttributeKindName, attributeKindByName, BREED_FIELDS } from "../registry/attributes";
-import { LOCALES, type LocaleCode } from "../registry/locales";
-import { attributeKey, type BreedSlugsByValue, groupKey } from "./breedLinks";
-import { type BreedListRow, readBreedList } from "./breedListSql";
-import { type BreedRow, type BreedView, breedUpdatedAt, breedView } from "./breedRows";
+import { DEFAULT_LOCALE, LOCALES, type LocaleCode } from "../registry/locales";
 import type { GraphqlContext } from "./context";
+import { frozenList, frozenMap } from "./frozen";
 import { fromBase64Url, toBase64Url } from "./ids";
 import { BREED_CONNECTION_ARGUMENTS, LOCALE_ARGUMENT, type SchemaModule } from "./module";
 import type { Reference } from "./reference";
-import { descendantsOf } from "./tree";
-import { frozenMap } from "./valueCache";
+import {
+  type BreedRecord,
+  type BreedScope,
+  type BreedView,
+  breedUpdatedAt,
+  breedView,
+  scopeKey,
+} from "./snapshot";
 
 /** The most breeds one page returns, and the page size when none is asked for. */
 export const MAX_PAGE_SIZE = 2000;
@@ -36,7 +40,7 @@ export const DEFAULT_PAGE_SIZE = 100;
 
 /** A breed as the list orders, filters and searches it in one language. */
 export type BreedListEntry = Readonly<{
-  breed: BreedRow;
+  record: BreedRecord;
   /** What the language's order compares: the same key the seed numbers sortOrder by. */
   nameKey: CollationKey;
   /** What Breed.updatedAt returns in the language. */
@@ -52,51 +56,59 @@ export type BreedListIndex = Readonly<{
   byName: readonly BreedListEntry[];
   /** By updatedAt, then slug. */
   byUpdatedAt: readonly BreedListEntry[];
-  bySlug: ReadonlyMap<string, BreedListEntry>;
+  /** Each breed's place in `byName` and in `byUpdatedAt`, by slug. */
+  nameRank: ReadonlyMap<string, number>;
+  updatedAtRank: ReadonlyMap<string, number>;
 }>;
 
 const compareText = (left: string, right: string) => (left < right ? -1 : left > right ? 1 : 0);
 
-const entryOf = (locale: LocaleCode, row: BreedListRow): BreedListEntry => {
-  const texts = [row.name, row.reading, row.englishName, ...row.alternativeNames];
-  return Object.freeze({
-    breed: Object.freeze(row.breed),
-    nameKey: Object.freeze(collationKeyOf(locale, row)),
-    updatedAt: breedUpdatedAt(row.breed, { updatedAt: row.textUpdatedAt }),
-    isHumanReviewed: row.isHumanReviewed,
-    searchTexts: Object.freeze(
-      [...new Set(texts.filter((text) => text !== null))].map((text) =>
-        Object.freeze(searchTextOf(text)),
-      ),
-    ),
-  });
+const entryOf = (locale: LocaleCode, record: BreedRecord): BreedListEntry => {
+  const text = record.translations.get(locale);
+  const english = record.translations.get(DEFAULT_LOCALE);
+  // Every breed has a row in every language; a missing one is a broken load.
+  if (!text || !english) throw new Error(`Breed ${record.breed.slug} has no text in ${locale}`);
+  const names = [
+    text.name,
+    text.reading,
+    english.name,
+    ...record.alternativeNames.filter((name) => name.locale === locale).map(({ name }) => name),
+  ];
+  return {
+    record,
+    nameKey: collationKeyOf(locale, text),
+    updatedAt: breedUpdatedAt(record.breed, text),
+    isHumanReviewed: text.isHumanReviewed,
+    searchTexts: [...new Set(names.filter((name) => name !== null))].map(searchTextOf),
+  };
 };
 
-/**
- * The list keys of every breed in `locale`, ordered both ways. Frozen: the value cache hands
- * the same index to every later request.
- */
-export const loadBreedList = async (
-  prisma: GraphqlContext["prisma"],
+/** Every breed of `records` in `locale`, ordered both ways. */
+export const indexBreedList = (
   locale: LocaleCode,
-): Promise<BreedListIndex> => {
+  records: readonly BreedRecord[],
+): BreedListIndex => {
   const compareNames = collationComparator(locale);
-  const byName = (await readBreedList(prisma, locale))
-    .map((row) => entryOf(locale, row))
+  const byName = records
+    .map((record) => entryOf(locale, record))
     .sort(
       (left, right) =>
-        compareNames(left.nameKey, right.nameKey) || compareText(left.breed.slug, right.breed.slug),
+        compareNames(left.nameKey, right.nameKey) ||
+        compareText(left.record.breed.slug, right.record.breed.slug),
     );
   const byUpdatedAt = [...byName].sort(
     (left, right) =>
       compareText(left.updatedAt, right.updatedAt) ||
-      compareText(left.breed.slug, right.breed.slug),
+      compareText(left.record.breed.slug, right.record.breed.slug),
   );
-  return Object.freeze({
-    byName: Object.freeze(byName),
-    byUpdatedAt: Object.freeze(byUpdatedAt),
-    bySlug: frozenMap(byName.map((entry) => [entry.breed.slug, entry])),
-  });
+  const ranks = (entries: readonly BreedListEntry[]) =>
+    frozenMap(entries.map((entry, place) => [entry.record.breed.slug, place]));
+  return {
+    byName: frozenList(byName),
+    byUpdatedAt: frozenList(byUpdatedAt),
+    nameRank: ranks(byName),
+    updatedAtRank: ranks(byUpdatedAt),
+  };
 };
 
 // --- Filter ---------------------------------------------------------------------------------
@@ -176,50 +188,40 @@ const filterTypeDefs = /* GraphQL */ `
 `;
 
 /** The breeds of any of `keys`. */
-const unionOf = (breeds: BreedSlugsByValue, keys: readonly string[]): Set<string> => {
+const unionOf = (
+  breeds: ReadonlyMap<string, readonly string[]>,
+  keys: readonly string[],
+): Set<string> => {
   const union = new Set<string>();
   for (const key of keys) for (const slug of breeds.get(key) ?? []) union.add(slug);
   return union;
 };
 
 /** The breeds a filter allows, or null when it allows every breed. */
-const allowedBreeds = async (
-  filter: BreedFilter,
-  reference: Reference,
-  { reader }: GraphqlContext,
-): Promise<Set<string> | null> => {
+const allowedBreeds = (filter: BreedFilter, reference: Reference): Set<string> | null => {
+  const { snapshot } = reference;
   const sets: Set<string>[] = [];
   for (const { key, kind, kindName } of ATTRIBUTE_FILTERS) {
     const slugs = filter[key] as readonly string[] | null | undefined;
     if (!slugs || slugs.length === 0) continue;
     const flag = DESCENDANT_FLAGS[kindName];
-    const withBelow = kind.isTree && (flag === undefined || filter[flag] !== false);
-    const index = withBelow ? (await reference.attributes()).get(kindName) : undefined;
-    const keys = slugs.flatMap((slug) => [
-      attributeKey(kindName, slug),
-      ...(index
-        ? descendantsOf(index.childrenOf, slug).map((child) => attributeKey(child.kind, child.slug))
-        : []),
-    ]);
-    sets.push(unionOf(await reader.attributeBreeds(), keys));
+    const below = kind.isTree && (flag === undefined || filter[flag] !== false);
+    const union = new Set<string>();
+    for (const slug of slugs)
+      for (const breed of snapshot.breedSlugs({ type: "attribute", kind: kindName, slug, below }))
+        union.add(breed);
+    sets.push(union);
   }
   if (filter.diseases && filter.diseases.length > 0)
-    sets.push(unionOf(await reader.diseaseBreeds(), filter.diseases));
+    sets.push(unionOf(snapshot.diseaseBreeds, filter.diseases));
   if (filter.recognizedBy && filter.recognizedBy.length > 0)
-    sets.push(unionOf((await reader.recognitionBreeds()).byClub, filter.recognizedBy));
+    sets.push(unionOf(snapshot.kennelClubBreeds, filter.recognizedBy));
   if (filter.kennelClubGroup) {
     const { kennelClub, slug } = filter.kennelClubGroup;
-    const [groups, { byGroup }] = await Promise.all([
-      reference.kennelClubGroups(),
-      reader.recognitionBreeds(),
-    ]);
-    const club = groups.get(kennelClub);
-    const keys = club?.bySlug.has(slug)
-      ? [slug, ...descendantsOf(club.childrenOf, slug).map((child) => child.slug)].map((group) =>
-          groupKey(kennelClub, group),
-        )
-      : [];
-    sets.push(unionOf(byGroup, keys));
+    const known = reference.kennelClubGroups.get(kennelClub)?.bySlug.has(slug) ?? false;
+    sets.push(
+      new Set(known ? snapshot.breedSlugs({ type: "kennelClubGroup", kennelClub, slug }) : []),
+    );
   }
   if (sets.length === 0) return null;
   const [smallest, ...others] = sets.sort((left, right) => left.size - right.size);
@@ -305,7 +307,7 @@ const decodeCursor = (text: string): Cursor | null => {
 
 const positionOf = (entry: BreedListEntry, field: OrderField): Position => ({
   value: field === "NAME" ? entry.nameKey : entry.updatedAt,
-  slug: entry.breed.slug,
+  slug: entry.record.breed.slug,
 });
 
 /** Compares positions of one order and language, as the list is ordered. */
@@ -328,13 +330,10 @@ export type BreedConnectionArgs = Readonly<{
   orderBy?: BreedOrder | null;
 }>;
 
-/** Which breeds a connection lists, before paging. */
-export type BreedScope = Readonly<{
-  /** The breeds of a value; every breed when left out. */
-  slugs?: readonly string[] | undefined;
-  filter?: BreedFilter | null | undefined;
-  search?: string | null | undefined;
-}>;
+/** Which breeds a connection lists, before paging: a value's, or the list's searched and filtered. */
+export type BreedConnectionScope =
+  | Readonly<{ value: BreedScope }>
+  | Readonly<{ filter?: BreedFilter | null | undefined; search?: string | null | undefined }>;
 
 const badInput = (context: GraphqlContext, message: string) =>
   new context.GraphQLError(message, { extensions: { code: "BAD_USER_INPUT" } });
@@ -345,16 +344,71 @@ const checkSize = (context: GraphqlContext, name: string, size: number | null | 
     throw badInput(context, `\`${name}\` must be from 0 to ${MAX_PAGE_SIZE}, not ${size}.`);
 };
 
+/** The breeds a connection pages through, in ascending order. */
+const matchedBreeds = (
+  reference: Reference,
+  scope: BreedConnectionScope,
+  field: OrderField,
+): readonly BreedListEntry[] => {
+  if ("value" in scope) return reference.scopedBreeds(scope.value, field);
+  const index = reference.breedList();
+  const ascending = field === "NAME" ? index.byName : index.byUpdatedAt;
+  const { filter, search } = scope;
+  const allowed = filter ? allowedBreeds(filter, reference) : null;
+  const term = searchTermOf(search ?? "");
+  const wantsReviewed = filter?.isHumanReviewed;
+  const reviewed = wantsReviewed !== null && wantsReviewed !== undefined;
+  if (allowed === null && term === null && !reviewed) return ascending;
+  return ascending.filter(
+    (entry) =>
+      (allowed === null || allowed.has(entry.record.breed.slug)) &&
+      (!reviewed || entry.isHumanReviewed === wantsReviewed) &&
+      (term === null || entry.searchTexts.some((text) => matchesSearch(text, term))),
+  );
+};
+
+/** How many of `sorted` come before `position` (or before or at it, with `orEqual`). */
+const countBefore = (
+  sorted: readonly BreedListEntry[],
+  field: OrderField,
+  compare: (left: Position, right: Position) => number,
+  position: Position,
+  orEqual: boolean,
+): number => {
+  let low = 0;
+  let high = sorted.length;
+  while (low < high) {
+    const middle = (low + high) >>> 1;
+    const order = compare(positionOf(sorted[middle] as BreedListEntry, field), position);
+    if (order < 0 || (orEqual && order === 0)) low = middle + 1;
+    else high = middle;
+  }
+  return low;
+};
+
+/** A page of breeds as the BreedConnection resolvers read it. */
+export type BreedConnection = Readonly<{
+  edges: () => readonly { node: BreedView | undefined; cursor: string }[];
+  nodes: () => readonly BreedView[];
+  pageInfo: Readonly<{
+    hasNextPage: boolean;
+    hasPreviousPage: boolean;
+    startCursor: string | null;
+    endCursor: string | null;
+  }>;
+  totalCount: number;
+}>;
+
 /**
  * The page of breeds `args` asks for out of `scope`, in the reference's language, as a Relay
- * connection.
+ * connection. The same connection asked for twice in one request is worked out once.
  */
-export const breedConnection = async (
+export const breedConnection = (
   context: GraphqlContext,
   reference: Reference,
-  scope: BreedScope,
+  scope: BreedConnectionScope,
   args: BreedConnectionArgs,
-) => {
+): BreedConnection => {
   const { first, last, after, before } = args;
   const order: BreedOrder = args.orderBy ?? { field: "NAME", direction: "ASC" };
   const { locale } = reference;
@@ -380,77 +434,70 @@ export const breedConnection = async (
   const afterCursor = cursorOf("after", after);
   const beforeCursor = cursorOf("before", before);
 
-  const [index, allowed] = await Promise.all([
-    context.reader.breedList(locale),
-    scope.filter ? allowedBreeds(scope.filter, reference, context) : null,
+  const memoKey = JSON.stringify([
+    locale,
+    "value" in scope ? scopeKey(scope.value) : [scope.filter ?? null, scope.search ?? null],
+    order,
+    first ?? null,
+    last ?? null,
+    after ?? null,
+    before ?? null,
   ]);
-  const inScope = scope.slugs ? new Set(scope.slugs) : null;
-  const term = searchTermOf(scope.search ?? "");
-  const wantsReviewed = scope.filter?.isHumanReviewed;
-  const ascending = order.field === "NAME" ? index.byName : index.byUpdatedAt;
-  const matched = ascending.filter(
-    (entry) =>
-      (inScope === null || inScope.has(entry.breed.slug)) &&
-      (allowed === null || allowed.has(entry.breed.slug)) &&
-      (wantsReviewed === null ||
-        wantsReviewed === undefined ||
-        entry.isHumanReviewed === wantsReviewed) &&
-      (term === null || entry.searchTexts.some((text) => matchesSearch(text, term))),
-  );
-  if (order.direction === "DESC") matched.reverse();
+  const known = context.connections.get(memoKey);
+  if (known) return known;
 
-  const sign = order.direction === "ASC" ? 1 : -1;
-  const comparePositions = positionComparator(locale);
-  const firstIndexWhere = (test: (position: Position) => boolean) => {
-    const found = matched.findIndex((entry) => test(positionOf(entry, order.field)));
-    return found === -1 ? matched.length : found;
-  };
+  // Paged as the order runs: ascending as the list is sorted, or the mirror of it.
+  const matched = matchedBreeds(reference, scope, order.field);
+  const total = matched.length;
+  const ascending = order.direction === "ASC";
+  const compare = positionComparator(locale);
+  const below = (position: Position) => countBefore(matched, order.field, compare, position, false);
+  const atOrBelow = (position: Position) =>
+    countBefore(matched, order.field, compare, position, true);
   let start = 0;
-  let end = matched.length;
+  let end = total;
   if (afterCursor) {
     const { position } = afterCursor;
-    start = firstIndexWhere((other) => sign * comparePositions(other, position) > 0);
+    start = ascending ? atOrBelow(position) : total - below(position);
   }
   if (beforeCursor) {
     const { position } = beforeCursor;
-    end = Math.max(
-      start,
-      firstIndexWhere((other) => sign * comparePositions(other, position) >= 0),
-    );
+    end = Math.max(start, ascending ? below(position) : total - atOrBelow(position));
   }
   const size = first ?? (last === null || last === undefined ? DEFAULT_PAGE_SIZE : null);
   if (size !== null) end = Math.min(end, start + size);
   if (last !== null && last !== undefined) start = Math.max(start, end - last);
 
-  const page = matched.slice(start, end);
+  const page = ascending
+    ? matched.slice(start, end)
+    : matched.slice(total - end, total - start).reverse();
   const cursorFor = (entry: BreedListEntry) =>
     encodeCursor({ order, locale, position: positionOf(entry, order.field) });
   // Built only when asked for: a document that asks a connection for its totalCount alone,
   // as one nested in every value of a page may, needs no breed views or cursors.
   let nodes: BreedView[] | undefined;
   const nodesOf = () => {
-    if (!nodes) {
-      const rows = context.reader.breedRows(page.map((entry) => entry.breed.slug));
-      nodes = page.map((entry) => breedView(entry.breed, rows, reference));
-    }
+    nodes ??= page.map((entry) => breedView(entry.record, reference));
     return nodes;
   };
   const firstEntry = page[0];
   const lastEntry = page.at(-1);
-  return {
+  const connection: BreedConnection = {
     edges: () => {
       const views = nodesOf();
       return page.map((entry, place) => ({ node: views[place], cursor: cursorFor(entry) }));
     },
     nodes: nodesOf,
     pageInfo: {
-      hasNextPage: end < matched.length,
+      hasNextPage: end < total,
       hasPreviousPage: start > 0,
       startCursor: firstEntry ? cursorFor(firstEntry) : null,
       endCursor: lastEntry ? cursorFor(lastEntry) : null,
     },
-    totalCount: matched.length,
+    totalCount: total,
   };
+  context.connections.set(memoKey, connection);
+  return connection;
 };
 
 // --- Schema ---------------------------------------------------------------------------------
@@ -537,11 +584,17 @@ export const breedListModule: SchemaModule = {
   typeDefs: connectionTypeDefs,
   resolvers: {
     Query: {
-      breeds: (
+      breeds: async (
         _root: unknown,
         { search, filter, locale, ...args }: BreedsArgs,
         context: GraphqlContext,
-      ) => breedConnection(context, context.reader.reference(locale), { search, filter }, args),
+      ) =>
+        breedConnection(
+          context,
+          (await context.snapshot()).reference(locale),
+          { search, filter },
+          args,
+        ),
     },
   },
   nodeLoaders: {},

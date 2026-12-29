@@ -1,7 +1,9 @@
 import { afterAll, describe, expect, it } from "vitest";
 import type { SeedData } from "../../data/load";
+import { CLUB_PAGE, FULL_BREED_LIST, WHOLE_BREED } from "../../http/__tests__/clientDocuments";
 import { ATTRIBUTE_KINDS } from "../../registry/attributes";
 import { LOCALES } from "../../registry/locales";
+import { SNAPSHOT_STATEMENTS } from "../snapshot";
 import { createTestDatabase } from "./testDatabase";
 
 /** The fixture with hundreds more colors, diseases and breeds that use them. */
@@ -67,47 +69,51 @@ afterAll(async () => {
   await large.close();
 });
 
-describe("statements a document sends", () => {
-  it("are as few for hundreds of values and breeds as for a handful, and bind few values each", async () => {
-    const few = await small.measureQuery(EVERY_LIST);
-    const many = await large.measureQuery(EVERY_LIST);
+/** The snapshot's statements, in one transaction: Prisma logs its COMMIT, not its BEGIN. */
+const LOAD = [...SNAPSHOT_STATEMENTS, "COMMIT"];
 
-    expect((many.data.colors as unknown[]).length).toBeGreaterThan(150);
-    expect(many.queries).toBe(few.queries);
-    // The values and diseases with their texts in each language, since the document asks
-    // which languages each value is translated into (2 each); the values, diseases and the
-    // two link tables once (4).
-    expect(many.queries).toBeLessThanOrEqual(4 + 2 * LOCALES.length);
-    // D1 takes at most 100 bound values in one statement.
-    expect(many.maxBoundValues).toBeLessThanOrEqual(100);
+/** Documents that between them touch every table, in both languages. */
+const DOCUMENTS = {
+  "every list with its breeds' ids": EVERY_LIST,
+  "one breed with every field": WHOLE_BREED,
+  "every breed on one page": FULL_BREED_LIST,
+  "a kennel club's page": CLUB_PAGE,
+  "a filtered, searched page": `{
+    breeds(search: "a", filter: { countries: ["asia-continent"], colors: ["black"] }) {
+      totalCount nodes { slug }
+    }
+  }`,
+  "a breed by a former slug": `{ breed(slug: "akita-inu") { slug } }`,
+  "the release": "{ meta { dataVersion } locales { code } }",
+};
+
+describe("statements a document sends", () => {
+  it.each(Object.entries(DOCUMENTS))(
+    "for %s: the load of the snapshot when the runtime has none, then none at all",
+    async (_case, document) => {
+      for (const database of [small, large]) {
+        database.forgetSnapshot();
+        const cold = await database.measureQuery(document, { slug: "shiba-inu" });
+        expect(cold.sent).toEqual(LOAD);
+        // Nothing is bound, so D1's limit of 100 bound values holds for any data.
+        expect(cold.maxBoundValues).toBe(0);
+        const warm = await database.measureQuery(document, { slug: "shiba-inu" });
+        expect(warm.sent).toEqual([]);
+      }
+    },
+  );
+
+  it("loads the snapshot once for requests that start without one at the same time", async () => {
+    large.forgetSnapshot();
+    const start = large.statements.length;
+    await Promise.all([large.executeQuery(EVERY_LIST), large.executeQuery(FULL_BREED_LIST)]);
+    expect(large.statements.slice(start).map(({ sql }) => sql)).toEqual(LOAD);
   });
 });
 
-describe("values kept across requests", () => {
-  const valueCache = new Map<string, unknown>();
-  const shared = createTestDatabase({ valueCache });
-  afterAll(() => shared.close());
-
-  const statementsOf = async (document: string) => {
-    const start = shared.statements.length;
-    await shared.executeQuery(document);
-    return shared.statements.slice(start).map((statement) => statement.sql);
-  };
-  // Prisma writes `main`.`Table`; the hand-written statements write "Table".
-  const reading = (table: string) => (sql: string) =>
-    sql.includes(`FROM \`main\`.\`${table}\``) || sql.includes(`FROM "${table}"`);
-
-  it("answers a later request's breed lists and reference data without reading them again", async () => {
-    await statementsOf(EVERY_LIST);
-    const again = await statementsOf(`{
-      japan: country(slug: "japan", locale: JA) { name breedIds }
-      disease(slug: "hip-dysplasia") { breedCount }
-    }`);
-    expect(again).toEqual([]);
-  });
-
-  // Each language's cached values (the attribute, disease, club and group indexes and the breed
-  // list keys) would answer the other language if their cache keys left out the language.
+describe("the snapshot", () => {
+  // Each language's views (the attribute, disease, club and group indexes and the breed list)
+  // would answer the other language if they were kept under one key.
   const LANGUAGE_DOCUMENT = (locale: string) => `{
     color(slug: "black", locale: ${locale}) { name }
     disease(slug: "hip-dysplasia", locale: ${locale}) { name sources { publisher } }
@@ -135,27 +141,24 @@ describe("values kept across requests", () => {
   it.each([
     ["EN", "JA"],
     ["JA", "EN"],
-  ] as const)("keeps each language's values apart, %s cached first", async (first, second) => {
-    const fresh = createTestDatabase({ valueCache: new Map() });
-    try {
-      expect(await fresh.executeQuery(LANGUAGE_DOCUMENT(first))).toEqual(ANSWERS[first]);
-      expect(await fresh.executeQuery(LANGUAGE_DOCUMENT(second))).toEqual(ANSWERS[second]);
-      expect(await fresh.executeQuery(LANGUAGE_DOCUMENT(first))).toEqual(ANSWERS[first]);
-    } finally {
-      await fresh.close();
-    }
+  ] as const)("keeps each language's values apart, %s asked for first", async (first, second) => {
+    small.forgetSnapshot();
+    expect(await small.executeQuery(LANGUAGE_DOCUMENT(first))).toEqual(ANSWERS[first]);
+    expect(await small.executeQuery(LANGUAGE_DOCUMENT(second))).toEqual(ANSWERS[second]);
+    expect(await small.executeQuery(LANGUAGE_DOCUMENT(first))).toEqual(ANSWERS[first]);
   });
 
   it("hands out values no request can change for the next", async () => {
     const document = `{
       colors(locale: JA) { slug hexCodes }
-      country(slug: "asia-continent") { children { slug } breedIds }
+      country(slug: "asia-continent") { children { slug } breedIds breeds { nodes { slug } } }
       kennelClubs { slug groups { slug children { slug } } }
-      breeds { nodes { slug } }
+      breeds { nodes { slug colors { slug } alternativeNames { name } images { url } } }
     }`;
-    const before = await shared.executeQuery(document);
+    const before = await small.executeQuery(document);
+    const snapshot = await small.createContext().snapshot();
     // Whatever a resolver could do to what it was handed: reorder, cut and empty every list
-    // and map in the cache.
+    // and map the snapshot holds, in both languages.
     const tamper = (value: unknown, seen: Set<unknown>) => {
       if (typeof value !== "object" || value === null || seen.has(value)) return;
       seen.add(value);
@@ -178,14 +181,12 @@ describe("values kept across requests", () => {
       }
     };
     const seen = new Set<unknown>();
-    for (const value of valueCache.values()) tamper(value, seen);
-    expect(await shared.executeQuery(document)).toEqual(before);
-  });
-
-  it("still reads a breed's own rows on every request", async () => {
-    const document = `{ breed(slug: "shiba-inu") { colors { slug } } }`;
-    await statementsOf(document);
-    const again = await statementsOf(document);
-    expect(again.filter(reading("BreedAttribute"))).toHaveLength(1);
+    tamper(snapshot, seen);
+    for (const { code } of LOCALES) {
+      const reference = snapshot.reference(code);
+      tamper(reference, seen);
+      tamper(reference.breedList(), seen);
+    }
+    expect(await small.executeQuery(document)).toEqual(before);
   });
 });

@@ -1,7 +1,7 @@
 /**
- * Retries D1 queries that fail because the database is briefly overloaded. A burst of
- * uncached requests (right after a release empties the edge cache, or a crawler) can queue
- * more queries than D1 takes at once; Cloudflare recommends retrying those with backoff.
+ * Retries D1 reads that fail because the database is briefly overloaded. A burst of isolates
+ * starting at once (right after a release empties the edge cache, or a crawler) can queue more
+ * reads than D1 takes at once; Cloudflare recommends retrying those with backoff.
  * Only that error is retried: a bad query or a missing table fails the same way every time.
  */
 
@@ -35,6 +35,7 @@ type Sleep = (ms: number) => Promise<void>;
 
 const sleep: Sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+/** Runs `run`, and runs it again with waits in between while it fails with the overload. */
 export async function retryOnOverload<T>(
   run: () => Promise<T>,
   wait: Sleep = sleep,
@@ -49,45 +50,4 @@ export async function retryOnOverload<T>(
       await wait(base * (1 + random() / 2));
     }
   }
-}
-
-type Options = { wait?: Sleep; random?: () => number };
-
-/**
- * Wraps a D1 database (or session) so every statement it prepares retries its reads and runs
- * on overload. Prisma's D1 adapter only calls prepare().bind() and then raw() or run().
- */
-export function withOverloadRetry(db: D1Database, options: Options = {}): D1Database {
-  const retry = <T>(run: () => Promise<T>) => retryOnOverload(run, options.wait, options.random);
-
-  const wrapStatement = (statement: D1PreparedStatement): D1PreparedStatement =>
-    new Proxy(statement, {
-      get(target, property, receiver) {
-        const value = Reflect.get(target, property, receiver);
-        if (typeof value !== "function") return value;
-        if (property === "bind") {
-          return (...values: unknown[]) => wrapStatement(target.bind(...values));
-        }
-        if (
-          property === "raw" ||
-          property === "all" ||
-          property === "first" ||
-          property === "run"
-        ) {
-          return (...args: unknown[]) =>
-            retry(() => (value as (...a: unknown[]) => Promise<unknown>).apply(target, args));
-        }
-        return value.bind(target);
-      },
-    });
-
-  return new Proxy(db, {
-    get(target, property, receiver) {
-      const value = Reflect.get(target, property, receiver);
-      if (property === "prepare") {
-        return (query: string) => wrapStatement(target.prepare(query));
-      }
-      return typeof value === "function" ? value.bind(target) : value;
-    },
-  });
 }

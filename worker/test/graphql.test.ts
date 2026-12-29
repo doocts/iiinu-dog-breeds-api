@@ -46,6 +46,7 @@ describe("attributes", () => {
           statements.push(sql);
           return session.prepare(sql);
         },
+        batch: (batch: D1PreparedStatement[]) => session.batch(batch),
       };
     },
   } as unknown as D1Database;
@@ -57,12 +58,17 @@ describe("attributes", () => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ query }),
     });
-    const res = await app.fetch(request, { ...env, DB: recordingDb }, context);
+    // A data version of its own, so that this isolate loads a snapshot through recordingDb.
+    const res = await app.fetch(
+      request,
+      { ...env, DB: recordingDb, CACHE_VERSION: "attributes-test" },
+      context,
+    );
     await waitOnExecutionContext(context);
     return res.json();
   };
 
-  it("answers a second request's values and breed counts from what the first left in the isolate", async () => {
+  it("answers a second request from the snapshot the first loaded in the isolate, reading nothing", async () => {
     const first = await post(`{ color(slug: "black", locale: JA) { name hexCodes breedCount } }`);
     // A different document, so that the response cache does not answer it.
     const second = await post(`{ colors(locale: JA) { slug name breedCount } }`);

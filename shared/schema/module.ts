@@ -3,17 +3,17 @@
  * how `node(id:)` finds each of its types that implement Node.
  */
 import type { LocaleCode } from "../registry/locales";
-import type { GraphqlContext } from "./context";
+import type { Snapshot } from "./snapshot";
 
 /** A value a resolver returns for a type that implements Node; `typeName` picks the type. */
 export type NodeValue = { readonly typeName: string };
 
-/** Finds the row an id's key names, in a language, or null when there is none. */
+/** Finds the value an id's key names, in a language, or null when there is none. */
 export type NodeLoader = (
   key: readonly string[],
   locale: LocaleCode,
-  context: GraphqlContext,
-) => Promise<NodeValue | null>;
+  snapshot: Snapshot,
+) => NodeValue | null;
 
 /** Resolvers by type and field. The schema checks them against the SDL when it is built. */
 export type Resolvers = Record<string, Record<string, unknown>>;

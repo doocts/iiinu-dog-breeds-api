@@ -2,7 +2,7 @@
  * Walks the trees the reference data holds (countries, roles, kennel club groups), given each
  * node's parent and children as the indexes in reference.ts keep them.
  */
-import { frozenList, frozenMap } from "./valueCache";
+import { frozenList, frozenMap } from "./frozen";
 
 type TreeNode = Readonly<{ slug: string; parentSlug: string | null }>;
 

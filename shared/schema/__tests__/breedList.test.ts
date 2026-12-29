@@ -1,6 +1,5 @@
 import { afterAll, describe, expect, it } from "vitest";
 import type { SeedBreed, SeedData } from "../../data/load";
-import { ATTRIBUTE_KINDS } from "../../registry/attributes";
 import { createTestDatabase, type TestDatabase } from "./testDatabase";
 
 /*
@@ -542,10 +541,7 @@ const grow = (data: SeedData) => {
   }
 };
 
-const camelCase = (kind: string) =>
-  kind.replace(/-(.)/g, (_, letter: string) => letter.toUpperCase());
-
-describe("statements a list sends", () => {
+describe("a list of thousands of breeds", () => {
   const large = createTestDatabase({ change: grow });
   afterAll(() => large.close());
 
@@ -556,67 +552,18 @@ describe("statements a list sends", () => {
     }
   }`;
 
-  const EVERY_FIELD = `{
-    breeds(first: 2000, locale: JA) {
-      edges {
-        cursor
-        node {
-          id slug name reading indexHeading
-          alternativeNames(locales: [EN, JA]) { name locale }
-          description history features traits health notes origin
-          size { name } kennelClubSize { name } breedType { name } status { name } coatType { name }
-          bodyShape { name } headShape { name } legLength { name } country { name }
-          roles { name } colors { name } patterns { name } eyeColors { name } earTypes { name }
-          tailTypes { name } diseases { name }
-          recognitions { kennelClub { name } group { name } status standardNumber }
-          images { view url width height contentType alt } image { url }
-          heightCm { min max } weightKg { min max } lifeExpectancyYears
-          isHumanReviewed updatedAt translatedLocales isFallback
-          translations { locale isFallback name description isHumanReviewed updatedAt }
-        }
-      }
-    }
-  }`;
-
-  const EVERY_VALUE_WITH_BREEDS = `{
-    ${ATTRIBUTE_KINDS.map(
-      ({ kind }) =>
-        `${camelCase(kind)}(locale: JA) { slug breeds(first: 5) { totalCount nodes { name size { slug } } } }`,
-    ).join("\n")}
-    diseases(locale: JA) { breeds(first: 5) { nodes { name } } }
-    kennelClubs(locale: JA) {
-      breeds(first: 5) { nodes { name } }
-      groups { breeds(first: 5) { nodes { name } } }
-    }
-  }`;
-
-  it.each([
-    ["a page of 2,000 breeds with what a list shows", LIST_PAGE],
-    ["a page of 2,000 breeds with every field", EVERY_FIELD],
-    ["every value's first breeds", EVERY_VALUE_WITH_BREEDS],
-  ])(
-    "are as many for %s as for a handful, and bind at most 100 values each",
-    async (_case, document) => {
-      const few = await database.measureQuery(document);
-      const many = await large.measureQuery(document);
-      expect(many.queries).toBe(few.queries);
-      expect(many.maxBoundValues).toBeLessThanOrEqual(100);
-    },
-  );
-
   it("returns 2,000 breeds when asked, and 100 by default", async () => {
-    const { data } = await large.measureQuery(LIST_PAGE);
+    const data = await large.executeQuery(LIST_PAGE);
     expect((data.breeds as Connection).nodes).toHaveLength(2000);
     const page = await large.executeQuery(`{ breeds { nodes { slug } } }`);
     expect((page.breeds as Connection).nodes).toHaveLength(100);
   });
 
   it("filters by a continent with 150 countries below it", async () => {
-    const { data, maxBoundValues } = await large.measureQuery(`{
+    const data = await large.executeQuery(`{
       breeds(filter: { countries: ["asia-continent"] }, first: 0) { totalCount }
     }`);
     // Every grown breed, akita and shiba-inu.
     expect((data.breeds as Connection).totalCount).toBe(2102);
-    expect(maxBoundValues).toBeLessThanOrEqual(100);
   });
 });

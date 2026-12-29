@@ -12,8 +12,12 @@ import { HTTPException } from "hono/http-exception";
 import { secureHeaders } from "hono/secure-headers";
 import { createGraphqlApp } from "../shared/http/graphqlApp";
 import { responseCache } from "./middleware/responseCache";
+import { prismaReadTables } from "./services/readTables";
 
-/** The Node server's Hono app; src/main.ts serves it with the SQLite client. */
+/**
+ * The Node server's Hono app; src/main.ts serves it with the SQLite client. It keeps the
+ * snapshot it loads for as long as the process runs: restart it after reloading the database.
+ */
 export const createApp = (prisma: PrismaClient) =>
   createGraphqlApp({
     libraries: {
@@ -31,6 +35,7 @@ export const createApp = (prisma: PrismaClient) =>
     },
     runtime: "hono",
     logTag: "server",
-    createPrisma: () => prisma,
+    readTables: () => prismaReadTables(prisma),
+    shareLoads: true,
     responseCache: responseCache(),
   });

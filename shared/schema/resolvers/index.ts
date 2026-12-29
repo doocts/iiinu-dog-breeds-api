@@ -5,9 +5,6 @@ import { mergeResolvers, type NodeLoader, type NodeValue } from "../module";
 import { SCHEMA_MODULES } from "../modules";
 import { type ScalarResolvers, scalarResolvers } from "../scalars";
 
-/** The keys in `_meta` that the release scripts write. */
-const META_KEYS = { dataVersion: "dataVersion", releasedAt: "releasedAt" } as const;
-
 const nodeLoaders = new Map<string, NodeLoader>(
   SCHEMA_MODULES.flatMap((module) => Object.entries(module.nodeLoaders)),
 );
@@ -27,20 +24,13 @@ const foundationResolvers = {
       const decoded = decodeId(id);
       const load = decoded && nodeLoaders.get(decoded.typeName);
       if (!decoded || !load) return null;
-      return load(decoded.key, locale, context);
+      return load(decoded.key, locale, await context.snapshot());
     },
-    locales: async (_root: unknown, _args: unknown, { reader }: GraphqlContext) =>
-      (await reader.locales()).map(({ code, tag, endonym }) => ({ code, tag, endonym })),
-    meta: async (_root: unknown, _args: unknown, { prisma }: GraphqlContext) => {
-      const rows = await prisma.meta.findMany({
-        where: { key: { in: Object.values(META_KEYS) } },
-      });
-      const valueOf = (key: string) => rows.find((row) => row.key === key)?.value ?? null;
-      return {
-        dataVersion: valueOf(META_KEYS.dataVersion),
-        releasedAt: valueOf(META_KEYS.releasedAt),
-      };
-    },
+    locales: async (_root: unknown, _args: unknown, context: GraphqlContext) =>
+      (await context.snapshot()).locales.map(({ code, tag, endonym }) => ({ code, tag, endonym })),
+    // The release recorded with the data the snapshot holds, so that it names what is served.
+    meta: async (_root: unknown, _args: unknown, context: GraphqlContext) =>
+      (await context.snapshot()).meta,
   },
 };
 

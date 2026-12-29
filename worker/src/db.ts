@@ -1,21 +1,18 @@
-import { PrismaD1 } from "@prisma/adapter-d1";
-import { PrismaClient } from "@prisma/client";
-import { withOverloadRetry } from "./d1Retry";
-import { referenceCacheExtension, referenceCacheFor } from "./referenceCache";
+import type { ReadTables } from "../../shared/schema/snapshot";
+import { retryOnOverload } from "./d1Retry";
 
 /**
- * A Prisma client that reads through a D1 session, so queries go to the nearest read replica
- * when read replication is on (and to the primary when it is off). The API never writes, so
- * no bookmark has to carry over between requests. Queries that hit a briefly overloaded
- * database are retried (d1Retry.ts), and the reference tables are read from memory once read
- * (referenceCache.ts) for as long as `cacheVersion`, the data version, stays the same.
+ * The snapshot's read on D1: every statement in one batch, which D1 runs as one transaction, so
+ * all tables come from the same state of the database. It goes through a session, so it is
+ * answered by the nearest read replica when read replication is on (and by the primary when it
+ * is off); the API never writes, so no bookmark has to carry over. A batch that hits a briefly
+ * overloaded database is sent again (d1Retry.ts).
  */
-export function createPrisma(db: D1Database, cacheVersion: string): PrismaClient {
-  // The adapter is typed for D1Database but only calls prepare(), which a session has too.
-  const session = db.withSession("first-unconstrained") as unknown as D1Database;
-  const prisma = new PrismaClient({ adapter: new PrismaD1(withOverloadRetry(session)) });
-  // The extended client keeps PrismaClient's model methods; only its static type differs.
-  return prisma.$extends(
-    referenceCacheExtension(referenceCacheFor(cacheVersion)),
-  ) as unknown as PrismaClient;
-}
+export const d1ReadTables =
+  (db: D1Database): ReadTables =>
+  (statements) =>
+    retryOnOverload(async () => {
+      const session = db.withSession("first-unconstrained");
+      const results = await session.batch(statements.map((sql) => session.prepare(sql)));
+      return results.map((result) => result.results as Record<string, unknown>[]);
+    });

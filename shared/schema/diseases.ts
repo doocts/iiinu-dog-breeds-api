@@ -5,7 +5,6 @@
 import type { LocaleCode } from "../registry/locales";
 import {
   ATTRIBUTE_ORDER_ARGUMENT,
-  breedSlugsOf,
   commonFieldTypeDefs,
   commonResolvers,
   type EntryView,
@@ -54,15 +53,15 @@ export const diseaseView = (entry: DiseaseEntry, reference: Reference): DiseaseV
   reference,
 });
 
-const find = async (reference: Reference, slug: string): Promise<DiseaseView | null> => {
-  const entry = (await reference.diseases()).bySlug.get(slug);
+const find = (reference: Reference, slug: string): DiseaseView | null => {
+  const entry = reference.diseases.bySlug.get(slug);
   return entry ? diseaseView(entry, reference) : null;
 };
 
-const nodeLoader: NodeLoader = async (key, locale, { reader }) => {
+const nodeLoader: NodeLoader = (key, locale, snapshot) => {
   const [slug] = key;
   if (key.length !== 1 || slug === undefined) return null;
-  return find(reader.reference(locale), slug);
+  return find(snapshot.reference(locale), slug);
 };
 
 type RootArgs = { locale: LocaleCode; slug?: string };
@@ -72,10 +71,9 @@ export const diseasesModule: SchemaModule = {
   resolvers: {
     Disease: {
       ...commonResolvers<DiseaseEntry>({
-        entryIn: async ({ entry }, locale, { reader }) =>
-          (await reader.reference(locale).diseases()).bySlug.get(entry.slug),
-        breedSlugs: async ({ entry }, _includeDescendants, { reader }) =>
-          breedSlugsOf(entry.slug, await reader.diseaseBreeds()),
+        entryIn: ({ entry, reference }, locale) =>
+          reference.snapshot.reference(locale).diseases.bySlug.get(entry.slug),
+        scopeOf: ({ entry }) => ({ type: "disease", slug: entry.slug }),
       }),
       position: ({ entry }: DiseaseView) => entry.position,
       sources: ({ entry }: DiseaseView) => (entry.source ? [entry.source] : []),
@@ -84,15 +82,15 @@ export const diseasesModule: SchemaModule = {
       diseases: async (
         _root: unknown,
         { locale, orderBy }: RootArgs & { orderBy?: Parameters<typeof inOrder>[1] },
-        { reader }: GraphqlContext,
+        context: GraphqlContext,
       ) => {
-        const reference = reader.reference(locale);
-        return inOrder((await reference.diseases()).values, orderBy).map((entry) =>
+        const reference = (await context.snapshot()).reference(locale);
+        return inOrder(reference.diseases.values, orderBy).map((entry) =>
           diseaseView(entry, reference),
         );
       },
-      disease: (_root: unknown, { locale, slug }: RootArgs, { reader }: GraphqlContext) =>
-        find(reader.reference(locale), slug ?? ""),
+      disease: async (_root: unknown, { locale, slug }: RootArgs, context: GraphqlContext) =>
+        find((await context.snapshot()).reference(locale), slug ?? ""),
     },
   },
   nodeLoaders: { [TYPE_NAME]: nodeLoader },

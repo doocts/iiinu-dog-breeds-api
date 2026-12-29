@@ -1,6 +1,5 @@
 import { afterAll, describe, expect, it } from "vitest";
 import type { SeedData } from "../../data/load";
-import { LOCALES } from "../../registry/locales";
 import { encodeId } from "../ids";
 import { createTestDatabase } from "./testDatabase";
 
@@ -295,73 +294,5 @@ describe("recognitions", () => {
         ],
       },
     });
-  });
-});
-
-/** Every club with every group's breeds and texts, and a breed's recognitions. */
-const EVERY_CLUB = `{
-  kennelClubs(locale: JA) {
-    id slug abbreviation name websiteUrl country { name }
-    groups {
-      id slug name description position breedIds breedCount isFallback translatedLocales
-      translations { name } kennelClub { slug }
-      children { id name breedIds breedCount parent { slug } }
-    }
-  }
-  breed(slug: "shiba-inu", locale: JA) {
-    recognitions { kennelClub { name } group { name breedCount } status standardNumber }
-  }
-}`;
-
-/** 40 more groups in each club and 300 breeds filed in them. */
-const grow = (data: SeedData) => {
-  for (const club of data.kennelClubs) {
-    for (let index = 0; index < 40; index++) {
-      club.groups.push({
-        slug: `group-${index}`,
-        translations: { en: { name: `Group ${index}` }, ja: { name: `グループ${index}` } },
-      });
-    }
-  }
-  const template = data.breeds.find((breed) => breed.slug === "shiba-inu");
-  if (!template) throw new Error("The fixture has no shiba-inu");
-  for (let index = 0; index < 300; index++) {
-    data.breeds.push({
-      ...template,
-      slug: `breed-${index}`,
-      formerSlugs: [],
-      recognitions: data.kennelClubs.map((club) => ({
-        kennelClub: club.slug,
-        group: `group-${index % 40}`,
-        status: "recognized" as const,
-      })),
-    });
-  }
-};
-
-describe("statements the kennel clubs send", () => {
-  const small = createTestDatabase({ change: addClub });
-  const large = createTestDatabase({
-    change: (data) => {
-      addClub(data);
-      grow(data);
-    },
-  });
-  afterAll(async () => {
-    await small.close();
-    await large.close();
-  });
-
-  it("are as few for hundreds of groups and breeds as for a handful, and bind few values each", async () => {
-    const few = await small.measureQuery(EVERY_CLUB);
-    const many = await large.measureQuery(EVERY_CLUB);
-
-    expect(many.queries).toBe(few.queries);
-    // The clubs with their Japanese texts (2), the groups (1) with their texts in each language,
-    // since the document asks for their translations in every language (1 each), every
-    // recognition once for the groups' breeds (1), the countries with their Japanese texts (2),
-    // and the breed and its own recognitions (2).
-    expect(many.queries).toBeLessThanOrEqual(8 + LOCALES.length);
-    expect(many.maxBoundValues).toBeLessThanOrEqual(100);
   });
 });

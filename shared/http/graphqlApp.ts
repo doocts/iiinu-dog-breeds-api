@@ -7,7 +7,6 @@
 
 import type { useValidationRule } from "@envelop/core";
 import type { makeExecutableSchema } from "@graphql-tools/schema";
-import type { PrismaClient } from "@prisma/client";
 import type { GraphQLError } from "graphql";
 import type depthLimit from "graphql-depth-limit";
 import type { createYoga } from "graphql-yoga";
@@ -19,8 +18,9 @@ import type { secureHeaders } from "hono/secure-headers";
 import { createContext } from "../schema/context";
 import { createResolvers } from "../schema/resolvers";
 import type { ScalarResolvers } from "../schema/scalars";
+import { loadSnapshot, type ReadTables } from "../schema/snapshot";
+import { createSnapshotStore } from "../schema/snapshotStore";
 import { createTypeDefs } from "../schema/typeDefs";
-import type { ValueCache } from "../schema/valueCache";
 import {
   GRAPHQL_CORS_OPTIONS,
   GRAPHQL_DEPTH_LIMIT,
@@ -59,23 +59,28 @@ type GraphqlAppOptions<Bindings extends object> = {
   runtime: Parameters<typeof serviceInfo>[0];
   /** The tag that opens the unexpected-error log line, such as "server" or "worker". */
   logTag: string;
-  /** The Prisma client for one GraphQL request, given the runtime's bindings. */
-  createPrisma: (bindings: Bindings) => PrismaClient;
+  /** How the snapshot's tables are read in one consistent read, given the runtime's bindings. */
+  readTables: (bindings: Bindings) => ReadTables;
+  /** The data version a snapshot is kept for; a new one loads a new snapshot. One by default. */
+  dataVersion?: (bindings: Bindings) => string;
+  /** Whether requests wait on a snapshot load another request started (snapshotStore.ts). */
+  shareLoads: boolean;
   /** The runtime's response cache, run on the GraphQL path after the body limit. */
   responseCache: MiddlewareHandler;
-  /** Values that outlive a request, given the runtime's bindings. None: each request builds its own. */
-  valueCache?: (bindings: Bindings) => ValueCache;
 };
 
 export const createGraphqlApp = <Bindings extends object>({
   libraries,
   runtime,
   logTag,
-  createPrisma,
+  readTables,
+  dataVersion,
+  shareLoads,
   responseCache,
-  valueCache,
 }: GraphqlAppOptions<Bindings>): Hono<{ Bindings: Bindings }> => {
   const { Hono, HTTPException, bodyLimit, cors, secureHeaders } = libraries;
+  // One per app, which each runtime builds once: the Worker per isolate, Node per process.
+  const snapshots = createSnapshotStore({ shareLoads });
 
   const yoga = libraries.createYoga<Bindings>({
     ...GRAPHQL_YOGA_OPTIONS,
@@ -84,7 +89,11 @@ export const createGraphqlApp = <Bindings extends object>({
       resolvers: createResolvers(libraries.scalars),
     }),
     context: (bindings) =>
-      createContext(createPrisma(bindings), libraries.GraphQLError, valueCache?.(bindings)),
+      createContext(
+        () =>
+          snapshots.get(dataVersion?.(bindings) ?? "", () => loadSnapshot(readTables(bindings))),
+        libraries.GraphQLError,
+      ),
     plugins: [
       // Token, field and alias limits run before the built-in validation rules.
       useOperationLimits(libraries.GraphQLError),

@@ -297,74 +297,8 @@ describe("slugs", () => {
   });
 });
 
-/** Every field of Breed, the attribute fields with their names. */
-const WHOLE_BREED = `{
-  breed(slug: "shiba-inu", locale: JA) {
-    id slug name reading indexHeading
-    alternativeNames(locales: [EN, JA]) { name locale }
-    description history features traits health notes origin
-    size { name } kennelClubSize { name } breedType { name } status { name } coatType { name }
-    bodyShape { name } headShape { name } legLength { name } country { name }
-    roles { name } colors { name } patterns { name } eyeColors { name } earTypes { name }
-    tailTypes { name } diseases { name }
-    recognitions { kennelClub { name } group { name } status standardNumber }
-    images { view url width height contentType alt } image { url }
-    heightCm { min max } weightKg { min max } lifeExpectancyYears
-    isHumanReviewed updatedAt translatedLocales isFallback
-    translations { locale isFallback name description isHumanReviewed updatedAt }
-  }
-}`;
-
-/** shiba-inu with 150 colors and 60 other names in each language. */
-const crowd = (data: SeedData) => {
-  const colors = Array.from({ length: 150 }, (_, index) => `color-${index}`);
-  for (const slug of colors) {
-    data.attributes.colors.push({
-      slug,
-      hexCodes: ["#123456"],
-      translations: { en: { name: `Color ${slug}` }, ja: { name: `色${slug}`, reading: "イロ" } },
-    });
-  }
-  const shiba = breedIn(data, "shiba-inu");
-  shiba.colors = colors;
-  for (const text of Object.values(shiba.translations)) {
-    text.alternativeNames = Array.from({ length: 60 }, (_, index) => `Name ${index}`);
-  }
-};
-
 describe("finding a breed by slug", () => {
-  /** The statements since `start` that read the Breed table itself. */
-  const lookups = (start: number) =>
-    database.statements
-      .slice(start)
-      .filter(({ sql }) => /(FROM|JOIN)\s+([`"]main[`"]\.)?[`"]Breed[`"](\s|$)/.test(sql));
-
-  it.each([
-    ["its slug", "shiba-inu"],
-    ["a former slug", "akita-inu"],
-    ["a slug no breed has", "no-such-breed"],
-  ])("by %s reads the breed by its key, in one statement", async (_case, slug) => {
-    const start = database.statements.length;
-    await database.executeQuery(`{ breed(slug: "${slug}") { slug } }`);
-    expect(lookups(start)).toHaveLength(1);
-    expect(await database.costlyPlanSteps(start)).toEqual([]);
-  });
-
-  it("reads a page's rows by key and in the order they are stored, sorting nothing", async () => {
-    const start = database.statements.length;
-    await database.executeQuery(`{ breeds(locale: JA) { nodes {
-      name description alternativeNames { name } colors { slug } size { slug } diseases { slug }
-      images { url } recognitions { status } translatedLocales
-    } } }`);
-    const breedKeyed = (sql: string) => sql.includes("json_each");
-    expect(
-      database.statements.slice(start).filter(({ sql }) => breedKeyed(sql)).length,
-    ).toBeGreaterThan(5);
-    expect(await database.costlyPlanSteps(start, breedKeyed)).toEqual([]);
-  });
-
-  it("reads aliased breeds and nodes together", async () => {
-    const start = database.statements.length;
+  it("finds aliased breeds and nodes in one document, by current and former slugs", async () => {
     const data = await database.executeQuery(`{
       a: breed(slug: "shiba-inu") { slug }
       b: breed(slug: "akita-inu") { slug }
@@ -373,25 +307,5 @@ describe("finding a breed by slug", () => {
     }`);
     expect(data).toMatchObject({ a: { slug: "shiba-inu" }, b: { slug: "akita" }, c: null });
     expect(data.d).not.toBeNull();
-    expect(lookups(start)).toHaveLength(1);
-  });
-});
-
-describe("statements a breed sends", () => {
-  const crowded = createTestDatabase({ change: crowd });
-  afterAll(() => crowded.close());
-
-  it("are as few for a breed with hundreds of values and names as for one with a handful, and bind few values each", async () => {
-    const few = await database.measureQuery(WHOLE_BREED);
-    const many = await crowded.measureQuery(WHOLE_BREED);
-
-    expect((many.data.breed as { colors: unknown[] }).colors).toHaveLength(150);
-    expect(many.queries).toBe(few.queries);
-    // The breed (by slug or former slug), which languages it has, its names, attribute links,
-    // diseases, pictures and recognitions (7); its headings and texts in each language, since
-    // the document asks for its translations in every language (2 each); the languages (1); and
-    // the attribute values, diseases, kennel clubs and groups, each with its Japanese texts (8).
-    expect(many.queries).toBeLessThanOrEqual(16 + 2 * LOCALES.length);
-    expect(many.maxBoundValues).toBeLessThanOrEqual(100);
   });
 });

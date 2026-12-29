@@ -9,10 +9,13 @@ import Database from "better-sqlite3";
 import type { ExecutionResult } from "graphql";
 import { DateResolver, DateTimeResolver, HexColorCodeResolver, URLResolver } from "graphql-scalars";
 import { buildRows } from "../../../prisma/seeds/rows";
+import { prismaReadTables } from "../../../src/services/readTables";
 import { toInsertSql } from "../../../worker/scripts/seedSql";
 import { loadSeedData, type SeedData } from "../../data/load";
-import { createContext } from "../context";
+import { createContext, type GraphqlContext } from "../context";
 import { createResolvers } from "../resolvers";
+import { loadSnapshot } from "../snapshot";
+import { createSnapshotStore, type SnapshotStore } from "../snapshotStore";
 import { createTypeDefs } from "../typeDefs";
 
 // Execute with the same (CommonJS) graphql instance @graphql-tools built the schema with.
@@ -33,9 +36,9 @@ export type Statement = { sql: string; params: unknown[]; boundValues: number };
 
 export type MeasuredQuery = {
   data: Record<string, unknown>;
-  /** Statements the document sent. */
-  queries: number;
-  /** The most values bound to one statement: D1 takes at most 100. */
+  /** The statements the document sent, in order. */
+  sent: string[];
+  /** The most values bound to one statement. */
   maxBoundValues: number;
 };
 
@@ -43,6 +46,10 @@ export type TestDatabase = {
   prisma: PrismaClient;
   /** Every statement Prisma has sent, in order. Empty it to start counting afresh. */
   statements: Statement[];
+  /** The context of one request, as the Node server makes it. */
+  createContext: () => GraphqlContext;
+  /** Lets go of the snapshot, as a new process or isolate starts without one. */
+  forgetSnapshot: () => void;
   /** Runs a document as one request would, and returns the whole result, errors included. */
   runQuery: (document: string, variables?: Record<string, unknown>) => Promise<ExecutionResult>;
   /** Runs a document as one request would; throws on any error. The data is what the JSON
@@ -51,13 +58,7 @@ export type TestDatabase = {
     document: string,
     variables?: Record<string, unknown>,
   ) => Promise<Record<string, unknown>>;
-  /**
-   * SQLite's plan for each statement sent since `start`: the lines that read a table without
-   * a key (`SCAN …`, other than of a json_each list) or sort in a temporary B-tree. `only`
-   * picks the statements to ask about.
-   */
-  costlyPlanSteps: (start: number, only?: (sql: string) => boolean) => Promise<string[]>;
-  /** Runs a document and counts the statements it sent. */
+  /** Runs a document and returns the statements it sent. */
   measureQuery: (document: string, variables?: Record<string, unknown>) => Promise<MeasuredQuery>;
   close: () => Promise<void>;
 };
@@ -69,19 +70,17 @@ type TestDatabaseOptions = {
   change?: (data: SeedData) => void;
   /** Rows of `_meta`, as a release writes them. None by default, as in a fresh database. */
   meta?: Record<string, string>;
-  /** Values every request shares, as a Worker isolate keeps them. None by default, as on Node. */
-  valueCache?: Map<string, unknown>;
 };
 
 /**
  * A SQLite database of its own, made with the D1 init SQL and filled with the rows `buildRows`
- * makes from the fixture tree, read through the same Prisma adapter the Node server uses.
+ * makes from the fixture tree, read through the same Prisma adapter the Node server uses. Its
+ * requests share one snapshot, as those of one Node process do.
  */
 export const createTestDatabase = ({
   dataRoot = FIXTURE,
   change,
   meta = {},
-  valueCache,
 }: TestDatabaseOptions = {}): TestDatabase => {
   const directory = mkdtempSync(join(tmpdir(), "iiinu-schema-"));
   const file = join(directory, "test.db");
@@ -114,13 +113,18 @@ export const createTestDatabase = ({
     statements.push({ sql: event.query, params, boundValues: params.length });
   });
 
+  let snapshots: SnapshotStore = createSnapshotStore({ shareLoads: true });
+  const readTables = prismaReadTables(prisma);
+  const requestContext = () =>
+    createContext(() => snapshots.get("", () => loadSnapshot(readTables)), GraphQLError);
+
   const runQuery = (document: string, variables?: Record<string, unknown>) =>
     graphql({
       schema,
       source: document,
       variableValues: variables ?? null,
       // A context of its own, as each request gets.
-      contextValue: createContext(prisma, GraphQLError, valueCache),
+      contextValue: requestContext(),
     });
 
   const executeQuery = async (document: string, variables?: Record<string, unknown>) => {
@@ -135,24 +139,9 @@ export const createTestDatabase = ({
     const sent = statements.slice(start);
     return {
       data,
-      queries: sent.length,
+      sent: sent.map((statement) => statement.sql),
       maxBoundValues: Math.max(0, ...sent.map((statement) => statement.boundValues)),
     };
-  };
-
-  const costlyPlanSteps = async (start: number, only = (_sql: string) => true) => {
-    const steps: string[] = [];
-    for (const { sql, params } of statements.slice(start)) {
-      if (!/^\s*SELECT|^\s*WITH/i.test(sql) || !only(sql)) continue;
-      const plan = await prisma.$queryRawUnsafe<{ detail: string }[]>(
-        `EXPLAIN QUERY PLAN ${sql}`,
-        ...params,
-      );
-      for (const { detail } of plan)
-        if ((/^SCAN /.test(detail) && !/json_each/.test(detail)) || /TEMP B-TREE/.test(detail))
-          steps.push(`${detail} in ${sql.replace(/\s+/g, " ").slice(0, 120)}`);
-    }
-    return steps;
   };
 
   const close = async () => {
@@ -160,5 +149,16 @@ export const createTestDatabase = ({
     rmSync(directory, { recursive: true, force: true });
   };
 
-  return { prisma, statements, runQuery, executeQuery, measureQuery, costlyPlanSteps, close };
+  return {
+    prisma,
+    statements,
+    createContext: requestContext,
+    forgetSnapshot: () => {
+      snapshots = createSnapshotStore({ shareLoads: true });
+    },
+    runQuery,
+    executeQuery,
+    measureQuery,
+    close,
+  };
 };

@@ -1,32 +1,82 @@
 /**
  * The reference data (attribute values, diseases and kennel clubs with their texts) for one
- * language, read whole and joined in memory. Each part is read on first use. The indexes are
- * finished values: where the runtime keeps a value cache (valueCache.ts), a later request in
- * the same isolate takes them from it and reads nothing.
+ * language, joined in memory from the snapshot's rows (snapshot.ts).
  */
-import type { PrismaClient } from "@prisma/client";
 import { ATTRIBUTE_KINDS, type AttributeKindName } from "../registry/attributes";
 import type { LocaleCode } from "../registry/locales";
-import { once } from "./once";
+import type { BreedListEntry, BreedListIndex } from "./breedList";
+import { frozenList, frozenMap } from "./frozen";
+import type { BreedScope, Snapshot } from "./snapshot";
 import { childrenIndex } from "./tree";
-import { cachedOnce, frozenList, frozenMap, type ValueCache } from "./valueCache";
 
-type AttributeRow = Awaited<ReturnType<PrismaClient["attribute"]["findMany"]>>[number];
-type AttributeTranslationRow = Awaited<
-  ReturnType<PrismaClient["attributeTranslation"]["findMany"]>
->[number];
-type DiseaseRow = Awaited<ReturnType<PrismaClient["disease"]["findMany"]>>[number];
-type DiseaseTranslationRow = Awaited<
-  ReturnType<PrismaClient["diseaseTranslation"]["findMany"]>
->[number];
-type KennelClubRow = Awaited<ReturnType<PrismaClient["kennelClub"]["findMany"]>>[number];
-type KennelClubTranslationRow = Awaited<
-  ReturnType<PrismaClient["kennelClubTranslation"]["findMany"]>
->[number];
-type KennelClubGroupRow = Awaited<ReturnType<PrismaClient["kennelClubGroup"]["findMany"]>>[number];
-type KennelClubGroupTranslationRow = Awaited<
-  ReturnType<PrismaClient["kennelClubGroupTranslation"]["findMany"]>
->[number];
+export type AttributeRow = Readonly<{
+  kind: string;
+  slug: string;
+  parentSlug: string | null;
+  position: number;
+  hexCodes: string | null;
+  isoCode: string | null;
+  countryKind: string | null;
+}>;
+
+export type AttributeTranslationRow = Readonly<{
+  kind: string;
+  slug: string;
+  locale: string;
+  name: string;
+  description: string | null;
+  reading: string | null;
+  sortOrder: number;
+  indexHeading: string | null;
+  isFallback: boolean;
+}>;
+
+export type DiseaseRow = Readonly<{ slug: string; position: number }>;
+
+export type DiseaseTranslationRow = Readonly<{
+  diseaseSlug: string;
+  locale: string;
+  name: string;
+  reading: string | null;
+  sortOrder: number;
+  indexHeading: string;
+  description: string | null;
+  sourceUrl: string | null;
+  sourceTitle: string | null;
+  sourcePublisher: string | null;
+  isFallback: boolean;
+}>;
+
+export type KennelClubRow = Readonly<{
+  slug: string;
+  abbreviation: string;
+  countrySlug: string | null;
+  websiteUrl: string | null;
+  position: number;
+}>;
+
+export type KennelClubTranslationRow = Readonly<{
+  kennelClubSlug: string;
+  locale: string;
+  name: string;
+  isFallback: boolean;
+}>;
+
+export type KennelClubGroupRow = Readonly<{
+  kennelClubSlug: string;
+  slug: string;
+  parentSlug: string | null;
+  position: number;
+}>;
+
+export type KennelClubGroupTranslationRow = Readonly<{
+  kennelClubSlug: string;
+  groupSlug: string;
+  locale: string;
+  name: string;
+  description: string | null;
+  isFallback: boolean;
+}>;
 
 /** An attribute value with its text in one language. */
 export type AttributeEntry = Readonly<{
@@ -118,16 +168,22 @@ export type ClubGroupIndex = Readonly<{
 /** Every club's groups, by club slug. A club without groups has no entry. */
 export type KennelClubGroupIndex = ReadonlyMap<string, ClubGroupIndex>;
 
-/** The reference data in one language. Each part is read when first asked for. */
+/** The data in one language, from the snapshot it belongs to. */
 export type Reference = Readonly<{
   locale: LocaleCode;
-  attributes: () => Promise<AttributeIndex>;
-  diseases: () => Promise<DiseaseIndex>;
-  kennelClubs: () => Promise<KennelClubIndex>;
-  kennelClubGroups: () => Promise<KennelClubGroupIndex>;
+  /** The snapshot, for the same data in another language. */
+  snapshot: Snapshot;
+  attributes: AttributeIndex;
+  diseases: DiseaseIndex;
+  kennelClubs: KennelClubIndex;
+  kennelClubGroups: KennelClubGroupIndex;
+  /** Every breed as the list orders, filters and searches it, built when first asked for. */
+  breedList: () => BreedListIndex;
+  /** A value's breeds in an order of the list, built when first asked for and kept. */
+  scopedBreeds: (scope: BreedScope, field: "NAME" | "UPDATED_AT") => readonly BreedListEntry[];
 }>;
 
-const indexAttributes = (
+export const indexAttributes = (
   rows: readonly AttributeRow[],
   translations: readonly AttributeTranslationRow[],
 ): AttributeIndex => {
@@ -171,7 +227,7 @@ const indexAttributes = (
   return frozenMap(index);
 };
 
-const indexDiseases = (
+export const indexDiseases = (
   rows: readonly DiseaseRow[],
   translations: readonly DiseaseTranslationRow[],
 ): DiseaseIndex => {
@@ -203,7 +259,7 @@ const indexDiseases = (
   });
 };
 
-const indexKennelClubs = (
+export const indexKennelClubs = (
   rows: readonly KennelClubRow[],
   translations: readonly KennelClubTranslationRow[],
 ): KennelClubIndex => {
@@ -229,7 +285,7 @@ const indexKennelClubs = (
   });
 };
 
-const indexKennelClubGroups = (
+export const indexKennelClubGroups = (
   rows: readonly KennelClubGroupRow[],
   translations: readonly KennelClubGroupTranslationRow[],
 ): KennelClubGroupIndex => {
@@ -272,59 +328,4 @@ const indexKennelClubGroups = (
     );
   }
   return frozenMap(index);
-};
-
-/**
- * A loader of each language's reference data for one request. The rows that do not depend on
- * the language are read once for all languages, and only when an index is not in `cache`.
- */
-export const createReferenceLoader = (
-  prisma: PrismaClient,
-  cache?: ValueCache,
-): ((locale: LocaleCode) => Reference) => {
-  const attributeRows = once(() => prisma.attribute.findMany({ orderBy: { position: "asc" } }));
-  const diseaseRows = once(() => prisma.disease.findMany({ orderBy: { position: "asc" } }));
-  const kennelClubRows = once(() => prisma.kennelClub.findMany({ orderBy: { position: "asc" } }));
-  const kennelClubGroupRows = once(() =>
-    prisma.kennelClubGroup.findMany({ orderBy: { position: "asc" } }),
-  );
-  const references = new Map<LocaleCode, Reference>();
-  return (locale) => {
-    let reference = references.get(locale);
-    if (!reference) {
-      reference = Object.freeze({
-        locale,
-        attributes: cachedOnce(cache, `reference:attributes:${locale}`, async () => {
-          const [rows, translations] = await Promise.all([
-            attributeRows(),
-            prisma.attributeTranslation.findMany({ where: { locale } }),
-          ]);
-          return indexAttributes(rows, translations);
-        }),
-        diseases: cachedOnce(cache, `reference:diseases:${locale}`, async () => {
-          const [rows, translations] = await Promise.all([
-            diseaseRows(),
-            prisma.diseaseTranslation.findMany({ where: { locale } }),
-          ]);
-          return indexDiseases(rows, translations);
-        }),
-        kennelClubs: cachedOnce(cache, `reference:kennelClubs:${locale}`, async () => {
-          const [rows, translations] = await Promise.all([
-            kennelClubRows(),
-            prisma.kennelClubTranslation.findMany({ where: { locale } }),
-          ]);
-          return indexKennelClubs(rows, translations);
-        }),
-        kennelClubGroups: cachedOnce(cache, `reference:kennelClubGroups:${locale}`, async () => {
-          const [rows, translations] = await Promise.all([
-            kennelClubGroupRows(),
-            prisma.kennelClubGroupTranslation.findMany({ where: { locale } }),
-          ]);
-          return indexKennelClubGroups(rows, translations);
-        }),
-      });
-      references.set(locale, reference);
-    }
-    return reference;
-  };
 };

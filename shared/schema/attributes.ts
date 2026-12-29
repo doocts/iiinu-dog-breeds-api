@@ -10,7 +10,6 @@ import {
   BREED_FIELDS,
 } from "../registry/attributes";
 import { LOCALES, type LocaleCode } from "../registry/locales";
-import { attributeKey, type BreedSlugsByValue } from "./breedLinks";
 import { type BreedConnectionArgs, breedConnection } from "./breedList";
 import type { GraphqlContext } from "./context";
 import { enumNameOf, enumResolver } from "./enums";
@@ -23,7 +22,8 @@ import {
   type SchemaModule,
 } from "./module";
 import type { AttributeEntry, AttributeKindIndex, Reference } from "./reference";
-import { ancestorsOf, descendantsOf } from "./tree";
+import type { BreedScope } from "./snapshot";
+import { ancestorsOf } from "./tree";
 
 /** A registry entry, with its kind narrowed to the registered names. */
 type RegisteredKind = AttributeKind & { kind: AttributeKindName };
@@ -232,40 +232,18 @@ const queryTypeDefs = `
   }
 `;
 
-/** The breeds of a value, with those of every value below it when asked. */
-export const breedSlugsOf = (
-  key: string,
-  breeds: BreedSlugsByValue,
-  below: readonly string[] = [],
-): readonly string[] => {
-  if (below.length === 0) return breeds.get(key) ?? [];
-  const all = new Set(breeds.get(key));
-  for (const other of below) for (const slug of breeds.get(other) ?? []) all.add(slug);
-  return [...all].sort();
-};
-
 /** The resolvers of the fields every attribute value and disease shares. */
 export const commonResolvers = <Entry extends TranslatableEntry>({
   entryIn,
-  breedSlugs,
+  scopeOf,
 }: {
   /** The same value in another language. */
-  entryIn: (
-    view: EntryView<Entry>,
-    locale: LocaleCode,
-    context: GraphqlContext,
-  ) => Promise<Entry | undefined>;
-  breedSlugs: (
-    view: EntryView<Entry>,
-    includeDescendants: boolean,
-    context: GraphqlContext,
-  ) => Promise<readonly string[]>;
+  entryIn: (view: EntryView<Entry>, locale: LocaleCode) => Entry | undefined;
+  /** Which breeds the value lists, with those of the values below it or not. */
+  scopeOf: (view: EntryView<Entry>, includeDescendants: boolean) => BreedScope;
 }) => {
-  const breedIds = async (
-    view: EntryView<Entry>,
-    { includeDescendants = true }: { includeDescendants?: boolean },
-    context: GraphqlContext,
-  ) => (await breedSlugs(view, includeDescendants, context)).map((slug) => encodeId("Breed", slug));
+  const breedSlugs = (view: EntryView<Entry>, includeDescendants: boolean) =>
+    view.reference.snapshot.breedSlugs(scopeOf(view, includeDescendants));
   return {
     id: (view: EntryView<Entry>) => encodeId(view.typeName, view.entry.slug),
     slug: (view: EntryView<Entry>) => view.entry.slug,
@@ -274,13 +252,15 @@ export const commonResolvers = <Entry extends TranslatableEntry>({
     reading: (view: EntryView<Entry>) => view.entry.reading,
     indexHeading: (view: EntryView<Entry>) => view.entry.indexHeading,
     isFallback: (view: EntryView<Entry>) => view.entry.isFallback,
-    breedIds,
-    breedCount: async (
+    breedIds: (
       view: EntryView<Entry>,
-      args: { includeDescendants?: boolean },
-      context: GraphqlContext,
-    ) => (await breedIds(view, args, context)).length,
-    breeds: async (
+      { includeDescendants = true }: { includeDescendants?: boolean },
+    ) => breedSlugs(view, includeDescendants).map((slug) => encodeId("Breed", slug)),
+    breedCount: (
+      view: EntryView<Entry>,
+      { includeDescendants = true }: { includeDescendants?: boolean },
+    ) => breedSlugs(view, includeDescendants).length,
+    breeds: (
       view: EntryView<Entry>,
       {
         includeDescendants = true,
@@ -288,47 +268,30 @@ export const commonResolvers = <Entry extends TranslatableEntry>({
       }: BreedConnectionArgs & { includeDescendants?: boolean },
       context: GraphqlContext,
     ) =>
-      breedConnection(
-        context,
-        view.reference,
-        { slugs: await breedSlugs(view, includeDescendants, context) },
-        args,
-      ),
-    translatedLocales: async (view: EntryView<Entry>, _args: unknown, context: GraphqlContext) => {
-      const entries = await Promise.all(
-        LOCALES.map(({ code }) =>
-          code === view.reference.locale ? view.entry : entryIn(view, code, context),
-        ),
-      );
-      return LOCALES.filter((_locale, index) => entries[index]?.isFallback === false).map(
-        (locale) => locale.code,
-      );
-    },
-    translations: async (
+      breedConnection(context, view.reference, { value: scopeOf(view, includeDescendants) }, args),
+    translatedLocales: (view: EntryView<Entry>) =>
+      LOCALES.filter(
+        ({ code }) =>
+          (code === view.reference.locale ? view.entry : entryIn(view, code))?.isFallback === false,
+      ).map((locale) => locale.code),
+    translations: (
       view: EntryView<Entry>,
       { locales }: { locales?: readonly LocaleCode[] | null },
-      context: GraphqlContext,
-    ) => {
-      const wanted = [...new Set(locales ?? LOCALES.map((locale) => locale.code))];
-      const entries = await Promise.all(wanted.map((code) => entryIn(view, code, context)));
-      return wanted.flatMap((locale, index) => {
-        const entry = entries[index];
+    ) =>
+      [...new Set(locales ?? LOCALES.map((locale) => locale.code))].flatMap((locale) => {
+        const entry = entryIn(view, locale);
         if (!entry) return [];
         const { name, description, reading, indexHeading, isFallback } = entry;
         return [{ locale, isFallback, name, description, reading, indexHeading }];
-      });
-    },
+      }),
   };
 };
 
 type AttributeView = EntryView<AttributeEntry>;
 
 /** The values of one kind in the reference's language. */
-export const kindIndex = async (
-  reference: Reference,
-  kind: AttributeKindName,
-): Promise<AttributeKindIndex> => {
-  const index = (await reference.attributes()).get(kind);
+export const kindIndex = (reference: Reference, kind: AttributeKindName): AttributeKindIndex => {
+  const index = reference.attributes.get(kind);
   if (!index) throw new Error(`No values of ${kind} were read`);
   return index;
 };
@@ -345,18 +308,14 @@ const kindResolvers = (kind: RegisteredKind) => {
     attributeView(kind, entry, reference);
   const resolvers: Record<string, unknown> = {
     ...commonResolvers<AttributeEntry>({
-      entryIn: async ({ entry }, locale, { reader }) =>
-        (await kindIndex(reader.reference(locale), kind.kind)).bySlug.get(entry.slug),
-      breedSlugs: async ({ entry, reference }, includeDescendants, { reader }) => {
-        const breeds = await reader.attributeBreeds();
-        const below =
-          kind.isTree && includeDescendants
-            ? descendantsOf((await kindIndex(reference, kind.kind)).childrenOf, entry.slug).map(
-                (child) => attributeKey(child.kind, child.slug),
-              )
-            : [];
-        return breedSlugsOf(attributeKey(kind.kind, entry.slug), breeds, below);
-      },
+      entryIn: ({ entry, reference }, locale) =>
+        kindIndex(reference.snapshot.reference(locale), kind.kind).bySlug.get(entry.slug),
+      scopeOf: ({ entry }, includeDescendants) => ({
+        type: "attribute",
+        kind: kind.kind,
+        slug: entry.slug,
+        below: kind.isTree && includeDescendants,
+      }),
     }),
     position: ({ entry }: AttributeView) => entry.position,
   };
@@ -371,17 +330,17 @@ const kindResolvers = (kind: RegisteredKind) => {
   if (kind.columns.includes("countryKind"))
     resolvers.kind = ({ entry }: AttributeView) => entry.countryKind;
   if (kind.isTree) {
-    resolvers.parent = async ({ entry, reference }: AttributeView) => {
+    resolvers.parent = ({ entry, reference }: AttributeView) => {
       if (entry.parentSlug === null) return null;
-      const parent = (await kindIndex(reference, kind.kind)).bySlug.get(entry.parentSlug);
+      const parent = kindIndex(reference, kind.kind).bySlug.get(entry.parentSlug);
       return parent ? view(parent, reference) : null;
     };
-    resolvers.children = async ({ entry, reference }: AttributeView) =>
-      ((await kindIndex(reference, kind.kind)).childrenOf.get(entry.slug) ?? []).map((child) =>
+    resolvers.children = ({ entry, reference }: AttributeView) =>
+      (kindIndex(reference, kind.kind).childrenOf.get(entry.slug) ?? []).map((child) =>
         view(child, reference),
       );
-    resolvers.ancestors = async ({ entry, reference }: AttributeView) =>
-      ancestorsOf((await kindIndex(reference, kind.kind)).bySlug, entry).map((parent) =>
+    resolvers.ancestors = ({ entry, reference }: AttributeView) =>
+      ancestorsOf(kindIndex(reference, kind.kind).bySlug, entry).map((parent) =>
         view(parent, reference),
       );
   }
@@ -391,29 +350,29 @@ const kindResolvers = (kind: RegisteredKind) => {
     [listFieldOf(kind)]: async (
       _root: unknown,
       { locale, orderBy }: RootArgs,
-      { reader }: GraphqlContext,
+      context: GraphqlContext,
     ) => {
-      const reference = reader.reference(locale);
-      return inOrder((await kindIndex(reference, kind.kind)).values, orderBy).map((entry) =>
+      const reference = (await context.snapshot()).reference(locale);
+      return inOrder(kindIndex(reference, kind.kind).values, orderBy).map((entry) =>
         view(entry, reference),
       );
     },
     [singleFieldOf(kind)]: async (
       _root: unknown,
       { locale, slug }: RootArgs,
-      { reader }: GraphqlContext,
+      context: GraphqlContext,
     ) => {
-      const reference = reader.reference(locale);
-      const entry = (await kindIndex(reference, kind.kind)).bySlug.get(slug ?? "");
+      const reference = (await context.snapshot()).reference(locale);
+      const entry = kindIndex(reference, kind.kind).bySlug.get(slug ?? "");
       return entry ? view(entry, reference) : null;
     },
   };
 
-  const nodeLoader: NodeLoader = async (key, locale, { reader }) => {
+  const nodeLoader: NodeLoader = (key, locale, snapshot) => {
     const [slug] = key;
     if (key.length !== 1 || slug === undefined) return null;
-    const reference = reader.reference(locale);
-    const entry = (await kindIndex(reference, kind.kind)).bySlug.get(slug);
+    const reference = snapshot.reference(locale);
+    const entry = kindIndex(reference, kind.kind).bySlug.get(slug);
     return entry ? view(entry, reference) : null;
   };
 

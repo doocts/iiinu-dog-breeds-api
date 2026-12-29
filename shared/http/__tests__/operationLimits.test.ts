@@ -7,7 +7,6 @@ import { createRequire } from "module";
 import { join } from "path";
 import { afterAll, describe, expect, it } from "vitest";
 import { createTestDatabase } from "../../schema/__tests__/testDatabase";
-import { createContext } from "../../schema/context";
 import { createResolvers } from "../../schema/resolvers";
 import { createTypeDefs } from "../../schema/typeDefs";
 import { GRAPHQL_DEPTH_LIMIT } from "../graphqlServer";
@@ -42,7 +41,7 @@ const getEnveloped = envelop({
   plugins: [
     useEngine(graphql),
     useSchema(schema),
-    useExtendContext(() => createContext(database.prisma, graphql.GraphQLError)),
+    useExtendContext(() => database.createContext()),
     useOperationLimits(graphql.GraphQLError),
     useValidationRule(depthLimit(GRAPHQL_DEPTH_LIMIT)),
   ],

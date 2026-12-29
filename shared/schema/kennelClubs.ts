@@ -5,15 +5,7 @@
 import type { RECOGNITION_STATUSES } from "../data/schema";
 import { attributeKindByName } from "../registry/attributes";
 import { LOCALES, type LocaleCode } from "../registry/locales";
-import {
-  attributeView,
-  breedSlugsOf,
-  commonResolvers,
-  type EntryView,
-  kindIndex,
-} from "./attributes";
-import type { BreedView } from "./breed";
-import { groupKey } from "./breedLinks";
+import { attributeView, commonResolvers, type EntryView, kindIndex } from "./attributes";
 import { type BreedConnectionArgs, breedConnection } from "./breedList";
 import type { GraphqlContext } from "./context";
 import { enumNameOf, enumResolver } from "./enums";
@@ -25,7 +17,7 @@ import {
   type SchemaModule,
 } from "./module";
 import type { KennelClubEntry, KennelClubGroupEntry, Reference } from "./reference";
-import { descendantsOf } from "./tree";
+import type { BreedView } from "./snapshot";
 
 const CLUB_TYPE = "KennelClub";
 const GROUP_TYPE = "KennelClubGroup";
@@ -189,30 +181,25 @@ const groupView = (entry: KennelClubGroupEntry, reference: Reference): GroupView
   reference,
 });
 
-const clubGroups = async (reference: Reference, kennelClubSlug: string) =>
-  (await reference.kennelClubGroups()).get(kennelClubSlug);
+const clubGroups = (reference: Reference, kennelClubSlug: string) =>
+  reference.kennelClubGroups.get(kennelClubSlug);
 
-const findGroup = async (reference: Reference, kennelClubSlug: string, slug: string) =>
-  (await clubGroups(reference, kennelClubSlug))?.bySlug.get(slug);
+const findGroup = (reference: Reference, kennelClubSlug: string, slug: string) =>
+  clubGroups(reference, kennelClubSlug)?.bySlug.get(slug);
 
-const findClub = async (reference: Reference, slug: string): Promise<ClubView | null> => {
-  const entry = (await reference.kennelClubs()).bySlug.get(slug);
+const findClub = (reference: Reference, slug: string): ClubView | null => {
+  const entry = reference.kennelClubs.bySlug.get(slug);
   return entry ? clubView(entry, reference) : null;
 };
 
 const groupCommon = commonResolvers<KennelClubGroupEntry>({
-  entryIn: ({ entry }, locale, { reader }) =>
-    findGroup(reader.reference(locale), entry.kennelClubSlug, entry.slug),
-  breedSlugs: async ({ entry, reference }, _includeDescendants, { reader }) => {
-    const [breeds, groups] = await Promise.all([
-      reader.groupBreeds(),
-      clubGroups(reference, entry.kennelClubSlug),
-    ]);
-    const below = descendantsOf(groups?.childrenOf ?? new Map(), entry.slug).map((child) =>
-      groupKey(child.kennelClubSlug, child.slug),
-    );
-    return breedSlugsOf(groupKey(entry.kennelClubSlug, entry.slug), breeds, below);
-  },
+  entryIn: ({ entry, reference }, locale) =>
+    findGroup(reference.snapshot.reference(locale), entry.kennelClubSlug, entry.slug),
+  scopeOf: ({ entry }) => ({
+    type: "kennelClubGroup",
+    kennelClub: entry.kennelClubSlug,
+    slug: entry.slug,
+  }),
 });
 
 // Groups have no readings, and their id holds the club as well as the slug.
@@ -222,24 +209,28 @@ const groupResolvers = {
   ...groupShared,
   id: ({ entry }: GroupView) => encodeId(GROUP_TYPE, [entry.kennelClubSlug, entry.slug]),
   position: ({ entry }: GroupView) => entry.position,
-  kennelClub: async ({ entry, reference }: GroupView) => {
-    const club = await findClub(reference, entry.kennelClubSlug);
+  kennelClub: ({ entry, reference }: GroupView) => {
+    const club = findClub(reference, entry.kennelClubSlug);
     if (!club) throw new Error(`Group ${entry.slug} has no club ${entry.kennelClubSlug}`);
     return club;
   },
-  parent: async ({ entry, reference }: GroupView) => {
+  parent: ({ entry, reference }: GroupView) => {
     if (entry.parentSlug === null) return null;
-    const parent = await findGroup(reference, entry.kennelClubSlug, entry.parentSlug);
+    const parent = findGroup(reference, entry.kennelClubSlug, entry.parentSlug);
     return parent ? groupView(parent, reference) : null;
   },
-  children: async ({ entry, reference }: GroupView) =>
-    ((await clubGroups(reference, entry.kennelClubSlug))?.childrenOf.get(entry.slug) ?? []).map(
-      (child) => groupView(child, reference),
+  children: ({ entry, reference }: GroupView) =>
+    (clubGroups(reference, entry.kennelClubSlug)?.childrenOf.get(entry.slug) ?? []).map((child) =>
+      groupView(child, reference),
     ),
 };
 
-const clubBreedSlugs = async ({ entry }: ClubView, { reader }: GraphqlContext) =>
-  (await reader.recognitionBreeds()).byClub.get(entry.slug) ?? [];
+const clubBreedSlugs = ({ entry, reference }: ClubView) =>
+  reference.snapshot.breedSlugs({ type: "kennelClub", slug: entry.slug });
+
+/** The same club in each of `locales`. */
+const clubIn = ({ entry, reference }: ClubView, locale: LocaleCode) =>
+  reference.snapshot.reference(locale).kennelClubs.bySlug.get(entry.slug);
 
 const clubResolvers = {
   id: ({ entry }: ClubView) => encodeId(CLUB_TYPE, entry.slug),
@@ -247,63 +238,42 @@ const clubResolvers = {
   abbreviation: ({ entry }: ClubView) => entry.abbreviation,
   name: ({ entry }: ClubView) => entry.name,
   isFallback: ({ entry }: ClubView) => entry.isFallback,
-  translatedLocales: async ({ entry }: ClubView, _args: unknown, { reader }: GraphqlContext) => {
-    const entries = await Promise.all(
-      LOCALES.map(async ({ code }) =>
-        (await reader.reference(code).kennelClubs()).bySlug.get(entry.slug),
-      ),
-    );
-    return LOCALES.filter((_locale, index) => entries[index]?.isFallback === false).map(
-      ({ code }) => code,
-    );
-  },
-  translations: async (
-    { entry }: ClubView,
-    { locales }: { locales?: readonly LocaleCode[] | null },
-    { reader }: GraphqlContext,
-  ) => {
-    const wanted = [...new Set(locales ?? LOCALES.map(({ code }) => code))];
-    const entries = await Promise.all(
-      wanted.map(async (code) =>
-        (await reader.reference(code).kennelClubs()).bySlug.get(entry.slug),
-      ),
-    );
-    return wanted.flatMap((locale, index) => {
-      const translated = entries[index];
+  translatedLocales: (view: ClubView) =>
+    LOCALES.filter(({ code }) => clubIn(view, code)?.isFallback === false).map(({ code }) => code),
+  translations: (view: ClubView, { locales }: { locales?: readonly LocaleCode[] | null }) =>
+    [...new Set(locales ?? LOCALES.map(({ code }) => code))].flatMap((locale) => {
+      const translated = clubIn(view, locale);
       return translated
         ? [{ locale, isFallback: translated.isFallback, name: translated.name }]
         : [];
-    });
-  },
-  breedIds: async (view: ClubView, _args: unknown, context: GraphqlContext) =>
-    (await clubBreedSlugs(view, context)).map((slug) => encodeId("Breed", slug)),
-  breedCount: async (view: ClubView, _args: unknown, context: GraphqlContext) =>
-    (await clubBreedSlugs(view, context)).length,
+    }),
+  breedIds: (view: ClubView) => clubBreedSlugs(view).map((slug) => encodeId("Breed", slug)),
+  breedCount: (view: ClubView) => clubBreedSlugs(view).length,
   websiteUrl: ({ entry }: ClubView) => entry.websiteUrl,
-  country: async ({ entry, reference }: ClubView) => {
+  country: ({ entry, reference }: ClubView) => {
     if (entry.countrySlug === null) return null;
-    const country = (await kindIndex(reference, "countries")).bySlug.get(entry.countrySlug);
+    const country = kindIndex(reference, "countries").bySlug.get(entry.countrySlug);
     return country ? attributeView(COUNTRY_KIND, country, reference) : null;
   },
-  breeds: async (view: ClubView, args: BreedConnectionArgs, context: GraphqlContext) =>
-    breedConnection(context, view.reference, { slugs: await clubBreedSlugs(view, context) }, args),
-  groups: async ({ entry, reference }: ClubView) =>
-    ((await clubGroups(reference, entry.slug))?.topLevel ?? []).map((group) =>
-      groupView(group, reference),
+  breeds: (view: ClubView, args: BreedConnectionArgs, context: GraphqlContext) =>
+    breedConnection(
+      context,
+      view.reference,
+      { value: { type: "kennelClub", slug: view.entry.slug } },
+      args,
     ),
+  groups: ({ entry, reference }: ClubView) =>
+    (clubGroups(reference, entry.slug)?.topLevel ?? []).map((group) => groupView(group, reference)),
 };
 
-const recognitions = async (
+const recognitions = (
   view: BreedView,
   { kennelClubs }: { kennelClubs?: readonly string[] | null },
 ) => {
-  let rows = (await view.rows.recognitions()).get(view.breed.slug) ?? [];
+  let rows = view.record.recognitions;
   if (kennelClubs) rows = rows.filter((row) => kennelClubs.includes(row.kennelClubSlug));
   if (rows.length === 0) return [];
-  const [clubs, groups] = await Promise.all([
-    view.reference.kennelClubs(),
-    view.reference.kennelClubGroups(),
-  ]);
+  const { kennelClubs: clubs, kennelClubGroups: groups } = view.reference;
   return rows
     .flatMap((row) => {
       const club = clubs.bySlug.get(row.kennelClubSlug);
@@ -322,17 +292,17 @@ const recognitions = async (
     .sort((left, right) => left.kennelClub.entry.position - right.kennelClub.entry.position);
 };
 
-const clubNodeLoader: NodeLoader = async (key, locale, { reader }) => {
+const clubNodeLoader: NodeLoader = (key, locale, snapshot) => {
   const [slug] = key;
   if (key.length !== 1 || slug === undefined) return null;
-  return findClub(reader.reference(locale), slug);
+  return findClub(snapshot.reference(locale), slug);
 };
 
-const groupNodeLoader: NodeLoader = async (key, locale, { reader }) => {
+const groupNodeLoader: NodeLoader = (key, locale, snapshot) => {
   const [kennelClubSlug, slug] = key;
   if (key.length !== 2 || kennelClubSlug === undefined || slug === undefined) return null;
-  const reference = reader.reference(locale);
-  const entry = await findGroup(reference, kennelClubSlug, slug);
+  const reference = snapshot.reference(locale);
+  const entry = findGroup(reference, kennelClubSlug, slug);
   return entry ? groupView(entry, reference) : null;
 };
 
@@ -346,19 +316,19 @@ export const kennelClubsModule: SchemaModule = {
     RecognitionStatus: enumResolver(STATUSES),
     Breed: { recognitions },
     Query: {
-      kennelClubs: async (_root: unknown, { locale }: RootArgs, { reader }: GraphqlContext) => {
-        const reference = reader.reference(locale);
-        return (await reference.kennelClubs()).values.map((entry) => clubView(entry, reference));
+      kennelClubs: async (_root: unknown, { locale }: RootArgs, context: GraphqlContext) => {
+        const reference = (await context.snapshot()).reference(locale);
+        return reference.kennelClubs.values.map((entry) => clubView(entry, reference));
       },
-      kennelClub: (_root: unknown, { locale, slug }: RootArgs, { reader }: GraphqlContext) =>
-        findClub(reader.reference(locale), slug ?? ""),
+      kennelClub: async (_root: unknown, { locale, slug }: RootArgs, context: GraphqlContext) =>
+        findClub((await context.snapshot()).reference(locale), slug ?? ""),
       kennelClubGroup: async (
         _root: unknown,
         { locale, kennelClub, slug }: RootArgs,
-        { reader }: GraphqlContext,
+        context: GraphqlContext,
       ) => {
-        const reference = reader.reference(locale);
-        const entry = await findGroup(reference, kennelClub ?? "", slug ?? "");
+        const reference = (await context.snapshot()).reference(locale);
+        const entry = findGroup(reference, kennelClub ?? "", slug ?? "");
         return entry ? groupView(entry, reference) : null;
       },
     },
