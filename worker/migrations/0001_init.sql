@@ -29,7 +29,11 @@ DROP TABLE IF EXISTS "AttributeKind";
 CREATE TABLE "Locale" (
     "code" TEXT NOT NULL PRIMARY KEY,
     "tag" TEXT NOT NULL,
-    "position" INTEGER NOT NULL
+    "position" INTEGER NOT NULL,
+    "endonym" TEXT NOT NULL,
+    "imageViewSide" TEXT NOT NULL,
+    "imageViewFront" TEXT NOT NULL,
+    "imageAltTemplate" TEXT NOT NULL
 );
 
 -- CreateTable
@@ -110,6 +114,7 @@ CREATE TABLE "BreedField" (
     "field" TEXT NOT NULL PRIMARY KEY,
     "kind" TEXT NOT NULL,
     "cardinality" TEXT NOT NULL,
+    "listsBreeds" BOOLEAN NOT NULL,
     CONSTRAINT "BreedField_kind_fkey" FOREIGN KEY ("kind") REFERENCES "AttributeKind" ("kind") ON DELETE RESTRICT ON UPDATE CASCADE
 );
 
@@ -137,7 +142,7 @@ CREATE TABLE "AttributeTranslation" (
     "description" TEXT,
     "reading" TEXT,
     "sortOrder" INTEGER NOT NULL,
-    "indexHeading" TEXT NOT NULL,
+    "indexHeading" TEXT,
     "isFallback" BOOLEAN NOT NULL,
 
     PRIMARY KEY ("kind", "slug", "locale"),
@@ -283,6 +288,9 @@ CREATE INDEX "BreedAttribute_kind_slug_idx" ON "BreedAttribute"("kind", "slug");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "BreedAttribute_breedSlug_field_key" ON "BreedAttribute"("breedSlug", "field") WHERE "cardinality" = 'one';
+
+-- CreateIndex
+CREATE INDEX "BreedDisease_diseaseSlug_idx" ON "BreedDisease"("diseaseSlug");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "KennelClub_abbreviation_key" ON "KennelClub"("abbreviation");

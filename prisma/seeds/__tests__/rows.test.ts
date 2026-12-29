@@ -151,6 +151,50 @@ describe("buildRows", () => {
     ]);
   });
 
+  it("leaves the reading and index heading empty for kinds without readings", () => {
+    const size = (locale: string) =>
+      rows.AttributeTranslation.find(
+        (row) => row.kind === "sizes" && row.slug === "small" && row.locale === locale,
+      );
+    expect(size("ja")).toMatchObject({ name: "小型", reading: null, indexHeading: null });
+    expect(size("en")).toMatchObject({ reading: null, indexHeading: null });
+    expect(
+      rows.AttributeTranslation.find(
+        (row) => row.kind === "colors" && row.slug === "red" && row.locale === "ja",
+      ),
+    ).toMatchObject({ reading: "レッド", indexHeading: "ラ" });
+  });
+
+  it("gives each language its words from its locale file", () => {
+    expect(rows.Locale).toEqual([
+      {
+        code: "en",
+        tag: "en",
+        position: 0,
+        endonym: "English",
+        imageViewSide: "side view",
+        imageViewFront: "front view",
+        imageAltTemplate: "{name}, {view}",
+      },
+      {
+        code: "ja",
+        tag: "ja",
+        position: 1,
+        endonym: "日本語",
+        imageViewSide: "横向き",
+        imageViewFront: "正面",
+        imageAltTemplate: "{name}（{view}）",
+      },
+    ]);
+  });
+
+  it("marks only the field whose values list a kind's breeds", () => {
+    const listsBreeds = (field: string) =>
+      rows.BreedField.find((row) => row.field === field)?.listsBreeds;
+    expect(listsBreeds("size")).toBe(true);
+    expect(listsBreeds("kennelClubSize")).toBe(false);
+  });
+
   it("makes an image row for each picture present, with the size in its PNG header", () => {
     expect(rows.BreedImage).toEqual([
       {

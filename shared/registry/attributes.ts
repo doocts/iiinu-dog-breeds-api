@@ -56,26 +56,29 @@ export type BreedField = {
   kind: AttributeKindName;
   /** `one`: a slug, left out when not recorded. `many`: a list, `[]` when none is recorded. */
   cardinality: "one" | "many";
+  /** The kind's values list their breeds by this field. Exactly one field per kind does. */
+  listsBreeds: boolean;
 };
 
 /** In the order the fields appear in `breed.yaml`. */
 export const BREED_FIELDS = [
-  { field: "size", kind: "sizes", cardinality: "one" },
-  // The size the kennel clubs give, next to `size` from the weight.
-  { field: "kennelClubSize", kind: "sizes", cardinality: "one" },
-  { field: "breedType", kind: "breed-types", cardinality: "one" },
-  { field: "status", kind: "statuses", cardinality: "one" },
-  { field: "coatType", kind: "coat-types", cardinality: "one" },
-  { field: "bodyShape", kind: "body-shapes", cardinality: "one" },
-  { field: "headShape", kind: "head-shapes", cardinality: "one" },
-  { field: "legLength", kind: "leg-lengths", cardinality: "one" },
-  { field: "country", kind: "countries", cardinality: "one" },
-  { field: "roles", kind: "roles", cardinality: "many" },
-  { field: "colors", kind: "colors", cardinality: "many" },
-  { field: "patterns", kind: "patterns", cardinality: "many" },
-  { field: "eyeColors", kind: "eye-colors", cardinality: "many" },
-  { field: "earTypes", kind: "ear-types", cardinality: "many" },
-  { field: "tailTypes", kind: "tail-types", cardinality: "many" },
+  { field: "size", kind: "sizes", cardinality: "one", listsBreeds: true },
+  // The size the kennel clubs give, next to `size` from the weight. A size's breeds are the
+  // breeds of that size by weight, so this field does not list them.
+  { field: "kennelClubSize", kind: "sizes", cardinality: "one", listsBreeds: false },
+  { field: "breedType", kind: "breed-types", cardinality: "one", listsBreeds: true },
+  { field: "status", kind: "statuses", cardinality: "one", listsBreeds: true },
+  { field: "coatType", kind: "coat-types", cardinality: "one", listsBreeds: true },
+  { field: "bodyShape", kind: "body-shapes", cardinality: "one", listsBreeds: true },
+  { field: "headShape", kind: "head-shapes", cardinality: "one", listsBreeds: true },
+  { field: "legLength", kind: "leg-lengths", cardinality: "one", listsBreeds: true },
+  { field: "country", kind: "countries", cardinality: "one", listsBreeds: true },
+  { field: "roles", kind: "roles", cardinality: "many", listsBreeds: true },
+  { field: "colors", kind: "colors", cardinality: "many", listsBreeds: true },
+  { field: "patterns", kind: "patterns", cardinality: "many", listsBreeds: true },
+  { field: "eyeColors", kind: "eye-colors", cardinality: "many", listsBreeds: true },
+  { field: "earTypes", kind: "ear-types", cardinality: "many", listsBreeds: true },
+  { field: "tailTypes", kind: "tail-types", cardinality: "many", listsBreeds: true },
 ] as const satisfies readonly BreedField[];
 
 export const attributeKindByName = (name: AttributeKindName): AttributeKind => {

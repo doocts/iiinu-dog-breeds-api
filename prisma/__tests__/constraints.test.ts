@@ -34,10 +34,12 @@ beforeEach(() => {
   database.exec(INIT_SQL);
   database.pragma("foreign_keys = ON");
   database.exec(`
-    INSERT INTO "Locale" (code, tag, position) VALUES ('en', 'en', 0), ('ja', 'ja', 1);
+    INSERT INTO "Locale" (code, tag, position, endonym, imageViewSide, imageViewFront, imageAltTemplate)
+      VALUES ('en', 'en', 0, 'English', 'side', 'front', '{name}, {view}'),
+             ('ja', 'ja', 1, '日本語', '横向き', '正面', '{name}（{view}）');
     INSERT INTO "AttributeKind" (kind, position) VALUES ('sizes', 0), ('countries', 1), ('colors', 2);
-    INSERT INTO "BreedField" (field, kind, cardinality) VALUES
-      ('size', 'sizes', 'one'), ('kennelClubSize', 'sizes', 'one'), ('colors', 'colors', 'many');
+    INSERT INTO "BreedField" (field, kind, cardinality, listsBreeds) VALUES
+      ('size', 'sizes', 'one', 1), ('kennelClubSize', 'sizes', 'one', 0), ('colors', 'colors', 'many', 1);
     INSERT INTO "Attribute" (kind, slug, parentSlug, position) VALUES
       ('sizes', 'small', NULL, 0), ('sizes', 'medium', NULL, 1),
       ('colors', 'red', NULL, 0), ('colors', 'black', NULL, 1),

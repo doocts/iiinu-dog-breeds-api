@@ -193,11 +193,14 @@ groups:
 ### `locales/<tag>.yaml`
 
 ```yaml
+endonym: English
 imageViews:
   side: side view
   front: front view
 imageAlt: "{name}, {view}"
 ```
+
+`endonym` is the language's name in itself (`日本語` in `ja.yaml`). An image's alt text is `imageAlt` with `{name}` (the breed's name) and `{view}` (one of `imageViews`) filled in.
 
 ## Rules
 

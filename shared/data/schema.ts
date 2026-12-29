@@ -299,6 +299,8 @@ export const kennelClubLocaleSchema = z.strictObject({
 
 /** `data/locales/<tag>.yaml`: the words the API puts together for a language. */
 export const localeWordsSchema = z.strictObject({
+  /** The language's name in itself, such as 日本語. */
+  endonym: line,
   imageViews: z.strictObject(
     Object.fromEntries(BREED_IMAGE_VIEWS.map((view) => [view, line])) as Record<
       BreedImageView,

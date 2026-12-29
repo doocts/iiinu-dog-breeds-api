@@ -26,11 +26,17 @@ model Meta {
 }
 
 /// A language the data is written in (shared/registry/locales.ts). `code` is what the
-/// translation tables store, `tag` the BCP 47 tag.
+/// translation tables store, `tag` the BCP 47 tag. The words come from data/locales/<tag>.yaml:
+/// `endonym` is the language's name in itself, and an image's alt text is `imageAltTemplate`
+/// with {name} and {view} (`imageViewSide`, `imageViewFront`) filled in.
 model Locale {
-  code     String @id
-  tag      String @unique
-  position Int
+  code             String @id
+  tag              String @unique
+  position         Int
+  endonym          String
+  imageViewSide    String
+  imageViewFront   String
+  imageAltTemplate String
 
   breedTranslations           BreedTranslation[]
   breedAlternativeNames       BreedAlternativeName[]
@@ -139,11 +145,13 @@ model AttributeKind {
 }
 
 /// A field of Breed that holds attributes (shared/registry/attributes.ts), the kind it points at
-/// and whether it holds one value or many. `kennelClubSize` points at `sizes`, like `size`.
+/// and whether it holds one value or many. `kennelClubSize` points at `sizes`, like `size`;
+/// `listsBreeds` says which of them a size's own list of breeds is read from (one per kind).
 model BreedField {
-  field       String @id
+  field       String  @id
   kind        String
   cardinality String
+  listsBreeds Boolean
 
   kindRow AttributeKind    @relation(fields: [kind], references: [kind])
   links   BreedAttribute[]
@@ -182,9 +190,10 @@ model AttributeTranslation {
   locale       String
   name         String
   description  String?
+  /// Null in kinds without readings, as is `indexHeading`: their values are not indexed.
   reading      String?
   sortOrder    Int
-  indexHeading String
+  indexHeading String?
   isFallback   Boolean
 
   attribute Attribute @relation(fields: [kind, slug], references: [kind, slug], onDelete: Cascade)
@@ -252,6 +261,7 @@ model BreedDisease {
   disease Disease @relation(fields: [diseaseSlug], references: [slug], onDelete: Cascade)
 
   @@id([breedSlug, diseaseSlug])
+  @@index([diseaseSlug])
 }
 
 /// `countryAttributeKind` is always `countries`; it is stored so that `countrySlug` can have a

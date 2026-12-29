@@ -58,13 +58,10 @@ type Named = { name: string; reading?: string | undefined };
 
 /**
  * `sortOrder` and `indexHeading` for each row in each language, computed by that language's
- * rules from the row's text in it (a fallback row's English text included). With
- * `byPosition`, rows keep the order they are given in instead: names of kinds such as sizes
- * have no alphabetical order that means anything.
+ * rules from the row's text in it (a fallback row's English text included).
  */
 function collate<T>(
   texts: ReadonlyMap<T, Localized<Named>[]>,
-  byPosition = false,
 ): (row: T, locale: LocaleCode) => { sortOrder: number; indexHeading: string } {
   const rows = [...texts.keys()];
   const textIn = (row: T, locale: LocaleCode): Named => {
@@ -76,9 +73,7 @@ function collate<T>(
   for (const { code } of LOCALES) {
     orders.set(
       code,
-      byPosition
-        ? new Map(rows.map((row, index) => [row, index + 1]))
-        : assignSortOrders(code, rows, (row) => sortKeyOf(named(textIn(row, code)))),
+      assignSortOrders(code, rows, (row) => sortKeyOf(named(textIn(row, code)))),
     );
   }
   return (row, locale) => ({
@@ -111,9 +106,25 @@ function parentsFirst<T extends { slug: string; parent?: string | undefined }>(
 
 export function buildRows(data: SeedData): DatabaseRows {
   const rows: DatabaseRows = {
-    Locale: LOCALES.map(({ code, tag }, position) => ({ code, tag, position })),
+    Locale: LOCALES.map(({ code, tag }, position) => {
+      const words = data.localeWords[code];
+      return {
+        code,
+        tag,
+        position,
+        endonym: words.endonym,
+        imageViewSide: words.imageViews.side,
+        imageViewFront: words.imageViews.front,
+        imageAltTemplate: words.imageAlt,
+      };
+    }),
     AttributeKind: ATTRIBUTE_KINDS.map(({ kind }, position) => ({ kind, position })),
-    BreedField: BREED_FIELDS.map(({ field, kind, cardinality }) => ({ field, kind, cardinality })),
+    BreedField: BREED_FIELDS.map(({ field, kind, cardinality, listsBreeds }) => ({
+      field,
+      kind,
+      cardinality,
+      listsBreeds,
+    })),
     Attribute: [],
     AttributeTranslation: [],
     Disease: [],
@@ -137,7 +148,7 @@ export function buildRows(data: SeedData): DatabaseRows {
     const localized = new Map(
       values.map((value) => [value, inEveryLanguage(value.translations, `${kind}/${value.slug}`)]),
     );
-    const collation = collate(localized, !hasReading);
+    const collation = collate(localized);
     const positionOf = new Map(values.map((value, position) => [value, position]));
     for (const value of parentsFirst(values)) {
       rows.Attribute.push({
@@ -150,7 +161,11 @@ export function buildRows(data: SeedData): DatabaseRows {
         countryKind: value.countryKind ?? null,
       });
     }
-    for (const value of values) {
+    values.forEach((value, position) => {
+      // Kinds without readings, such as sizes, are not indexed: their names have no
+      // alphabetical order that means anything, so they keep the order of the values file.
+      const order = (locale: LocaleCode) =>
+        hasReading ? collation(value, locale) : { sortOrder: position + 1, indexHeading: null };
       for (const { locale, value: text, isFallback } of localized.get(value) ?? []) {
         rows.AttributeTranslation.push({
           kind,
@@ -159,11 +174,11 @@ export function buildRows(data: SeedData): DatabaseRows {
           name: text.name,
           description: text.description ?? null,
           reading: text.reading ?? null,
-          ...collation(value, locale),
+          ...order(locale),
           isFallback,
         });
       }
-    }
+    });
   }
 
   const diseaseTexts = new Map(
