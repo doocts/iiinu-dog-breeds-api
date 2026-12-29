@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { assignSortOrders, headingRankOf, indexHeadingOf } from "../collation";
+import {
+  assignSortOrders,
+  headingRankOf,
+  indexHeadingOf,
+  matchesSearch,
+  searchTermOf,
+  searchTextOf,
+} from "../collation";
 
 /** The names (or readings, in Japanese) in the order assignSortOrders numbers them. */
 const ordered = (locale: string, keys: string[]) => {
@@ -231,4 +238,36 @@ describe("indexHeadingOf", () => {
       expect(indexHeadingOf(locale, { reading: "Ōuzhōu", name: "欧洲" })).toBe("O");
     },
   );
+});
+
+describe("matchesSearch", () => {
+  const finds = (text: string, term: string) => {
+    const searched = searchTermOf(term);
+    return searched !== null && matchesSearch(searchTextOf(text), searched);
+  };
+
+  it.each([
+    ["St. Bernard", "st bernard"],
+    ["St. Bernard", "st. bernard"],
+    ["St. Bernard", "stbernard"],
+    ["St. Bernard", "st."],
+    ["German Shepherd", "germanshepherd"],
+    ["ジャーマン・シェパード", "ジャーマンシェパード"],
+    ["シー・ズー", "シーズー"],
+    ["Dogue de Bordeaux", "dogue-"],
+    ["Old Danish Pointer", "danish-"],
+  ])("finds %s by %s", (text, term) => {
+    expect(finds(text, term)).toBe(true);
+  });
+
+  it.each([
+    // A separator at the end of the term asks for the end of a word, joined or not.
+    ["Dogo Argentino", "dog-"],
+    ["Staffordshire Bull Terrier", "st."],
+    ["Old Danish Pointer", "o'"],
+    // And one at the start, for the start of a word.
+    ["Greyhound", "-hound"],
+  ])("does not find %s by %s", (text, term) => {
+    expect(finds(text, term)).toBe(false);
+  });
 });

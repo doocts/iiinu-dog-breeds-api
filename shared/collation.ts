@@ -290,17 +290,22 @@ export function searchTermOf(term: string): SearchText | null {
  * sides (so ハウンド finds グレイハウンド and "st bernard" finds St. Bernard), or without the
  * separators from the start of one of the text's words (so ジャーマンシェパード finds
  * ジャーマン・シェパード and "germanshepherd" German Shepherd, while "españ" does not find the
- * end of "Aqualate" and the start of "Spaniel").
+ * end of "Aqualate" and the start of "Spaniel"), to the end of a word when the term ends with a
+ * separator (so "dog-" does not find Dogo Argentino).
  */
 export function matchesSearch(text: SearchText, term: SearchText): boolean {
   if (text.spaced.includes(term.spaced)) return true;
   if (term.joined === "") return false;
+  // A separator at the end of the term ("dog-") asks for the end of a word there as well.
+  const endsWord = term.spaced.endsWith(" ");
   for (
     let index = text.joined.indexOf(term.joined);
     index >= 0;
     index = text.joined.indexOf(term.joined, index + 1)
   ) {
-    if (text.wordStarts.includes(index)) return true;
+    if (!text.wordStarts.includes(index)) continue;
+    const end = index + term.joined.length;
+    if (!endsWord || end === text.joined.length || text.wordStarts.includes(end)) return true;
   }
   return false;
 }
