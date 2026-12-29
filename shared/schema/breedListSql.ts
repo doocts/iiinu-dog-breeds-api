@@ -13,8 +13,6 @@ import type { BreedRow } from "./breedRows";
 /** A breed with what the list needs of it in one language. */
 export type BreedListRow = Readonly<{
   breed: BreedRow;
-  /** The breed's place in the language's order, from 1. */
-  sortOrder: number;
   name: string;
   reading: string | null;
   isHumanReviewed: boolean;
@@ -34,7 +32,6 @@ type RawRow = {
   weightMax: number | null;
   lifeExpectancy: number | null;
   updatedAt: string;
-  sortOrder: number | bigint;
   name: string;
   reading: string | null;
   isHumanReviewed: boolean | number | bigint;
@@ -43,7 +40,7 @@ type RawRow = {
   alternativeNames: string;
 };
 
-/** Every breed with its keys in `locale`, in the language's order. */
+/** Every breed with its keys in `locale`, in no particular order (breedList.ts orders them). */
 export const readBreedList = async (
   prisma: PrismaClient,
   locale: LocaleCode,
@@ -54,7 +51,7 @@ export const readBreedList = async (
     SELECT
       b."slug", b."heightMin", b."heightMax", b."weightMin", b."weightMax",
       b."lifeExpectancy", b."updatedAt",
-      t."sortOrder", t."name", t."reading", t."isHumanReviewed",
+      t."name", t."reading", t."isHumanReviewed",
       t."updatedAt" AS "textUpdatedAt",
       e."name" AS "englishName",
       (
@@ -64,7 +61,6 @@ export const readBreedList = async (
     FROM "Breed" AS b
     JOIN "BreedTranslation" AS t ON t."breedSlug" = b."slug" AND t."locale" = ${locale}
     JOIN "BreedTranslation" AS e ON e."breedSlug" = b."slug" AND e."locale" = ${DEFAULT_LOCALE}
-    ORDER BY t."sortOrder"
   `;
   return rows.map((row) => ({
     breed: {
@@ -76,7 +72,6 @@ export const readBreedList = async (
       lifeExpectancy: row.lifeExpectancy,
       updatedAt: row.updatedAt,
     },
-    sortOrder: Number(row.sortOrder),
     name: row.name,
     reading: row.reading,
     // SQLite stores booleans as 0 and 1, and a raw read may hand them back as numbers.

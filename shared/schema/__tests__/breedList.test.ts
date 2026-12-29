@@ -119,6 +119,10 @@ describe("paging", () => {
     ["a last above 2,000", "last: 2001"],
     ["a malformed cursor", `after: "not-a-cursor"`],
     ["a cursor that decodes to something else", `after: "${btoa("[1,2]").replace(/=+$/, "")}"`],
+    ...["2026-02-30", "9999-99-99"].map((date) => [
+      `a date cursor of ${date}, which is no date`,
+      `orderBy: { field: UPDATED_AT }, after: "${btoa(JSON.stringify(["UPDATED_AT", "ASC", "en", date, "akita"])).replace(/=+$/, "")}"`,
+    ]),
   ])("rejects %s as bad input", async (_case, args) => {
     expect(await errorCodes(`{ breeds(${args}) { totalCount } }`)).toEqual(["BAD_USER_INPUT"]);
   });
@@ -176,6 +180,51 @@ describe("cursors after the data is reloaded", () => {
   it("continue where the breed would be when the breed is gone", async () => {
     expect(await afterAkitaIn(withoutAkita)).toEqual(["norwegian-elkhound", "shiba-inu"]);
   });
+
+  // In Japanese the name order (affenpinscher, shiba-inu, norwegian-elkhound, akita) is not the
+  // slug order, so a cursor that fell back on slugs would land in the wrong place.
+  const removing = (slug: string) => (data: SeedData) => {
+    data.breeds = data.breeds.filter((breed) => breed.slug !== slug);
+  };
+
+  it.each(["ASC", "DESC"])(
+    "point between the same breeds, %s, when the cursor's breed or one before or after it is removed",
+    async (direction) => {
+      const args = `locale: JA, orderBy: { field: NAME, direction: ${direction} }`;
+      const { edges } = await breeds(`${args}, first: 10`);
+      const order = edges.map((edge) => edge.node.slug);
+      expect(order).toHaveLength(4);
+      for (const removed of order) {
+        const other = createTestDatabase({ change: removing(removed) });
+        reloaded.push(other);
+        for (const [place, { cursor }] of edges.entries()) {
+          const data = await other.executeQuery(`{
+            after: breeds(${args}, after: "${cursor}") { nodes { slug } }
+            before: breeds(${args}, before: "${cursor}") { nodes { slug } }
+          }`);
+          const left = (slugs: string[]) => slugs.filter((slug) => slug !== removed);
+          expect({
+            removed,
+            cursorOf: order[place],
+            after: slugsOf(data.after as Connection),
+          }).toEqual({
+            removed,
+            cursorOf: order[place],
+            after: left(order.slice(place + 1)),
+          });
+          expect({
+            removed,
+            cursorOf: order[place],
+            before: slugsOf(data.before as Connection),
+          }).toEqual({
+            removed,
+            cursorOf: order[place],
+            before: left(order.slice(0, place)),
+          });
+        }
+      }
+    },
+  );
 });
 
 describe("order", () => {

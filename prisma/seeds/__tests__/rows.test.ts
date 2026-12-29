@@ -1,8 +1,8 @@
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { headingRankOf } from "../../../shared/collation";
 import { loadSeedData } from "../../../shared/data/load";
 import { LOCALES } from "../../../shared/registry/locales";
-import { headingRankOf } from "../collation";
 import { buildRows } from "../rows";
 
 const FIXTURE = join(__dirname, "../../../shared/data/__tests__/fixtures/data");

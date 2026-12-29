@@ -98,7 +98,7 @@ The local D1 database lives in `worker/.wrangler/`, which Git ignores. You don't
 ├── prisma/
 │   ├── schema.prisma        # Database schema
 │   ├── dev.db               # Local SQLite database (ignored by Git)
-│   └── seeds/               # Seed entry point and the collation it uses
+│   └── seeds/               # Seed entry point and the rows it builds
 ├── shared/                  # Code both runtimes use
 │   ├── data/                # Reads and checks the YAML data
 │   ├── http/                # GraphQL server, query limits, cache rules

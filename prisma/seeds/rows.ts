@@ -3,10 +3,10 @@
  * database. Values are taken as the data writes them; what the data leaves out becomes null.
  */
 import type { Prisma } from "@prisma/client";
+import { assignSortOrders, indexHeadingOf } from "../../shared/collation";
 import type { SeedData, Translations } from "../../shared/data/load";
 import { ATTRIBUTE_KINDS, BREED_FIELDS } from "../../shared/registry/attributes";
 import { DEFAULT_LOCALE, LOCALES, type LocaleCode } from "../../shared/registry/locales";
-import { assignSortOrders, indexHeadingOf } from "./collation";
 
 /** Every column spelled out, so that a column the seed forgets fails to compile. */
 type Row<T> = Required<T>;

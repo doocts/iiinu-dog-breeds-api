@@ -8,6 +8,8 @@
  * the keys, and a page is a slice of the ordered list. Only the page's own rows are then read
  * (breedRows.ts), with a fixed number of statements, however large the filter or the page.
  */
+
+import { type CollationKey, collationComparator, collationKeyOf } from "../collation";
 import { type AttributeKindName, attributeKindByName, BREED_FIELDS } from "../registry/attributes";
 import { LOCALES, type LocaleCode } from "../registry/locales";
 import { attributeKey, type BreedSlugsByValue, groupKey } from "./breedLinks";
@@ -27,7 +29,8 @@ export const DEFAULT_PAGE_SIZE = 100;
 /** A breed as the list orders, filters and searches it in one language. */
 export type BreedListEntry = Readonly<{
   breed: BreedRow;
-  sortOrder: number;
+  /** What the language's order compares: the same key the seed numbers sortOrder by. */
+  nameKey: CollationKey;
   /** What Breed.updatedAt returns in the language. */
   updatedAt: string;
   isHumanReviewed: boolean;
@@ -37,7 +40,7 @@ export type BreedListEntry = Readonly<{
 
 /** Every breed in one language, in both orders. */
 export type BreedListIndex = Readonly<{
-  /** By sortOrder. */
+  /** In the language's order (by nameKey, then slug). */
   byName: readonly BreedListEntry[];
   /** By updatedAt, then slug. */
   byUpdatedAt: readonly BreedListEntry[];
@@ -46,11 +49,11 @@ export type BreedListIndex = Readonly<{
 
 const compareText = (left: string, right: string) => (left < right ? -1 : left > right ? 1 : 0);
 
-const entryOf = (row: BreedListRow): BreedListEntry => {
+const entryOf = (locale: LocaleCode, row: BreedListRow): BreedListEntry => {
   const texts = [row.name, row.reading, row.englishName, ...row.alternativeNames];
   return Object.freeze({
     breed: Object.freeze(row.breed),
-    sortOrder: row.sortOrder,
+    nameKey: Object.freeze(collationKeyOf(locale, row)),
     updatedAt: breedUpdatedAt(row.breed, { updatedAt: row.textUpdatedAt }),
     isHumanReviewed: row.isHumanReviewed,
     searchTexts: Object.freeze([
@@ -67,7 +70,13 @@ export const loadBreedList = async (
   prisma: GraphqlContext["prisma"],
   locale: LocaleCode,
 ): Promise<BreedListIndex> => {
-  const byName = (await readBreedList(prisma, locale)).map(entryOf);
+  const compareNames = collationComparator(locale);
+  const byName = (await readBreedList(prisma, locale))
+    .map((row) => entryOf(locale, row))
+    .sort(
+      (left, right) =>
+        compareNames(left.nameKey, right.nameKey) || compareText(left.breed.slug, right.breed.slug),
+    );
   const byUpdatedAt = [...byName].sort(
     (left, right) =>
       compareText(left.updatedAt, right.updatedAt) ||
@@ -214,23 +223,45 @@ type OrderField = (typeof ORDER_FIELDS)[number];
 type Direction = (typeof DIRECTIONS)[number];
 type BreedOrder = { field: OrderField; direction: Direction };
 
-/** Where a breed stands in an order: its sortOrder or date, then its slug. */
-type Position = { value: number | string; slug: string };
+/**
+ * Where a breed stands in an order: for NAME its collation key, for UPDATED_AT its date, then
+ * its slug.
+ */
+type Position = { value: CollationKey | string; slug: string };
 
 /**
  * What a cursor holds: the order and language it was made for and the breed's position in
- * it. The position, not an offset, so that a cursor still points between the same breeds
- * after the data is reloaded.
+ * it. The position, not an offset or a row number, so that a cursor still points between the
+ * same breeds after the data is reloaded, even when its own breed is gone.
  */
 type Cursor = Readonly<{ order: BreedOrder; locale: LocaleCode; position: Position }>;
 
 const isLocale = (value: unknown): value is LocaleCode =>
   LOCALES.some((locale) => locale.code === value);
 
+/**
+ * A NAME cursor holds the key as written; the heading and folded key follow from it. Characters
+ * past ASCII are written as JSON escapes, since base64 takes only one byte per character.
+ */
 const encodeCursor = ({ order, locale, position }: Cursor) =>
   toBase64Url(
-    JSON.stringify([order.field, order.direction, locale, position.value, position.slug]),
+    JSON.stringify([
+      order.field,
+      order.direction,
+      locale,
+      typeof position.value === "string" ? position.value : position.value.key,
+      position.slug,
+    ]).replace(
+      /[\u0080-\uffff]/g,
+      (character) => `\\u${character.charCodeAt(0).toString(16).padStart(4, "0")}`,
+    ),
   );
+
+const isDate = (value: unknown): value is string =>
+  typeof value === "string" &&
+  /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+  !Number.isNaN(Date.parse(value)) &&
+  new Date(value).toISOString().startsWith(value);
 
 const decodeCursor = (text: string): Cursor | null => {
   const json = fromBase64Url(text);
@@ -242,30 +273,38 @@ const decodeCursor = (text: string): Cursor | null => {
     return null;
   }
   if (!Array.isArray(parts) || parts.length !== 5) return null;
-  const [field, direction, locale, value, slug] = parts as unknown[];
+  const [field, direction, locale, , slug]: unknown[] = parts;
   if (!ORDER_FIELDS.includes(field as OrderField)) return null;
   if (!DIRECTIONS.includes(direction as Direction)) return null;
   if (!isLocale(locale) || typeof slug !== "string" || slug === "") return null;
-  const validValue =
-    field === "NAME"
-      ? Number.isInteger(value)
-      : typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
-  if (!validValue) return null;
+  let value: CollationKey | string;
+  if (field === "NAME") {
+    if (typeof parts[3] !== "string" || parts[3] === "") return null;
+    value = collationKeyOf(locale, { name: parts[3], reading: null });
+  } else {
+    if (!isDate(parts[3])) return null;
+    value = parts[3];
+  }
   return {
     order: { field: field as OrderField, direction: direction as Direction },
     locale,
-    position: { value: value as number | string, slug },
+    position: { value, slug },
   };
 };
 
 const positionOf = (entry: BreedListEntry, field: OrderField): Position => ({
-  value: field === "NAME" ? entry.sortOrder : entry.updatedAt,
+  value: field === "NAME" ? entry.nameKey : entry.updatedAt,
   slug: entry.breed.slug,
 });
 
-const comparePositions = (left: Position, right: Position) =>
-  (left.value < right.value ? -1 : left.value > right.value ? 1 : 0) ||
-  compareText(left.slug, right.slug);
+/** Compares positions of one order and language, as the list is ordered. */
+const positionComparator = (locale: LocaleCode) => {
+  const compareNames = collationComparator(locale);
+  return (left: Position, right: Position) =>
+    (typeof left.value === "string" || typeof right.value === "string"
+      ? compareText(String(left.value), String(right.value))
+      : compareNames(left.value, right.value)) || compareText(left.slug, right.slug);
+};
 
 // --- Connection -----------------------------------------------------------------------------
 
@@ -350,12 +389,7 @@ export const breedConnection = async (
   if (order.direction === "DESC") matched.reverse();
 
   const sign = order.direction === "ASC" ? 1 : -1;
-  // A NAME cursor finds its breed's current sortOrder, which a reload renumbers; a date is a
-  // value, kept as it was. A breed that is gone is placed by the value the cursor holds.
-  const cursorPosition = ({ position }: Cursor): Position => {
-    const entry = index.bySlug.get(position.slug);
-    return order.field === "NAME" && entry ? positionOf(entry, "NAME") : position;
-  };
+  const comparePositions = positionComparator(locale);
   const firstIndexWhere = (test: (position: Position) => boolean) => {
     const found = matched.findIndex((entry) => test(positionOf(entry, order.field)));
     return found === -1 ? matched.length : found;
@@ -363,11 +397,11 @@ export const breedConnection = async (
   let start = 0;
   let end = matched.length;
   if (afterCursor) {
-    const position = cursorPosition(afterCursor);
+    const { position } = afterCursor;
     start = firstIndexWhere((other) => sign * comparePositions(other, position) > 0);
   }
   if (beforeCursor) {
-    const position = cursorPosition(beforeCursor);
+    const { position } = beforeCursor;
     end = Math.max(
       start,
       firstIndexWhere((other) => sign * comparePositions(other, position) >= 0),

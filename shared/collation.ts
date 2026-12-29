@@ -1,8 +1,10 @@
 /**
  * How each language orders its rows and which heading an index groups them under. The seed
- * writes both into the translation tables, so readers only sort by a number.
+ * writes both into the translation tables, so readers sort by a number; the breed list compares
+ * a cursor's key with the same comparator, so a cursor keeps its place across a reload that
+ * renumbers the rows.
  */
-import { LOCALES } from "../../shared/registry/locales";
+import { LOCALES } from "./registry/locales";
 
 type NamedRow = { reading: string | null; name: string };
 
@@ -30,37 +32,46 @@ function compareCodePoints(left: string, right: string): number {
 const tagOf = (locale: string): string =>
   LOCALES.find((entry) => entry.code === locale)?.tag ?? locale;
 
+/** What a row is ordered by in one language: its heading's rank, then its key folded, then as written. */
+export type CollationKey = Readonly<{ rank: number; folded: string; key: string }>;
+
+/** The collation key of a row in `locale`. */
+export const collationKeyOf = (locale: string, row: NamedRow): CollationKey => {
+  const key = sortKeyOf(row);
+  return { key, folded: folded(key), rank: headingRankOf(locale, indexHeadingOf(locale, row)) };
+};
+
 /**
- * Numbers `rows` from 1 in `locale`'s order. Rows go by heading first, in the order an index
- * lists its headings (headingRankOf), so walking the numbers never returns to a heading. Within
- * a heading, Japanese and English compare a folded key (accents, case, voicing marks and small
- * kana folded, as the heading folds them) by code point, then the key as written; other
- * languages use their collation. Rows with equal keys keep the order they were given in.
+ * Compares collation keys in `locale`'s order. Rows go by heading first, in the order an index
+ * lists its headings (headingRankOf), so walking them in order never returns to a heading.
+ * Within a heading, Japanese and English compare the folded key (accents, case, voicing marks
+ * and small kana folded, as the heading folds them) by code point, then the key as written;
+ * other languages use their collation.
+ */
+export const collationComparator = (
+  locale: string,
+): ((left: CollationKey, right: CollationKey) => number) => {
+  const collator =
+    locale === "ja" || locale === "en" ? undefined : new Intl.Collator(tagOf(locale));
+  return (left, right) =>
+    left.rank - right.rank ||
+    (collator
+      ? collator.compare(left.key, right.key)
+      : compareCodePoints(left.folded, right.folded) || compareCodePoints(left.key, right.key));
+};
+
+/**
+ * Numbers `rows` from 1 in `locale`'s order (collationComparator). Rows with equal keys keep
+ * the order they were given in.
  */
 export function assignSortOrders<T>(
   locale: string,
   rows: readonly T[],
   namedOf: (row: T) => NamedRow,
 ): Map<T, number> {
-  const collator =
-    locale === "ja" || locale === "en" ? undefined : new Intl.Collator(tagOf(locale));
-  const keyed = rows.map((row) => {
-    const named = namedOf(row);
-    const key = sortKeyOf(named);
-    return {
-      row,
-      key,
-      folded: folded(key),
-      rank: headingRankOf(locale, indexHeadingOf(locale, named)),
-    };
-  });
-  keyed.sort(
-    (left, right) =>
-      left.rank - right.rank ||
-      (collator
-        ? collator.compare(left.key, right.key)
-        : compareCodePoints(left.folded, right.folded) || compareCodePoints(left.key, right.key)),
-  );
+  const compare = collationComparator(locale);
+  const keyed = rows.map((row) => ({ row, key: collationKeyOf(locale, namedOf(row)) }));
+  keyed.sort((left, right) => compare(left.key, right.key));
   return new Map(keyed.map(({ row }, index) => [row, index + 1]));
 }
 
