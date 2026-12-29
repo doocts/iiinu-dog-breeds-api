@@ -19,12 +19,12 @@ This branch rebuilds the API (see the README). The entries describe the branch a
 - The seed data as YAML in `data/`: breeds, attribute values, diseases and kennel clubs, one file per language, with JSON Schemas for editors in `data/schemas/`. `pnpm lint:data` checks every file and reports each problem with its file, line and column. The breed images moved to `data/breeds/<slug>/images/`.
 - `locales` query: the languages the API holds data in, with each one's code, BCP 47 tag and name in itself (`endonym`).
 - `meta { dataVersion releasedAt }`: the data release the API serves. Both are null in a database no release has loaded.
-- `node(id:)` and opaque global ids that encode the type and the slug, so they stay the same across data releases.
+- `node(id:)` and opaque global ids that encode the type and the slug, so they stay the same across data releases unless the slug changes (a breed's former slug still resolves).
 - The `Date`, `DateTime`, `URL` and `HexColorCode` scalars, from graphql-scalars.
 - One type per attribute kind, generated from the registry (`Size`, `BreedType`, `Status`, `Role`, `CoatType`, `BodyShape`, `HeadShape`, `LegLength`, `Country`, `Color`, `Pattern`, `EyeColor`, `EarType`, `TailType`), each with a list and a lookup by slug, behind the `Attribute` interface: `position`, `breedIds`, `breedCount`, `translatedLocales`, `isFallback` and `translations(locales:)`. Colors and eye colors have `hexCodes`; countries have `isoCode` and `kind`; countries and roles have `parent`, `children` and `ancestors`, and count the breeds below them unless `includeDescendants: false`.
 - `diseases` and `disease(slug:)`, with each language's own `sources`.
 - `breed(slug:)`, which also finds a breed by a former slug, and `Breed` with its texts, `alternativeNames(locales:)` (each language's own), one field per attribute field from the registry, `diseases`, `images` and `image(view:)` with their size and alt text, `heightCm` and `weightKg` as ranges, `lifeExpectancyYears`, and `isHumanReviewed` and `updatedAt` of the texts in the language asked for.
-- `kennelClubs` and `kennelClub(slug:)`: `KennelClub` with its country and top-level groups, `KennelClubGroup` (a tree per club, keyed by club and slug) with `breedIds` and `breedCount` that include the groups below, and `Breed.recognitions(kennelClubs:)` with the group, a `RecognitionStatus` and the standard number. One set of types replaces the per-club types.
+- `kennelClubs` and `kennelClub(slug:)`: `KennelClub` with its country, top-level groups, `translatedLocales` and `isFallback`, `KennelClubGroup` (a tree per club, keyed by club and slug) with `breedIds` and `breedCount` that include the groups below, and `Breed.recognitions(kennelClubs:)` with the group, a `RecognitionStatus` and the standard number. One set of types replaces the per-club types.
 
 ### Changed
 

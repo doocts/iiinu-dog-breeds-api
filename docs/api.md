@@ -195,7 +195,7 @@ query {
 
 ### Kennel clubs
 
-`kennelClubs` lists the clubs in the order of the data file, and `kennelClub(slug:)` finds one. A club has its `abbreviation`, `name`, `country` (null for an international club) and `websiteUrl`, and `groups`, its top-level groups. A group has `children` and `parent`, a `description`, and `breedIds` and `breedCount`, which include the breeds of every group below it. A group's slug is unique within its club only, so its `id` holds both. Groups have `translatedLocales`, `isFallback` and `translations(locales:)` like attribute values.
+`kennelClubs` lists the clubs in the order of the data file, and `kennelClub(slug:)` finds one. A club has its `abbreviation`, `name` (with `translatedLocales` and `isFallback`), `country` (null for an international club) and `websiteUrl`, and `groups`, its top-level groups. A group has `children` and `parent`, a `description`, and `breedIds` and `breedCount`, which include the breeds of every group below it. A group's slug is unique within its club only, so its `id` holds both. Groups have `translatedLocales`, `isFallback` and `translations(locales:)` like attribute values.
 
 ```graphql
 query {
@@ -217,7 +217,7 @@ query {
 
 ### node
 
-`node(id:)` finds any object by the `id` it returned. An id is opaque and stays the same across data releases. An id the API did not make, or one whose object is gone, returns null rather than an error.
+`node(id:)` finds any object by the `id` it returned. An id is opaque and made from the type and the slug, so it stays the same across data releases unless the slug changes; an id made from a breed's former slug still finds the breed. An id the API did not make, or one whose object is gone, returns null rather than an error.
 
 ---
 

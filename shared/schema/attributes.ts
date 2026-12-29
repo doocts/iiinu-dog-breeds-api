@@ -61,7 +61,7 @@ export const commonFieldTypeDefs = ({
     : "";
   const treeNote = isTree ? " By default, the breeds of every value below this one count too." : "";
   return `
-    "An opaque global id, which \`node\` takes. It stays the same across data releases."
+    "An opaque global id, which \`node\` takes, made from the type and the slug: it stays the same across data releases unless the slug changes."
     id: ID!
     "The key of the value in the data and in URLs. It stays the same across data releases."
     slug: String!

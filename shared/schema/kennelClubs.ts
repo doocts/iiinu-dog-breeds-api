@@ -4,7 +4,7 @@
  */
 import type { RECOGNITION_STATUSES } from "../data/schema";
 import { attributeKindByName } from "../registry/attributes";
-import type { LocaleCode } from "../registry/locales";
+import { LOCALES, type LocaleCode } from "../registry/locales";
 import {
   attributeView,
   breedSlugsOf,
@@ -45,14 +45,18 @@ const COUNTRY_KIND = attributeKindByName("countries");
 const kennelClubTypeDefs = /* GraphQL */ `
   "A kennel club, which recognizes breeds and files them in its groups."
   type KennelClub implements Node {
-    "An opaque global id, which \`node\` takes. It stays the same across data releases."
+    "An opaque global id, which \`node\` takes, made from the type and the slug: it stays the same across data releases unless the slug changes."
     id: ID!
     "The key of the club in the data and in URLs."
     slug: String!
     "The club's abbreviation, such as FCI or AKC."
     abbreviation: String!
-    "The club's name in the language asked for, or the English one where it has none."
+    "The club's name in the language asked for, or the English one where it has none (see \`isFallback\`)."
     name: String!
+    "The languages the club has its own name in. In any other language it returns the English name."
+    translatedLocales: [Locale!]!
+    "True when the name returned is the English one, because the club has none in the language asked for."
+    isFallback: Boolean!
     "The country the club belongs to, or null for an international club such as FCI."
     country: Country
     "The club's website, or null when the data does not have it."
@@ -63,7 +67,7 @@ const kennelClubTypeDefs = /* GraphQL */ `
 
   "A group, section or class a kennel club files breeds in. Groups can hold groups."
   type KennelClubGroup implements Node {
-    "An opaque global id, which \`node\` takes. It holds the club and the group's slug, and stays the same across data releases."
+    "An opaque global id, which \`node\` takes, made from the type, the club and the group's slug: it stays the same across data releases unless a slug changes."
     id: ID!
     "The key of the group within its club. Another club can have a group of the same slug."
     slug: String!
@@ -205,6 +209,17 @@ const clubResolvers = {
   slug: ({ entry }: ClubView) => entry.slug,
   abbreviation: ({ entry }: ClubView) => entry.abbreviation,
   name: ({ entry }: ClubView) => entry.name,
+  isFallback: ({ entry }: ClubView) => entry.isFallback,
+  translatedLocales: async ({ entry }: ClubView, _args: unknown, { reader }: GraphqlContext) => {
+    const entries = await Promise.all(
+      LOCALES.map(async ({ code }) =>
+        (await reader.reference(code).kennelClubs()).bySlug.get(entry.slug),
+      ),
+    );
+    return LOCALES.filter((_locale, index) => entries[index]?.isFallback === false).map(
+      ({ code }) => code,
+    );
+  },
   websiteUrl: ({ entry }: ClubView) => entry.websiteUrl,
   country: async ({ entry, reference }: ClubView) => {
     if (entry.countrySlug === null) return null;

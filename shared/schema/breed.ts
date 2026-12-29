@@ -5,7 +5,7 @@
  * field.
  */
 import type { BREED_IMAGE_VIEWS, BREED_TEXT_FIELDS } from "../data/schema";
-import { ATTRIBUTE_KINDS, attributeKindByName, BREED_FIELDS } from "../registry/attributes";
+import { attributeKindByName, BREED_FIELDS } from "../registry/attributes";
 import { LOCALES, type LocaleCode } from "../registry/locales";
 import { attributeView, kindIndex } from "./attributes";
 import {
@@ -87,7 +87,7 @@ const attributeFieldTypeDefs = BREED_FIELDS.map(({ field, kind, cardinality, des
 const breedTypeDefs = /* GraphQL */ `
   "A dog breed."
   type Breed implements Node {
-    "An opaque global id, which \`node\` takes. It stays the same across data releases."
+    "An opaque global id, which \`node\` takes, made from the type and the slug. It changes when the slug changes; an id made from a former slug still finds the breed."
     id: ID!
     "The key of the breed in the data and in URLs. A breed whose slug changed is still found by its former slug, and returns this one."
     slug: String!
@@ -239,8 +239,7 @@ const range = (min: number | null, max: number | null) =>
 
 const attributeResolvers = Object.fromEntries(
   BREED_FIELDS.map(({ field, kind, cardinality }) => {
-    const kindEntry = ATTRIBUTE_KINDS.find((candidate) => candidate.kind === kind);
-    if (!kindEntry) throw new Error(`Unknown attribute kind: ${kind}`);
+    const kindEntry = attributeKindByName(kind);
     const resolve = async (view: BreedView) => {
       const slugs = (await view.rows.attributeLinks()).get(view.breed.slug)?.get(field) ?? [];
       if (slugs.length === 0) return cardinality === "one" ? null : [];

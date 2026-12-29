@@ -90,6 +90,20 @@ describe("kennel clubs", () => {
   });
 });
 
+describe("kennel club names", () => {
+  it("marks a club without a name in the language as a fallback", async () => {
+    expect(
+      await executeQuery(`{
+        jkc: kennelClub(slug: "jkc", locale: JA) { name isFallback translatedLocales }
+        fci: kennelClub(slug: "fci", locale: JA) { name isFallback translatedLocales }
+      }`),
+    ).toEqual({
+      jkc: { name: "Japan Kennel Club", isFallback: true, translatedLocales: ["EN"] },
+      fci: { name: "国際畜犬連盟", isFallback: false, translatedLocales: ["EN", "JA"] },
+    });
+  });
+});
+
 describe("kennel club groups", () => {
   it("keeps two clubs' groups of the same slug apart", async () => {
     const data = await executeQuery(`{

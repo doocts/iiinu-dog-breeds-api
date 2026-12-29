@@ -29,7 +29,7 @@ const foundationTypeDefs = /* GraphQL */ `
 
   "An object with a global id, which \`node\` finds again."
   interface Node {
-    "An opaque id, unique across every type. It stays the same across data releases."
+    "An opaque id, unique across every type. It stays the same across data releases unless the slug it is made from changes."
     id: ID!
   }
 
