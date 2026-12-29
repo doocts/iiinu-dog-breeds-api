@@ -263,15 +263,37 @@ export const createBreedRowsLoader = (prisma: PrismaClient): BreedRowsLoader => 
 
   return (slugs) => {
     const unique = [...new Set(slugs)];
+    // Every field of every breed of the set asks for its table, so the set asks each table
+    // once: asking walks all the set's slugs, which per field would be the page size squared.
+    const perSet = <Value>(read: (slugs: readonly string[]) => Promise<Value>) => {
+      let value: Promise<Value> | undefined;
+      return () => {
+        value ??= read(unique);
+        return value;
+      };
+    };
+    const perSetAndLocale = <Value>(
+      read: (locale: LocaleCode) => (slugs: readonly string[]) => Promise<Value>,
+    ) => {
+      const values = new Map<LocaleCode, Promise<Value>>();
+      return (locale: LocaleCode) => {
+        let value = values.get(locale);
+        if (!value) {
+          value = read(locale)(unique);
+          values.set(locale, value);
+        }
+        return value;
+      };
+    };
     return Object.freeze({
-      headings: (locale: LocaleCode) => headings(locale)(unique),
-      texts: (locale: LocaleCode) => texts(locale)(unique),
-      translationMarks: () => marks(unique),
-      alternativeNames: () => alternativeNames(unique),
-      attributeLinks: () => attributeLinks(unique),
-      diseases: () => diseases(unique),
-      images: () => images(unique),
-      recognitions: () => recognitions(unique),
+      headings: perSetAndLocale(headings),
+      texts: perSetAndLocale(texts),
+      translationMarks: perSet(marks),
+      alternativeNames: perSet(alternativeNames),
+      attributeLinks: perSet(attributeLinks),
+      diseases: perSet(diseases),
+      images: perSet(images),
+      recognitions: perSet(recognitions),
     });
   };
 };
