@@ -9,7 +9,15 @@
  * (breedRows.ts), with a fixed number of statements, however large the filter or the page.
  */
 
-import { type CollationKey, collationComparator, collationKeyOf, searchFolded } from "../collation";
+import {
+  type CollationKey,
+  collationComparator,
+  collationKeyOf,
+  matchesSearch,
+  type SearchText,
+  searchTermOf,
+  searchTextOf,
+} from "../collation";
 import { type AttributeKindName, attributeKindByName, BREED_FIELDS } from "../registry/attributes";
 import { LOCALES, type LocaleCode } from "../registry/locales";
 import { attributeKey, type BreedSlugsByValue, groupKey } from "./breedLinks";
@@ -34,8 +42,8 @@ export type BreedListEntry = Readonly<{
   /** What Breed.updatedAt returns in the language. */
   updatedAt: string;
   isHumanReviewed: boolean;
-  /** The names a search matches, folded as a search folds them (searchFolded). */
-  searchTexts: readonly string[];
+  /** The names a search matches, as a search compares them (searchTextOf). */
+  searchTexts: readonly SearchText[];
 }>;
 
 /** Every breed in one language, in both orders. */
@@ -56,9 +64,11 @@ const entryOf = (locale: LocaleCode, row: BreedListRow): BreedListEntry => {
     nameKey: Object.freeze(collationKeyOf(locale, row)),
     updatedAt: breedUpdatedAt(row.breed, { updatedAt: row.textUpdatedAt }),
     isHumanReviewed: row.isHumanReviewed,
-    searchTexts: Object.freeze([
-      ...new Set(texts.filter((text) => text !== null).map(searchFolded)),
-    ]),
+    searchTexts: Object.freeze(
+      [...new Set(texts.filter((text) => text !== null))].map((text) =>
+        Object.freeze(searchTextOf(text)),
+      ),
+    ),
   });
 };
 
@@ -375,7 +385,7 @@ export const breedConnection = async (
     scope.filter ? allowedBreeds(scope.filter, reference, context) : null,
   ]);
   const inScope = scope.slugs ? new Set(scope.slugs) : null;
-  const term = searchFolded(scope.search ?? "").trim();
+  const term = searchTermOf(scope.search ?? "");
   const wantsReviewed = scope.filter?.isHumanReviewed;
   const ascending = order.field === "NAME" ? index.byName : index.byUpdatedAt;
   const matched = ascending.filter(
@@ -385,7 +395,7 @@ export const breedConnection = async (
       (wantsReviewed === null ||
         wantsReviewed === undefined ||
         entry.isHumanReviewed === wantsReviewed) &&
-      (term === "" || entry.searchTexts.some((text) => text.includes(term))),
+      (term === null || entry.searchTexts.some((text) => matchesSearch(text, term))),
   );
   if (order.direction === "DESC") matched.reverse();
 
@@ -507,7 +517,7 @@ const connectionTypeDefs = /* GraphQL */ `
   extend type Query {
     "Breeds a page at a time, searched, filtered and ordered."
     breeds(
-      "Breeds whose name, reading or other names in the language asked for, or English name, contain this text. Both sides are compared folded: full-width and half-width forms alike, hiragana as katakana, Latin letters without accents and in any case (kana keep their voicing marks), and without the separators between words (spaces, middle dots, hyphens, apostrophes, full stops). Every other character, % and _ included, matches only itself. Blank: no search."
+      "Breeds whose name, reading or other names in the language asked for, or English name, contain this text. Both sides are compared folded: full-width and half-width forms alike, hiragana as katakana, Latin letters without accents and in any case (kana keep their voicing marks), with every run of spaces, punctuation and symbols as one space. The text matches as written that way, or without the spaces and marks from the start of a word, so ジャーマンシェパード finds ジャーマン・シェパード but españ does not find the end of Aqualate and the start of Spaniel. A mark at either end of the text stands for the end or start of a word, and marks alone for a break between words. Blank: no search."
       search: String
       "Which breeds to return."
       filter: BreedFilter

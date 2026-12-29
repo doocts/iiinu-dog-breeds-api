@@ -361,9 +361,6 @@ describe("search", () => {
     ["an other name in Japanese", `"しばけん"`, "JA", ["shiba-inu"]],
     ["the English name in another language", `"inu"`, "JA", ["shiba-inu"]],
     ["not the other names of another language", `"elghund"`, "JA", []],
-    ["% as itself", `"%"`, "EN", []],
-    ["_ as itself", `"a_i"`, "EN", []],
-    ["a backslash as itself", `"\\\\"`, "EN", []],
     [
       "nothing for a blank term",
       `"  "`,
@@ -400,6 +397,22 @@ describe("search", () => {
             },
           },
         } as SeedBreed,
+        ...[
+          ["aqualate-spaniel", "Aqualate Spaniel", "アクアレート・スパニエル"],
+          ["alano-espanol", "Alano Español", "アラノ・エスパニョール"],
+          ["greyhound", "Greyhound", "グレイハウンド"],
+        ].map(
+          ([slug, name, japanese]) =>
+            ({
+              ...template,
+              slug,
+              formerSlugs: [],
+              translations: {
+                en: { ...en, name, alternativeNames: [] },
+                ja: { ...ja, name: japanese, reading: japanese, alternativeNames: [] },
+              },
+            }) as SeedBreed,
+        ),
       );
     };
     const named = createTestDatabase({ change: withNames });
@@ -426,6 +439,29 @@ describe("search", () => {
       ["letters without the space between words", "yorkshireterrier", "EN", ["yorkshire-terrier"]],
       ["a hyphen where the name has a space", "yorkshire-terrier", "EN", ["yorkshire-terrier"]],
       ["not the words in another order", "テリアヨークシャー", "JA", []],
+      // Without the separators, a term matches only from the start of a word.
+      [
+        "not across the end of one word and the start of the next",
+        "españ",
+        "EN",
+        ["alano-espanol"],
+      ],
+      ["not across words in kana either", "トスパ", "JA", []],
+      ["the start of a word without the separators", "spaniel", "EN", ["aqualate-spaniel"]],
+      ["within one word, as written", "ハウンド", "JA", ["greyhound", "norwegian-elkhound"]],
+      ["a separator at the end of a term only at the end of a word", "o-", "EN", ["alano-espanol"]],
+      [
+        "a separator alone where a name has one",
+        "-",
+        "EN",
+        [
+          "alano-espanol",
+          "aqualate-spaniel",
+          "norwegian-elkhound",
+          "shiba-inu",
+          "yorkshire-terrier",
+        ],
+      ],
       // Voicing marks tell kana apart (シバ is not シハ), unlike accents on Latin letters.
       ["kana without their voicing marks as different kana", "シハ", "JA", []],
     ])("matches %s", async (_case, term, locale, expected) => {

@@ -172,9 +172,6 @@ const VOWEL_OF: ReadonlyMap<string, string> = new Map(
  */
 const SEPARATOR = /^[\s\p{P}\p{S}]$/u;
 
-/** The separators of words, which a search drops. */
-const WORD_SEPARATOR = /^[\s\u30fb\uff65\-\u2010-\u2015'\u2019.]$/u;
-
 /**
  * The key with what the headings ignore folded away: ガ → カ, ァ → ア, ぱ → ハ, Š → S, l → L,
  * and without separators (ゴールデン・レトリバー as ゴールデンレトリバー, Bull Terrier as
@@ -220,26 +217,90 @@ export function headingRankOf(locale: string, heading: string): number {
   );
 }
 
-/**
- * Text as a search compares it: Unicode compatibility forms unified (half-width kana and
- * full-width Latin as their usual forms), hiragana as katakana, accents dropped from Latin
- * letters, separators dropped (so ジャーマンシェパード finds ジャーマン・シェパード), and lower
- * case. Kana keep their voicing marks: シバ and シハ are different words, while Ä is only a way
- * to write A. Every other character stays itself, so `%` and `_` match only themselves.
- */
-export function searchFolded(text: string): string {
-  let katakana = "";
-  for (const character of text.normalize("NFKC")) {
-    if (WORD_SEPARATOR.test(character)) continue;
-    const code = character.codePointAt(0) ?? 0;
-    katakana +=
-      code >= 0x3041 && code <= 0x3096
-        ? String.fromCodePoint(code + HIRAGANA_TO_KATAKANA)
-        : character;
-  }
+/** One character as a search compares it, or null for a separator. */
+const searchCharacter = (character: string): string | null => {
+  if (SEPARATOR.test(character)) return null;
+  const code = character.codePointAt(0) ?? 0;
+  const katakana =
+    code >= 0x3041 && code <= 0x3096
+      ? String.fromCodePoint(code + HIRAGANA_TO_KATAKANA)
+      : character;
   return katakana
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .normalize("NFC")
     .toLowerCase();
+};
+
+/**
+ * Text as a search compares it, in two forms. Both are folded: Unicode compatibility forms
+ * unified (half-width kana and full-width Latin as their usual forms), hiragana as katakana,
+ * accents dropped from Latin letters, and lower case. Kana keep their voicing marks: シバ and
+ * シハ are different words, while Ä is only a way to write A.
+ * - `spaced`: each run of separators (SEPARATOR) as one space, none at either end.
+ * - `joined`: without separators, and where each word of the text starts in it.
+ */
+export type SearchText = Readonly<{
+  spaced: string;
+  joined: string;
+  wordStarts: readonly number[];
+}>;
+
+export function searchTextOf(text: string): SearchText {
+  let spaced = "";
+  let joined = "";
+  const wordStarts: number[] = [];
+  let inWord = false;
+  for (const character of text.normalize("NFKC")) {
+    const folded = searchCharacter(character);
+    if (folded === null) {
+      inWord = false;
+      continue;
+    }
+    if (!inWord) {
+      if (spaced !== "") spaced += " ";
+      wordStarts.push(joined.length);
+      inWord = true;
+    }
+    spaced += folded;
+    joined += folded;
+  }
+  return { spaced, joined, wordStarts };
+}
+
+/**
+ * The search a term asks for, or null for none: a term of nothing but spaces. A separator at
+ * either end of the term, after its spaces are trimmed, stands for the end or start of a word
+ * ("o'" finds O'… and …o, not every o), and a term of separators only, such as "-", for a break
+ * between words.
+ */
+export function searchTermOf(term: string): SearchText | null {
+  const trimmed = term.trim();
+  if (trimmed === "") return null;
+  const searched = searchTextOf(trimmed);
+  const characters = [...trimmed.normalize("NFKC")];
+  const edge = (character: string | undefined) =>
+    character !== undefined && searchCharacter(character) === null ? " " : "";
+  const spaced = `${edge(characters[0])}${searched.spaced}${edge(characters.at(-1))}`;
+  return { ...searched, spaced: spaced.replace(/^ {2,}$/, " ") };
+}
+
+/**
+ * Whether `text` holds `term`: as written, with each run of separators as one space on both
+ * sides (so ハウンド finds グレイハウンド and "st bernard" finds St. Bernard), or without the
+ * separators from the start of one of the text's words (so ジャーマンシェパード finds
+ * ジャーマン・シェパード and "germanshepherd" German Shepherd, while "españ" does not find the
+ * end of "Aqualate" and the start of "Spaniel").
+ */
+export function matchesSearch(text: SearchText, term: SearchText): boolean {
+  if (text.spaced.includes(term.spaced)) return true;
+  if (term.joined === "") return false;
+  for (
+    let index = text.joined.indexOf(term.joined);
+    index >= 0;
+    index = text.joined.indexOf(term.joined, index + 1)
+  ) {
+    if (text.wordStarts.includes(index)) return true;
+  }
+  return false;
 }
