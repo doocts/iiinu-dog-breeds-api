@@ -29,7 +29,8 @@ export function buildD1SqlFile({ kind, notes = [], body }: D1SqlFile): string {
     "",
     "PRAGMA foreign_keys = OFF;",
     // D1 loads a file all or nothing, and foreign_keys = OFF is ignored while it does. Deferring
-    // the checks to the end of the load lets tables drop and rows load in any order.
+    // the checks to the end of the load lets rows load in any order. It does not defer the
+    // actions (ON DELETE CASCADE), so tables must still drop children first.
     "PRAGMA defer_foreign_keys = ON;",
     "",
     ...body,
