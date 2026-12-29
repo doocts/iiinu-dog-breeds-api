@@ -347,6 +347,19 @@ describe("finding a breed by slug", () => {
     expect(await database.costlyPlanSteps(start)).toEqual([]);
   });
 
+  it("reads a page's rows by key and in the order they are stored, sorting nothing", async () => {
+    const start = database.statements.length;
+    await database.executeQuery(`{ breeds(locale: JA) { nodes {
+      name description alternativeNames { name } colors { slug } size { slug } diseases { slug }
+      images { url } recognitions { status } translatedLocales
+    } } }`);
+    const breedKeyed = (sql: string) => sql.includes("json_each");
+    expect(
+      database.statements.slice(start).filter(({ sql }) => breedKeyed(sql)).length,
+    ).toBeGreaterThan(5);
+    expect(await database.costlyPlanSteps(start, breedKeyed)).toEqual([]);
+  });
+
   it("reads aliased breeds and nodes together", async () => {
     const start = database.statements.length;
     const data = await database.executeQuery(`{

@@ -103,6 +103,10 @@ const groupByBreed = <Row extends { breedSlug: string }>(
 /** SQLite stores booleans as 0 and 1, and a raw read hands them back as numbers or booleans. */
 const isTrue = (value: unknown) => Number(value) === 1;
 
+/** Rows in the data's order: by `position`, which counts within each breed (and field). */
+const byPosition = <Row extends { position: unknown }>(rows: Row[]): Row[] =>
+  rows.sort((a, b) => Number(a.position) - Number(b.position));
+
 type ReadOf<Value> = (slugsJson: string) => Promise<ReadonlyMap<string, Value>>;
 
 /**
@@ -199,21 +203,27 @@ export const createBreedRowsLoader = (prisma: PrismaClient): BreedRowsLoader => 
     `;
     return groupByBreed(rows.map((row) => ({ ...row, isFallback: isTrue(row.isFallback) })));
   });
+  // The link tables are keyed by breed and slug, not by position, so SQL would sort them in a
+  // temporary B-tree, which D1 counts as reading every row twice; they are sorted here instead.
   const alternativeNames = createTable(async (slugs) =>
     groupByBreed(
-      await prisma.$queryRaw<AlternativeNameRow[]>`
-        SELECT "breedSlug", "locale", "name" FROM "BreedAlternativeName"
-        WHERE "breedSlug" IN (SELECT value FROM json_each(${slugs}))
-        ORDER BY "breedSlug", "locale", "position"
-      `,
+      byPosition(
+        await prisma.$queryRaw<(AlternativeNameRow & { position: unknown })[]>`
+          SELECT "breedSlug", "locale", "name", "position" FROM "BreedAlternativeName"
+          WHERE "breedSlug" IN (SELECT value FROM json_each(${slugs}))
+        `,
+      ).map(({ breedSlug, locale, name }) => ({ breedSlug, locale, name })),
     ),
   );
   const attributeLinks = createTable(async (slugs) => {
-    const links = await prisma.$queryRaw<{ breedSlug: string; field: string; slug: string }[]>`
-      SELECT "breedSlug", "field", "slug" FROM "BreedAttribute"
-      WHERE "breedSlug" IN (SELECT value FROM json_each(${slugs}))
-      ORDER BY "breedSlug", "field", "position"
-    `;
+    const links = byPosition(
+      await prisma.$queryRaw<
+        { breedSlug: string; field: string; slug: string; position: unknown }[]
+      >`
+        SELECT "breedSlug", "field", "slug", "position" FROM "BreedAttribute"
+        WHERE "breedSlug" IN (SELECT value FROM json_each(${slugs}))
+      `,
+    );
     const byBreed = new Map<string, Map<string, string[]>>();
     for (const { breedSlug, field, slug } of links) {
       let fields = byBreed.get(breedSlug);
@@ -228,11 +238,12 @@ export const createBreedRowsLoader = (prisma: PrismaClient): BreedRowsLoader => 
     return byBreed;
   });
   const diseases = createTable(async (slugs) => {
-    const links = await prisma.$queryRaw<{ breedSlug: string; diseaseSlug: string }[]>`
-      SELECT "breedSlug", "diseaseSlug" FROM "BreedDisease"
-      WHERE "breedSlug" IN (SELECT value FROM json_each(${slugs}))
-      ORDER BY "breedSlug", "position"
-    `;
+    const links = byPosition(
+      await prisma.$queryRaw<{ breedSlug: string; diseaseSlug: string; position: unknown }[]>`
+        SELECT "breedSlug", "diseaseSlug", "position" FROM "BreedDisease"
+        WHERE "breedSlug" IN (SELECT value FROM json_each(${slugs}))
+      `,
+    );
     const byBreed = new Map<string, string[]>();
     for (const { breedSlug, diseaseSlug } of links) {
       const values = byBreed.get(breedSlug);

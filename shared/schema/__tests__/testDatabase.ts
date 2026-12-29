@@ -51,9 +51,10 @@ export type TestDatabase = {
   ) => Promise<Record<string, unknown>>;
   /**
    * SQLite's plan for each statement sent since `start`: the lines that read a table without
-   * a key (`SCAN …`, other than of a json_each list) or sort in a temporary B-tree.
+   * a key (`SCAN …`, other than of a json_each list) or sort in a temporary B-tree. `only`
+   * picks the statements to ask about.
    */
-  costlyPlanSteps: (start: number) => Promise<string[]>;
+  costlyPlanSteps: (start: number, only?: (sql: string) => boolean) => Promise<string[]>;
   /** Runs a document and counts the statements it sent. */
   measureQuery: (document: string, variables?: Record<string, unknown>) => Promise<MeasuredQuery>;
   close: () => Promise<void>;
@@ -134,10 +135,10 @@ export const createTestDatabase = ({
     };
   };
 
-  const costlyPlanSteps = async (start: number) => {
+  const costlyPlanSteps = async (start: number, only = (_sql: string) => true) => {
     const steps: string[] = [];
     for (const { sql, params } of statements.slice(start)) {
-      if (!/^\s*SELECT|^\s*WITH/i.test(sql)) continue;
+      if (!/^\s*SELECT|^\s*WITH/i.test(sql) || !only(sql)) continue;
       const plan = await prisma.$queryRawUnsafe<{ detail: string }[]>(
         `EXPLAIN QUERY PLAN ${sql}`,
         ...params,
