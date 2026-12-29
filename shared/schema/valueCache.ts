@@ -17,8 +17,23 @@ export type ValueCache = Readonly<{
 }>;
 
 /**
+ * Freezes every array and object reachable from `value`, through maps too, so that no request
+ * can change what the next one reads. Maps themselves must be frozenMap (their methods ignore
+ * Object.freeze).
+ */
+const deepFreeze = (value: unknown, seen = new Set<unknown>()): void => {
+  if (typeof value !== "object" || value === null || seen.has(value)) return;
+  seen.add(value);
+  const children = value instanceof Map ? value.values() : Object.values(value);
+  for (const child of children) deepFreeze(child, seen);
+  if (!(value instanceof Map)) Object.freeze(value);
+};
+
+/**
  * A read that is sent once per request, and not at all while `cache` holds its value. Requests
- * that miss at the same time each build the value; the last to finish stores it.
+ * that miss at the same time each build the value; the last to finish stores it. The value is
+ * frozen throughout before anyone reads it, with a cache or without, so that code which would
+ * change a cached value fails in every runtime's tests.
  */
 export const cachedOnce = <T>(
   cache: ValueCache | undefined,
@@ -29,6 +44,7 @@ export const cachedOnce = <T>(
     const hit = cache?.get(key);
     if (hit !== undefined) return hit as T;
     const value = await build();
+    deepFreeze(value);
     cache?.set(key, value);
     return value;
   });

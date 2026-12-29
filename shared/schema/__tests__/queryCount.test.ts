@@ -145,7 +145,7 @@ describe("values kept across requests", () => {
 
   it("hands out values no request can change for the next", async () => {
     const document = `{
-      colors(locale: JA) { slug }
+      colors(locale: JA) { slug hexCodes }
       country(slug: "asia-continent") { children { slug } breedIds }
       kennelClubs { slug groups { slug children { slug } } }
       breeds { nodes { slug } }
