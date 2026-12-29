@@ -4,7 +4,8 @@ formerSlugs:
 heightCm: { min: 64 }
 size: large
 country: akita-prefecture
-roles: []
+roles:
+  - hunting
 colors: []
 patterns: []
 eyeColors:

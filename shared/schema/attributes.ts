@@ -11,10 +11,17 @@ import {
 } from "../registry/attributes";
 import { LOCALES, type LocaleCode } from "../registry/locales";
 import { attributeKey, type BreedSlugsByValue } from "./breedLinks";
+import { type BreedConnectionArgs, breedConnection } from "./breedList";
 import type { GraphqlContext } from "./context";
 import { enumNameOf, enumResolver } from "./enums";
 import { encodeId } from "./ids";
-import { LOCALE_ARGUMENT, type NodeLoader, type NodeValue, type SchemaModule } from "./module";
+import {
+  BREED_CONNECTION_ARGUMENTS,
+  LOCALE_ARGUMENT,
+  type NodeLoader,
+  type NodeValue,
+  type SchemaModule,
+} from "./module";
 import type { AttributeEntry, AttributeKindIndex, Reference } from "./reference";
 import { ancestorsOf, descendantsOf } from "./tree";
 
@@ -75,6 +82,8 @@ export const commonFieldTypeDefs = ({
     breedCount${descendants}: Int!
     "The ids of the breeds that ${breedsDescription}, in slug order.${treeNote}"
     breedIds${descendants}: [ID!]!
+    "The breeds that ${breedsDescription}, a page at a time, in the language asked for.${treeNote}"
+    breeds(${isTree ? `"Include the breeds of every value below this one." includeDescendants: Boolean = true` : ""}${BREED_CONNECTION_ARGUMENTS}): BreedConnection!
     "The languages the value has its own texts in. In any other language it returns the English texts."
     translatedLocales: [Locale!]!
     "True when the texts returned are the English ones, because the value has none in the language asked for."
@@ -237,6 +246,20 @@ export const commonResolvers = <Entry extends TranslatableEntry>({
       args: { includeDescendants?: boolean },
       context: GraphqlContext,
     ) => (await breedIds(view, args, context)).length,
+    breeds: async (
+      view: EntryView<Entry>,
+      {
+        includeDescendants = true,
+        ...args
+      }: BreedConnectionArgs & { includeDescendants?: boolean },
+      context: GraphqlContext,
+    ) =>
+      breedConnection(
+        context,
+        view.reference,
+        { slugs: await breedSlugs(view, includeDescendants, context) },
+        args,
+      ),
     translatedLocales: async (view: EntryView<Entry>, _args: unknown, context: GraphqlContext) => {
       const entries = await Promise.all(
         LOCALES.map(({ code }) =>

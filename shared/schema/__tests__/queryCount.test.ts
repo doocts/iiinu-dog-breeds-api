@@ -90,7 +90,9 @@ describe("values kept across requests", () => {
     await shared.executeQuery(document);
     return shared.statements.slice(start).map((statement) => statement.sql);
   };
-  const reading = (table: string) => (sql: string) => sql.includes(`FROM \`main\`.\`${table}\``);
+  // Prisma writes `main`.`Table`; the hand-written statements write "Table".
+  const reading = (table: string) => (sql: string) =>
+    sql.includes(`FROM \`main\`.\`${table}\``) || sql.includes(`FROM "${table}"`);
 
   it("answers a later request's breed lists and reference data without reading them again", async () => {
     await statementsOf(EVERY_LIST);
@@ -106,12 +108,14 @@ describe("values kept across requests", () => {
       color(slug: "black", locale: ${locale}) { name }
       disease(slug: "hip-dysplasia", locale: ${locale}) { name sources { publisher } }
       kennelClub(slug: "fci", locale: ${locale}) { name groups { name } }
+      breeds(first: 2, locale: ${locale}) { nodes { slug } }
     }`;
     const english = await shared.executeQuery(document("EN"));
     expect(await shared.executeQuery(document("JA"))).toEqual({
       color: { name: "ブラック" },
       disease: { name: "股関節形成不全", sources: [{ publisher: "例の動物病院" }] },
       kennelClub: { name: "国際畜犬連盟", groups: [{ name: "グループ5：スピッツ・原始的な犬" }] },
+      breeds: { nodes: [{ slug: "affenpinscher" }, { slug: "shiba-inu" }] },
     });
     expect(await shared.executeQuery(document("EN"))).toEqual(english);
   });
@@ -121,6 +125,7 @@ describe("values kept across requests", () => {
       colors(locale: JA) { slug }
       country(slug: "asia-continent") { children { slug } breedIds }
       kennelClubs { slug groups { slug children { slug } } }
+      breeds { nodes { slug } }
     }`;
     const before = await shared.executeQuery(document);
     // Whatever a resolver could do to what it was handed: reorder, cut and empty every list

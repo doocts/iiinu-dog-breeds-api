@@ -10,8 +10,11 @@ import {
   type BreedSlugsByValue,
   loadAttributeBreeds,
   loadDiseaseBreeds,
-  loadGroupBreeds,
+  loadRecognitionBreeds,
+  type RecognitionBreeds,
 } from "./breedLinks";
+import { type BreedListIndex, loadBreedList } from "./breedList";
+import { type BreedRowsLoader, createBreedRowsLoader } from "./breedRows";
 import { once } from "./once";
 import { createReferenceLoader, type Reference } from "./reference";
 import { cachedOnce, type ValueCache } from "./valueCache";
@@ -30,6 +33,12 @@ export type RequestReader = Readonly<{
   diseaseBreeds: () => Promise<BreedSlugsByValue>;
   /** The breeds filed in every kennel club group. */
   groupBreeds: () => Promise<BreedSlugsByValue>;
+  /** The breeds of every kennel club and of every group. */
+  recognitionBreeds: () => Promise<RecognitionBreeds>;
+  /** Every breed as the list orders, filters and searches it in a language. */
+  breedList: (locale: LocaleCode) => Promise<BreedListIndex>;
+  /** The rows of sets of breeds, every set of the request read in batches (breedRows.ts). */
+  breedRows: BreedRowsLoader;
 }>;
 
 export type GraphqlContext = Readonly<{
@@ -41,16 +50,32 @@ export type GraphqlContext = Readonly<{
 
 /**
  * The reads of one request. With a value cache, the values built from whole tables come from
- * it once built; a breed's own rows (breedRows.ts) are never cached, since each read is
- * of one breed or one page.
+ * it once built (the list keys once per language); a breed's own rows (breedRows.ts) are never
+ * cached, since each read is of one breed or one page.
  */
-export const createRequestReader = (prisma: PrismaClient, cache?: ValueCache): RequestReader => ({
-  reference: createReferenceLoader(prisma, cache),
-  locales: once(() => prisma.locale.findMany({ orderBy: { position: "asc" } })),
-  attributeBreeds: cachedOnce(cache, "breeds:attributes", () => loadAttributeBreeds(prisma)),
-  diseaseBreeds: cachedOnce(cache, "breeds:diseases", () => loadDiseaseBreeds(prisma)),
-  groupBreeds: cachedOnce(cache, "breeds:groups", () => loadGroupBreeds(prisma)),
-});
+export const createRequestReader = (prisma: PrismaClient, cache?: ValueCache): RequestReader => {
+  const recognitionBreeds = cachedOnce(cache, "breeds:recognitions", () =>
+    loadRecognitionBreeds(prisma),
+  );
+  const breedLists = new Map<LocaleCode, () => Promise<BreedListIndex>>();
+  return {
+    reference: createReferenceLoader(prisma, cache),
+    locales: once(() => prisma.locale.findMany({ orderBy: { position: "asc" } })),
+    attributeBreeds: cachedOnce(cache, "breeds:attributes", () => loadAttributeBreeds(prisma)),
+    diseaseBreeds: cachedOnce(cache, "breeds:diseases", () => loadDiseaseBreeds(prisma)),
+    groupBreeds: async () => (await recognitionBreeds()).byGroup,
+    recognitionBreeds,
+    breedList: (locale) => {
+      let read = breedLists.get(locale);
+      if (!read) {
+        read = cachedOnce(cache, `breeds:list:${locale}`, () => loadBreedList(prisma, locale));
+        breedLists.set(locale, read);
+      }
+      return read();
+    },
+    breedRows: createBreedRowsLoader(prisma),
+  };
+};
 
 /** The context of one request. */
 export const createContext = (

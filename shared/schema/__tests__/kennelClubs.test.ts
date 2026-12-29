@@ -119,7 +119,7 @@ describe("kennel club groups", () => {
           {
             id: encodeId("KennelClubGroup", ["fci", GROUP_5]),
             name: "Group 5 - Spitz and primitive types",
-            breedIds: breedIds("shiba-inu"),
+            breedIds: breedIds("norwegian-elkhound", "shiba-inu"),
             kennelClub: { slug: "fci" },
           },
         ],
@@ -139,7 +139,7 @@ describe("kennel club groups", () => {
   });
 
   it("counts the breeds of every group below a group with its own", async () => {
-    // shiba-inu is filed in FCI's section 5, under group 5.
+    // norwegian-elkhound is filed in FCI's group 5, shiba-inu in section 5 under it.
     expect(
       await executeQuery(`{
         kennelClub(slug: "fci") {
@@ -150,8 +150,8 @@ describe("kennel club groups", () => {
       kennelClub: {
         groups: [
           {
-            breedIds: breedIds("shiba-inu"),
-            breedCount: 1,
+            breedIds: breedIds("norwegian-elkhound", "shiba-inu"),
+            breedCount: 2,
             children: [{ breedIds: breedIds("shiba-inu"), breedCount: 1 }],
           },
         ],

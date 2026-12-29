@@ -9,11 +9,11 @@ import { attributeKindByName, BREED_FIELDS } from "../registry/attributes";
 import { LOCALES, type LocaleCode } from "../registry/locales";
 import { attributeView, kindIndex } from "./attributes";
 import {
-  type BreedRow,
-  type BreedRows,
-  type BreedTranslationRow,
+  type BreedHeadingRow,
+  type BreedTextRow,
+  type BreedView,
   breedUpdatedAt,
-  createBreedRows,
+  breedView,
   findBreed,
 } from "./breedRows";
 import type { GraphqlContext } from "./context";
@@ -21,10 +21,11 @@ import { diseaseView } from "./diseases";
 import { enumNameOf, enumResolver } from "./enums";
 import { encodeId } from "./ids";
 import { imageAlt, imageUrl } from "./images";
-import { LOCALE_ARGUMENT, type NodeLoader, type NodeValue, type SchemaModule } from "./module";
-import type { Reference } from "./reference";
+import { LOCALE_ARGUMENT, type NodeLoader, type SchemaModule } from "./module";
 
 const TYPE_NAME = "Breed";
+
+export type { BreedView };
 
 const TEXT_FIELDS = [
   "description",
@@ -54,18 +55,6 @@ const IMAGE_VIEW_DESCRIPTIONS: Record<ImageView, string> = {
   side: "The breed seen from the side.",
   front: "The breed seen from the front.",
 };
-
-/** What a resolver returns for a breed: its row, the rows of its set and its language. */
-export type BreedView = NodeValue &
-  Readonly<{ breed: BreedRow; rows: BreedRows; reference: Reference }>;
-
-/** A breed as resolvers return it. `rows` must cover the breed's slug. */
-export const breedView = (breed: BreedRow, rows: BreedRows, reference: Reference): BreedView => ({
-  typeName: TYPE_NAME,
-  breed,
-  rows,
-  reference,
-});
 
 const textFieldTypeDefs = (inLanguage: string) =>
   TEXT_FIELDS.map(
@@ -191,14 +180,48 @@ const breedTypeDefs = /* GraphQL */ `
   }
 `;
 
-const textIn = async (view: BreedView, locale: LocaleCode): Promise<BreedTranslationRow> => {
-  const text = (await view.rows.texts(locale)).get(view.breed.slug);
-  // Every breed has a row in every language; a missing one is a broken load.
-  if (!text) throw new Error(`Breed ${view.breed.slug} has no text in ${locale}`);
-  return text;
+/** A breed's row in a language; every breed has one in every language. */
+const rowIn = async <Row>(
+  view: BreedView,
+  rows: Promise<ReadonlyMap<string, Row>>,
+  locale: LocaleCode,
+): Promise<Row> => {
+  const row = (await rows).get(view.breed.slug);
+  // A missing one is a broken load.
+  if (!row) throw new Error(`Breed ${view.breed.slug} has no text in ${locale}`);
+  return row;
 };
 
-const text = (view: BreedView) => textIn(view, view.reference.locale);
+const headingIn = (view: BreedView, locale: LocaleCode): Promise<BreedHeadingRow> =>
+  rowIn(view, view.rows.headings(locale), locale);
+const textsIn = (view: BreedView, locale: LocaleCode): Promise<BreedTextRow> =>
+  rowIn(view, view.rows.texts(locale), locale);
+
+const heading = (view: BreedView) => headingIn(view, view.reference.locale);
+const texts = (view: BreedView) => textsIn(view, view.reference.locale);
+
+/** A breed's texts in one language, as BreedTranslation resolves them, read field by field. */
+type TranslationView = Readonly<{ breed: BreedView; locale: LocaleCode }>;
+
+const translationResolvers = {
+  locale: ({ locale }: TranslationView) => locale,
+  isFallback: async ({ breed, locale }: TranslationView) =>
+    (await headingIn(breed, locale)).isFallback,
+  name: async ({ breed, locale }: TranslationView) => (await headingIn(breed, locale)).name,
+  reading: async ({ breed, locale }: TranslationView) => (await headingIn(breed, locale)).reading,
+  indexHeading: async ({ breed, locale }: TranslationView) =>
+    (await headingIn(breed, locale)).indexHeading,
+  isHumanReviewed: async ({ breed, locale }: TranslationView) =>
+    (await headingIn(breed, locale)).isHumanReviewed,
+  updatedAt: async ({ breed, locale }: TranslationView) =>
+    (await headingIn(breed, locale)).updatedAt,
+  ...Object.fromEntries(
+    TEXT_FIELDS.map((field) => [
+      field,
+      async ({ breed, locale }: TranslationView) => (await textsIn(breed, locale))[field],
+    ]),
+  ),
+};
 
 type ImageValue = Readonly<{
   view: ImageView;
@@ -212,7 +235,7 @@ type ImageValue = Readonly<{
 const images = async (view: BreedView, context: GraphqlContext): Promise<ImageValue[]> => {
   const rows = (await view.rows.images()).get(view.breed.slug) ?? [];
   if (rows.length === 0) return [];
-  const [{ name }, locales] = await Promise.all([text(view), context.reader.locales()]);
+  const [{ name }, locales] = await Promise.all([heading(view), context.reader.locales()]);
   const words = locales.find((locale) => locale.code === view.reference.locale);
   if (!words) throw new Error(`No words for ${view.reference.locale} were read`);
   const viewWords: Record<ImageView, string> = {
@@ -260,9 +283,9 @@ const uniqueLocales = (locales: readonly LocaleCode[]) => [...new Set(locales)];
 const breedResolvers = {
   id: (view: BreedView) => encodeId(TYPE_NAME, view.breed.slug),
   slug: (view: BreedView) => view.breed.slug,
-  name: async (view: BreedView) => (await text(view)).name,
-  reading: async (view: BreedView) => (await text(view)).reading,
-  indexHeading: async (view: BreedView) => (await text(view)).indexHeading,
+  name: async (view: BreedView) => (await heading(view)).name,
+  reading: async (view: BreedView) => (await heading(view)).reading,
+  indexHeading: async (view: BreedView) => (await heading(view)).indexHeading,
   alternativeNames: async (view: BreedView, { locales }: { locales?: LocaleCode[] | null }) => {
     const names = (await view.rows.alternativeNames()).get(view.breed.slug) ?? [];
     return uniqueLocales(locales ?? [view.reference.locale]).flatMap((locale) =>
@@ -270,7 +293,7 @@ const breedResolvers = {
     );
   },
   ...Object.fromEntries(
-    TEXT_FIELDS.map((field) => [field, async (view: BreedView) => (await text(view))[field]]),
+    TEXT_FIELDS.map((field) => [field, async (view: BreedView) => (await texts(view))[field]]),
   ),
   ...attributeResolvers,
   diseases: async (view: BreedView) => {
@@ -288,20 +311,18 @@ const breedResolvers = {
   heightCm: (view: BreedView) => range(view.breed.heightMin, view.breed.heightMax),
   weightKg: (view: BreedView) => range(view.breed.weightMin, view.breed.weightMax),
   lifeExpectancyYears: (view: BreedView) => view.breed.lifeExpectancy,
-  isHumanReviewed: async (view: BreedView) => (await text(view)).isHumanReviewed,
-  updatedAt: async (view: BreedView) => breedUpdatedAt(view.breed, await text(view)),
+  isHumanReviewed: async (view: BreedView) => (await heading(view)).isHumanReviewed,
+  updatedAt: async (view: BreedView) => breedUpdatedAt(view.breed, await heading(view)),
   translatedLocales: async (view: BreedView) => {
     const marks = (await view.rows.translationMarks()).get(view.breed.slug) ?? [];
     return LOCALES.filter(({ code }) =>
       marks.some((mark) => mark.locale === code && !mark.isFallback),
     ).map(({ code }) => code);
   },
-  isFallback: async (view: BreedView) => (await text(view)).isFallback,
+  isFallback: async (view: BreedView) => (await heading(view)).isFallback,
   translations: (view: BreedView, { locales }: { locales?: LocaleCode[] | null }) =>
-    Promise.all(
-      uniqueLocales(locales ?? LOCALES.map(({ code }) => code)).map((locale) =>
-        textIn(view, locale),
-      ),
+    uniqueLocales(locales ?? LOCALES.map(({ code }) => code)).map(
+      (locale): TranslationView => ({ breed: view, locale }),
     ),
 };
 
@@ -313,7 +334,7 @@ const find = async (
 ): Promise<BreedView | null> => {
   const breed = await findBreed(prisma, slug);
   if (!breed) return null;
-  return breedView(breed, createBreedRows(prisma, [breed.slug]), reader.reference(locale));
+  return breedView(breed, reader.breedRows([breed.slug]), reader.reference(locale));
 };
 
 const nodeLoader: NodeLoader = async (key, locale, context) => {
@@ -326,6 +347,7 @@ export const breedModule: SchemaModule = {
   typeDefs: breedTypeDefs,
   resolvers: {
     Breed: breedResolvers,
+    BreedTranslation: translationResolvers,
     ImageView: enumResolver(IMAGE_VIEWS),
     Query: {
       breed: (

@@ -1,8 +1,9 @@
 /**
- * Which breeds each attribute value, disease and kennel club group has, read from the link tables whole, once per
- * request, and grouped in memory. A list of every value's breeds then costs one statement
- * however many values and breeds there are, and no statement binds a value per breed (D1 takes
- * at most 100 bound values in one).
+ * Which breeds each attribute value, disease, kennel club and group has, read from the link
+ * tables whole, once per request (or per isolate, through the value cache), and grouped in
+ * memory. A list of every value's breeds then costs one statement however many values and
+ * breeds there are, and no statement binds a value per breed (D1 takes at most 100 bound
+ * values in one). The breed filters intersect these lists instead of sending SQL.
  */
 import type { PrismaClient } from "@prisma/client";
 import { type AttributeKindName, BREED_FIELDS } from "../registry/attributes";
@@ -54,15 +55,27 @@ export const loadDiseaseBreeds = async (prisma: PrismaClient): Promise<BreedSlug
 export const groupKey = (kennelClubSlug: string, groupSlug: string) =>
   `${kennelClubSlug}:${groupSlug}`;
 
-/** The breeds filed in every kennel club group (not those below it), by `groupKey`. */
-export const loadGroupBreeds = async (prisma: PrismaClient): Promise<BreedSlugsByValue> => {
+/** The breeds each kennel club recognizes and files in each of its groups. */
+export type RecognitionBreeds = Readonly<{
+  /** By club slug, every breed the club recognizes, filed in a group or not. */
+  byClub: BreedSlugsByValue;
+  /** By `groupKey`, the breeds filed in the group itself (not those below it). */
+  byGroup: BreedSlugsByValue;
+}>;
+
+/** The breeds of every kennel club and group, from one read of the recognitions. */
+export const loadRecognitionBreeds = async (prisma: PrismaClient): Promise<RecognitionBreeds> => {
   const recognitions = await prisma.breedRecognition.findMany({
-    where: { groupSlug: { not: null } },
     select: { breedSlug: true, kennelClubSlug: true, groupSlug: true },
   });
-  return group(
-    recognitions.flatMap(({ breedSlug, kennelClubSlug, groupSlug }) =>
-      groupSlug === null ? [] : [{ key: groupKey(kennelClubSlug, groupSlug), breedSlug }],
+  return Object.freeze({
+    byClub: group(
+      recognitions.map(({ breedSlug, kennelClubSlug }) => ({ key: kennelClubSlug, breedSlug })),
     ),
-  );
+    byGroup: group(
+      recognitions.flatMap(({ breedSlug, kennelClubSlug, groupSlug }) =>
+        groupSlug === null ? [] : [{ key: groupKey(kennelClubSlug, groupSlug), breedSlug }],
+      ),
+    ),
+  });
 };

@@ -8,10 +8,12 @@ const SEPARATOR = ":";
 
 export type DecodedId = { typeName: string; key: readonly string[] };
 
-const toBase64Url = (text: string): string =>
+/** base64url without padding, of text whose characters are all below U+0100. */
+export const toBase64Url = (text: string): string =>
   btoa(text).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 
-const fromBase64Url = (id: string): string | null => {
+/** The text of a base64url string without padding, or null when it is not one. */
+export const fromBase64Url = (id: string): string | null => {
   if (!/^[A-Za-z0-9_-]+$/.test(id)) return null;
   try {
     return atob(id.replace(/-/g, "+").replace(/_/g, "/"));

@@ -1,0 +1,18 @@
+slug: norwegian-elkhound
+size: large
+status: unknown
+country: norway
+roles:
+  - hound
+colors: []
+patterns: []
+eyeColors: []
+earTypes: []
+tailTypes: []
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: group-5-spitz-and-primitive-types
+    status: recognized
+    standardNumber: "242"
+updatedAt: "2026-12-21"

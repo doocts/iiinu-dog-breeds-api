@@ -1,1 +1,4 @@
 - slug: unknown
+- slug: hunting
+- slug: hound
+  parent: hunting

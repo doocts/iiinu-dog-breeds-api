@@ -161,6 +161,7 @@ describe("buildRows", () => {
     expect(order("en")).toEqual([
       ["affenpinscher", "A"],
       ["akita", "A"],
+      ["norwegian-elkhound", "N"],
       ["shiba-inu", "S"],
     ]);
     // Japanese lists the English name of the fallback row under its Latin heading, after the
@@ -168,6 +169,7 @@ describe("buildRows", () => {
     expect(order("ja")).toEqual([
       ["affenpinscher", "ア"],
       ["shiba-inu", "サ"],
+      ["norwegian-elkhound", "ナ"],
       ["akita", "A"],
     ]);
   });

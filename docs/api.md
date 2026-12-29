@@ -193,6 +193,28 @@ query {
 }
 ```
 
+### breeds
+
+`breeds` returns breeds a page at a time as a Relay connection: `edges` (each with its `node` and `cursor`), `nodes`, `pageInfo` and `totalCount`, the number of breeds that match on every page. Page forward with `first` and `after` or backward with `last` and `before`; `first` defaults to 100, and `first` and `last` go up to 2,000. `orderBy` takes `NAME` (the alphabetical order of the language asked for, the default) or `UPDATED_AT` (the date `updatedAt` returns, ties by slug), each `ASC` or `DESC`. A cursor is opaque, works only with the order and language it was made with, and still points between the same breeds after a data release. Passing `first` and `last` together, a size outside 0 to 2,000 or a cursor the API did not make is an error with the code `BAD_USER_INPUT`.
+
+- `search` matches, in any case, part of the breed's name, reading or other names in the language asked for, or of its English name. A blank search matches every breed.
+- `filter` has one key per attribute kind (`sizes`, `countries`, `roles` …) plus `diseases`, `recognizedBy` (kennel club slugs), `kennelClubGroup` (`{ kennelClub, slug }`, which includes the groups below) and `isHumanReviewed`. A breed must match every key and any slug of a key. A key that is left out or empty does not narrow the breeds; a slug that is not a value matches none. `countries` includes the countries below each one unless `includeDescendantCountries` is false; `roles` always includes the roles below.
+
+Every attribute value, disease, kennel club and group has a `breeds` connection too, with the same paging and order: the breeds `breedIds` lists, in the language of the root field. For a kennel club, the breeds it recognizes.
+
+```graphql
+query {
+  breeds(search: "spitz", filter: { sizes: ["small"], countries: ["asia-continent"] }, first: 20, locale: JA) {
+    totalCount
+    nodes { slug name size { name } }
+    pageInfo { hasNextPage endCursor }
+  }
+  size(slug: "large") {
+    breeds(first: 5, orderBy: { field: UPDATED_AT, direction: DESC }) { nodes { name updatedAt } }
+  }
+}
+```
+
 ### Kennel clubs
 
 `kennelClubs` lists the clubs in the order of the data file, and `kennelClub(slug:)` finds one. A club has its `abbreviation`, `name` (with `translatedLocales` and `isFallback`), `country` (null for an international club) and `websiteUrl`, and `groups`, its top-level groups. A group has `children` and `parent`, a `description`, and `breedIds` and `breedCount`, which include the breeds of every group below it. A group's slug is unique within its club only, so its `id` holds both. Groups have `translatedLocales`, `isFallback` and `translations(locales:)` like attribute values.

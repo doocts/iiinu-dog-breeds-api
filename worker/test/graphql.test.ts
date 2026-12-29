@@ -111,3 +111,63 @@ describe("attributes", () => {
     });
   });
 });
+
+describe("breed list", () => {
+  it("answers a searched, filtered page from D1, with the page's rows read for its slugs", async () => {
+    const context = createExecutionContext();
+    const request = new Request("http://localhost/graphql", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        query: `{
+          breeds(
+            search: "シバ"
+            filter: { countries: ["asia-continent"], sizes: ["small", "large"], isHumanReviewed: true }
+            locale: JA
+          ) {
+            totalCount
+            nodes {
+              slug name isFallback updatedAt size { slug } colors { slug } diseases { slug }
+              alternativeNames { name } images { view width } translatedLocales
+              recognitions { status } translations(locales: [EN]) { name description isHumanReviewed }
+            }
+          }
+        }`,
+      }),
+    });
+    const res = await app.fetch(request, env, context);
+    await waitOnExecutionContext(context);
+    expect(await res.json()).toEqual({
+      data: {
+        breeds: {
+          totalCount: 1,
+          nodes: [
+            {
+              slug: "shiba-inu",
+              name: "柴犬",
+              isFallback: false,
+              updatedAt: "2026-12-22",
+              size: { slug: "small" },
+              colors: [{ slug: "red" }, { slug: "black" }],
+              diseases: [{ slug: "patellar-luxation" }],
+              alternativeNames: [{ name: "しばけん" }],
+              images: [
+                { view: "SIDE", width: expect.any(Number) },
+                { view: "FRONT", width: expect.any(Number) },
+              ],
+              translatedLocales: ["EN", "JA"],
+              recognitions: [{ status: "RECOGNIZED" }],
+              translations: [
+                {
+                  name: "Shiba Inu",
+                  description: "The Shiba Inu is a small Japanese breed.",
+                  isHumanReviewed: true,
+                },
+              ],
+            },
+          ],
+        },
+      },
+    });
+  });
+});

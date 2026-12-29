@@ -14,10 +14,16 @@ import {
 } from "./attributes";
 import type { BreedView } from "./breed";
 import { groupKey } from "./breedLinks";
+import { type BreedConnectionArgs, breedConnection } from "./breedList";
 import type { GraphqlContext } from "./context";
 import { enumNameOf, enumResolver } from "./enums";
 import { encodeId } from "./ids";
-import { LOCALE_ARGUMENT, type NodeLoader, type SchemaModule } from "./module";
+import {
+  BREED_CONNECTION_ARGUMENTS,
+  LOCALE_ARGUMENT,
+  type NodeLoader,
+  type SchemaModule,
+} from "./module";
 import type { KennelClubEntry, KennelClubGroupEntry, Reference } from "./reference";
 import { descendantsOf } from "./tree";
 
@@ -63,6 +69,8 @@ const kennelClubTypeDefs = /* GraphQL */ `
     websiteUrl: URL
     "The club's top-level groups, in the order of its data file. Each lists the groups below it in \`children\`."
     groups: [KennelClubGroup!]!
+    "The breeds the club recognizes, at any status and filed in a group or not, a page at a time, in the language asked for."
+    breeds(${BREED_CONNECTION_ARGUMENTS}): BreedConnection!
   }
 
   "A group, section or class a kennel club files breeds in. Groups can hold groups."
@@ -87,6 +95,8 @@ const kennelClubTypeDefs = /* GraphQL */ `
     breedCount: Int!
     "The ids of the breeds the club files in this group or in any group below it, in slug order."
     breedIds: [ID!]!
+    "The breeds the club files in this group or in any group below it, a page at a time, in the language asked for."
+    breeds(${BREED_CONNECTION_ARGUMENTS}): BreedConnection!
     "The languages the group has its own texts in. In any other language it returns the English texts."
     translatedLocales: [Locale!]!
     "True when the texts returned are the English ones, because the group has none in the language asked for."
@@ -226,6 +236,17 @@ const clubResolvers = {
     const country = (await kindIndex(reference, "countries")).bySlug.get(entry.countrySlug);
     return country ? attributeView(COUNTRY_KIND, country, reference) : null;
   },
+  breeds: async (
+    { entry, reference }: ClubView,
+    args: BreedConnectionArgs,
+    context: GraphqlContext,
+  ) =>
+    breedConnection(
+      context,
+      reference,
+      { slugs: (await context.reader.recognitionBreeds()).byClub.get(entry.slug) ?? [] },
+      args,
+    ),
   groups: async ({ entry, reference }: ClubView) =>
     ((await clubGroups(reference, entry.slug))?.topLevel ?? []).map((group) =>
       groupView(group, reference),

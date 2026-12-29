@@ -26,6 +26,8 @@ This branch rebuilds the API (see the README). The entries describe the branch a
 - `breed(slug:)`, which also finds a breed by a former slug, and `Breed` with its texts, `alternativeNames(locales:)` (each language's own), one field per attribute field from the registry, `diseases`, `images` and `image(view:)` with their size and alt text, `heightCm` and `weightKg` as ranges, `lifeExpectancyYears`, `isHumanReviewed` of the texts in the language asked for, and `updatedAt`, the later of the day the breed's own values changed and the day those texts changed.
 - `kennelClubs` and `kennelClub(slug:)`: `KennelClub` with its country, top-level groups, `translatedLocales` and `isFallback`, `KennelClubGroup` (a tree per club, keyed by club and slug) with `breedIds` and `breedCount` that include the groups below, and `Breed.recognitions(kennelClubs:)` with the group, a `RecognitionStatus` and the standard number. One set of types replaces the per-club types.
 
+- `breeds(search:, filter:, orderBy:, first:, after:, last:, before:)`: breeds a page at a time as a Relay connection with `totalCount`, cursors that survive a data release, a search over the names, readings and other names, a typed `BreedFilter` (one key per attribute kind, diseases, recognizing clubs, a club's group) and an order by name or by update date. Every attribute value, disease, kennel club and group has a `breeds` connection too.
+
 ### Changed
 
 - The database is rebuilt from `data/` (`pnpm prisma:seed`): keys are slugs instead of numeric ids, one `Attribute` table holds every attribute kind, the kennel clubs and diseases have tables of their own, every translation is a row per language with `isFallback`, and every reference is a foreign key. The TypeScript seed files are gone.

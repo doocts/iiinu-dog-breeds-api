@@ -339,11 +339,11 @@ describe("statements a breed sends", () => {
 
     expect((many.data.breed as { colors: unknown[] }).colors).toHaveLength(150);
     expect(many.queries).toBe(few.queries);
-    // The breed (by slug or former slug), its texts in the two languages, which languages it
-    // has, its names, attribute links, diseases, pictures and recognitions (9); the languages
-    // (1); and the attribute values, diseases, kennel clubs and groups, each with its
-    // Japanese texts (8).
-    expect(many.queries).toBeLessThanOrEqual(18);
+    // The breed (by slug or former slug), its headings and its texts in the two languages,
+    // which languages it has, its names, attribute links, diseases, pictures and recognitions
+    // (11); the languages (1); and the attribute values, diseases, kennel clubs and groups,
+    // each with its Japanese texts (8).
+    expect(many.queries).toBeLessThanOrEqual(20);
     expect(many.maxBoundValues).toBeLessThanOrEqual(100);
   });
 });
