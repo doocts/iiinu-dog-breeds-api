@@ -14,7 +14,7 @@ import { type AttributeKindName, attributeKindByName, BREED_FIELDS } from "../re
 import { LOCALES, type LocaleCode } from "../registry/locales";
 import { attributeKey, type BreedSlugsByValue, groupKey } from "./breedLinks";
 import { type BreedListRow, readBreedList } from "./breedListSql";
-import { type BreedRow, breedUpdatedAt, breedView } from "./breedRows";
+import { type BreedRow, type BreedView, breedUpdatedAt, breedView } from "./breedRows";
 import type { GraphqlContext } from "./context";
 import { fromBase64Url, toBase64Url } from "./ids";
 import { BREED_CONNECTION_ARGUMENTS, LOCALE_ARGUMENT, type SchemaModule } from "./module";
@@ -412,19 +412,31 @@ export const breedConnection = async (
   if (last !== null && last !== undefined) start = Math.max(start, end - last);
 
   const page = matched.slice(start, end);
-  const rows = context.reader.breedRows(page.map((entry) => entry.breed.slug));
-  const edges = page.map((entry) => ({
-    node: breedView(entry.breed, rows, reference),
-    cursor: encodeCursor({ order, locale, position: positionOf(entry, order.field) }),
-  }));
+  const cursorFor = (entry: BreedListEntry) =>
+    encodeCursor({ order, locale, position: positionOf(entry, order.field) });
+  // Built only when asked for: a document that asks a connection for its totalCount alone,
+  // as one nested in every value of a page may, needs no breed views or cursors.
+  let nodes: BreedView[] | undefined;
+  const nodesOf = () => {
+    if (!nodes) {
+      const rows = context.reader.breedRows(page.map((entry) => entry.breed.slug));
+      nodes = page.map((entry) => breedView(entry.breed, rows, reference));
+    }
+    return nodes;
+  };
+  const firstEntry = page[0];
+  const lastEntry = page.at(-1);
   return {
-    edges,
-    nodes: edges.map((edge) => edge.node),
+    edges: () => {
+      const views = nodesOf();
+      return page.map((entry, place) => ({ node: views[place], cursor: cursorFor(entry) }));
+    },
+    nodes: nodesOf,
     pageInfo: {
       hasNextPage: end < matched.length,
       hasPreviousPage: start > 0,
-      startCursor: edges[0]?.cursor ?? null,
-      endCursor: edges.at(-1)?.cursor ?? null,
+      startCursor: firstEntry ? cursorFor(firstEntry) : null,
+      endCursor: lastEntry ? cursorFor(lastEntry) : null,
     },
     totalCount: matched.length,
   };
