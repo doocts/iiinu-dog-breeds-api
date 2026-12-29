@@ -4,7 +4,7 @@ import { assignSortOrders, headingRankOf, indexHeadingOf } from "../collation";
 /** The names (or readings, in Japanese) in the order assignSortOrders numbers them. */
 const ordered = (locale: string, keys: string[]) => {
   const rows = keys.map((key) =>
-    locale === "ja" && /^[\u30a0-\u30ff]/.test(key)
+    locale === "ja" && /^[\u3040-\u30ff]/.test(key)
       ? { name: "名前", reading: key }
       : { name: key, reading: null },
   );
@@ -55,6 +55,27 @@ describe("assignSortOrders", () => {
       "ガスコン",
       "キシュウ",
     ]);
+  });
+
+  it.each([
+    [
+      "after ア as ア",
+      ["アイスランド", "アーフェンピンシャー"],
+      ["アーフェンピンシャー", "アイスランド"],
+    ],
+    ["after コ as オ", ["コオリ", "コーギー"], ["コーギー", "コオリ"]],
+    ["after a small kana as that kana's vowel", ["シエラ", "シェード"], ["シェード", "シエラ"]],
+    ["in hiragana as in katakana", ["あいす", "あーふぇん"], ["あーふぇん", "あいす"]],
+  ])("in Japanese sorts the long vowel mark %s", (_label, keys, expected) => {
+    expect(ordered("ja", keys)).toEqual(expected);
+  });
+
+  it("in Japanese keeps a long vowel mark and the vowel it stands for apart, the vowel first", () => {
+    expect(ordered("ja", ["コーギー", "コオギイ"])).toEqual(["コオギイ", "コーギー"]);
+  });
+
+  it("in Japanese leaves a long vowel mark after ン as written, after every kana", () => {
+    expect(ordered("ja", ["ワンー", "ワンワ"])).toEqual(["ワンワ", "ワンー"]);
   });
 
   it("in Japanese puts names without a reading, such as English fallback names, after the kana rows", () => {

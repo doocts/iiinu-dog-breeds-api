@@ -139,19 +139,38 @@ export function indexHeadingOf(locale: string, row: NamedRow): string {
   return heading ?? latinHeadingOf(first);
 }
 
-/** The key with what the headings ignore folded away: ガ → カ, ァ → ア, ぱ → ハ, Š → S, l → L. */
+/** The vowel each plain katakana ends in, for reading a long vowel mark after it. */
+const VOWEL_OF: ReadonlyMap<string, string> = new Map(
+  (
+    [
+      ["ア", "アカサタナハマヤラワ"],
+      ["イ", "イキシチニヒミリヰ"],
+      ["ウ", "ウクスツヌフムユル"],
+      ["エ", "エケセテネヘメレヱ"],
+      ["オ", "オコソトノホモヨロヲ"],
+    ] as const
+  ).flatMap(([vowel, kana]) => [...kana].map((character) => [character, vowel] as const)),
+);
+
+/**
+ * The key with what the headings ignore folded away: ガ → カ, ァ → ア, ぱ → ハ, Š → S, l → L.
+ * A long vowel mark reads as the vowel of the kana before it, as dictionaries order it
+ * (アー as アア, シェー as シエエ); after ン, or with no kana before it, it stays as written and
+ * so sorts after every kana.
+ */
 function folded(key: string): string {
-  return [...key]
-    .map((character) => {
-      const code = character.codePointAt(0) ?? 0;
-      const katakana =
-        code >= 0x3041 && code <= 0x3096
-          ? String.fromCodePoint(code + HIRAGANA_TO_KATAKANA)
-          : character;
-      return withoutMarks(SMALL_KANA[katakana] ?? katakana);
-    })
-    .join("")
-    .toUpperCase();
+  const characters: string[] = [];
+  for (const character of key) {
+    const code = character.codePointAt(0) ?? 0;
+    const katakana =
+      code >= 0x3041 && code <= 0x3096
+        ? String.fromCodePoint(code + HIRAGANA_TO_KATAKANA)
+        : character;
+    const plain = withoutMarks(SMALL_KANA[katakana] ?? katakana);
+    const vowel = plain === "ー" ? VOWEL_OF.get(characters.at(-1) ?? "") : undefined;
+    characters.push(vowel ?? plain);
+  }
+  return characters.join("").toUpperCase();
 }
 
 const LATIN_HEADINGS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
