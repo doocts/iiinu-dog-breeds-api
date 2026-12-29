@@ -30,6 +30,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) an
 
 ### Fixed
 
+- `lifeExpectancy` keeps its decimal: 66 breeds whose data holds half a year, such as 13.5, returned the whole number below it.
 - `aliases` and `media` of the breeds under an attribute, a disease or a kennel club group no longer fail when the list holds more than 100 breeds, such as `size(slug: "small") { breeds { edges { node { aliases { name } } } } }`.
 
 ### Deprecated
