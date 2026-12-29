@@ -12,6 +12,8 @@ export type AttributeKind = {
   kind: string;
   /** The GraphQL type name. */
   typeName: string;
+  /** What one value of the kind is: the GraphQL type's description. */
+  description: string;
   /** Names carry a reading in the languages that have one (see LOCALES). */
   hasReading: boolean;
   /** Values form a tree through `parent`. */
@@ -20,32 +22,120 @@ export type AttributeKind = {
 };
 
 export const ATTRIBUTE_KINDS = [
-  { kind: "sizes", typeName: "Size", hasReading: false, isTree: false, columns: [] },
-  { kind: "breed-types", typeName: "BreedType", hasReading: false, isTree: false, columns: [] },
-  { kind: "statuses", typeName: "Status", hasReading: false, isTree: false, columns: [] },
-  { kind: "roles", typeName: "Role", hasReading: true, isTree: true, columns: [] },
-  { kind: "coat-types", typeName: "CoatType", hasReading: true, isTree: false, columns: [] },
-  { kind: "body-shapes", typeName: "BodyShape", hasReading: false, isTree: false, columns: [] },
-  { kind: "head-shapes", typeName: "HeadShape", hasReading: false, isTree: false, columns: [] },
-  { kind: "leg-lengths", typeName: "LegLength", hasReading: false, isTree: false, columns: [] },
+  {
+    kind: "sizes",
+    typeName: "Size",
+    description: "A size class of dogs, from toy to giant.",
+    hasReading: false,
+    isTree: false,
+    columns: [],
+  },
+  {
+    kind: "breed-types",
+    typeName: "BreedType",
+    description: "What kind of dog a breed is: a purebred, a landrace or a designer cross.",
+    hasReading: false,
+    isTree: false,
+    columns: [],
+  },
+  {
+    kind: "statuses",
+    typeName: "Status",
+    description: "How a breed stands today, such as existent, rare, endangered or extinct.",
+    hasReading: false,
+    isTree: false,
+    columns: [],
+  },
+  {
+    kind: "roles",
+    typeName: "Role",
+    description:
+      "A kind of work dogs were bred for, such as herding or hunting. Roles form a tree.",
+    hasReading: true,
+    isTree: true,
+    columns: [],
+  },
+  {
+    kind: "coat-types",
+    typeName: "CoatType",
+    description: "A kind of coat, such as double, curly or hairless.",
+    hasReading: true,
+    isTree: false,
+    columns: [],
+  },
+  {
+    kind: "body-shapes",
+    typeName: "BodyShape",
+    description: "A shape of body, such as square or rectangular.",
+    hasReading: false,
+    isTree: false,
+    columns: [],
+  },
+  {
+    kind: "head-shapes",
+    typeName: "HeadShape",
+    description: "A shape of skull, such as brachycephalic (short) or dolichocephalic (long).",
+    hasReading: false,
+    isTree: false,
+    columns: [],
+  },
+  {
+    kind: "leg-lengths",
+    typeName: "LegLength",
+    description: "A length of leg relative to the body.",
+    hasReading: false,
+    isTree: false,
+    columns: [],
+  },
   {
     kind: "countries",
     typeName: "Country",
+    description:
+      "A place a breed comes from: a continent, region, country or subdivision. Countries form a tree.",
     hasReading: true,
     isTree: true,
     columns: ["isoCode", "countryKind"],
   },
-  { kind: "colors", typeName: "Color", hasReading: true, isTree: false, columns: ["hexCodes"] },
-  { kind: "patterns", typeName: "Pattern", hasReading: true, isTree: false, columns: [] },
+  {
+    kind: "colors",
+    typeName: "Color",
+    description: "A coat color.",
+    hasReading: true,
+    isTree: false,
+    columns: ["hexCodes"],
+  },
+  {
+    kind: "patterns",
+    typeName: "Pattern",
+    description: "A coat pattern, such as brindle or harlequin.",
+    hasReading: true,
+    isTree: false,
+    columns: [],
+  },
   {
     kind: "eye-colors",
     typeName: "EyeColor",
+    description: "An eye color.",
     hasReading: false,
     isTree: false,
     columns: ["hexCodes"],
   },
-  { kind: "ear-types", typeName: "EarType", hasReading: false, isTree: false, columns: [] },
-  { kind: "tail-types", typeName: "TailType", hasReading: false, isTree: false, columns: [] },
+  {
+    kind: "ear-types",
+    typeName: "EarType",
+    description: "A shape or carriage of ear, such as button or bat.",
+    hasReading: false,
+    isTree: false,
+    columns: [],
+  },
+  {
+    kind: "tail-types",
+    typeName: "TailType",
+    description: "A shape or carriage of tail, such as curl or bob.",
+    hasReading: false,
+    isTree: false,
+    columns: [],
+  },
 ] as const satisfies readonly AttributeKind[];
 
 export type AttributeKindName = (typeof ATTRIBUTE_KINDS)[number]["kind"];

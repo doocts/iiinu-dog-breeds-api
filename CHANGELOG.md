@@ -21,6 +21,8 @@ This branch rebuilds the API (see the README). The entries describe the branch a
 - `meta { dataVersion releasedAt }`: the data release the API serves. Both are null in a database no release has loaded.
 - `node(id:)` and opaque global ids that encode the type and the slug, so they stay the same across data releases.
 - The `Date`, `DateTime`, `URL` and `HexColorCode` scalars, from graphql-scalars.
+- One type per attribute kind, generated from the registry (`Size`, `BreedType`, `Status`, `Role`, `CoatType`, `BodyShape`, `HeadShape`, `LegLength`, `Country`, `Color`, `Pattern`, `EyeColor`, `EarType`, `TailType`), each with a list and a lookup by slug, behind the `Attribute` interface: `position`, `breedIds`, `breedCount`, `translatedLocales`, `isFallback` and `translations(locales:)`. Colors and eye colors have `hexCodes`; countries have `isoCode` and `kind`; countries and roles have `parent`, `children` and `ancestors`, and count the breeds below them unless `includeDescendants: false`.
+- `diseases` and `disease(slug:)`, with each language's own `sources`.
 
 ### Changed
 
@@ -31,4 +33,4 @@ This branch rebuilds the API (see the README). The entries describe the branch a
 
 ### Removed
 
-- The previous GraphQL contract (breeds, attributes, diseases, kennel clubs and their fields). The new contract over the rebuilt database replaces it; until then the API serves only `locales` and `meta`.
+- The previous GraphQL contract (breeds, attributes, diseases, kennel clubs and their fields). The new contract over the rebuilt database replaces it, part by part.

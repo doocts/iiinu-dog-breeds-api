@@ -28,3 +28,36 @@ describe("response cache", () => {
     expect(second).toEqual({ cacheStatus: "HIT", body: first.body });
   });
 });
+
+describe("attributes", () => {
+  const post = async (query: string) => {
+    const context = createExecutionContext();
+    const request = new Request("http://localhost/graphql", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query }),
+    });
+    const res = await app.fetch(request, env, context);
+    await waitOnExecutionContext(context);
+    return res.json();
+  };
+
+  it("answers a list from D1, and again from the reference rows the first request left in memory", async () => {
+    const first = await post(`{ color(slug: "black", locale: JA) { name hexCodes breedCount } }`);
+    // A different document, so that the response cache does not answer it.
+    const second = await post(`{ colors(locale: JA) { slug name } }`);
+
+    expect(first).toEqual({
+      data: { color: { name: "ブラック", hexCodes: ["#1f1c1b"], breedCount: 1 } },
+    });
+    expect(second).toEqual({
+      data: {
+        colors: [
+          { slug: "unknown", name: "不明" },
+          { slug: "red", name: "レッド" },
+          { slug: "black", name: "ブラック" },
+        ],
+      },
+    });
+  });
+});

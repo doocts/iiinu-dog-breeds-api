@@ -76,10 +76,12 @@ export const createTestDatabase = ({
   database.exec(readFileSync(join(MIGRATIONS, "0001_init.sql"), "utf8"));
   const data = loadSeedData(FIXTURE);
   change?.(data);
-  // buildRows lists the tables parents first.
-  for (const [table, rows] of Object.entries(buildRows(data))) {
-    for (const row of rows as Record<string, unknown>[]) database.exec(toInsertSql(table, row));
-  }
+  // buildRows lists the tables parents first. One transaction, or each row waits for a sync.
+  database.transaction(() => {
+    for (const [table, rows] of Object.entries(buildRows(data))) {
+      for (const row of rows as Record<string, unknown>[]) database.exec(toInsertSql(table, row));
+    }
+  })();
   for (const [key, value] of Object.entries(meta)) {
     database.prepare(`INSERT INTO "_meta" (key, value) VALUES (?, ?)`).run(key, value);
   }

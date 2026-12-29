@@ -1,0 +1,81 @@
+import { afterAll, describe, expect, it } from "vitest";
+import type { SeedData } from "../../data/load";
+import { ATTRIBUTE_KINDS } from "../../registry/attributes";
+import { createTestDatabase } from "./testDatabase";
+
+/** The fixture with hundreds more colors, diseases and breeds that use them. */
+const grow = (data: SeedData) => {
+  const colors = Array.from({ length: 150 }, (_, index) => `color-${index}`);
+  for (const slug of colors) {
+    data.attributes.colors.push({
+      slug,
+      hexCodes: ["#123456"],
+      translations: { en: { name: `Color ${slug}` }, ja: { name: `色${slug}`, reading: "イロ" } },
+    });
+  }
+  const diseases = Array.from({ length: 120 }, (_, index) => `disease-${index}`);
+  for (const slug of diseases) {
+    data.diseases.push({
+      slug,
+      translations: {
+        en: { name: `Disease ${slug}` },
+        ja: { name: `病気${slug}`, reading: "ビョウキ" },
+      },
+    });
+  }
+  const template = data.breeds.find((breed) => breed.slug === "shiba-inu");
+  if (!template) throw new Error("The fixture has no shiba-inu");
+  for (let index = 0; index < 300; index++) {
+    data.breeds.push({
+      ...template,
+      slug: `breed-${index}`,
+      formerSlugs: [],
+      recognitions: [],
+      country: index % 2 === 0 ? "japan" : "akita-prefecture",
+      colors: [colors[index % 150], colors[(index + 7) % 150], "black"].filter(
+        (slug): slug is string => slug !== undefined,
+      ),
+      diseases: [diseases[index % 120], "patellar-luxation"].filter(
+        (slug): slug is string => slug !== undefined,
+      ),
+    });
+  }
+};
+
+const camelCase = (kind: string) =>
+  kind.replace(/-(.)/g, (_, letter: string) => letter.toUpperCase());
+
+/** Every attribute list and the disease list, with the breeds and texts of every value. */
+const EVERY_LIST = `{
+  ${ATTRIBUTE_KINDS.map(
+    ({ kind, isTree }) => `${camelCase(kind)}(locale: JA) {
+      id slug name breedIds breedCount translatedLocales translations { name }
+      ${isTree ? "parent { slug } children { breedIds } ancestors { slug }" : ""}
+    }`,
+  ).join("\n")}
+  diseases(locale: JA) {
+    id slug name breedIds breedCount translatedLocales translations { name } sources { url }
+  }
+}`;
+
+const small = createTestDatabase();
+const large = createTestDatabase({ change: grow });
+
+afterAll(async () => {
+  await small.close();
+  await large.close();
+});
+
+describe("statements a document sends", () => {
+  it("are as few for hundreds of values and breeds as for a handful, and bind few values each", async () => {
+    const few = await small.measureQuery(EVERY_LIST);
+    const many = await large.measureQuery(EVERY_LIST);
+
+    expect((many.data.colors as unknown[]).length).toBeGreaterThan(150);
+    expect(many.queries).toBe(few.queries);
+    // Per language: the values and diseases with their texts; once: the two link tables.
+    expect(many.queries).toBeLessThanOrEqual(8);
+    // D1 takes at most 100 bound values in one statement.
+    expect(many.maxBoundValues).toBeLessThanOrEqual(100);
+  });
+});

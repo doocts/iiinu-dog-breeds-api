@@ -3,10 +3,12 @@ formerSlugs:
   - akita-inu
 heightCm: { min: 64 }
 size: large
+country: akita-prefecture
 roles: []
 colors: []
 patterns: []
-eyeColors: []
+eyeColors:
+  - black
 earTypes: []
 tailTypes: []
 diseases: []

@@ -6,3 +6,9 @@ patellar-luxation:
     url: https://example.org/patellar-luxation
     title: Patellar Luxation in Dogs
     publisher: Example Veterinary College
+hip-dysplasia:
+  name: Hip Dysplasia
+  source:
+    url: https://example.org/hip-dysplasia
+    title: Hip Dysplasia in Dogs
+    publisher: Example Veterinary College

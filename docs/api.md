@@ -152,6 +152,26 @@ query {
 }
 ```
 
+### Attributes
+
+Each attribute kind has a list and a lookup by slug: `sizes` and `size(slug:)`, `breedTypes`, `statuses`, `roles`, `coatTypes`, `bodyShapes`, `headShapes`, `legLengths`, `countries`, `colors`, `patterns`, `eyeColors`, `earTypes` and `tailTypes`. A list comes in the order of the data file (`position`). Every value has a `name` and a `description` in the language asked for, `breedIds` and `breedCount`, and `translatedLocales`, `isFallback` and `translations(locales:)`. A value without a text in the language returns the English one with `isFallback: true`. Colors and eye colors have `hexCodes`; countries have `isoCode` and `kind`. Countries and roles form a tree with `parent`, `children` and `ancestors`, and their `breedIds` and `breedCount` include the breeds of every value below unless you pass `includeDescendants: false`. Every kind has an `unknown` value, which means the breed was looked into and the value is not known.
+
+```graphql
+query {
+  countries(locale: JA) {
+    slug
+    name
+    kind
+    children { slug }
+    breedCount
+  }
+}
+```
+
+### Diseases
+
+`diseases` and `disease(slug:)` return the same fields as an attribute, plus `reading`, `indexHeading` and `sources`: the sources the language cites itself. A language that cites none, or shows the English text, returns `[]`.
+
 ### node
 
 `node(id:)` finds any object by the `id` it returned. An id is opaque and stays the same across data releases. An id the API did not make, or one whose object is gone, returns null rather than an error.

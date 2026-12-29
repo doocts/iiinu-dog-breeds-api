@@ -11,3 +11,7 @@
   parent: europe-continent
   isoCode: "NO"
   countryKind: country
+- slug: akita-prefecture
+  parent: japan
+  isoCode: JP-05
+  countryKind: subdivision

@@ -6,6 +6,7 @@
 import type { PrismaClient } from "@prisma/client";
 import type { GraphQLError } from "graphql";
 import type { LocaleCode } from "../registry/locales";
+import { type BreedSlugsByValue, loadAttributeBreeds, loadDiseaseBreeds } from "./breedLinks";
 import { once } from "./once";
 import { createReferenceLoader, type Reference } from "./reference";
 
@@ -17,6 +18,10 @@ export type RequestReader = Readonly<{
   reference: (locale: LocaleCode) => Reference;
   /** The rows of the Locale table, in the registry's order. */
   locales: () => Promise<readonly LocaleRow[]>;
+  /** The breeds of every attribute value (see breedLinks.ts). */
+  attributeBreeds: () => Promise<BreedSlugsByValue>;
+  /** The breeds of every disease. */
+  diseaseBreeds: () => Promise<BreedSlugsByValue>;
 }>;
 
 export type GraphqlContext = Readonly<{
@@ -29,6 +34,8 @@ export type GraphqlContext = Readonly<{
 export const createRequestReader = (prisma: PrismaClient): RequestReader => ({
   reference: createReferenceLoader(prisma),
   locales: once(() => prisma.locale.findMany({ orderBy: { position: "asc" } })),
+  attributeBreeds: once(() => loadAttributeBreeds(prisma)),
+  diseaseBreeds: once(() => loadDiseaseBreeds(prisma)),
 });
 
 /** The context of one request. */
