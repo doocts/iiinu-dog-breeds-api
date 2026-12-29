@@ -28,6 +28,10 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) an
 - `alt` on `BreedMedia` returns the breed's name in the locale; it returned the English alt text in every locale.
 - `breeds` sorts by `sortOrder`, the reading order of the locale.
 
+### Fixed
+
+- `aliases` and `media` of the breeds under an attribute, a disease or a kennel club group no longer fail when the list holds more than 100 breeds, such as `size(slug: "small") { breeds { edges { node { aliases { name } } } } }`.
+
 ### Deprecated
 
 - The fields with a language suffix (`nameEn`, `nameJa`, `descriptionEn`, `descriptionJa`, the breed text pairs such as `historyEn` and `historyJa`), `kana`, `altEn` and `altJa`, the disease source pairs (`sourceUrlEn` and the others), and `nameEn` and `nameJa` on `BreedAlias`. Use the locale-aware field, or `translations` for another language. They will be removed in a later release.
