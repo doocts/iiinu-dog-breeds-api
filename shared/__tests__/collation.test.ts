@@ -40,6 +40,33 @@ describe("assignSortOrders", () => {
     expect(ordered("en", keys)).toEqual(expected);
   });
 
+  it.each([
+    [
+      "spaces",
+      ["Bull Terrier", "Bulldog", "Bullmastiff"],
+      ["Bulldog", "Bullmastiff", "Bull Terrier"],
+    ],
+    ["hyphens", ["Kai-Ken", "Kaikadi", "Kangal"], ["Kaikadi", "Kai-Ken", "Kangal"]],
+    [
+      "apostrophes and full stops",
+      ["St. Bernard", "Staffordshire Bull Terrier", "Stabyhoun"],
+      ["Stabyhoun", "Staffordshire Bull Terrier", "St. Bernard"],
+    ],
+  ])(
+    "in English reads names letter by letter, as dictionaries do, ignoring %s",
+    (_label, keys, expected) => {
+      expect(ordered("en", keys)).toEqual(expected);
+    },
+  );
+
+  it("in English orders names that differ only in their separators as written", () => {
+    expect(ordered("en", ["Bull-Terrier", "Bull Terrier", "Bullterrier"])).toEqual([
+      "Bull Terrier",
+      "Bull-Terrier",
+      "Bullterrier",
+    ]);
+  });
+
   it("in Japanese sorts a reading that starts with ヴ in the ア row, where its heading puts it", () => {
     expect(ordered("ja", ["カイ", "ヴァリス・シープドッグ", "アキタ", "イングリッシュ"])).toEqual([
       "アキタ",
@@ -68,6 +95,26 @@ describe("assignSortOrders", () => {
     ["in hiragana as in katakana", ["あいす", "あーふぇん"], ["あーふぇん", "あいす"]],
   ])("in Japanese sorts the long vowel mark %s", (_label, keys, expected) => {
     expect(ordered("ja", keys)).toEqual(expected);
+  });
+
+  it.each([
+    [
+      "a middle dot",
+      ["イングリッシュ・セッター", "イン・クウェ", "イングリッシュ・ポインター"],
+      ["イン・クウェ", "イングリッシュ・セッター", "イングリッシュ・ポインター"],
+    ],
+    ["a space", ["シー ズー", "シーズ", "シーリハム"], ["シーズ", "シー ズー", "シーリハム"]],
+    [
+      "a hyphen",
+      ["ロット-ワイラー", "ロットワ", "ロデシアン"],
+      ["ロットワ", "ロット-ワイラー", "ロデシアン"],
+    ],
+  ])("in Japanese ignores %s, as dictionaries do", (_label, keys, expected) => {
+    expect(ordered("ja", keys)).toEqual(expected);
+  });
+
+  it("in Japanese reads a long vowel mark after a middle dot as the vowel of the kana before the dot", () => {
+    expect(ordered("ja", ["アイ", "ア・ー"])).toEqual(["ア・ー", "アイ"]);
   });
 
   it("in Japanese keeps a long vowel mark and the vowel it stands for apart, the vowel first", () => {

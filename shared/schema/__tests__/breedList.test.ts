@@ -395,7 +395,7 @@ describe("search", () => {
             ja: {
               ...ja,
               name: "ヨークシャー・テリア",
-              reading: "ヨークシャーテリア",
+              reading: "ヨークシャー・テリア",
               alternativeNames: [],
             },
           },
@@ -411,6 +411,21 @@ describe("search", () => {
       ["full-width Latin letters as ASCII", "ＳＨＩＢＡ", "EN", ["shiba-inu"]],
       ["letters without their accents", "kromfohrlander", "EN", ["kromfohrlander"]],
       ["any mix of cases, accented letters too", "kROMFOHRLÄnder", "EN", ["kromfohrlander"]],
+      [
+        "kana without the middle dot between words",
+        "ヨークシャーテリア",
+        "JA",
+        ["yorkshire-terrier"],
+      ],
+      [
+        "a space or a half-width dot where the name has a middle dot",
+        "ﾖｰｸｼｬｰ ﾃﾘｱ",
+        "JA",
+        ["yorkshire-terrier"],
+      ],
+      ["letters without the space between words", "yorkshireterrier", "EN", ["yorkshire-terrier"]],
+      ["a hyphen where the name has a space", "yorkshire-terrier", "EN", ["yorkshire-terrier"]],
+      ["not the words in another order", "テリアヨークシャー", "JA", []],
       // Voicing marks tell kana apart (シバ is not シハ), unlike accents on Latin letters.
       ["kana without their voicing marks as different kana", "シハ", "JA", []],
     ])("matches %s", async (_case, term, locale, expected) => {

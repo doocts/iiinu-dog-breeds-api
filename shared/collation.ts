@@ -1,8 +1,9 @@
 /**
- * How each language orders its rows and which heading an index groups them under. The seed
- * writes both into the translation tables, so readers sort by a number; the breed list compares
- * a cursor's key with the same comparator, so a cursor keeps its place across a reload that
- * renumbers the rows.
+ * How each language orders its rows, which heading an index groups them under, and how a
+ * search compares text. The seed numbers the rows in this order (`sortOrder`) and writes the
+ * headings into the translation tables; the breed list orders by the same comparator, and
+ * compares a cursor's key with it, so a cursor keeps its place across a reload that renumbers
+ * the rows.
  */
 import { LOCALES } from "./registry/locales";
 
@@ -45,8 +46,8 @@ export const collationKeyOf = (locale: string, row: NamedRow): CollationKey => {
  * Compares collation keys in `locale`'s order. Rows go by heading first, in the order an index
  * lists its headings (headingRankOf), so walking them in order never returns to a heading.
  * Within a heading, Japanese and English compare the folded key (accents, case, voicing marks
- * and small kana folded, as the heading folds them) by code point, then the key as written;
- * other languages use their collation.
+ * and small kana folded, as the heading folds them, and separators dropped) by code point, then
+ * the key as written; other languages use their collation.
  */
 export const collationComparator = (
   locale: string,
@@ -164,14 +165,23 @@ const VOWEL_OF: ReadonlyMap<string, string> = new Map(
 );
 
 /**
- * The key with what the headings ignore folded away: ガ → カ, ァ → ア, ぱ → ハ, Š → S, l → L.
- * A long vowel mark reads as the vowel of the kana before it, as dictionaries order it
- * (アー as アア, シェー as シエエ); after ン, or with no kana before it, it stays as written and
- * so sorts after every kana.
+ * What separates the words of a name: spaces, the middle dot (full and half width), hyphens and
+ * dashes, apostrophes and full stops. Dictionaries (and JIS X 4061 for Japanese) read a name
+ * letter by letter, ignoring them, and so do the order and the search here.
+ */
+const SEPARATOR = /^[\s\u30fb\uff65\-\u2010-\u2015'\u2019.]$/u;
+
+/**
+ * The key with what the headings ignore folded away: ガ → カ, ァ → ア, ぱ → ハ, Š → S, l → L,
+ * and without separators (ゴールデン・レトリバー as ゴールデンレトリバー, Bull Terrier as
+ * BULLTERRIER). A long vowel mark reads as the vowel of the kana before it, as dictionaries
+ * order it (アー as アア, シェー as シエエ); after ン, or with no kana before it, it stays as
+ * written and so sorts after every kana.
  */
 function folded(key: string): string {
   const characters: string[] = [];
   for (const character of key) {
+    if (SEPARATOR.test(character)) continue;
     const code = character.codePointAt(0) ?? 0;
     const katakana =
       code >= 0x3041 && code <= 0x3096
@@ -209,13 +219,14 @@ export function headingRankOf(locale: string, heading: string): number {
 /**
  * Text as a search compares it: Unicode compatibility forms unified (half-width kana and
  * full-width Latin as their usual forms), hiragana as katakana, accents dropped from Latin
- * letters, and lower case. Kana keep their voicing marks: シバ and シハ are different words,
- * while Ä is only a way to write A. Every character stays itself otherwise, so `%` and `_`
- * match only themselves.
+ * letters, separators dropped (so ジャーマンシェパード finds ジャーマン・シェパード), and lower
+ * case. Kana keep their voicing marks: シバ and シハ are different words, while Ä is only a way
+ * to write A. Every other character stays itself, so `%` and `_` match only themselves.
  */
 export function searchFolded(text: string): string {
   let katakana = "";
   for (const character of text.normalize("NFKC")) {
+    if (SEPARATOR.test(character)) continue;
     const code = character.codePointAt(0) ?? 0;
     katakana +=
       code >= 0x3041 && code <= 0x3096

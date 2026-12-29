@@ -164,7 +164,7 @@ query {
 
 `orderBy` takes a `field` and a `direction` (`ASC` by default):
 
-- `NAME` (the default): the alphabetical order of the language asked for. In Japanese it is the order of the reading under the gojūon row headings, as a dictionary orders it (the long vowel mark ー reads as the vowel before it); breeds without a Japanese text, which return their English name, come after the Japanese ones.
+- `NAME` (the default): the alphabetical order of the language asked for, letter by letter as dictionaries order it: spaces, middle dots, hyphens, apostrophes and full stops are ignored (Bulldog comes before Bull Terrier), and decide only between names that are otherwise the same. In Japanese it is the order of the reading under the gojūon row headings (the long vowel mark ー reads as the vowel before it); breeds without a Japanese text, which return their English name, come after the Japanese ones.
 - `UPDATED_AT`: the date `updatedAt` returns in the language asked for, breeds of the same date by slug.
 
 `DESC` is the exact reverse of `ASC`, ties included.
@@ -175,7 +175,7 @@ A cursor is opaque. It works only with the order, direction and language it was 
 
 ### Search
 
-`search` matches part of the breed's name, reading or other names in the language asked for, or of its English name, so a Japanese search also finds a breed by its English name. Both sides are folded first: full-width and half-width forms alike, hiragana as katakana, Latin letters without accents and in any case. Kana keep their voicing marks (シバ is not シハ). Every other character, `%` and `_` included, matches only itself. A blank search matches every breed. Descriptions are not searched.
+`search` matches part of the breed's name, reading or other names in the language asked for, or of its English name, so a Japanese search also finds a breed by its English name. Both sides are folded first: full-width and half-width forms alike, hiragana as katakana, Latin letters without accents and in any case, and the separators between words (spaces, middle dots, hyphens, apostrophes, full stops) dropped, so ジャーマンシェパード finds ジャーマン・シェパード and `germanshepherd` finds German Shepherd Dog. Kana keep their voicing marks (シバ is not シハ). Every other character, `%` and `_` included, matches only itself. A blank search matches every breed. Descriptions are not searched.
 
 ```graphql
 query {
