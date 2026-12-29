@@ -80,7 +80,9 @@ Translation             one row per master or kennel club row and language, keye
 
 ## Translations
 
-The four translation tables hold each language's text in rows rather than in columns, so a language can be added as data. The GraphQL resolvers don't read them yet: every field still comes from the `xxxEn` / `xxxJa` columns, which the seed files keep filling.
+The four translation tables hold each language's text in rows rather than in columns, so a language can be added as data. The GraphQL fields that follow the `locale` argument (`name`, `description`, a breed's texts, `reading`, `sortOrder`, `indexHeading`, `translations`, a disease's source, an alias's `name`, an image's `alt`) read them. The deprecated per-language fields (`nameEn`, `nameJa`, `kana` and the others) still read the `xxxEn` / `xxxJa` columns, which the seed files keep filling.
+
+The resolvers never select a translation through a Prisma relation. Prisma loads a relation with the parent keys in an `IN` list, and D1 binds at most 100 values per query, so a list of a thousand breeds would take a dozen queries. They read the rows of one language, alone or with a short list of keys, and join them in memory (`shared/schema/resolvers/helpers/translation.ts`). `Translation` and `DiseaseTranslation` are read whole per language, which the Worker keeps in memory with the other reference tables.
 
 The seed builds the tables last (`prisma/seeds/translation.ts`) from those columns, for every language in `shared/types/locales.ts`:
 

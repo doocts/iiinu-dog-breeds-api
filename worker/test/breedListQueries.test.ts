@@ -131,7 +131,7 @@ beforeAll(async () => {
     ].map(([locale, name]) =>
       env.DB.prepare(
         `INSERT INTO "DiseaseTranslation" (diseaseSlug, locale, name, sortOrder, indexHeading)
-         VALUES ('hip-dysplasia', ?, ?, 1, '#')`,
+         VALUES ('hip-dysplasia', ?, ?, 2, '#')`,
       ).bind(locale, name),
     ),
     ...[

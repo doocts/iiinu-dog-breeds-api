@@ -140,3 +140,79 @@ export const aliasNameOf = (
   aliasId: number,
   locale: LocaleCode,
 ): Promise<string | null> => aliasNameLoader(context).load(keyOf(locale, String(aliasId)));
+
+/**
+ * The model name the shared Translation table files a master's or kennel club's rows under:
+ * the Prisma model, `size` → `Size`, as the seed writes it.
+ */
+export const translationModelOf = (singular: string): string =>
+  singular.charAt(0).toUpperCase() + singular.slice(1);
+
+export type SharedTranslationRow = {
+  name: string;
+  description: string | null;
+  reading: string | null;
+  sortOrder: number;
+  indexHeading: string;
+};
+
+/**
+ * The shared Translation table in one language, by model and slug, read whole: a few hundred
+ * short rows, which the Worker keeps in memory (referenceCache.ts). One read serves every
+ * master and kennel club of a request, however many of them it lists.
+ */
+const sharedTranslationsLoader = (context: RequestContext) =>
+  requestLoader<Map<string, SharedTranslationRow>>(
+    context,
+    "translation",
+    async (locales) =>
+      new Map(
+        await Promise.all(
+          locales.map(async (locale) => {
+            const rows = await context.prisma.translation.findMany({ where: { locale } });
+            return [locale, new Map(rows.map((row) => [keyOf(row.model, row.slug), row]))] as const;
+          }),
+        ),
+      ),
+    () => new Map(),
+  );
+
+/** A master's or kennel club's translation in `locale`, or null. */
+export const sharedTranslationOf = async (
+  context: RequestContext,
+  model: string,
+  slug: string,
+  locale: LocaleCode,
+): Promise<SharedTranslationRow | null> =>
+  (await sharedTranslationsLoader(context).load(locale)).get(keyOf(model, slug)) ?? null;
+
+export type DiseaseTranslationRow = SharedTranslationRow & {
+  sourceUrl: string | null;
+  sourceTitle: string | null;
+  sourceSiteName: string | null;
+};
+
+/** The disease translations in one language, by slug, read whole like the shared ones. */
+const diseaseTranslationsLoader = (context: RequestContext) =>
+  requestLoader<Map<string, DiseaseTranslationRow>>(
+    context,
+    "diseaseTranslation",
+    async (locales) =>
+      new Map(
+        await Promise.all(
+          locales.map(async (locale) => {
+            const rows = await context.prisma.diseaseTranslation.findMany({ where: { locale } });
+            return [locale, new Map(rows.map((row) => [row.diseaseSlug, row]))] as const;
+          }),
+        ),
+      ),
+    () => new Map(),
+  );
+
+/** A disease's translation in `locale`, or null. */
+export const diseaseTranslationOf = async (
+  context: RequestContext,
+  slug: string,
+  locale: LocaleCode,
+): Promise<DiseaseTranslationRow | null> =>
+  (await diseaseTranslationsLoader(context).load(locale)).get(slug) ?? null;

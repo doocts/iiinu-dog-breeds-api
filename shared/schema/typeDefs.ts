@@ -19,6 +19,20 @@ const LOCALIZED_FIELDS = `
     descriptionEn: String
     descriptionJa: String`;
 
+/** The fields a type whose rows have a reading gets from its translations. */
+const readingFields = (noun: string) => `
+    "What the name is read as in the locale, to search and sort by: katakana in Japanese. Null when the locale writes no reading."
+    reading: String
+    "The ${noun}'s place in the order of the locale, from 1."
+    sortOrder: Int!
+    "The heading an index of the locale lists the ${noun} under: the gojūon row in Japanese (ア, カ, サ …), the first letter A to Z in English, or #."
+    indexHeading: String!`;
+
+/** The `translations` field of a type, listing its rows of `type`. */
+const translationsField = (type: string) => `
+    "The texts in each of \`locales\`, in that order; every language the API holds when left out."
+    translations(locales: [String!]): [${type}!]!`;
+
 const connectionTypes = (node: string) => `
   type ${node}Edge {
     node: ${node}!
@@ -32,7 +46,7 @@ const connectionTypes = (node: string) => `
 const masterType = (m: Master) => `
   type ${m.typeName} implements Localized {${LOCALIZED_FIELDS}${
     "hierarchical" in m ? "\n    parentId: ID" : ""
-  }${"extraFields" in m ? m.extraFields : ""}
+  }${"extraFields" in m ? m.extraFields : ""}${"reading" in m ? readingFields("row") : ""}${translationsField("Translation")}
     breeds(locale: String): BreedConnection!${
       m.relation.kind === "kennelClubGroup"
         ? ""
@@ -78,7 +92,13 @@ export const typeDefs = /* GraphQL */ `
   }
 ${MASTERS.map(masterType).join("")}
 
-  type Disease implements Localized {${LOCALIZED_FIELDS}
+  type Disease implements Localized {${LOCALIZED_FIELDS}${readingFields("disease")}${translationsField("DiseaseTranslation")}
+    "The page the description draws on, in the locale. The source is in English when the locale has none; null when English has none either."
+    sourceUrl: String
+    "Title of the page at sourceUrl, as the page gives it."
+    sourceTitle: String
+    "Name of the site or publication the page at sourceUrl belongs to: Merck Veterinary Manual."
+    sourceSiteName: String
     "Katakana reading of nameJa, to sort Japanese names by: 緑内障 reads リョクナイショウ."
     kana: String
     sourceUrlEn: String
@@ -94,10 +114,33 @@ ${MASTERS.map(masterType).join("")}
   }
 
   "A kennel club itself. The per-club group lists stay on their own types."
-  type KennelClub implements Localized {${LOCALIZED_FIELDS}
+  type KennelClub implements Localized {${LOCALIZED_FIELDS}${translationsField("Translation")}
     abbreviation: String!
     "Null for an international federation such as the FCI."
     country(locale: String): Country
+  }
+
+  "A row's name and description in one language. A text the language lacks holds the English one; null when English has none either."
+  type Translation {
+    "The locale code, such as ja."
+    locale: String!
+    name: String!
+    description: String
+    "What the name is read as, to search and sort by: katakana in Japanese. Null when the row or the language has no reading."
+    reading: String
+  }
+
+  "A disease's texts in one language. A text the language lacks holds the English one; the source is in English when the language has none."
+  type DiseaseTranslation {
+    "The locale code, such as ja."
+    locale: String!
+    name: String!
+    description: String
+    "What the name is read as, to search and sort by: katakana in Japanese. Null when the language writes no reading."
+    reading: String
+    sourceUrl: String
+    sourceTitle: String
+    sourceSiteName: String
   }
 
   type BreedAlias {

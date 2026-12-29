@@ -24,11 +24,6 @@ export const resolveLocale = (
   );
 };
 
-export const localize = (row: LocalizedRow, field: string): string => {
-  const value = row.locale === "ja" ? row[`${field}Ja`] : row[`${field}En`];
-  return (value as string | null | undefined) ?? "";
-};
-
 export const withLocale = <Row extends LocalizedRow>(
   rows: Row[],
   locale: LocaleCode,

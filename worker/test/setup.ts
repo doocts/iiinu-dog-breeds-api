@@ -87,6 +87,15 @@ beforeAll(async () => {
       `INSERT INTO "BreedAliasTranslation" (aliasId, locale, name) VALUES (1, 'ja', '柴'), (1, 'en', 'Shiba')`,
     ),
 
+    env.DB.prepare(
+      `INSERT INTO "Disease" (id, nameEn, nameJa, slug) VALUES (2, 'Glaucoma', '緑内障', 'glaucoma')`,
+    ),
+    env.DB.prepare(
+      `INSERT INTO "DiseaseTranslation" (diseaseSlug, locale, name, sortOrder, indexHeading)
+       VALUES ('glaucoma', 'ja', '緑内障', 1, 'ラ'), ('glaucoma', 'en', 'Glaucoma', 1, 'G')`,
+    ),
+    env.DB.prepare(`INSERT INTO "_BreedToDisease" ("A", "B") VALUES (2, 2)`), // German Shepherd → Glaucoma
+
     // --- Many-to-many: Breed ↔ Color (A=Breed.id, B=Color.id) ---
     env.DB.prepare(`INSERT INTO "_BreedToColor" ("A", "B") VALUES (1, 1)`), // Shiba Inu → Black
     env.DB.prepare(`INSERT INTO "_BreedToColor" ("A", "B") VALUES (1, 2)`), // Shiba Inu → White

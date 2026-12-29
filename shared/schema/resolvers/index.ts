@@ -2,7 +2,7 @@ import type { GraphQLResolveInfo } from "graphql";
 import type { LocalizedRow, SluggedRow } from "../../types/domain";
 import { FALLBACK_LOCALE, LOCALES, type LocaleCode } from "../../types/locales";
 import { BREED_SINGLE_RELATIONS, isMasterOfKind, MASTERS, type Master } from "../../types/masters";
-import { localize, resolveLocale, toConnection, withLocale } from "../../utils/locale";
+import { resolveLocale, toConnection, withLocale } from "../../utils/locale";
 import { selectedFieldNames } from "../../utils/selectedFields";
 import {
   getBreed,
@@ -30,7 +30,16 @@ import {
   PLURAL_BY_BREED_MANY_TO_MANY_SINGULAR,
 } from "./helpers/delegates";
 import { resolveDescendantBreedIds } from "./helpers/descendants";
-import { aliasNameOf, breedTranslationValue, loadBreedTranslation } from "./helpers/translation";
+import {
+  aliasNameOf,
+  breedTranslationValue,
+  type DiseaseTranslationRow,
+  diseaseTranslationOf,
+  loadBreedTranslation,
+  type SharedTranslationRow,
+  sharedTranslationOf,
+  translationModelOf,
+} from "./helpers/translation";
 
 type LocaleArgs = {
   locale?: string | null;
@@ -65,10 +74,6 @@ const localeArgument = (args: LocaleArgs, context: Context): LocaleCode =>
 const localeOf = (row: LocalizedRow, args: LocaleArgs, context: Context): LocaleCode =>
   args.locale == null ? (row.locale ?? FALLBACK_LOCALE) : localeArgument(args, context);
 
-/** Resolvers that pick the `xxxEn` / `xxxJa` column of each field by the row's locale. */
-const localized = (...fields: string[]) =>
-  Object.fromEntries(fields.map((field) => [field, (row: LocalizedRow) => localize(row, field)]));
-
 /** The languages a `translations(locales:)` argument names, each once; all when left out. */
 const localesArgument = (args: LocalesArgs, context: Context): LocaleCode[] =>
   args.locales == null
@@ -89,6 +94,58 @@ const breedTranslationColumn =
 
 /** The translation columns a BreedTranslation selection reads. */
 const BREED_TRANSLATION_COLUMNS = new Set(["name", "reading", ...BREED_TEXT_FIELDS]);
+
+/** A row's translation in a language, or null when it has none. */
+type TranslationOf<Row> = (
+  context: Context,
+  row: SluggedRow,
+  locale: LocaleCode,
+) => Promise<Row | null>;
+
+/**
+ * Resolvers of a row whose texts come from a translation table: `name` and `description` in
+ * the row's locale (empty when there is none, as they have always been), `translations`,
+ * `extraColumns`, and with `reading`, the fields of a type whose rows have a reading.
+ */
+const translatedRowResolvers = <Row extends SharedTranslationRow>(
+  translationOf: TranslationOf<Row>,
+  { reading = false, extraColumns = [] as string[] } = {},
+) => {
+  const inRowLocale = (row: SluggedRow, context: Context) =>
+    translationOf(context, row, row.locale ?? FALLBACK_LOCALE);
+  const column =
+    (name: string) =>
+    async (row: SluggedRow, _args: unknown, context: Context): Promise<unknown> =>
+      ((await inRowLocale(row, context)) as Record<string, unknown> | null)?.[name] ?? null;
+  return {
+    name: async (row: SluggedRow, _args: unknown, context: Context) =>
+      (await inRowLocale(row, context))?.name ?? "",
+    description: async (row: SluggedRow, _args: unknown, context: Context) =>
+      (await inRowLocale(row, context))?.description ?? "",
+    ...Object.fromEntries(
+      [...(reading ? ["reading", "sortOrder", "indexHeading"] : []), ...extraColumns].map(
+        (name) => [name, column(name)],
+      ),
+    ),
+    translations: (row: SluggedRow, args: LocalesArgs, context: Context) =>
+      Promise.all(
+        localesArgument(args, context).map(async (locale) => ({
+          ...(await translationOf(context, row, locale)),
+          locale,
+        })),
+      ),
+  };
+};
+
+/** Resolvers of a master's or kennel club's texts, from the shared Translation table. */
+const sharedTranslationResolvers = (modelOf: (row: SluggedRow) => string, reading = false) =>
+  translatedRowResolvers(
+    (context, row, locale) => sharedTranslationOf(context, modelOf(row), row.slug, locale),
+    { reading },
+  );
+
+/** The model a discovery index row belongs to, which the index stamps on it. */
+const translationModelOfDiscoveryRow = (row: SluggedRow): string => String(row.translationModel);
 
 /** `breedIds` of a discovery index row, which the index query always prefetches. */
 const prefetchedBreedIds = (row: LocalizedRow): number[] =>
@@ -130,7 +187,7 @@ const buildMasterResolvers = (master: Master) => {
   if (isMasterOfKind(master, "kennelClubGroup")) {
     const { foreignKey } = master.relation;
     return {
-      ...localized("name", "description"),
+      ...sharedTranslationResolvers(() => translationModelOf(master.singular)),
       breeds: (row: SluggedRow, args: LocaleArgs, context: Context) =>
         resolveBreedsByForeignKey(context, foreignKey, row.slug, localeOf(row, args, context)),
     };
@@ -138,7 +195,7 @@ const buildMasterResolvers = (master: Master) => {
   if (isMasterOfKind(master, "foreignKey")) {
     const { foreignKey } = master.relation;
     return {
-      ...localized("name", "description"),
+      ...sharedTranslationResolvers(() => translationModelOf(master.singular), "reading" in master),
       ...breedListResolvers(
         (context, slug, locale) => resolveBreedsByForeignKey(context, foreignKey, slug, locale),
         (context, slug) => resolveBreedIdsByForeignKey(context, foreignKey, slug),
@@ -146,7 +203,7 @@ const buildMasterResolvers = (master: Master) => {
     };
   }
   return {
-    ...localized("name", "description"),
+    ...sharedTranslationResolvers(() => translationModelOf(master.singular), "reading" in master),
     ...manyToManyBreedListResolvers(master.singular),
   };
 };
@@ -291,11 +348,12 @@ export const resolvers = {
       aliasNameOf(context, alias.id, alias.locale ?? FALLBACK_LOCALE),
   },
   BreedsDiscoveryAttribute: {
-    ...localized("name", "description"),
+    name: sharedTranslationResolvers(translationModelOfDiscoveryRow).name,
+    description: sharedTranslationResolvers(translationModelOfDiscoveryRow).description,
     breedIds: prefetchedBreedIds,
   },
   BreedsDiscoveryKennelClub: {
-    ...localized("name"),
+    name: sharedTranslationResolvers(translationModelOfDiscoveryRow).name,
     breedIds: prefetchedBreedIds,
   },
   ...Object.fromEntries(
@@ -305,14 +363,17 @@ export const resolvers = {
     ]),
   ),
   KennelClub: {
-    ...localized("name", "description"),
+    ...sharedTranslationResolvers(() => translationModelOf("kennelClub")),
     country: (row: LocalizedRow, args: LocaleArgs, context: Context) => {
       const country = row.country as LocalizedRow | null | undefined;
       return country ? { ...country, locale: localeOf(row, args, context) } : null;
     },
   },
   Disease: {
-    ...localized("name", "description"),
+    ...translatedRowResolvers<DiseaseTranslationRow>(
+      (context, row, locale) => diseaseTranslationOf(context, row.slug, locale),
+      { reading: true, extraColumns: ["sourceUrl", "sourceTitle", "sourceSiteName"] },
+    ),
     ...manyToManyBreedListResolvers("disease"),
   },
 };
