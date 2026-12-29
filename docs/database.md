@@ -68,7 +68,7 @@ The database checks keys, references, the kind of every link and single-valued f
 
 ## D1 SQL files
 
-`pnpm worker:generate` writes `worker/migrations/0001_init.sql` from the schema and `0002_seed.sql` from `prisma/dev.db`. D1 loads each file in one transaction with foreign keys enforced: deferring them postpones the checks but not `ON DELETE CASCADE`. So the init file drops tables children first and the seed file inserts tables parents first, both ordered from the foreign keys, and each runs again on a database that already holds data.
+`pnpm worker:generate` writes `worker/migrations/0001_init.sql` from the schema and `0002_seed.sql` from `prisma/dev.db`. D1 loads each file in one transaction with foreign keys enforced: deferring them postpones the checks but not `ON DELETE CASCADE`. So the init file drops tables children first and the seed file inserts tables parents first, both ordered from the foreign keys, and each runs again on a database that already holds data. `worker/scripts/__tests__/initSql.test.ts` loads the real files that way. The Worker tests build their D1 from `0000_meta.sql` and `0001_init.sql` plus the rows `buildRows` makes from the fixture tree in `shared/data/__tests__/fixtures/` (`worker/test/global-setup.ts`), not the 13 MB seed.
 
 ## The `_meta` table
 

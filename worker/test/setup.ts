@@ -1,8 +1,7 @@
 import { env } from "cloudflare:test";
-import { beforeAll } from "vitest";
+import { beforeAll, inject } from "vitest";
 import metaSql from "../migrations/0000_meta.sql?raw";
 import initSql from "../migrations/0001_init.sql?raw";
-import seedSql from "../migrations/0002_seed.sql?raw";
 
 /**
  * The statements of a migration file as D1's exec() takes them: one per line, without
@@ -19,7 +18,9 @@ const statementsOf = (sql: string): string[] =>
     .filter((statement) => statement !== "" && !statement.startsWith("PRAGMA"));
 
 beforeAll(async () => {
-  const statements = [metaSql, initSql, seedSql].flatMap(statementsOf);
+  // The fixture tree's rows (global-setup.ts) rather than the real seed: a few dozen rows
+  // instead of 13 MB for every test file.
+  const statements = [metaSql, initSql, inject("fixtureSeedSql")].flatMap(statementsOf);
   await env.DB.exec(`${statements.join(";\n")};`);
   await env.DB.prepare(`INSERT INTO "_meta" (key, value) VALUES ('dataVersion', '0123abcd')`).run();
 });

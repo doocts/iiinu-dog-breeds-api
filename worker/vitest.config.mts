@@ -10,6 +10,7 @@ export default defineConfig({
   test: {
     // Tests under src/ and scripts/ do not need workerd and run in the root suite.
     include: ["test/**/*.test.ts"],
+    globalSetup: ["./test/global-setup.ts"],
     setupFiles: ["./test/setup.ts"],
     deps: {
       optimizer: {
