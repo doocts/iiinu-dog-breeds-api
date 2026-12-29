@@ -44,7 +44,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) an
 
 - Numeric ids and the `id` argument of the lookups. Use the slug, or `node(id:)`.
 - Every deprecated `xxxEn` and `xxxJa` field, and `kana`. Use the field with `locale`, or `translations(locales:)`, and `reading`.
-- `sortOrder`. Lists come in `position` order; `breeds` takes `orderBy`.
+- `sortOrder`. Lists come in `position` order; `breeds`, `diseases` and the lists of the kinds with readings take `orderBy` for the order of the names.
 - `breedsDiscoveryIndex`. Ask for the attribute lists with `breedIds` and for `breeds`.
 - The per-club types and queries (`americanKennelClubs`, `federationCynologiqueInternationale` and the rest), `kennelClubList` and the per-club fields on `Breed`. Use `kennelClubs`, `kennelClub(slug:)` and `Breed.recognitions`.
 - `Breed.media`, `aliases`, `minHeight`, `maxHeight`, `minWeight`, `maxWeight`, `lifeExpectancy` and `locale`, the `parentId` fields, `Color.hexCode`, and the disease's `sourceUrl`, `sourceTitle` and `sourceSiteName`. Their replacements are in the migration guide.

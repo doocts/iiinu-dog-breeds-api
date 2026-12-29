@@ -186,12 +186,46 @@ const kindTypeDefs = (kind: AttributeKind) => {
 `;
 };
 
+/** The order a root list of values can be asked in. */
+const attributeOrderTypeDefs = /* GraphQL */ `
+  "What a list of values is ordered by."
+  enum AttributeOrderField {
+    "The order of the data file (\`position\`)."
+    POSITION
+    "The name, in the alphabetical order of the language asked for, as the breed list orders breeds (in Japanese, the order of the reading)."
+    NAME
+  }
+
+  "The order of a list of values."
+  input AttributeOrder {
+    "What to order the values by."
+    field: AttributeOrderField!
+    "From first to last (ASC, the default) or the reverse."
+    direction: OrderDirection! = ASC
+  }
+`;
+
+export const ATTRIBUTE_ORDER_ARGUMENT = `"The order of the values. By default, the order of the data file." orderBy: AttributeOrder`;
+
+type AttributeOrder = { field: "POSITION" | "NAME"; direction: "ASC" | "DESC" };
+
+/** `values` (in position order) in the order asked for; NAME is the language's `sortOrder`. */
+export const inOrder = <Entry extends { sortOrder: number }>(
+  values: readonly Entry[],
+  orderBy: AttributeOrder | null | undefined,
+): readonly Entry[] => {
+  if (!orderBy) return values;
+  const ordered =
+    orderBy.field === "NAME" ? [...values].sort((a, b) => a.sortOrder - b.sortOrder) : [...values];
+  return orderBy.direction === "DESC" ? ordered.reverse() : ordered;
+};
+
 const queryTypeDefs = `
   extend type Query {
     ${ATTRIBUTE_KINDS.map(
       (kind) => `
-    "Every ${kind.typeName} value, in the order of the data file."
-    ${listFieldOf(kind)}(${LOCALE_ARGUMENT}): [${kind.typeName}!]!
+    "Every ${kind.typeName} value, in the order of the data file${kind.hasReading ? " unless asked for another" : ""}."
+    ${listFieldOf(kind)}(${LOCALE_ARGUMENT}${kind.hasReading ? `, ${ATTRIBUTE_ORDER_ARGUMENT}` : ""}): [${kind.typeName}!]!
     "The ${kind.typeName} value with this slug, or null when there is none."
     ${singleFieldOf(kind)}("The slug of the value." slug: String!, ${LOCALE_ARGUMENT}): ${kind.typeName}`,
     ).join("\n")}
@@ -352,15 +386,17 @@ const kindResolvers = (kind: RegisteredKind) => {
       );
   }
 
-  type RootArgs = { locale: LocaleCode; slug?: string };
+  type RootArgs = { locale: LocaleCode; slug?: string; orderBy?: AttributeOrder | null };
   const query = {
     [listFieldOf(kind)]: async (
       _root: unknown,
-      { locale }: RootArgs,
+      { locale, orderBy }: RootArgs,
       { reader }: GraphqlContext,
     ) => {
       const reference = reader.reference(locale);
-      return (await kindIndex(reference, kind.kind)).values.map((entry) => view(entry, reference));
+      return inOrder((await kindIndex(reference, kind.kind)).values, orderBy).map((entry) =>
+        view(entry, reference),
+      );
     },
     [singleFieldOf(kind)]: async (
       _root: unknown,
@@ -387,9 +423,12 @@ const kindResolvers = (kind: RegisteredKind) => {
 const kinds = ATTRIBUTE_KINDS.map((kind) => ({ kind, ...kindResolvers(kind) }));
 
 export const attributesModule: SchemaModule = {
-  typeDefs: [attributeInterfaceTypeDefs, ...ATTRIBUTE_KINDS.map(kindTypeDefs), queryTypeDefs].join(
-    "\n",
-  ),
+  typeDefs: [
+    attributeInterfaceTypeDefs,
+    attributeOrderTypeDefs,
+    ...ATTRIBUTE_KINDS.map(kindTypeDefs),
+    queryTypeDefs,
+  ].join("\n"),
   resolvers: {
     Attribute: { __resolveType: (value: NodeValue) => value.typeName },
     CountryKind: enumResolver(COUNTRY_KIND_VALUES),

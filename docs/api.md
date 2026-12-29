@@ -247,7 +247,13 @@ Every type implements the `Attribute` interface: `id`, `slug`, `name`, `descript
 
 - `Color` and `EyeColor`: `hexCodes`, the colors the name lists as `#rrggbb`, to draw a swatch with (`[]` for a value that stands for no single color, such as `unknown` and `other`).
 - `Country`: `isoCode` (the ISO 3166 code: a country code such as `JP`, or a subdivision code such as `JP-13`; null for continents, regions and `unknown`) and `kind` (`CONTINENT`, `REGION`, `COUNTRY` or `SUBDIVISION`; null for `unknown`).
-- `Country`, `Role`, `Color`, `Pattern` and `CoatType`: `reading` and `indexHeading`, for a Japanese index.
+- `Country`, `Role`, `Color`, `Pattern` and `CoatType`: `reading` and `indexHeading`, for a Japanese index. Their lists, and `diseases`, take `orderBy: { field: NAME, direction: ASC }` for the alphabetical order of the language asked for, as the breed list orders names (in Japanese, the dictionary order of the readings); `POSITION`, the default, is the order of the data file. A value's `children` always come in position order.
+
+```graphql
+query {
+  countries(locale: JA, orderBy: { field: NAME }) { slug name reading indexHeading }
+}
+```
 
 `breedIds` on every list in one request is a good way to filter breeds on the client: the API answers it with a fixed number of database reads, however many values and breeds there are.
 

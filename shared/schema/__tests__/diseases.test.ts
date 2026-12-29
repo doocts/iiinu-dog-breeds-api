@@ -16,6 +16,18 @@ afterAll(async () => {
 });
 
 describe("diseases", () => {
+  it("lists the diseases by name in the language asked for, when asked", async () => {
+    // In Japanese, hip dysplasia (コカンセツ…) comes before patellar luxation (シツガイコツ…);
+    // the file lists patellar luxation first.
+    const data = await database.executeQuery(
+      "{ byName: diseases(locale: JA, orderBy: { field: NAME }) { slug } byPosition: diseases(locale: JA) { slug } }",
+    );
+    expect(data).toEqual({
+      byName: [{ slug: "hip-dysplasia" }, { slug: "patellar-luxation" }],
+      byPosition: [{ slug: "patellar-luxation" }, { slug: "hip-dysplasia" }],
+    });
+  });
+
   it("lists the diseases in the order of their data file and finds one by its slug", async () => {
     expect(
       await database.executeQuery(`{

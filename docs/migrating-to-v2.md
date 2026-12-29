@@ -116,7 +116,7 @@ Add the other attribute lists you need. A filter by search moves to `breeds(sear
 
 Every attribute type implements `Attribute` instead of `Localized`. Other changes:
 
-- `sortOrder` is gone. A list comes in `position` order, the order of the data file; sort Japanese names by `reading` or `indexHeading` on the client if you need the reading order.
+- `sortOrder` is gone. A list comes in `position` order, the order of the data file. For the order of the names, which in Japanese is the dictionary order of the readings, ask the list for it: `countries(locale: JA, orderBy: { field: NAME })`. The lists of the kinds with readings (`countries`, `roles`, `colors`, `patterns`, `coatTypes`) and `diseases` take `orderBy`. Don't sort by `reading` on the client: a plain sort of katakana does not read the long vowel mark or ignore the middle dot as the API's order does.
 - `parentId` is gone. Use `parent { slug }`, `children` and `ancestors`.
 - `breedIds(includeDescendants:)` on countries and roles now defaults to true: a continent lists the breeds of its countries. Pass `false` for the old behaviour. `breedCount` and `breeds` follow the same rule.
 - `breeds(locale:)` on a value is `breeds(first:, after:, orderBy:)` and follows its root field's language.

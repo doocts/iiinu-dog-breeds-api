@@ -128,10 +128,15 @@ type Query {
     locale: Locale = EN
   ): Status
 
-  """Every Role value, in the order of the data file."""
+  """
+  Every Role value, in the order of the data file unless asked for another.
+  """
   roles(
     """The language to answer in. Every field below this one answers in it."""
     locale: Locale = EN
+
+    """The order of the values. By default, the order of the data file."""
+    orderBy: AttributeOrder
   ): [Role!]!
 
   """The Role value with this slug, or null when there is none."""
@@ -143,10 +148,15 @@ type Query {
     locale: Locale = EN
   ): Role
 
-  """Every CoatType value, in the order of the data file."""
+  """
+  Every CoatType value, in the order of the data file unless asked for another.
+  """
   coatTypes(
     """The language to answer in. Every field below this one answers in it."""
     locale: Locale = EN
+
+    """The order of the values. By default, the order of the data file."""
+    orderBy: AttributeOrder
   ): [CoatType!]!
 
   """The CoatType value with this slug, or null when there is none."""
@@ -203,10 +213,15 @@ type Query {
     locale: Locale = EN
   ): LegLength
 
-  """Every Country value, in the order of the data file."""
+  """
+  Every Country value, in the order of the data file unless asked for another.
+  """
   countries(
     """The language to answer in. Every field below this one answers in it."""
     locale: Locale = EN
+
+    """The order of the values. By default, the order of the data file."""
+    orderBy: AttributeOrder
   ): [Country!]!
 
   """The Country value with this slug, or null when there is none."""
@@ -218,10 +233,15 @@ type Query {
     locale: Locale = EN
   ): Country
 
-  """Every Color value, in the order of the data file."""
+  """
+  Every Color value, in the order of the data file unless asked for another.
+  """
   colors(
     """The language to answer in. Every field below this one answers in it."""
     locale: Locale = EN
+
+    """The order of the values. By default, the order of the data file."""
+    orderBy: AttributeOrder
   ): [Color!]!
 
   """The Color value with this slug, or null when there is none."""
@@ -233,10 +253,15 @@ type Query {
     locale: Locale = EN
   ): Color
 
-  """Every Pattern value, in the order of the data file."""
+  """
+  Every Pattern value, in the order of the data file unless asked for another.
+  """
   patterns(
     """The language to answer in. Every field below this one answers in it."""
     locale: Locale = EN
+
+    """The order of the values. By default, the order of the data file."""
+    orderBy: AttributeOrder
   ): [Pattern!]!
 
   """The Pattern value with this slug, or null when there is none."""
@@ -293,10 +318,13 @@ type Query {
     locale: Locale = EN
   ): TailType
 
-  """Every disease, in the order of the data file."""
+  """Every disease, in the order of the data file unless asked for another."""
   diseases(
     """The language to answer in. Every field below this one answers in it."""
     locale: Locale = EN
+
+    """The order of the values. By default, the order of the data file."""
+    orderBy: AttributeOrder
   ): [Disease!]!
 
   """The disease with this slug, or null when there is none."""
@@ -492,6 +520,26 @@ enum CountryKind {
 
   """A part of a country, such as a prefecture or a state."""
   SUBDIVISION
+}
+
+"""What a list of values is ordered by."""
+enum AttributeOrderField {
+  """The order of the data file (`position`)."""
+  POSITION
+
+  """
+  The name, in the alphabetical order of the language asked for, as the breed list orders breeds (in Japanese, the order of the reading).
+  """
+  NAME
+}
+
+"""The order of a list of values."""
+input AttributeOrder {
+  """What to order the values by."""
+  field: AttributeOrderField!
+
+  """From first to last (ASC, the default) or the reverse."""
+  direction: OrderDirection! = ASC
 }
 
 """A size class of dogs, from toy to giant."""

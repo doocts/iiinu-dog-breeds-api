@@ -17,6 +17,39 @@ describe("attribute lists", () => {
     });
   });
 
+  it.each([
+    [
+      "JA",
+      "ASC",
+      ["akita-prefecture", "asia-continent", "japan", "norway", "unknown", "europe-continent"],
+    ],
+    [
+      "JA",
+      "DESC",
+      ["europe-continent", "unknown", "norway", "japan", "asia-continent", "akita-prefecture"],
+    ],
+    [
+      "EN",
+      "ASC",
+      ["akita-prefecture", "asia-continent", "europe-continent", "japan", "norway", "unknown"],
+    ],
+  ])(
+    "lists a kind with readings by name in %s, %s, when asked",
+    async (locale, direction, slugs) => {
+      const data = await executeQuery(
+        `{ countries(locale: ${locale}, orderBy: { field: NAME, direction: ${direction} }) { slug } }`,
+      );
+      expect(data.countries).toEqual(slugs.map((slug) => ({ slug })));
+    },
+  );
+
+  it("lists by position when asked to, as by default", async () => {
+    const byPosition = await executeQuery(
+      "{ colors(locale: JA, orderBy: { field: POSITION }) { slug } }",
+    );
+    expect(byPosition).toEqual(await executeQuery("{ colors(locale: JA) { slug } }"));
+  });
+
   it("finds one value by its slug, and returns null for a slug the kind does not have", async () => {
     expect(
       await executeQuery(`{

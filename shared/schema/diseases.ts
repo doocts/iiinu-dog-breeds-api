@@ -4,10 +4,12 @@
  */
 import type { LocaleCode } from "../registry/locales";
 import {
+  ATTRIBUTE_ORDER_ARGUMENT,
   breedSlugsOf,
   commonFieldTypeDefs,
   commonResolvers,
   type EntryView,
+  inOrder,
   readingFieldTypeDefs,
 } from "./attributes";
 import type { GraphqlContext } from "./context";
@@ -34,8 +36,8 @@ const diseaseTypeDefs = /* GraphQL */ `
   }
 
   extend type Query {
-    "Every disease, in the order of the data file."
-    diseases(${LOCALE_ARGUMENT}): [Disease!]!
+    "Every disease, in the order of the data file unless asked for another."
+    diseases(${LOCALE_ARGUMENT}, ${ATTRIBUTE_ORDER_ARGUMENT}): [Disease!]!
     "The disease with this slug, or null when there is none."
     disease("The slug of the disease." slug: String!, ${LOCALE_ARGUMENT}): Disease
   }
@@ -79,9 +81,15 @@ export const diseasesModule: SchemaModule = {
       sources: ({ entry }: DiseaseView) => (entry.source ? [entry.source] : []),
     },
     Query: {
-      diseases: async (_root: unknown, { locale }: RootArgs, { reader }: GraphqlContext) => {
+      diseases: async (
+        _root: unknown,
+        { locale, orderBy }: RootArgs & { orderBy?: Parameters<typeof inOrder>[1] },
+        { reader }: GraphqlContext,
+      ) => {
         const reference = reader.reference(locale);
-        return (await reference.diseases()).values.map((entry) => diseaseView(entry, reference));
+        return inOrder((await reference.diseases()).values, orderBy).map((entry) =>
+          diseaseView(entry, reference),
+        );
       },
       disease: (_root: unknown, { locale, slug }: RootArgs, { reader }: GraphqlContext) =>
         find(reader.reference(locale), slug ?? ""),
