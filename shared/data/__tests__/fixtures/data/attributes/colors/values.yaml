@@ -1,0 +1,5 @@
+- slug: unknown
+- slug: red
+  hexCodes: ["#b9814d"]
+- slug: black
+  hexCodes: ["#1f1c1b"]

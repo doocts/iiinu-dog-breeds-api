@@ -1,0 +1,8 @@
+patellar-luxation:
+  name: Patellar Luxation
+  description: |-
+    The kneecap slips out of place.
+  source:
+    url: https://example.org/patellar-luxation
+    title: Patellar Luxation in Dogs
+    publisher: Example Veterinary College

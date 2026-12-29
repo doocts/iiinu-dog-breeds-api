@@ -1,0 +1,13 @@
+- slug: unknown
+- slug: asia-continent
+  kind: continent
+- slug: europe-continent
+  kind: continent
+- slug: japan
+  parent: asia-continent
+  isoCode: JP
+  kind: country
+- slug: norway
+  parent: europe-continent
+  isoCode: "NO"
+  kind: country

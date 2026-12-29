@@ -1,0 +1,4 @@
+imageViews:
+  side: 横向き
+  front: 正面
+imageAlt: "{name}（{view}）"

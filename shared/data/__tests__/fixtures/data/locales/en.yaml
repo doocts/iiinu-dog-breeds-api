@@ -1,0 +1,4 @@
+imageViews:
+  side: side view
+  front: front view
+imageAlt: "{name}, {view}"

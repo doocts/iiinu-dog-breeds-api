@@ -60,7 +60,8 @@
     "prisma": "7.10.1",
     "tsx": "^4.20.6",
     "typescript-eslint": "^8.73.0",
-    "vitest": "^4.1.12"
+    "vitest": "^4.1.12",
+    "yaml": "^2.9.1"
   },
   "engines": {
     "node": ">=26"
