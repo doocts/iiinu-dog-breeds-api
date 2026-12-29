@@ -2,6 +2,7 @@
  * Walks the trees the reference data holds (countries, roles, kennel club groups), given each
  * node's parent and children as the indexes in reference.ts keep them.
  */
+import { frozenList, frozenMap } from "./valueCache";
 
 type TreeNode = Readonly<{ slug: string; parentSlug: string | null }>;
 
@@ -36,4 +37,18 @@ export const ancestorsOf = <Node extends TreeNode>(
     ancestors.unshift(parent);
   }
   return ancestors;
+};
+
+/** The children of each node, by its parent's slug, in the order given; frozen throughout. */
+export const childrenIndex = <Node extends TreeNode>(
+  nodes: readonly Node[],
+): ReadonlyMap<string, readonly Node[]> => {
+  const childrenOf = new Map<string, Node[]>();
+  for (const node of nodes) {
+    if (node.parentSlug === null) continue;
+    const siblings = childrenOf.get(node.parentSlug);
+    if (siblings) siblings.push(node);
+    else childrenOf.set(node.parentSlug, [node]);
+  }
+  return frozenMap([...childrenOf].map(([slug, children]) => [slug, frozenList(children)]));
 };

@@ -32,3 +32,35 @@ export const cachedOnce = <T>(
     cache?.set(key, value);
     return value;
   });
+
+/**
+ * A Map no caller can change: a cached index is handed to every later request on the Worker,
+ * so `set`, `delete` and `clear` throw, like writing to a frozen object in strict mode.
+ */
+class FrozenMap<Key, Value> extends Map<Key, Value> {
+  constructor(entries: Iterable<readonly [Key, Value]>) {
+    super();
+    for (const [key, value] of entries) super.set(key, value);
+    Object.freeze(this);
+  }
+
+  override set(): this {
+    throw new TypeError("A cached map cannot be changed");
+  }
+
+  override delete(): boolean {
+    throw new TypeError("A cached map cannot be changed");
+  }
+
+  override clear(): void {
+    throw new TypeError("A cached map cannot be changed");
+  }
+}
+
+/** A map of these entries that no caller can change. */
+export const frozenMap = <Key, Value>(
+  entries: Iterable<readonly [Key, Value]>,
+): ReadonlyMap<Key, Value> => new FrozenMap(entries);
+
+/** The same list, which no caller can change. */
+export const frozenList = <Item>(items: Item[]): readonly Item[] => Object.freeze(items);

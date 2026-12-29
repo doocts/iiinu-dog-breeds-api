@@ -8,7 +8,8 @@ import type { PrismaClient } from "@prisma/client";
 import { ATTRIBUTE_KINDS, type AttributeKindName } from "../registry/attributes";
 import type { LocaleCode } from "../registry/locales";
 import { once } from "./once";
-import { cachedOnce, type ValueCache } from "./valueCache";
+import { childrenIndex } from "./tree";
+import { cachedOnce, frozenList, frozenMap, type ValueCache } from "./valueCache";
 
 type AttributeRow = Awaited<ReturnType<PrismaClient["attribute"]["findMany"]>>[number];
 type AttributeTranslationRow = Awaited<
@@ -158,20 +159,16 @@ const indexAttributes = (
       );
     }
     values.sort((left, right) => left.position - right.position);
-    const childrenOf = new Map<string, AttributeEntry[]>();
-    for (const value of values) {
-      if (value.parentSlug === null) continue;
-      const siblings = childrenOf.get(value.parentSlug);
-      if (siblings) siblings.push(value);
-      else childrenOf.set(value.parentSlug, [value]);
-    }
-    index.set(kind, {
-      values,
-      bySlug: new Map(values.map((value) => [value.slug, value])),
-      childrenOf,
-    });
+    index.set(
+      kind,
+      Object.freeze({
+        values: frozenList(values),
+        bySlug: frozenMap(values.map((value) => [value.slug, value])),
+        childrenOf: childrenIndex(values),
+      }),
+    );
   }
-  return index;
+  return frozenMap(index);
 };
 
 const indexDiseases = (
@@ -200,7 +197,10 @@ const indexDiseases = (
       });
     })
     .sort((left, right) => left.position - right.position);
-  return { values, bySlug: new Map(values.map((value) => [value.slug, value])) };
+  return Object.freeze({
+    values: frozenList(values),
+    bySlug: frozenMap(values.map((value) => [value.slug, value])),
+  });
 };
 
 const indexKennelClubs = (
@@ -223,7 +223,10 @@ const indexKennelClubs = (
       });
     })
     .sort((left, right) => left.position - right.position);
-  return { values, bySlug: new Map(values.map((value) => [value.slug, value])) };
+  return Object.freeze({
+    values: frozenList(values),
+    bySlug: frozenMap(values.map((value) => [value.slug, value])),
+  });
 };
 
 const indexKennelClubGroups = (
@@ -259,20 +262,16 @@ const indexKennelClubGroups = (
   }
   const index = new Map<string, ClubGroupIndex>();
   for (const [club, groups] of byClub) {
-    const childrenOf = new Map<string, KennelClubGroupEntry[]>();
-    for (const group of groups) {
-      if (group.parentSlug === null) continue;
-      const siblings = childrenOf.get(group.parentSlug);
-      if (siblings) siblings.push(group);
-      else childrenOf.set(group.parentSlug, [group]);
-    }
-    index.set(club, {
-      topLevel: groups.filter((group) => group.parentSlug === null),
-      bySlug: new Map(groups.map((group) => [group.slug, group])),
-      childrenOf,
-    });
+    index.set(
+      club,
+      Object.freeze({
+        topLevel: frozenList(groups.filter((group) => group.parentSlug === null)),
+        bySlug: frozenMap(groups.map((group) => [group.slug, group])),
+        childrenOf: childrenIndex(groups),
+      }),
+    );
   }
-  return index;
+  return frozenMap(index);
 };
 
 /**
@@ -329,10 +328,3 @@ export const createReferenceLoader = (
     return reference;
   };
 };
-
-/** The reference data in one language, read through a loader of its own. */
-export const loadReference = (
-  prisma: PrismaClient,
-  locale: LocaleCode,
-  cache?: ValueCache,
-): Reference => createReferenceLoader(prisma, cache)(locale);

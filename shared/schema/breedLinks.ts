@@ -6,6 +6,7 @@
  */
 import type { PrismaClient } from "@prisma/client";
 import { type AttributeKindName, BREED_FIELDS } from "../registry/attributes";
+import { frozenList, frozenMap } from "./valueCache";
 
 /** The slugs of the breeds of each value, in slug order, by "<kind>:<slug>" or disease slug. */
 export type BreedSlugsByValue = ReadonlyMap<string, readonly string[]>;
@@ -25,8 +26,7 @@ const group = (pairs: readonly { key: string; breedSlug: string }[]): BreedSlugs
     else grouped.set(key, [breedSlug]);
   }
   // Frozen: a value cache hands the same lists to every later request.
-  for (const slugs of grouped.values()) Object.freeze(slugs.sort());
-  return grouped;
+  return frozenMap([...grouped].map(([key, slugs]) => [key, frozenList(slugs.sort())]));
 };
 
 /** The breeds of every attribute value, by `attributeKey`. */

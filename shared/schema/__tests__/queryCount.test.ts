@@ -101,6 +101,56 @@ describe("values kept across requests", () => {
     expect(again).toEqual([]);
   });
 
+  it("keeps each language's values apart", async () => {
+    const document = (locale: string) => `{
+      color(slug: "black", locale: ${locale}) { name }
+      disease(slug: "hip-dysplasia", locale: ${locale}) { name sources { publisher } }
+      kennelClub(slug: "fci", locale: ${locale}) { name groups { name } }
+    }`;
+    const english = await shared.executeQuery(document("EN"));
+    expect(await shared.executeQuery(document("JA"))).toEqual({
+      color: { name: "ブラック" },
+      disease: { name: "股関節形成不全", sources: [{ publisher: "例の動物病院" }] },
+      kennelClub: { name: "国際畜犬連盟", groups: [{ name: "グループ5：スピッツ・原始的な犬" }] },
+    });
+    expect(await shared.executeQuery(document("EN"))).toEqual(english);
+  });
+
+  it("hands out values no request can change for the next", async () => {
+    const document = `{
+      colors(locale: JA) { slug }
+      country(slug: "asia-continent") { children { slug } breedIds }
+      kennelClubs { slug groups { slug children { slug } } }
+    }`;
+    const before = await shared.executeQuery(document);
+    // Whatever a resolver could do to what it was handed: reorder, cut and empty every list
+    // and map in the cache.
+    const tamper = (value: unknown, seen: Set<unknown>) => {
+      if (typeof value !== "object" || value === null || seen.has(value)) return;
+      seen.add(value);
+      const attempt = (change: () => void) => {
+        try {
+          change();
+        } catch {
+          // A frozen value refuses the change, which is what this test wants.
+        }
+      };
+      if (Array.isArray(value)) {
+        for (const item of value) tamper(item, seen);
+        attempt(() => value.reverse());
+        attempt(() => value.splice(0, 1));
+      } else if (value instanceof Map) {
+        for (const item of value.values()) tamper(item, seen);
+        attempt(() => value.clear());
+      } else {
+        for (const item of Object.values(value)) tamper(item, seen);
+      }
+    };
+    const seen = new Set<unknown>();
+    for (const value of valueCache.values()) tamper(value, seen);
+    expect(await shared.executeQuery(document)).toEqual(before);
+  });
+
   it("still reads a breed's own rows on every request", async () => {
     const document = `{ breed(slug: "shiba-inu") { colors { slug } } }`;
     await statementsOf(document);
