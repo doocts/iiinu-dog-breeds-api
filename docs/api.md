@@ -129,7 +129,7 @@ query { locales { code tag name } }
 
 - The locale-aware fields (`name`, `description`, a breed's `history` and the other texts, `reading`, `sortOrder`, `indexHeading`, a disease's `sourceUrl`, an alias's `name`, an image's `alt`) return the language of `locale`.
 - With no `locale`, they return English.
-- A `locale` the API holds no data in is an error, not English. The response has no data and one error with `extensions.code` `BAD_USER_INPUT`; its message lists the valid codes. The same goes for the `locale` argument of a nested field and for `translations(locales:)`.
+- A `locale` the API holds no data in is an error, not English. The field that got it resolves to `null`, and the response carries an error with `extensions.code` `BAD_USER_INPUT` whose message lists the valid codes. On a query that is the whole query; on a nested field, such as `size(slug: "small") { breeds(locale: "fr") { totalCount } }`, the rest of the response still comes back (`{ "data": { "size": null } }` here, since `breeds` cannot be null). The same goes for `translations(locales:)`.
 - A row the language has no text for returns the English text. A text English lacks too returns `""` from `name`, `description` and a breed's texts, and `null` from the other fields.
 - A nested field without its own `locale` follows the row it hangs from: `breed(locale: "ja") { country { name } }` names the country in Japanese.
 - `breeds` sorts by the language's reading order (`sortOrder`): the gojūon order of the katakana reading in Japanese, and the alphabetical order of the name in English. `sort: "desc"` reverses it. The other list queries return rows in the order they were added and don't sort.
@@ -146,7 +146,7 @@ query {
 
 ### Every language at once
 
-`translations` returns a row's texts in every language the API holds, in the order of `locales`. Pass `locales` to choose the languages and their order. Breeds return `BreedTranslation`, diseases `DiseaseTranslation`, and attribute rows, kennel club groups and kennel clubs `Translation`.
+`translations` returns a row's texts in every language the API holds, in the order of `locales`. Pass `locales` to choose the languages and their order; `locales: []` returns an empty list. Breeds return `BreedTranslation`, diseases `DiseaseTranslation`, and attribute rows, kennel club groups and kennel clubs `Translation`.
 
 ```graphql
 query {
@@ -574,7 +574,7 @@ query {
 }
 ```
 
-`filter` matches a substring of the breed's name, description or reading in the locale, or of its English name, so a Japanese search finds a breed by the English name too. The server trims it and uses its first 100 characters. The match ignores case for ASCII letters only.
+`filter` matches a substring of the breed's name, description or reading in the requested language, or of its English name, so a Japanese search finds a breed by the English name too. Nothing else matches: the name and description of another language do not, so `breeds(locale: "en", filter: "秋田")` finds no breed. The server trims it and uses its first 100 characters. The match ignores case for ASCII letters only.
 
 ### breedsDiscoveryIndex
 

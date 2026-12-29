@@ -23,7 +23,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) an
 ### Changed
 
 - A `locale` the API holds no data in is now an error (`BAD_USER_INPUT`) instead of English. This covers the argument on queries, on nested fields and in `translations(locales:)`.
-- `breeds(filter:)` matches the name, description and reading in the locale, and the English name. It no longer matches the description of the other language.
+- `breeds(filter:)` and `breedsDiscoveryIndex(filter:)` match the name, description and reading of the requested language, and the English name. The name and description of the other language no longer match: `breeds(locale: "en", filter: "秋田")` used to find the Akita and now finds nothing.
 - An item a language has no text for returns the English text in the locale-aware fields.
 - `alt` on `BreedMedia` returns the breed's name in the locale; it returned the English alt text in every locale.
 - `breeds` sorts by `sortOrder`, the reading order of the locale.
