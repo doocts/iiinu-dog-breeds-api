@@ -32,8 +32,8 @@ const tagOf = (locale: string): string =>
 
 /**
  * A comparator of sort keys for `locale`, with missing keys first. Japanese and English keep
- * the code point order the API has always sorted them in (`ORDER BY kana` and `ORDER BY
- * nameEn`) rather than a collation, so their order stays the same; other languages use their
+ * the code point order the API has always sorted them in (by reading and by English name)
+ * rather than a collation, so their order stays the same; other languages use their
  * collation.
  */
 export function compareInLocale(locale: string): (a: string | null, b: string | null) => number {

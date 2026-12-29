@@ -29,7 +29,6 @@ Run `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm test:worker` before ope
 
 - **Everything committed is English**: code, comments, docs, commit messages. Japanese appears only as data (the `ja.yaml` files and examples).
 - **Two runtimes, one implementation**: the schema, resolvers, registry and server settings live in `shared/` and are used by both `src/` and `worker/src/`. Change them there once; only runtime-specific code (database client, response cache, start-up) belongs in `src/` or `worker/src/`.
-- **Additive schema changes**: the endpoint is public, so add fields rather than rename or remove them.
 - **Schema changes**: after editing `prisma/schema.prisma`, run `pnpm prisma:generate` at the root and in `worker/`, then `pnpm prisma:reset` and `pnpm worker:generate`, and commit `worker/migrations/` with the change.
 - **Registry**: languages, attribute kinds and breed fields are listed once, in `shared/registry/`; the GraphQL `Locale` enum and the data checks come from it.
 - **One name per concept**: the same English term in the Prisma model, the GraphQL type, the seed file and the slug (`breedType` / `BreedType` / `breed-types`). Texts are rows per language, not `xxxEn` / `xxxJa` columns.

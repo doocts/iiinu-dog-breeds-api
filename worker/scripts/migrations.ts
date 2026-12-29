@@ -37,3 +37,28 @@ export function buildD1SqlFile({ kind, notes = [], body }: D1SqlFile): string {
     "PRAGMA foreign_keys = ON;",
   ].join("\n");
 }
+
+/**
+ * The tables in an order that puts each one after the tables it references (a table's
+ * reference to itself is ignored); ties keep the order given. Reversed, it drops children
+ * before their parents.
+ */
+export function parentsFirst(references: ReadonlyMap<string, readonly string[]>): string[] {
+  const ordered: string[] = [];
+  const placed = new Set<string>();
+  let remaining = [...references.keys()];
+  while (remaining.length > 0) {
+    const next = remaining.filter((table) =>
+      (references.get(table) ?? []).every(
+        (parent) => parent === table || placed.has(parent) || !references.has(parent),
+      ),
+    );
+    if (next.length === 0) throw new Error(`Tables reference each other: ${remaining.join(", ")}`);
+    for (const table of next) {
+      ordered.push(table);
+      placed.add(table);
+    }
+    remaining = remaining.filter((table) => !placed.has(table));
+  }
+  return ordered;
+}

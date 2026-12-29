@@ -11,7 +11,7 @@
 import { execSync } from "child_process";
 import * as fs from "fs";
 import * as path from "path";
-import { buildD1SqlFile, MIGRATION_FILES } from "./migrations";
+import { buildD1SqlFile, MIGRATION_FILES, parentsFirst } from "./migrations";
 
 const ROOT = path.join(__dirname, "../..");
 
@@ -45,30 +45,15 @@ function statementsOf(script: string): string[] {
  * dropping a parent first makes a later drop cascade into a child whose parent is gone, and
  * the load fails with "no such table".
  */
-function childrenFirst(creates: string[]): string[] {
-  const references = new Map(
-    creates.map((statement) => {
-      const table = tableOf(statement) as string;
-      const parents = [...statement.matchAll(/REFERENCES "([^"]+)"/g)].map((match) => match[1]);
-      return [table, new Set(parents.filter((parent) => parent !== table))];
-    }),
-  );
-  const ordered: string[] = [];
-  const remaining = new Set(references.keys());
-  while (remaining.size > 0) {
-    const referenced = new Set(
-      [...remaining].flatMap((table) => [...(references.get(table) ?? [])]),
-    );
-    const next = [...remaining].filter((table) => !referenced.has(table));
-    if (next.length === 0)
-      throw new Error(`Tables reference each other: ${[...remaining].join(", ")}`);
-    for (const table of next) {
-      ordered.push(table);
-      remaining.delete(table);
-    }
-  }
-  return ordered;
-}
+const childrenFirst = (creates: string[]): string[] =>
+  parentsFirst(
+    new Map(
+      creates.map((statement) => [
+        tableOf(statement) as string,
+        [...statement.matchAll(/REFERENCES "([^"]+)"/g)].map((match) => match[1] as string),
+      ]),
+    ),
+  ).reverse();
 
 function main() {
   const createSql = execSync(

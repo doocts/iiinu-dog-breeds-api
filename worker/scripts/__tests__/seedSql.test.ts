@@ -4,7 +4,32 @@ import { orderSeedTables, toSqlValue } from "../seedSql";
 
 describe("orderSeedTables", () => {
   it("skips SQLite and Prisma bookkeeping tables", () => {
-    expect(orderSeedTables(["sqlite_sequence", "_prisma_migrations", "Breed"])).toEqual(["Breed"]);
+    expect(
+      orderSeedTables(
+        new Map([
+          ["sqlite_sequence", []],
+          ["_prisma_migrations", []],
+          ["Breed", []],
+        ]),
+      ),
+    ).toEqual(["Breed"]);
+  });
+
+  it("puts each table after the tables it references, so the rows load with checks enforced", () => {
+    const references = new Map([
+      ["Attribute", ["AttributeKind", "Attribute"]],
+      ["AttributeKind", []],
+      ["BreedAttribute", ["Breed", "Attribute", "BreedField"]],
+      ["Breed", []],
+      ["BreedField", ["AttributeKind"]],
+    ]);
+    const order = orderSeedTables(references);
+    for (const [table, parents] of references) {
+      for (const parent of parents.filter((parent) => parent !== table)) {
+        expect(order.indexOf(parent)).toBeLessThan(order.indexOf(table));
+      }
+    }
+    expect([...order].sort()).toEqual([...references.keys()].sort());
   });
 });
 

@@ -206,9 +206,6 @@ importers:
       '@prisma/client':
         specifier: 7.10.1
         version: 7.10.1(prisma@7.10.1(@types/node@20.17.30)(@types/react@19.2.14)(better-sqlite3@12.8.0)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(typescript@5.8.2))(typescript@5.8.2)
-      dataloader:
-        specifier: ^2.2.3
-        version: 2.2.3
       graphql:
         specifier: ^16.11.0
         version: 16.13.1
@@ -288,9 +285,6 @@ importers:
       '@sentry/cloudflare':
         specifier: ^11.17.0
         version: 11.17.0(@cloudflare/workers-types@5.20261208.1)(vite@8.3.8(@types/node@20.17.30)(esbuild@0.28.2)(jiti@2.6.1)(tsx@4.23.0)(yaml@2.9.1))(wrangler@4.173.1(@types/node@20.17.30)(vitest@4.1.12(@opentelemetry/api@1.10.0)(@types/node@20.17.30)(vite@8.3.8(@types/node@20.17.30)(esbuild@0.28.2)(jiti@2.6.1)(tsx@4.23.0)(yaml@2.9.1))))
-      dataloader:
-        specifier: ^2.2.3
-        version: 2.2.3
       graphql:
         specifier: ^16.11.0
         version: 16.13.1
@@ -1747,9 +1741,6 @@ packages:
   d3-time@3.1.0:
     resolution: {integrity: sha512-VqKjzBLejbSMT4IgbmVgDjpkYrNWUYJnbCGo874u7MMKIWsILRX+OpX/gTk8MqjpT1A/c6HY2dCA77ZN0lkQ2Q==}
     engines: {node: '>=12'}
-
-  dataloader@2.2.3:
-    resolution: {integrity: sha512-y2krtASINtPFS1rSDjacrFgn1dcUuoREVabwlOGOe4SdxenREqwjwjElAdwvbGM7kgZz9a3KVicWR7vcz8rnzA==}
 
   debug@4.4.0:
     resolution: {integrity: sha512-6WTZ/IxCY/T6BALoZHaE4ctp9xm+Z5kY/pzYaCHRFeyVhojxlrm+46y68HA6hr0TcwEssoxNiDEUJQjfPZ/RYA==}
@@ -4139,8 +4130,6 @@ snapshots:
   d3-time@3.1.0:
     dependencies:
       d3-array: 3.2.4
-
-  dataloader@2.2.3: {}
 
   debug@4.4.0(supports-color@10.2.2):
     dependencies:

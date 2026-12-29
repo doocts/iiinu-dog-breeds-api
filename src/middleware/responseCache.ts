@@ -13,9 +13,9 @@ const MAX_CACHED_QUERIES = 500;
 const CACHE_CONTROL_PREFIX = "public, max-age=";
 
 /**
- * Responses larger than this are served but never stored. Sized above the largest
- * legitimate response (the full breedsDiscoveryIndex, ~1.4 MB) so that it stays
- * cached; operation limits keep attacker-shaped responses far below it.
+ * Responses larger than this are served but never stored. Sized well above the largest
+ * legitimate response (every breed with its attributes in one language ran to ~1.4 MB) so
+ * that it stays cached; operation limits keep attacker-shaped responses far below it.
  */
 export const MAX_CACHED_RESPONSE_BYTES = 4 * 1024 * 1024;
 

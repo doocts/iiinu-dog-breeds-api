@@ -40,7 +40,7 @@ USER node
 FROM base AS development
 
 # Start the development server
-# Seeding upserts, so this also brings an existing database up to date with the seed files.
+# Seeding replaces every data table's rows, so this also brings an existing database up to date with data/.
 CMD ["sh", "-c", "pnpm prisma:push && pnpm prisma:seed && pnpm start:dev"]
 
 ###################

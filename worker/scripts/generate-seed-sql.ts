@@ -35,12 +35,20 @@ function main() {
   }
 
   const db = new Database(DB_PATH, { readonly: true });
+  const tableNames = (
+    db.prepare("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name").all() as {
+      name: string;
+    }[]
+  ).map((row) => row.name);
   const tables = orderSeedTables(
-    (
-      db.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all() as {
-        name: string;
-      }[]
-    ).map((row) => row.name),
+    new Map(
+      tableNames.map((name) => [
+        name,
+        (db.prepare(`PRAGMA foreign_key_list("${name}")`).all() as { table: string }[]).map(
+          (key) => key.table,
+        ),
+      ]),
+    ),
   );
 
   const lines: string[] = [];

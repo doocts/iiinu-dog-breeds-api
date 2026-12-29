@@ -4,25 +4,25 @@ PRAGMA foreign_keys = OFF;
 PRAGMA defer_foreign_keys = ON;
 
 -- Drop existing tables
-DROP TABLE IF EXISTS "BreedTranslation";
-DROP TABLE IF EXISTS "BreedAlternativeName";
-DROP TABLE IF EXISTS "BreedFormerSlug";
-DROP TABLE IF EXISTS "BreedImage";
-DROP TABLE IF EXISTS "AttributeTranslation";
-DROP TABLE IF EXISTS "BreedAttribute";
-DROP TABLE IF EXISTS "DiseaseTranslation";
-DROP TABLE IF EXISTS "BreedDisease";
-DROP TABLE IF EXISTS "KennelClubTranslation";
-DROP TABLE IF EXISTS "KennelClubGroupTranslation";
 DROP TABLE IF EXISTS "BreedRecognition";
-DROP TABLE IF EXISTS "Locale";
-DROP TABLE IF EXISTS "Breed";
-DROP TABLE IF EXISTS "BreedField";
-DROP TABLE IF EXISTS "Disease";
+DROP TABLE IF EXISTS "KennelClubGroupTranslation";
 DROP TABLE IF EXISTS "KennelClubGroup";
+DROP TABLE IF EXISTS "KennelClubTranslation";
 DROP TABLE IF EXISTS "KennelClub";
+DROP TABLE IF EXISTS "BreedAttribute";
+DROP TABLE IF EXISTS "AttributeTranslation";
+DROP TABLE IF EXISTS "BreedDisease";
+DROP TABLE IF EXISTS "DiseaseTranslation";
 DROP TABLE IF EXISTS "Attribute";
+DROP TABLE IF EXISTS "BreedField";
+DROP TABLE IF EXISTS "BreedImage";
+DROP TABLE IF EXISTS "BreedFormerSlug";
+DROP TABLE IF EXISTS "BreedAlternativeName";
+DROP TABLE IF EXISTS "BreedTranslation";
+DROP TABLE IF EXISTS "Disease";
 DROP TABLE IF EXISTS "AttributeKind";
+DROP TABLE IF EXISTS "Breed";
+DROP TABLE IF EXISTS "Locale";
 
 -- Recreate schema
 -- CreateTable

@@ -1,26 +1,20 @@
 /** Pure helpers for turning SQLite rows into a D1 seed script. */
 
+import { parentsFirst } from "./migrations";
+
 /** Tables that belong to SQLite or Prisma rather than to the app's data. */
 function isBookkeepingTable(name: string): boolean {
   return name.startsWith("sqlite_") || name === "_prisma_migrations";
 }
 
 /**
- * Orders the database's tables for seeding: other tables, then Breed, then the other
- * "Breed*" tables, then implicit many-to-many join tables ("_BreedToX"), alphabetically
- * within each group. The seed runs with foreign keys off, so the order only keeps the
- * file readable; what matters is that every table is included, which is why the list
- * comes from the database instead of being written by hand.
+ * Orders the database's tables for seeding, each after the tables it references, so the rows
+ * load wherever foreign keys are checked as each row goes in (the Worker tests' D1, which
+ * gets the file without its PRAGMAs). `references` maps each table to the tables its foreign
+ * keys point at; the list comes from the database so that no table is left out.
  */
-export function orderSeedTables(tableNames: string[]): string[] {
-  const tables = tableNames.filter((name) => !isBookkeepingTable(name));
-  const rank = (name: string) => {
-    if (name.startsWith("_")) return 3;
-    if (name === "Breed") return 1;
-    if (name.startsWith("Breed")) return 2;
-    return 0;
-  };
-  return [...tables].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+export function orderSeedTables(references: ReadonlyMap<string, readonly string[]>): string[] {
+  return parentsFirst(new Map([...references].filter(([name]) => !isBookkeepingTable(name))));
 }
 
 /**
