@@ -33,8 +33,8 @@ recognitions:
     group: foundation-stock-service
     status: foundation-stock
   - kennelClub: ckc
-    group: miscellaneous-and-other-breeds
-    status: recognized
+    group: hounds
+    status: miscellaneous
   - kennelClub: fci
     group: section-2-leash-scent-hounds
     status: recognized
@@ -42,4 +42,4 @@ recognitions:
   - kennelClub: ukc
     group: scenthound
     status: recognized
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-30"

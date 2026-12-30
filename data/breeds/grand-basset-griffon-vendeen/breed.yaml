@@ -44,8 +44,8 @@ recognitions:
     group: group-4-hounds
     status: recognized
   - kennelClub: ckc
-    group: miscellaneous-and-other-breeds
-    status: recognized
+    group: hounds
+    status: miscellaneous
   - kennelClub: fci
     group: section-1-scent-hounds
     status: recognized
@@ -62,4 +62,4 @@ recognitions:
   - kennelClub: ukc
     group: scenthound
     status: recognized
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-30"

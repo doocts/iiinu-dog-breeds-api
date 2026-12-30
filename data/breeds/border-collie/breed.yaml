@@ -46,8 +46,8 @@ recognitions:
     group: group-5-working-dogs
     status: recognized
   - kennelClub: ckc
-    group: miscellaneous-and-other-breeds
-    status: recognized
+    group: herding-dogs
+    status: miscellaneous
   - kennelClub: fci
     group: section-1-sheepdogs
     status: recognized

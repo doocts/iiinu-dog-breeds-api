@@ -34,8 +34,8 @@ recognitions:
     group: miscellaneous-class
     status: miscellaneous
   - kennelClub: ckc
-    group: miscellaneous-and-other-breeds
-    status: recognized
+    group: working-dogs
+    status: miscellaneous
   - kennelClub: fci
     group: section-1-sheepdogs
     status: recognized
@@ -49,4 +49,4 @@ recognitions:
   - kennelClub: ukc
     group: herding-dog
     status: recognized
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-30"

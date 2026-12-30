@@ -36,8 +36,8 @@ recognitions:
     group: foundation-stock-service
     status: foundation-stock
   - kennelClub: ckc
-    group: miscellaneous-and-other-breeds
-    status: recognized
+    group: herding-dogs
+    status: miscellaneous
   - kennelClub: fci
     group: section-3-swiss-mountain-and-cattledogs
     status: recognized
@@ -45,4 +45,4 @@ recognitions:
   - kennelClub: ukc
     group: guardian-dog
     status: recognized
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-30"
