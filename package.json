@@ -13,7 +13,7 @@
     "build": "echo '>> Compiling TypeScript...' && tsc -p tsconfig.build.json && echo '>> Build complete.'",
     "format": "biome format --write .",
     "worker:dev": "tsx worker/scripts/dev.ts",
-    "worker:release": "pnpm data:build && pnpm worker:deploy",
+    "worker:release": "pnpm worker:deploy",
     "worker:deploy": "tsx worker/scripts/deploy.ts",
     "start": "node dist/src/main.js",
     "start:dev": "tsx watch --env-file-if-exists=.env src/main.ts",

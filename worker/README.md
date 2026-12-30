@@ -20,10 +20,10 @@ A change to the data is a release like any other: the data is bundled with the c
 
 ## Release order
 
-`pnpm worker:release` runs these steps in this order:
+`pnpm worker:release` runs `worker:deploy` (`scripts/deploy.ts`), which:
 
-1. **Build the data** (`data:build`), as above.
-2. **Deploy** (`worker:deploy`, `scripts/deploy.ts`): builds the data again if `data/` changed in between, then deploys the Worker with `CACHE_VERSION` set to the first 16 hex characters of `sha256(the dataset's version + the source files under shared/ and worker/src/)` and `SENTRY_RELEASE` set to the commit.
+1. **Builds the data**, as `data:build` does (above).
+2. **Deploys** the Worker with `CACHE_VERSION` set to the first 16 hex characters of `sha256(the dataset's version + the source files under shared/ and worker/src/)` and `SENTRY_RELEASE` set to the commit.
 
 The response cache key includes `CACHE_VERSION`, so a release that changes the data, the schema, the resolvers or the Worker's HTTP layer orphans every entry cached by the previous one. No tracked file is edited. `pnpm worker:dev` sets `CACHE_VERSION` the same way, so a local restart after a change does not answer from the old local cache; the value in `wrangler.toml` is only the default for a plain `wrangler dev`.
 
