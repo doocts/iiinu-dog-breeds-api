@@ -1,6 +1,4 @@
-# The rebuilt API runs beside the one at api.iiinu.io until its clients have moved, under its
-# own name so a deploy never replaces that Worker.
-name = "iiinu-api-next"
+name = "iiinu-api"
 main = "src/index.ts"
 # Keep this at or below the newest date the workerd under
 # @cloudflare/vitest-plugin supports, so the tests run at the production
@@ -11,8 +9,8 @@ compatibility_flags = ["nodejs_compat"]
 # them on Cloudflare for stack traces in Workers logs.
 upload_source_maps = true
 
-# Served at its workers.dev address only; api.iiinu.io is not routed here yet. Preview URLs
-# stay off.
+routes = [{ pattern = "api.iiinu.io", custom_domain = true }]
+# Preview URLs stay off.
 workers_dev = true
 preview_urls = false
 

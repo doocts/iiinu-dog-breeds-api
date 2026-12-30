@@ -6,7 +6,7 @@ Guidance for coding agents (and people) contributing to the Iiinu Dog Breeds API
 
 A public, read-only GraphQL API with structured data on dog breeds in English and Japanese. It runs on Cloudflare Workers in production (`worker/`) and on Node.js for local development (`src/`). There is no database: both answer from the YAML in `data/`, which the Worker bundles. [iiinu.io](https://iiinu.io) is a demo site built on it and uses the same public endpoint as everyone else.
 
-The API has been rebuilt with a new contract (see the [README](README.md#the-api-is-being-rebuilt) and [docs/migrating-to-v2.md](docs/migrating-to-v2.md)). [docs/api.md](docs/api.md) explains how it behaves.
+The API has been rebuilt with a new contract (see the [README](README.md#version-2) and [docs/migrating-to-v2.md](docs/migrating-to-v2.md)). [docs/api.md](docs/api.md) explains how it behaves.
 
 ## Commands
 
