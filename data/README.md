@@ -2,7 +2,7 @@
 
 This folder holds the API's data as YAML: every breed, the attribute values that describe breeds (sizes, colors, countries …), the diseases and the kennel clubs, in English and Japanese. `pnpm lint:data` checks every file, and `pnpm lint` runs it too.
 
-This folder is the only source of the API's data: there is no database. A release builds it into one dataset and deploys it with the Worker, so a change here is live once it is merged and released ([how a change reaches the API](../CONTRIBUTING.md#how-a-change-reaches-the-api)). Until the API that is [being rebuilt](../README.md#the-api-is-being-rebuilt) is released, `api.iiinu.io` serves the previous one.
+This folder is the only source of the API's data: there is no database. A release builds it into one dataset and deploys it with the Worker, so a change here is live once it is merged and released ([how a change reaches the API](../CONTRIBUTING.md#how-a-change-reaches-the-api)).
 
 ## Folders
 

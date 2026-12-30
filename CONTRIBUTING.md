@@ -138,8 +138,6 @@ A change to `data/` is a release like a change to the code. When it is merged in
 
 To add or replace a picture, add or replace `side.png` or `front.png` in the breed's `images/` folder; the file keeps its name. The release publishes it under a new URL ([worker/README.md](./worker/README.md#the-pictures)), and the previous picture stays at its old URL.
 
-The API is being rebuilt (see the [README](./README.md#the-api-is-being-rebuilt)): until the rebuilt API is released, `api.iiinu.io` serves the previous one, and a correction made in `data/` reaches it with that release.
-
 ---
 
 ## Code of conduct

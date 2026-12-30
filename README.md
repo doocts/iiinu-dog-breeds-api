@@ -15,9 +15,9 @@
 
 </div>
 
-## The API is being rebuilt
+## Version 2
 
-This repository now holds the rebuilt API: a new GraphQL contract, answered from the YAML files in [`data/`](./data/README.md) with no database. The new contract breaks the previous one; [docs/migrating-to-v2.md](./docs/migrating-to-v2.md) maps one to the other. `https://api.iiinu.io/graphql` keeps serving the previous API, whose source is at the `legacy` tag, until the rebuilt one replaces it there. Until then the rebuilt API is deployed beside it, at a temporary address, for testing.
+The API was rebuilt in December 2026: a new GraphQL contract, answered from the YAML files in [`data/`](./data/README.md) with no database. The new contract breaks the previous one, so a query written for it no longer validates; [docs/migrating-to-v2.md](./docs/migrating-to-v2.md) maps one to the other. The previous API's source is at the `legacy` tag.
 
 ## Overview
 
@@ -27,7 +27,7 @@ The Iiinu Dog Breeds API serves structured data on more than 1,000 dog breeds, w
 
 ## Use the API
 
-The endpoint is `https://api.iiinu.io/graphql`. It serves the previous contract until the rebuilt API is released there; the examples in this README and in [docs/](./docs/api.md) use the new contract, so run them against a [local server](#run-it-locally) until then.
+The endpoint is `https://api.iiinu.io/graphql`.
 
 - **No sign-up, no API key.** Send a query and get data back.
 - **Call it from any browser.** CORS allows every origin.
