@@ -183,6 +183,44 @@ describe("the first request's build of the snapshot", () => {
   });
 });
 
+describe("the snapshot an app answers from", () => {
+  const { dataset } = createTestApi();
+  const post = (app: ReturnType<typeof createApp>, query: string) =>
+    app.request("/graphql", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query }),
+    });
+  // Distinct documents, so that none is answered by the response cache.
+  const DOCUMENTS = [
+    '{ breed(slug: "shiba-inu") { slug } }',
+    '{ breed(slug: "akita", locale: JA) { name } }',
+    "{ breeds(first: 1) { nodes { slug } } }",
+    "{ meta { dataVersion } colors { slug } }",
+  ];
+
+  it("is built from the data once, however many requests and fields read it", async () => {
+    const loadDataset = vi.fn(() => dataset);
+    const app = createApp(loadDataset);
+    for (const query of DOCUMENTS) expect((await post(app, query)).status).toBe(200);
+    expect(loadDataset).toHaveBeenCalledTimes(1);
+  });
+
+  it("is built again after a load that failed, and then kept", async () => {
+    let calls = 0;
+    const app = createApp(() => {
+      calls += 1;
+      if (calls === 1) throw new Error("The data could not be read");
+      return dataset;
+    });
+    for (const query of DOCUMENTS) await post(app, query);
+    expect(calls).toBe(2);
+    expect(await (await post(app, '{ breed(slug: "akita") { slug } }')).json()).toEqual({
+      data: { breed: { slug: "akita" } },
+    });
+  });
+});
+
 describe("over HTTP", () => {
   // @hono/node-server swaps in its own Response, which app.request() never shows.
   let server: ReturnType<typeof serve> | undefined;
