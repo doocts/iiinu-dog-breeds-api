@@ -1,6 +1,6 @@
 slug: bohemian-mountain-dog
-heightCm: { min: 51, max: 69 }
-weightKg: { min: 16, max: 34 }
+heightCm: { min: 56, max: 70 }
+weightKg: { min: 26, max: 40 }
 size: large
 breedType: purebred
 status: rare
@@ -12,15 +12,17 @@ country: czechia
 roles:
   - work
 colors:
+  - white
   - black
-patterns:
   - tan
+patterns:
+  - piebald
 eyeColors:
   - brown
 earTypes:
-  - prick
+  - drop
 tailTypes:
   - brush
 diseases: []
 recognitions: []
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-31"

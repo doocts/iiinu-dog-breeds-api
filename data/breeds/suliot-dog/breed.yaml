@@ -1,5 +1,4 @@
 slug: suliot-dog
-heightCm: { min: 100, max: 121 }
 weightKg: { min: 50, max: 70 }
 size: giant
 breedType: landrace
@@ -28,4 +27,4 @@ diseases:
   - hip-dysplasia
   - elbow-dysplasia
 recognitions: []
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-31"

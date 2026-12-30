@@ -1,5 +1,5 @@
 slug: billy
-heightCm: { min: 60, max: 70 }
+heightCm: { min: 58, max: 70 }
 weightKg: { min: 28, max: 32 }
 size: large
 breedType: purebred
@@ -30,4 +30,4 @@ recognitions:
   - kennelClub: ukc
     group: scenthound
     status: recognized
-updatedAt: "2026-12-17"
+updatedAt: "2026-12-31"

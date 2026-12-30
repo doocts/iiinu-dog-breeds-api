@@ -1,6 +1,6 @@
 slug: moscow-watchdog
-heightCm: { min: 72, max: 78 }
-weightKg: { min: 45, max: 55 }
+heightCm: { min: 66 }
+weightKg: { min: 45 }
 lifeExpectancyYears: 10
 size: giant
 breedType: purebred
@@ -29,4 +29,4 @@ tailTypes:
 diseases:
   - hip-dysplasia
 recognitions: []
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-31"

@@ -1,34 +1,19 @@
 slug: tibetan-corpse-dog
-heightCm: { min: 61, max: 66 }
-lifeExpectancyYears: 11
-size: giant
+size: medium
 breedType: landrace
 status: endangered
-coatType: long
-bodyShape: other
-headShape: other
-legLength: moderate
 country: china
 roles:
-  - mastiff
-colors:
-  - black
-  - gold
-  - silver
-  - tan
-patterns:
-  - solid
-  - tan
-eyeColors:
-  - brown
+  - guard
+colors: []
+patterns: []
+eyeColors: []
 earTypes:
   - drop
+  - prick
 tailTypes:
+  - feathered
   - curl
-diseases:
-  - hip-dysplasia
-  - elbow-dysplasia
-  - skin-disease
-  - otitis-externa
+diseases: []
 recognitions: []
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-31"

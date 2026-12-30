@@ -1,37 +1,23 @@
 slug: timber-wolf-dog
-heightCm: { min: 60, max: 75 }
-weightKg: { min: 34, max: 39 }
-lifeExpectancyYears: 13
+heightCm: { min: 70, max: 70 }
+weightKg: { min: 35, max: 45 }
 size: large
 breedType: designer-cross
-status: existent
-coatType: double
-bodyShape: other
+bodyShape: rectangular
 headShape: dolichocephalic
-legLength: other
-country: united-kingdom
+legLength: long
+country: north-america
 roles:
-  - other
+  - sled
 colors:
-  - black
-  - brown
-  - silver
+  - wolf-grey
   - white
-patterns:
-  - solid
-  - tan
-  - tricolor
-eyeColors:
-  - other
-  - brown
+patterns: []
+eyeColors: []
 earTypes:
-  - prick
+  - semi-prick
 tailTypes:
-  - other
-diseases:
-  - hip-dysplasia
-  - eye-disease
-  - heart-disease
-  - kidney-disease
+  - brush
+diseases: []
 recognitions: []
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-31"

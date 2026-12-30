@@ -1,26 +1,18 @@
 slug: han-dog
-heightCm: { min: 60, max: 78 }
-weightKg: { min: 20, max: 30 }
-size: large
 breedType: purebred
 status: extinct
-coatType: short
-bodyShape: rectangular
-headShape: mesocephalic
-legLength: long
+bodyShape: cobby
+legLength: short
 country: china
 roles:
-  - hunt
-colors:
-  - other
-patterns:
-  - other
-eyeColors:
-  - other
+  - guard
+colors: []
+patterns: []
+eyeColors: []
 earTypes:
   - prick
 tailTypes:
-  - whip
+  - curl
 diseases: []
 recognitions: []
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-31"

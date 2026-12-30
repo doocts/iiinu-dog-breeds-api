@@ -1,5 +1,5 @@
 slug: peruvian-hairless-dog
-heightCm: { min: 23, max: 66 }
+heightCm: { min: 25, max: 65 }
 weightKg: { min: 4, max: 25 }
 lifeExpectancyYears: 12
 size: medium
@@ -66,4 +66,4 @@ recognitions:
   - kennelClub: ukc
     group: sighthound-and-pariah
     status: recognized
-updatedAt: "2026-12-30"
+updatedAt: "2026-12-31"

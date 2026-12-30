@@ -6,7 +6,7 @@ coatType: short
 bodyShape: other
 headShape: dolichocephalic
 legLength: short
-country: congo
+country: dr-congo
 roles:
   - hunt
 colors:
@@ -21,4 +21,4 @@ tailTypes:
   - whip
 diseases: []
 recognitions: []
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-31"

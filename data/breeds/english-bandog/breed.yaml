@@ -4,7 +4,7 @@ weightKg: { min: 36, max: 59 }
 lifeExpectancyYears: 10
 size: giant
 breedType: landrace
-status: rare
+status: extinct
 coatType: short
 bodyShape: other
 headShape: other
@@ -25,4 +25,4 @@ tailTypes:
   - other
 diseases: []
 recognitions: []
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-31"

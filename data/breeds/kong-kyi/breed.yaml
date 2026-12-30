@@ -1,26 +1,20 @@
 slug: kong-kyi
-heightCm: { min: 63, max: 71 }
-weightKg: { min: 32, max: 41 }
-size: large
+size: medium
 breedType: landrace
 status: rare
-coatType: double
-bodyShape: barrel
-headShape: mesocephalic
-legLength: long
+coatType: long
 country: china
 roles:
-  - mastiff
+  - hunt
+  - guard
 colors:
-  - black
-patterns:
-  - solid
-eyeColors:
-  - brown
+  - golden-red
+patterns: []
+eyeColors: []
 earTypes:
-  - drop
+  - prick
 tailTypes:
   - curl
 diseases: []
 recognitions: []
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-31"

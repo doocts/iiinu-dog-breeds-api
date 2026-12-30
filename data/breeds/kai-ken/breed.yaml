@@ -1,5 +1,5 @@
 slug: kai-ken
-heightCm: { min: 43, max: 56 }
+heightCm: { min: 45, max: 50 }
 weightKg: { min: 11, max: 25 }
 lifeExpectancyYears: 14
 size: medium
@@ -42,4 +42,4 @@ recognitions:
   - kennelClub: ukc
     group: northern-breed
     status: recognized
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-31"

@@ -1,28 +1,21 @@
 slug: brevipillis
-heightCm: { min: 35, max: 46 }
-weightKg: { min: 11, max: 18 }
-size: medium
+heightCm: { min: 33, max: 33 }
+weightKg: { min: 7, max: 7 }
+size: small
 breedType: purebred
 status: extinct
-coatType: short
-bodyShape: rectangular
-headShape: mesocephalic
-legLength: short
 country: italy
 roles:
-  - hunt
+  - companion
 colors:
   - black
   - white
 patterns:
-  - solid
-  - tan
-eyeColors:
-  - brown
-earTypes:
-  - prick
-tailTypes:
-  - whip
+  - bicolor
+  - brindle
+eyeColors: []
+earTypes: []
+tailTypes: []
 diseases: []
 recognitions: []
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-31"

@@ -1,5 +1,5 @@
 slug: pomeranian
-heightCm: { min: 18, max: 30 }
+heightCm: { min: 18, max: 24 }
 weightKg: { min: 1.4, max: 3.2 }
 lifeExpectancyYears: 14
 size: toy
@@ -81,4 +81,4 @@ recognitions:
   - kennelClub: ukc
     group: companion-dog
     status: recognized
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-31"

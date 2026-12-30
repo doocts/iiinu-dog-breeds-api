@@ -1,7 +1,7 @@
 slug: leuvenaar
 heightCm: { min: 50, max: 65 }
-weightKg: { min: 18, max: 40 }
-size: large
+weightKg: { min: 18, max: 18 }
+size: medium
 breedType: purebred
 status: extinct
 coatType: short
@@ -23,4 +23,4 @@ tailTypes:
   - straight
 diseases: []
 recognitions: []
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-31"

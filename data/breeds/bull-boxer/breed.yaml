@@ -1,38 +1,16 @@
 slug: bull-boxer
-heightCm: { min: 55, max: 70 }
-weightKg: { min: 23, max: 36 }
-size: large
+heightCm: { min: 41, max: 53 }
+weightKg: { min: 17, max: 24 }
+size: medium
 breedType: designer-cross
-status: rare
-coatType: short
-bodyShape: other
-headShape: brachycephalic
-legLength: other
-country: usa
-roles:
-  - other
-colors:
-  - black
-  - blue
-  - brown
-  - cream
-  - fawn
-  - gold
-  - silver
-  - red
-  - tan
-  - white
-patterns:
-  - solid
-  - tan
-  - tricolor
-  - tuxedo
-eyeColors:
-  - brown
-earTypes:
-  - other
-tailTypes:
-  - other
+status: existent
+country: united-kingdom
+roles: []
+colors: []
+patterns: []
+eyeColors: []
+earTypes: []
+tailTypes: []
 diseases: []
 recognitions: []
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-31"

@@ -1,25 +1,23 @@
 slug: hapa-dog
-lifeExpectancyYears: 13
-size: small
-breedType: landrace
-status: rare
+heightCm: { min: 22, max: 25 }
+weightKg: { min: 2, max: 4 }
+size: toy
+breedType: purebred
+status: extinct
 coatType: short
-bodyShape: rectangular
-headShape: mesocephalic
-legLength: moderate
-country: usa
+headShape: brachycephalic
+legLength: short
+country: china
 roles:
-  - other
+  - companion
 colors:
-  - other
-patterns:
-  - other
-eyeColors:
-  - other
+  - yellow-grey
+patterns: []
+eyeColors: []
 earTypes:
-  - prick
+  - drop
 tailTypes:
-  - straight
+  - drop
 diseases: []
 recognitions: []
-updatedAt: "2026-12-17"
+updatedAt: "2026-12-31"
