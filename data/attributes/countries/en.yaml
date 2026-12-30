@@ -1,17 +1,17 @@
 unknown:
   name: Unknown
 africa-continent:
-  name: Africa Continent
+  name: Africa
 asia-continent:
-  name: Asia Continent
+  name: Asia
 australia-continent:
-  name: Australia Continent
+  name: Oceania
 europe-continent:
-  name: Europe Continent
+  name: Europe
 north-america-continent:
-  name: North America Continent
+  name: North America
 south-america-continent:
-  name: South America Continent
+  name: South America
 north-africa:
   name: North Africa
 west-africa:
@@ -43,7 +43,7 @@ north-europe:
 south-europe:
   name: Southern Europe
 north-america:
-  name: North America
+  name: Northern America
 central-america:
   name: Central America
 caribbean:
@@ -95,7 +95,7 @@ benin:
 bhutan:
   name: Bhutan
 bolivia:
-  name: Bolivia (Plurinational State of)
+  name: Bolivia
 bosnia-herzegovina:
   name: Bosnia and Herzegovina
 botswana:
@@ -103,7 +103,7 @@ botswana:
 brazil:
   name: Brazil
 brunei:
-  name: Brunei Darussalam
+  name: Brunei
 bulgaria:
   name: Bulgaria
 burkina:
@@ -135,7 +135,7 @@ congo:
 costa-rica:
   name: Costa Rica
 cote-divoire:
-  name: Cote D'Ivoire
+  name: Côte d'Ivoire
 croatia:
   name: Croatia
 cuba:
@@ -143,9 +143,9 @@ cuba:
 cyprus:
   name: Cyprus
 czechia:
-  name: Czech Republic
+  name: Czechia
 north-korea:
-  name: Democratic People's Republic of Korea
+  name: North Korea
 dr-congo:
   name: Democratic Republic of the Congo
 denmark:
@@ -181,7 +181,7 @@ france:
 gabon:
   name: Gabon
 gambia:
-  name: Gambia (Republic of the)
+  name: Gambia
 georgia:
   name: Georgia
 germany:
@@ -197,7 +197,7 @@ guatemala:
 guinea:
   name: Guinea
 guinea-bissau:
-  name: Guinea Bissau
+  name: Guinea-Bissau
 guyana:
   name: Guyana
 haiti:
@@ -213,7 +213,7 @@ india:
 indonesia:
   name: Indonesia
 iran:
-  name: Iran(Islamic Republic of)
+  name: Iran
 iraq:
   name: Iraq
 ireland:
@@ -239,7 +239,7 @@ kuwait:
 kyrgyzstan:
   name: Kyrgyzstan
 laos:
-  name: Lao People's Democratic Republic
+  name: Laos
 latvia:
   name: Latvia
 lebanon:
@@ -277,7 +277,7 @@ mauritius:
 mexico:
   name: Mexico
 micronesia:
-  name: Micronesia(Federated States of)
+  name: Micronesia
 monaco:
   name: Monaco
 mongolia:
@@ -333,13 +333,13 @@ portugal:
 qatar:
   name: Qatar
 korea:
-  name: Republic of Korea
+  name: South Korea
 moldova:
-  name: Republic of Moldova
+  name: Moldova
 romania:
   name: Romania
 russia:
-  name: Russian Federation
+  name: Russia
 rwanda:
   name: Rwanda
 saint-kitts:
@@ -391,7 +391,7 @@ sweden:
 switzerland:
   name: Switzerland
 syria:
-  name: Syrian Arab Republic
+  name: Syria
 tajikistan:
   name: Tajikistan
 thailand:
@@ -421,7 +421,7 @@ uae:
 united-kingdom:
   name: United Kingdom
 tanzania:
-  name: United Republic of Tanzania
+  name: Tanzania
 usa:
   name: United States of America
 uruguay:
@@ -431,9 +431,9 @@ uzbekistan:
 vanuatu:
   name: Vanuatu
 venezuela:
-  name: Venezuela (Bolivarian Republic of)
+  name: Venezuela
 vietnam:
-  name: Viet Nam
+  name: Vietnam
 yemen:
   name: Yemen
 zambia:
