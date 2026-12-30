@@ -205,15 +205,20 @@ A cursor is opaque. It works only with the order, direction and language it was 
 
 ### Search
 
-`search` matches part of the breed's name, reading or other names in the language asked for, or of its English name, so a Japanese search also finds a breed by its English name. Both sides are folded first: full-width and half-width forms alike, hiragana as katakana, Latin letters without accents and in any case, and every run of spaces, punctuation and symbols (middle dots, hyphens, apostrophes, full stops …) as one space. Kana keep their voicing marks (シバ is not シハ). A breed matches when the search is part of one of its names folded that way (`ハウンド` finds グレイハウンド, `st bernard` finds St. Bernard), or, without the spaces and marks, when it is part of the name without them that starts at the start of one of its words: ジャーマンシェパード finds ジャーマン・シェパード and `germanshepherd` finds German Shepherd Dog, but `españ` does not find the end of Aqualate and the start of Spaniel. A mark at either end of the search stands for the end or start of a word (`o-` finds Alano Español but not Yorkshire), and marks alone for a break between words. A blank search matches every breed. Descriptions are not searched.
+`search` matches every name, reading and other name of the breed in any language, whatever `locale` asks for. Breed names are proper nouns, and people search with the name they know: on English results `しば` or `ｼﾊﾞ` finds the Shiba Inu by its Japanese reading, and on Japanese results `german shepherd` finds ジャーマン・シェパード・ドッグ by its English name. The breeds that match still answer in the language asked for, in the order asked for (search does not rank them), and their cursors belong to that order and language. Each name is folded first, and so is the search: full-width and half-width forms alike, hiragana as katakana, Latin letters without accents and in any case, and every run of spaces, punctuation and symbols (middle dots, hyphens, apostrophes, full stops …) as one space. Kana keep their voicing marks (シバ is not シハ). A breed matches when the search is part of one of its names folded that way (`ハウンド` finds グレイハウンド, `st bernard` finds St. Bernard), or, without the spaces and marks, when it is part of the name without them that starts at the start of one of its words: ジャーマンシェパード finds ジャーマン・シェパード and `germanshepherd` finds German Shepherd Dog, but `españ` does not find the end of Aqualate and the start of Spaniel. A mark at either end of the search stands for the end or start of a word (`o-` finds Alano Español but not Yorkshire), and marks alone for a break between words. A blank search matches every breed. Descriptions are not searched.
 
 ```graphql
 query {
-  breeds(search: "しば", locale: JA) {
+  english: breeds(search: "しば", locale: EN) {
+    nodes { slug name }
+  }
+  japanese: breeds(search: "shiba", locale: JA) {
     nodes { slug name reading }
   }
 }
 ```
+
+Each finds breeds by their names in the other language (the Shiba Inu, the Sanin Shiba, the Mino Shiba …); the first answers in English and the second in Japanese.
 
 ### Filter
 

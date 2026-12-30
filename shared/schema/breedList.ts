@@ -19,7 +19,7 @@ import {
   searchTextOf,
 } from "../collation";
 import { type AttributeKindName, attributeKindByName, BREED_FIELDS } from "../registry/attributes";
-import { DEFAULT_LOCALE, LOCALES, type LocaleCode } from "../registry/locales";
+import { LOCALES, type LocaleCode } from "../registry/locales";
 import type { GraphqlContext } from "./context";
 import { frozenList, frozenMap } from "./frozen";
 import { fromBase64Url, toBase64Url } from "./ids";
@@ -52,7 +52,7 @@ export const orderKey = (order: BreedOrder): string => `${order.field}:${order.d
 /** The orders whose breeds without a value come last in both directions. */
 const isSizeField = (field: OrderField) => field === "HEIGHT" || field === "WEIGHT";
 
-/** A breed as the list orders, filters and searches it in one language. */
+/** A breed as the list orders and filters it in one language. */
 export type BreedListEntry = Readonly<{
   record: BreedRecord;
   /** What the language's order compares: the same key buildRows numbers sortOrder by. */
@@ -63,9 +63,22 @@ export type BreedListEntry = Readonly<{
   heightKey: number | null;
   weightKey: number | null;
   isHumanReviewed: boolean;
-  /** The names a search matches, as a search compares them (searchTextOf). */
-  searchTexts: readonly SearchText[];
 }>;
+
+/**
+ * What a search matches a breed by: every name, reading and other name it has in any language,
+ * as a search compares them (searchTextOf). The same in every language asked for, since people
+ * search for a breed by the name they know.
+ */
+export const searchTextsOf = (record: BreedRecord): readonly SearchText[] => {
+  const names = new Set<string>();
+  for (const text of record.translations.values()) {
+    names.add(text.name);
+    if (text.reading !== null) names.add(text.reading);
+  }
+  for (const { name } of record.alternativeNames) names.add(name);
+  return frozenList([...names].map(searchTextOf));
+};
 
 /** Every breed in one language in one order, and each breed's place in it by slug. */
 export type OrderedBreeds = Readonly<{
@@ -140,15 +153,8 @@ const sizeKeyOf = (min: number | null, max: number | null) => min ?? max;
 
 const entryOf = (locale: LocaleCode, record: BreedRecord): BreedListEntry => {
   const text = record.translations.get(locale);
-  const english = record.translations.get(DEFAULT_LOCALE);
   // Every breed has a row in every language; a missing one is a broken load.
-  if (!text || !english) throw new Error(`Breed ${record.breed.slug} has no text in ${locale}`);
-  const names = [
-    text.name,
-    text.reading,
-    english.name,
-    ...record.alternativeNames.filter((name) => name.locale === locale).map(({ name }) => name),
-  ];
+  if (!text) throw new Error(`Breed ${record.breed.slug} has no text in ${locale}`);
   return {
     record,
     nameKey: collationKeyOf(locale, text),
@@ -156,7 +162,6 @@ const entryOf = (locale: LocaleCode, record: BreedRecord): BreedListEntry => {
     heightKey: sizeKeyOf(record.breed.heightMin, record.breed.heightMax),
     weightKey: sizeKeyOf(record.breed.weightMin, record.breed.weightMax),
     isHumanReviewed: text.isHumanReviewed,
-    searchTexts: [...new Set(names.filter((name) => name !== null))].map(searchTextOf),
   };
 };
 
@@ -463,11 +468,16 @@ const matchedBreeds = (
   const wantsReviewed = filter?.isHumanReviewed;
   const reviewed = wantsReviewed !== null && wantsReviewed !== undefined;
   if (allowed === null && term === null && !reviewed) return ordered;
+  const searchTexts =
+    term === null
+      ? new Map<string, readonly SearchText[]>()
+      : reference.snapshot.breedSearchTexts();
   return ordered.filter(
     (entry) =>
       (allowed === null || allowed.has(entry.record.breed.slug)) &&
       (!reviewed || entry.isHumanReviewed === wantsReviewed) &&
-      (term === null || entry.searchTexts.some((text) => matchesSearch(text, term))),
+      (term === null ||
+        (searchTexts.get(entry.record.breed.slug) ?? []).some((text) => matchesSearch(text, term))),
   );
 };
 
@@ -661,7 +671,7 @@ const connectionTypeDefs = /* GraphQL */ `
   extend type Query {
     "Breeds a page at a time, searched, filtered and ordered."
     breeds(
-      "Breeds whose name, reading or other names in the language asked for, or English name, contain this text. Both sides are compared folded: full-width and half-width forms alike, hiragana as katakana, Latin letters without accents and in any case (kana keep their voicing marks), with every run of spaces, punctuation and symbols as one space. The text matches as written that way, or without the spaces and marks from the start of a word, so ジャーマンシェパード finds ジャーマン・シェパード but españ does not find the end of Aqualate and the start of Spaniel. A mark at either end of the text stands for the end or start of a word, and marks alone for a break between words. Blank: no search."
+      "Breeds that have a name, reading or other name, in any language, that contains this text; the breeds still answer in the language asked for, in the order asked for. Both sides are compared folded: full-width and half-width forms alike, hiragana as katakana, Latin letters without accents and in any case (kana keep their voicing marks), with every run of spaces, punctuation and symbols as one space. The text matches as written that way, or without the spaces and marks from the start of a word, so ジャーマンシェパード finds ジャーマン・シェパード but españ does not find the end of Aqualate and the start of Spaniel. A mark at either end of the text stands for the end or start of a word, and marks alone for a break between words. Blank: no search."
       search: String
       "Which breeds to return."
       filter: BreedFilter
