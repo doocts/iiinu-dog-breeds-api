@@ -54,9 +54,10 @@ const text = z
   .min(1)
   .regex(/^\S(?:[\s\S]*\S)?$/, "must not start or end with a space or a line break");
 /** A name or label: one line, no surrounding spaces, so "Shiba" and "Shiba " cannot both exist. */
-const line = z
-  .string()
-  .regex(/^\S(?:[^\n\r]*\S)?$/, "must be one line with no spaces at either end");
+const line = z.string().regex(/^\S(?:[^\n\r]*\S)?$/, {
+  error: (issue) =>
+    issue.input === "" ? "must not be empty" : "must be one line with no spaces at either end",
+});
 const hexCode = z.string().regex(/^#[0-9a-f]{6}$/, "must be a color written as #rrggbb");
 
 const notInLanguage = (what: string) =>
@@ -74,7 +75,10 @@ const slugReference = (
   const known = slugs[key];
   if (!known) return slug;
   return z.enum([...known] as [string, ...string[]], {
-    error: (issue) => `unknown ${label} '${String(issue.input)}'; see ${file}`,
+    error: (issue) =>
+      Array.isArray(issue.input)
+        ? `takes one ${label}, not a list`
+        : `unknown ${label} '${String(issue.input)}'; see ${file}`,
   });
 };
 
@@ -123,17 +127,22 @@ const valueList = <T extends { slug: string; parent?: string | undefined }>(row:
         });
         return;
       }
-      const visited = new Set([value.slug]);
+      // A loop is reported once, at its first row in the file. A row below a loop leads into
+      // it without coming back, and is not reported: its own parent is fine.
+      const loop = [value.slug];
       for (let ancestor: string | undefined = value.parent; ancestor !== undefined; ) {
-        if (visited.has(ancestor)) {
-          context.addIssue({
-            code: "custom",
-            path: [index, "parent"],
-            message: `the parents of '${value.slug}' form a loop`,
-          });
+        if (ancestor === value.slug) {
+          const firstInFile = rows.findIndex((row) => loop.includes(row.slug));
+          if (firstInFile === index)
+            context.addIssue({
+              code: "custom",
+              path: [index, "parent"],
+              message: `the parents of '${value.slug}' form a loop: ${[...loop, value.slug].join(" → ")}`,
+            });
           return;
         }
-        visited.add(ancestor);
+        if (loop.includes(ancestor)) return;
+        loop.push(ancestor);
         ancestor = parentBySlug.get(ancestor);
       }
     });

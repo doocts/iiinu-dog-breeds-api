@@ -195,7 +195,15 @@ describe("loadSeedData", () => {
       "- slug: group-5-spitz-and-primitive-types\n",
       "- slug: group-5-spitz-and-primitive-types\n  parent: section-5-asian-spitz-and-related-breeds\n",
     );
-    expect(problemsOf(root)).toEqual(expect.arrayContaining([problem(file, "form a loop", 2)]));
+    // Once for the loop, not once more for each row below it.
+    expect(problemsOf(root)).toEqual([problem(file, "form a loop", 2)]);
+  });
+
+  it("reports an empty name as empty", () => {
+    const root = copyFixture();
+    const file = "breeds/shiba-inu/en.yaml";
+    replaceIn(root, file, "name: Shiba Inu", 'name: ""');
+    expect(problemsOf(root)).toEqual([problem(file, "must not be empty", 1)]);
   });
 
   it("reports an attribute kind the registry does not list", () => {

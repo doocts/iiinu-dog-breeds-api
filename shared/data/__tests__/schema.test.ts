@@ -86,8 +86,11 @@ describe("breedSchema", () => {
     expect(schema.safeParse(breed({ kennelClubSize: "small" })).success).toBe(true);
   });
 
-  it("rejects a list in a single-valued field", () => {
-    expect(breedSchema(slugs).safeParse(breed({ size: ["small"] })).success).toBe(false);
+  it("rejects a list in a single-valued field, saying the field takes one value", () => {
+    const result = breedSchema(slugs).safeParse(breed({ size: ["small", "red"] }));
+    expect(result.error?.issues.map((issue) => issue.message)).toEqual([
+      "takes one size, not a list",
+    ]);
   });
 
   it("rejects a range whose minimum is above its maximum, and accepts a range with one end", () => {
