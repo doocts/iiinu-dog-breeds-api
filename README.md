@@ -59,7 +59,7 @@ query {
 }
 ```
 
-A page of breeds, searched and filtered, with a cursor for the next page:
+A page of breeds, searched and filtered, with a cursor for the next page (to jump to a numbered page instead, pass `offset` with `first`; see [Page numbers](./docs/api.md#page-numbers)):
 
 ```graphql
 query {

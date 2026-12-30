@@ -362,6 +362,11 @@ type Query {
     """
     first: Int
 
+    """
+    Skip this many breeds from the start of the range, in the order asked for, then return `first` breeds: for page numbers (`offset: (page - 1) * first`). 0 or more, and only together with first, not with last, after or before. An offset at or past the end returns no breeds, with totalCount and pageInfo as usual. To go on from an offset page, pass its endCursor as after. Prefer cursors to page through a list: when the data changes an offset counts again, while a cursor keeps its place.
+    """
+    offset: Int
+
     """Return the breeds after the breed of this cursor."""
     after: String
 
@@ -455,6 +460,11 @@ interface Attribute implements Node {
     Return at most this many breeds from the start of the range (0 to 2,000). Defaults to 100 when neither first nor last is given; not together with last.
     """
     first: Int
+
+    """
+    Skip this many breeds from the start of the range, in the order asked for, then return `first` breeds: for page numbers (`offset: (page - 1) * first`). 0 or more, and only together with first, not with last, after or before. An offset at or past the end returns no breeds, with totalCount and pageInfo as usual. To go on from an offset page, pass its endCursor as after. Prefer cursors to page through a list: when the data changes an offset counts again, while a cursor keeps its place.
+    """
+    offset: Int
 
     """Return the breeds after the breed of this cursor."""
     after: String
@@ -596,6 +606,11 @@ type Size implements Node & Attribute {
     """
     first: Int
 
+    """
+    Skip this many breeds from the start of the range, in the order asked for, then return `first` breeds: for page numbers (`offset: (page - 1) * first`). 0 or more, and only together with first, not with last, after or before. An offset at or past the end returns no breeds, with totalCount and pageInfo as usual. To go on from an offset page, pass its endCursor as after. Prefer cursors to page through a list: when the data changes an offset counts again, while a cursor keeps its place.
+    """
+    offset: Int
+
     """Return the breeds after the breed of this cursor."""
     after: String
 
@@ -676,6 +691,11 @@ type BreedType implements Node & Attribute {
     """
     first: Int
 
+    """
+    Skip this many breeds from the start of the range, in the order asked for, then return `first` breeds: for page numbers (`offset: (page - 1) * first`). 0 or more, and only together with first, not with last, after or before. An offset at or past the end returns no breeds, with totalCount and pageInfo as usual. To go on from an offset page, pass its endCursor as after. Prefer cursors to page through a list: when the data changes an offset counts again, while a cursor keeps its place.
+    """
+    offset: Int
+
     """Return the breeds after the breed of this cursor."""
     after: String
 
@@ -753,6 +773,11 @@ type Status implements Node & Attribute {
     Return at most this many breeds from the start of the range (0 to 2,000). Defaults to 100 when neither first nor last is given; not together with last.
     """
     first: Int
+
+    """
+    Skip this many breeds from the start of the range, in the order asked for, then return `first` breeds: for page numbers (`offset: (page - 1) * first`). 0 or more, and only together with first, not with last, after or before. An offset at or past the end returns no breeds, with totalCount and pageInfo as usual. To go on from an offset page, pass its endCursor as after. Prefer cursors to page through a list: when the data changes an offset counts again, while a cursor keeps its place.
+    """
+    offset: Int
 
     """Return the breeds after the breed of this cursor."""
     after: String
@@ -844,6 +869,11 @@ type Role implements Node & Attribute {
     Return at most this many breeds from the start of the range (0 to 2,000). Defaults to 100 when neither first nor last is given; not together with last.
     """
     first: Int
+
+    """
+    Skip this many breeds from the start of the range, in the order asked for, then return `first` breeds: for page numbers (`offset: (page - 1) * first`). 0 or more, and only together with first, not with last, after or before. An offset at or past the end returns no breeds, with totalCount and pageInfo as usual. To go on from an offset page, pass its endCursor as after. Prefer cursors to page through a list: when the data changes an offset counts again, while a cursor keeps its place.
+    """
+    offset: Int
 
     """Return the breeds after the breed of this cursor."""
     after: String
@@ -944,6 +974,11 @@ type CoatType implements Node & Attribute {
     """
     first: Int
 
+    """
+    Skip this many breeds from the start of the range, in the order asked for, then return `first` breeds: for page numbers (`offset: (page - 1) * first`). 0 or more, and only together with first, not with last, after or before. An offset at or past the end returns no breeds, with totalCount and pageInfo as usual. To go on from an offset page, pass its endCursor as after. Prefer cursors to page through a list: when the data changes an offset counts again, while a cursor keeps its place.
+    """
+    offset: Int
+
     """Return the breeds after the breed of this cursor."""
     after: String
 
@@ -1032,6 +1067,11 @@ type BodyShape implements Node & Attribute {
     """
     first: Int
 
+    """
+    Skip this many breeds from the start of the range, in the order asked for, then return `first` breeds: for page numbers (`offset: (page - 1) * first`). 0 or more, and only together with first, not with last, after or before. An offset at or past the end returns no breeds, with totalCount and pageInfo as usual. To go on from an offset page, pass its endCursor as after. Prefer cursors to page through a list: when the data changes an offset counts again, while a cursor keeps its place.
+    """
+    offset: Int
+
     """Return the breeds after the breed of this cursor."""
     after: String
 
@@ -1112,6 +1152,11 @@ type HeadShape implements Node & Attribute {
     """
     first: Int
 
+    """
+    Skip this many breeds from the start of the range, in the order asked for, then return `first` breeds: for page numbers (`offset: (page - 1) * first`). 0 or more, and only together with first, not with last, after or before. An offset at or past the end returns no breeds, with totalCount and pageInfo as usual. To go on from an offset page, pass its endCursor as after. Prefer cursors to page through a list: when the data changes an offset counts again, while a cursor keeps its place.
+    """
+    offset: Int
+
     """Return the breeds after the breed of this cursor."""
     after: String
 
@@ -1189,6 +1234,11 @@ type LegLength implements Node & Attribute {
     Return at most this many breeds from the start of the range (0 to 2,000). Defaults to 100 when neither first nor last is given; not together with last.
     """
     first: Int
+
+    """
+    Skip this many breeds from the start of the range, in the order asked for, then return `first` breeds: for page numbers (`offset: (page - 1) * first`). 0 or more, and only together with first, not with last, after or before. An offset at or past the end returns no breeds, with totalCount and pageInfo as usual. To go on from an offset page, pass its endCursor as after. Prefer cursors to page through a list: when the data changes an offset counts again, while a cursor keeps its place.
+    """
+    offset: Int
 
     """Return the breeds after the breed of this cursor."""
     after: String
@@ -1280,6 +1330,11 @@ type Country implements Node & Attribute {
     Return at most this many breeds from the start of the range (0 to 2,000). Defaults to 100 when neither first nor last is given; not together with last.
     """
     first: Int
+
+    """
+    Skip this many breeds from the start of the range, in the order asked for, then return `first` breeds: for page numbers (`offset: (page - 1) * first`). 0 or more, and only together with first, not with last, after or before. An offset at or past the end returns no breeds, with totalCount and pageInfo as usual. To go on from an offset page, pass its endCursor as after. Prefer cursors to page through a list: when the data changes an offset counts again, while a cursor keeps its place.
+    """
+    offset: Int
 
     """Return the breeds after the breed of this cursor."""
     after: String
@@ -1388,6 +1443,11 @@ type Color implements Node & Attribute {
     """
     first: Int
 
+    """
+    Skip this many breeds from the start of the range, in the order asked for, then return `first` breeds: for page numbers (`offset: (page - 1) * first`). 0 or more, and only together with first, not with last, after or before. An offset at or past the end returns no breeds, with totalCount and pageInfo as usual. To go on from an offset page, pass its endCursor as after. Prefer cursors to page through a list: when the data changes an offset counts again, while a cursor keeps its place.
+    """
+    offset: Int
+
     """Return the breeds after the breed of this cursor."""
     after: String
 
@@ -1481,6 +1541,11 @@ type Pattern implements Node & Attribute {
     """
     first: Int
 
+    """
+    Skip this many breeds from the start of the range, in the order asked for, then return `first` breeds: for page numbers (`offset: (page - 1) * first`). 0 or more, and only together with first, not with last, after or before. An offset at or past the end returns no breeds, with totalCount and pageInfo as usual. To go on from an offset page, pass its endCursor as after. Prefer cursors to page through a list: when the data changes an offset counts again, while a cursor keeps its place.
+    """
+    offset: Int
+
     """Return the breeds after the breed of this cursor."""
     after: String
 
@@ -1569,6 +1634,11 @@ type EyeColor implements Node & Attribute {
     """
     first: Int
 
+    """
+    Skip this many breeds from the start of the range, in the order asked for, then return `first` breeds: for page numbers (`offset: (page - 1) * first`). 0 or more, and only together with first, not with last, after or before. An offset at or past the end returns no breeds, with totalCount and pageInfo as usual. To go on from an offset page, pass its endCursor as after. Prefer cursors to page through a list: when the data changes an offset counts again, while a cursor keeps its place.
+    """
+    offset: Int
+
     """Return the breeds after the breed of this cursor."""
     after: String
 
@@ -1652,6 +1722,11 @@ type EarType implements Node & Attribute {
     """
     first: Int
 
+    """
+    Skip this many breeds from the start of the range, in the order asked for, then return `first` breeds: for page numbers (`offset: (page - 1) * first`). 0 or more, and only together with first, not with last, after or before. An offset at or past the end returns no breeds, with totalCount and pageInfo as usual. To go on from an offset page, pass its endCursor as after. Prefer cursors to page through a list: when the data changes an offset counts again, while a cursor keeps its place.
+    """
+    offset: Int
+
     """Return the breeds after the breed of this cursor."""
     after: String
 
@@ -1730,6 +1805,11 @@ type TailType implements Node & Attribute {
     """
     first: Int
 
+    """
+    Skip this many breeds from the start of the range, in the order asked for, then return `first` breeds: for page numbers (`offset: (page - 1) * first`). 0 or more, and only together with first, not with last, after or before. An offset at or past the end returns no breeds, with totalCount and pageInfo as usual. To go on from an offset page, pass its endCursor as after. Prefer cursors to page through a list: when the data changes an offset counts again, while a cursor keeps its place.
+    """
+    offset: Int
+
     """Return the breeds after the breed of this cursor."""
     after: String
 
@@ -1805,6 +1885,11 @@ type Disease implements Node & Attribute {
     Return at most this many breeds from the start of the range (0 to 2,000). Defaults to 100 when neither first nor last is given; not together with last.
     """
     first: Int
+
+    """
+    Skip this many breeds from the start of the range, in the order asked for, then return `first` breeds: for page numbers (`offset: (page - 1) * first`). 0 or more, and only together with first, not with last, after or before. An offset at or past the end returns no breeds, with totalCount and pageInfo as usual. To go on from an offset page, pass its endCursor as after. Prefer cursors to page through a list: when the data changes an offset counts again, while a cursor keeps its place.
+    """
+    offset: Int
 
     """Return the breeds after the breed of this cursor."""
     after: String
@@ -2257,15 +2342,25 @@ enum BreedOrderField {
   The date `Breed.updatedAt` returns in the language asked for; breeds of the same date by slug.
   """
   UPDATED_AT
+
+  """
+  The breed's height (`heightCm`): its min, or its max when only that is known. Breeds of the same height by name in the language asked for, then by slug. Breeds whose height is not known come last in both directions.
+  """
+  HEIGHT
+
+  """
+  The breed's weight (`weightKg`): its min, or its max when only that is known. Breeds of the same weight by name in the language asked for, then by slug. Breeds whose weight is not known come last in both directions.
+  """
+  WEIGHT
 }
 
 """Which way to order."""
 enum OrderDirection {
-  """From the first to the last: A to Z, oldest first."""
+  """From the first to the last: A to Z, oldest first, smallest first."""
   ASC
 
   """
-  From the last to the first: Z to A, newest first. The exact reverse of ASC, ties included.
+  From the last to the first: Z to A, newest first, largest first. The exact reverse of ASC, ties included, except that breeds of unknown height or weight stay last.
   """
   DESC
 }
@@ -2436,6 +2531,11 @@ type KennelClub implements Node {
     """
     first: Int
 
+    """
+    Skip this many breeds from the start of the range, in the order asked for, then return `first` breeds: for page numbers (`offset: (page - 1) * first`). 0 or more, and only together with first, not with last, after or before. An offset at or past the end returns no breeds, with totalCount and pageInfo as usual. To go on from an offset page, pass its endCursor as after. Prefer cursors to page through a list: when the data changes an offset counts again, while a cursor keeps its place.
+    """
+    offset: Int
+
     """Return the breeds after the breed of this cursor."""
     after: String
 
@@ -2520,6 +2620,11 @@ type KennelClubGroup implements Node {
     Return at most this many breeds from the start of the range (0 to 2,000). Defaults to 100 when neither first nor last is given; not together with last.
     """
     first: Int
+
+    """
+    Skip this many breeds from the start of the range, in the order asked for, then return `first` breeds: for page numbers (`offset: (page - 1) * first`). 0 or more, and only together with first, not with last, after or before. An offset at or past the end returns no breeds, with totalCount and pageInfo as usual. To go on from an offset page, pass its endCursor as after. Prefer cursors to page through a list: when the data changes an offset counts again, while a cursor keeps its place.
+    """
+    offset: Int
 
     """Return the breeds after the breed of this cursor."""
     after: String

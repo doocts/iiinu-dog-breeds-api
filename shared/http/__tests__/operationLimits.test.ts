@@ -334,6 +334,12 @@ describe("the cost limit", () => {
     expect(costOf("{ breeds(first: 0) { totalCount } }")).toBeGreaterThanOrEqual(10);
   });
 
+  it("costs an offset page as much as the same page from the start", () => {
+    const page = (offset: string) =>
+      `{ breeds(first: 50${offset}) { nodes { slug colors { breeds(first: 5${offset}) { totalCount } } } } }`;
+    expect(costOf(page(", offset: 1000"))).toBe(costOf(page("")));
+  });
+
   it("takes a page size given in a variable", async () => {
     const source = `query ($size: Int) ${aliased(20, "breeds(first: $size) { nodes { size { breedIds } } }")}`;
     expect((await run(source, { size: 2000 })).errors?.[0]?.extensions).toMatchObject({
