@@ -1,7 +1,6 @@
 name: トイ・ブル・テリア
 reading: トイ・ブル・テリア
-alternativeNames:
-  - トイブルテリア
+alternativeNames: []
 description: |-
   トイ・ブル・テリアはイギリス原産の絶滅した小型犬種です。ブル・テリアをさらに小型化した愛玩用として開発され、闘犬やネズミ狩りからコンパニオン犬へと役割を変えました。卵型の特徴的な頭部と遊び心あふれる性格が魅力です。
 history: |-
@@ -17,4 +16,4 @@ notes: |-
 origin: |-
   イングランド
 isHumanReviewed: false
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-30"

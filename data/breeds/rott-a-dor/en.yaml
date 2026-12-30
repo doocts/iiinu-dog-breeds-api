@@ -1,7 +1,6 @@
 name: Rott-a-Dor
 alternativeNames:
   - Labrottie
-  - Rottador
 description: |-
   The Rott-a-Dor is a mixed-breed dog produced by crossing the Rottweiler with the Labrador Retriever. It is one of the designer dogs developed in the United States and is not recognised as a formal breed. It was bred in the hope of combining the sturdiness of the Rottweiler with the friendliness of the Labrador. Because both parent breeds are large dogs, it generally grows into a big, solidly built dog.
 history: |-
@@ -17,4 +16,4 @@ notes: |-
 origin: |-
   United States
 isHumanReviewed: false
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-30"

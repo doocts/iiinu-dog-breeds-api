@@ -1,6 +1,5 @@
 name: Klamath-Indian Dog
-alternativeNames:
-  - Klamath Indian Dog
+alternativeNames: []
 description: |-
   The Klamath-Indian Dog is a rare sled-pulling breed originating from the United States, bred exclusively by the Klamath tribe. Primarily used for pulling sleds as a means of transportation, it also served as a hunting and guard dog. It features a muscular, powerful build with a thick long coat for insulation and a distinctive naturally short tail. Loyal and obedient with a stable temperament, it remains largely unknown outside its native region without kennel club recognition.
 history: |-
@@ -16,4 +15,4 @@ notes: |-
 origin: |-
   United States, Oregon-California border, Klamath tribe territory
 isHumanReviewed: false
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-30"

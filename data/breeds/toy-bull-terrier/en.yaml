@@ -1,6 +1,5 @@
 name: Toy Bull Terrier
-alternativeNames:
-  - Toy Bullterrier
+alternativeNames: []
 description: |-
   The Toy Bull Terrier is an extinct small breed originating from England. Developed as an even smaller version of the Bull Terrier for companionship, it transitioned from fighting and ratting to a pet role. It is known for its distinctive egg-shaped head and playful personality.
 history: |-
@@ -16,4 +15,4 @@ notes: |-
 origin: |-
   England
 isHumanReviewed: false
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-30"

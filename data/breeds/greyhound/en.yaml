@@ -1,7 +1,6 @@
 name: Greyhound
 alternativeNames:
   - English Greyhound
-  - Greyhound
 description: |-
   The Greyhound is a sighthound originating from England, known for its lean, muscular build and world-class speed. With a long history as a hunting and racing dog, it is now popular as a gentle family companion and show dog. Its short coat is easy to maintain, and it is calm indoors. It displays remarkable agility during exercise but prefers a quiet lifestyle otherwise. Relying on keen eyesight to pursue prey, its superior athleticism is its hallmark.
 history: |-
@@ -17,4 +16,4 @@ notes: |-
 origin: |-
   England
 isHumanReviewed: false
-updatedAt: "2026-12-17"
+updatedAt: "2026-12-30"

@@ -1,4 +1,6 @@
 slug: cavalier-king-charles-spaniel
+formerSlugs:
+  - ruby-cavalier
 heightCm: { min: 30, max: 33 }
 weightKg: { min: 5.4, max: 8.2 }
 lifeExpectancyYears: 11.5
@@ -63,4 +65,4 @@ recognitions:
   - kennelClub: ukc
     group: companion-dog
     status: recognized
-updatedAt: "2026-12-17"
+updatedAt: "2026-12-30"

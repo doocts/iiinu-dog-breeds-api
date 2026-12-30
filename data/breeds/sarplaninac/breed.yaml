@@ -1,4 +1,6 @@
 slug: sarplaninac
+formerSlugs:
+  - sar-tip
 heightCm: { min: 58, max: 62 }
 weightKg: { min: 30, max: 45 }
 lifeExpectancyYears: 12
@@ -45,4 +47,4 @@ recognitions:
   - kennelClub: ukc
     group: guardian-dog
     status: recognized
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-30"

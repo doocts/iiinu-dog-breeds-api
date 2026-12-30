@@ -1,6 +1,5 @@
 name: Naga Dog
-alternativeNames:
-  - Naga Dog
+alternativeNames: []
 description: |-
   The Naga Dog is a rare breed originating from Nagaland in Northeast India. Long bred by the Naga people, it has been essential for hunting and guarding. Resembling the Chow Chow with its rich long coat, it boasts a sturdy build adapted to harsh environments. Loyal and brave, it forms strong bonds with owners and excels in tracking wild game. With a dwindling population today, preservation is a key challenge. Deeply embedded in Naga culture, it symbolizes their traditions.
 history: |-
@@ -16,4 +15,4 @@ notes: |-
 origin: |-
   Nagaland
 isHumanReviewed: false
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-30"
