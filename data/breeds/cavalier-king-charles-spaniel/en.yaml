@@ -1,5 +1,8 @@
 name: Cavalier King Charles Spaniel
-alternativeNames: []
+alternativeNames:
+  - Ruby Cavalier
+  - Ruby Cavalier King Charles Spaniel
+  - CKCS
 description: |-
   The Cavalier King Charles Spaniel is a small dog with elegant movement and large expressive eyes. Featuring a silky medium-length coat, this affectionate and gentle breed bonds closely with families. Originating from British royalty, they balance indoor relaxation with moderate exercise as ideal companions. While prone to heart and neurological issues, proper care ensures a long healthy life.
 history: |-
@@ -15,4 +18,4 @@ notes: |-
 origin: |-
   United Kingdom
 isHumanReviewed: true
-updatedAt: "2026-12-17"
+updatedAt: "2026-12-30"

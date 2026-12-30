@@ -1,4 +1,6 @@
 slug: kangal-shepherd-dog
+formerSlugs:
+  - coban-kopegi
 heightCm: { min: 63, max: 80 }
 weightKg: { min: 40, max: 60 }
 lifeExpectancyYears: 12
@@ -51,4 +53,4 @@ recognitions:
   - kennelClub: ukc
     group: guardian-dog
     status: recognized
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-30"

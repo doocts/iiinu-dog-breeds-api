@@ -1,4 +1,6 @@
 slug: cu-sith
+formerSlugs:
+  - cu
 size: giant
 status: legendary
 coatType: long
@@ -20,4 +22,4 @@ tailTypes:
   - other
 diseases: []
 recognitions: []
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-30"
