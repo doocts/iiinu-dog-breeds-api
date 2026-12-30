@@ -2,7 +2,7 @@
 
 The Iiinu Dog Breeds API serves data on more than 1,000 dog breeds in English and Japanese, over GraphQL. This guide explains how the API behaves. The schema, with a description on every type, field and argument, is in the playground and in [`shared/schema/__tests__/__snapshots__/schema.graphql`](../shared/schema/__tests__/__snapshots__/schema.graphql).
 
-> This guide describes the API on a branch that is [being rebuilt](../README.md#this-branch-is-being-rebuilt). Until the rebuilt API is released, `https://api.iiinu.io/graphql` serves the previous one; [migrating-to-v2.md](./migrating-to-v2.md) maps the previous contract to this one.
+> This guide describes the [rebuilt API](../README.md#the-api-is-being-rebuilt). Until the rebuilt API is released, `https://api.iiinu.io/graphql` serves the previous one; [migrating-to-v2.md](./migrating-to-v2.md) maps the previous contract to this one.
 
 ---
 

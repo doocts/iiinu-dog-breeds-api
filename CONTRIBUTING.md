@@ -136,7 +136,7 @@ A picture's URL holds the slug (`breeds/<slug>/side.png` on the image host), and
 
 A change to `data/` is a release like a change to the code. When it is merged into `main`, the Deploy workflow builds the dataset from `data/` and deploys the Worker with it bundled, so the data and the code go live together ([worker/README.md](./worker/README.md#the-bundled-data)). To undo a release, roll the Worker back to the previous version: its data comes back with it.
 
-The API is being rebuilt (see the [README](./README.md#this-branch-is-being-rebuilt)): until the rebuilt API is released, `api.iiinu.io` serves the previous one, and a correction made in `data/` reaches it with that release.
+The API is being rebuilt (see the [README](./README.md#the-api-is-being-rebuilt)): until the rebuilt API is released, `api.iiinu.io` serves the previous one, and a correction made in `data/` reaches it with that release.
 
 ---
 
