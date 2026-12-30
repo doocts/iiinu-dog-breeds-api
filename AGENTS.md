@@ -21,7 +21,7 @@ pnpm test                              # Vitest (Node)
 pnpm test:worker                       # Vitest in workerd, against the bundled data
 ```
 
-Run `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm test:worker` before opening a pull request. Do not run the `worker:release` or `worker:deploy` scripts: they change production.
+Run `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm test:worker` before opening a pull request. Do not run the `worker:release`, `worker:deploy` or `upload:images` scripts (`upload:images --dry-run` is fine): they change production.
 
 ## Rules
 
@@ -31,7 +31,7 @@ Run `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm test:worker` before ope
 - **Registry**: languages, attribute kinds and breed fields are listed once, in `shared/registry/`; the GraphQL types, the `Locale` enum and the data checks come from it. Adding a kind, a language or a kennel club is described in [CONTRIBUTING.md](CONTRIBUTING.md#breed-data).
 - **Read strategy**: there is no database. The rows built from `data/` (`shared/dataset/`) are bundled with the Worker and built by Node at start-up; the first request of an isolate (or the process) builds one frozen in-memory snapshot from them (`shared/schema/snapshot.ts`), which every request shares. Resolvers read only the snapshot and do no I/O. Never change a snapshot value in place. See [CONTRIBUTING.md](CONTRIBUTING.md#read-strategy).
 - **Schema snapshot**: `shared/schema/__tests__/__snapshots__/schema.graphql` is the public contract, and every type, field and argument has a description. Update it on purpose and read the diff; graphql blocks in the docs run as tests.
-- **Images**: the image host is the constant `IMAGE_BASE_URL` in `shared/schema/images.ts`; the tables hold paths.
+- **Images**: the image host is the constant `IMAGE_BASE_URL` in `shared/schema/images.ts`; the tables hold paths, which hold a hash of each picture's bytes (`breedImagePath` in `shared/dataset/build.ts`).
 - **One name per concept**: the same English term in the dataset's table, the GraphQL type, the data folder and the slug (`breedType` / `BreedType` / `breed-types`). Texts are rows per language, not `xxxEn` / `xxxJa` columns.
 - **Breed data**: edit the YAML in `data/` and follow the [data guide](data/README.md); run `pnpm lint:data`. `isHumanReviewed: true` is set only after a person has read the change.
 - **Tests**: write a test when you can name the realistic bug it catches. Test behaviour through public entry points (a GraphQL request, an exported helper), not internals. Test logic in `shared/` once there, and only the wiring in each runtime.
