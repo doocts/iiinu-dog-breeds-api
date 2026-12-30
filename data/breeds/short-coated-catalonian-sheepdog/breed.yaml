@@ -1,4 +1,6 @@
-slug: short-coated-catalnian-sheepdog
+slug: short-coated-catalonian-sheepdog
+formerSlugs:
+  - short-coated-catalnian-sheepdog
 heightCm: { min: 46, max: 51 }
 weightKg: { min: 16, max: 27 }
 lifeExpectancyYears: 12
