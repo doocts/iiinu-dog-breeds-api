@@ -3,7 +3,7 @@ heightCm: { min: 40, max: 50 }
 weightKg: { min: 10, max: 20 }
 size: medium
 breedType: landrace
-status: extinct
+status: endangered
 coatType: short
 bodyShape: rectangular
 headShape: mesocephalic
