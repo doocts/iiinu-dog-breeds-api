@@ -3,10 +3,10 @@
  * connection every attribute value, disease, kennel club and group lists its breeds with.
  *
  * Everything is worked out in the snapshot's memory (snapshot.ts). Each language's list is
- * built once, ordered both ways; a value's breeds are kept in each order once first asked for,
- * so its connection walks only its own breeds; a filter is the intersection of the breeds of
- * the values it names, and a search a substring test of the folded names. A page is a slice
- * found by binary search from its cursor.
+ * built once, in every order and direction; a value's breeds are kept in each order once first
+ * asked for, so its connection walks only its own breeds; a filter is the intersection of the
+ * breeds of the values it names, and a search a substring test of the folded names. A page is a
+ * slice found by binary search from its cursor, or counted from the start with `offset`.
  */
 
 import {
@@ -38,6 +38,20 @@ import {
 export const MAX_PAGE_SIZE = 2000;
 export const DEFAULT_PAGE_SIZE = 100;
 
+// --- Orders ---------------------------------------------------------------------------------
+
+const ORDER_FIELDS = ["NAME", "UPDATED_AT", "HEIGHT", "WEIGHT"] as const;
+const DIRECTIONS = ["ASC", "DESC"] as const;
+type OrderField = (typeof ORDER_FIELDS)[number];
+type Direction = (typeof DIRECTIONS)[number];
+export type BreedOrder = Readonly<{ field: OrderField; direction: Direction }>;
+
+/** An order as one string, to key what is kept per order. */
+export const orderKey = (order: BreedOrder): string => `${order.field}:${order.direction}`;
+
+/** The orders whose breeds without a value come last in both directions. */
+const isSizeField = (field: OrderField) => field === "HEIGHT" || field === "WEIGHT";
+
 /** A breed as the list orders, filters and searches it in one language. */
 export type BreedListEntry = Readonly<{
   record: BreedRecord;
@@ -45,23 +59,84 @@ export type BreedListEntry = Readonly<{
   nameKey: CollationKey;
   /** What Breed.updatedAt returns in the language. */
   updatedAt: string;
+  /** What HEIGHT and WEIGHT compare: the range's min, or its max when only that is known. */
+  heightKey: number | null;
+  weightKey: number | null;
   isHumanReviewed: boolean;
   /** The names a search matches, as a search compares them (searchTextOf). */
   searchTexts: readonly SearchText[];
 }>;
 
-/** Every breed in one language, in both orders. */
-export type BreedListIndex = Readonly<{
-  /** In the language's order (by nameKey, then slug). */
-  byName: readonly BreedListEntry[];
-  /** By updatedAt, then slug. */
-  byUpdatedAt: readonly BreedListEntry[];
-  /** Each breed's place in `byName` and in `byUpdatedAt`, by slug. */
-  nameRank: ReadonlyMap<string, number>;
-  updatedAtRank: ReadonlyMap<string, number>;
+/** Every breed in one language in one order, and each breed's place in it by slug. */
+export type OrderedBreeds = Readonly<{
+  entries: readonly BreedListEntry[];
+  places: ReadonlyMap<string, number>;
 }>;
 
+/** Every breed in one language, in every order (by orderKey). */
+export type BreedListIndex = Readonly<{ orders: ReadonlyMap<string, OrderedBreeds> }>;
+
+/** The breeds of `index` in `order`. */
+export const orderedBreeds = (index: BreedListIndex, order: BreedOrder): OrderedBreeds => {
+  const ordered = index.orders.get(orderKey(order));
+  // indexBreedList builds every order the enum has.
+  if (!ordered) throw new Error(`The breed list has no order ${orderKey(order)}`);
+  return ordered;
+};
+
 const compareText = (left: string, right: string) => (left < right ? -1 : left > right ? 1 : 0);
+
+/**
+ * Where a breed stands in an order. `primary` is what the order compares first: null for NAME,
+ * the date for UPDATED_AT, the height or weight (null when unknown) for HEIGHT and WEIGHT.
+ * `name` breaks ties of HEIGHT and WEIGHT and is the whole key of NAME; UPDATED_AT has none.
+ * The slug comes last, so no two breeds stand in the same place.
+ */
+type Position = Readonly<{
+  primary: string | number | null;
+  name: CollationKey | null;
+  slug: string;
+}>;
+
+const positionOf = (entry: BreedListEntry, field: OrderField): Position => {
+  const slug = entry.record.breed.slug;
+  switch (field) {
+    case "NAME":
+      return { primary: null, name: entry.nameKey, slug };
+    case "UPDATED_AT":
+      return { primary: entry.updatedAt, name: null, slug };
+    case "HEIGHT":
+      return { primary: entry.heightKey, name: entry.nameKey, slug };
+    case "WEIGHT":
+      return { primary: entry.weightKey, name: entry.nameKey, slug };
+  }
+};
+
+const comparePrimary = (left: Position["primary"], right: Position["primary"]) =>
+  typeof left === "number" && typeof right === "number"
+    ? left - right
+    : typeof left === "string" && typeof right === "string"
+      ? compareText(left, right)
+      : 0;
+
+/**
+ * Compares positions as `order` runs in `locale`. DESC is the mirror of ASC, ties included,
+ * except that a breed without a height or weight comes last in both directions.
+ */
+const orderComparator = (order: BreedOrder, locale: LocaleCode) => {
+  const compareNames = collationComparator(locale);
+  const sign = order.direction === "ASC" ? 1 : -1;
+  const unknownLast = isSizeField(order.field);
+  return (left: Position, right: Position): number =>
+    (unknownLast ? Number(left.primary === null) - Number(right.primary === null) : 0) ||
+    sign *
+      (comparePrimary(left.primary, right.primary) ||
+        (left.name && right.name ? compareNames(left.name, right.name) : 0) ||
+        compareText(left.slug, right.slug));
+};
+
+/** The key HEIGHT or WEIGHT orders a range by. */
+const sizeKeyOf = (min: number | null, max: number | null) => min ?? max;
 
 const entryOf = (locale: LocaleCode, record: BreedRecord): BreedListEntry => {
   const text = record.translations.get(locale);
@@ -78,37 +153,44 @@ const entryOf = (locale: LocaleCode, record: BreedRecord): BreedListEntry => {
     record,
     nameKey: collationKeyOf(locale, text),
     updatedAt: breedUpdatedAt(record.breed, text),
+    heightKey: sizeKeyOf(record.breed.heightMin, record.breed.heightMax),
+    weightKey: sizeKeyOf(record.breed.weightMin, record.breed.weightMax),
     isHumanReviewed: text.isHumanReviewed,
     searchTexts: [...new Set(names.filter((name) => name !== null))].map(searchTextOf),
   };
 };
 
-/** Every breed of `records` in `locale`, ordered both ways. */
+/** Every breed of `records` in `locale`, in every order. */
 export const indexBreedList = (
   locale: LocaleCode,
   records: readonly BreedRecord[],
 ): BreedListIndex => {
-  const compareNames = collationComparator(locale);
-  const byName = records
-    .map((record) => entryOf(locale, record))
-    .sort(
-      (left, right) =>
-        compareNames(left.nameKey, right.nameKey) ||
-        compareText(left.record.breed.slug, right.record.breed.slug),
+  const entries = records.map((record) => entryOf(locale, record));
+  const ordered = (list: BreedListEntry[]): OrderedBreeds => ({
+    entries: frozenList(list),
+    places: frozenMap(list.map((entry, place) => [entry.record.breed.slug, place])),
+  });
+  const orders: [string, OrderedBreeds][] = [];
+  for (const field of ORDER_FIELDS) {
+    const compare = orderComparator({ field, direction: "ASC" }, locale);
+    const ascending = entries
+      .map((entry) => ({ entry, position: positionOf(entry, field) }))
+      .sort((left, right) => compare(left.position, right.position))
+      .map(({ entry }) => entry);
+    // DESC mirrors ASC, except that the breeds without a value stay last: each run reversed.
+    const known = isSizeField(field)
+      ? ascending.filter((entry) => positionOf(entry, field).primary !== null).length
+      : ascending.length;
+    const descending = [
+      ...ascending.slice(0, known).reverse(),
+      ...ascending.slice(known).reverse(),
+    ];
+    orders.push(
+      [orderKey({ field, direction: "ASC" }), ordered(ascending)],
+      [orderKey({ field, direction: "DESC" }), ordered(descending)],
     );
-  const byUpdatedAt = [...byName].sort(
-    (left, right) =>
-      compareText(left.updatedAt, right.updatedAt) ||
-      compareText(left.record.breed.slug, right.record.breed.slug),
-  );
-  const ranks = (entries: readonly BreedListEntry[]) =>
-    frozenMap(entries.map((entry, place) => [entry.record.breed.slug, place]));
-  return {
-    byName: frozenList(byName),
-    byUpdatedAt: frozenList(byUpdatedAt),
-    nameRank: ranks(byName),
-    updatedAtRank: ranks(byUpdatedAt),
-  };
+  }
+  return { orders: frozenMap(orders) };
 };
 
 // --- Filter ---------------------------------------------------------------------------------
@@ -230,18 +312,6 @@ const allowedBreeds = (filter: BreedFilter, reference: Reference): Set<string> |
 
 // --- Cursors --------------------------------------------------------------------------------
 
-const ORDER_FIELDS = ["NAME", "UPDATED_AT"] as const;
-const DIRECTIONS = ["ASC", "DESC"] as const;
-type OrderField = (typeof ORDER_FIELDS)[number];
-type Direction = (typeof DIRECTIONS)[number];
-type BreedOrder = { field: OrderField; direction: Direction };
-
-/**
- * Where a breed stands in an order: for NAME its collation key, for UPDATED_AT its date, then
- * its slug.
- */
-type Position = { value: CollationKey | string; slug: string };
-
 /**
  * What a cursor holds: the order and language it was made for and the breed's position in
  * it. The position, not an offset or a row number, so that a cursor still points between the
@@ -253,28 +323,57 @@ const isLocale = (value: unknown): value is LocaleCode =>
   LOCALES.some((locale) => locale.code === value);
 
 /**
- * A NAME cursor holds the key as written; the heading and folded key follow from it. Characters
- * past ASCII are written as JSON escapes, since base64 takes only one byte per character.
+ * A cursor holds the order's value as written: for NAME the key, for UPDATED_AT the date, for
+ * HEIGHT and WEIGHT the size (or null) and the key; the heading and folded key follow from the
+ * key. Characters past ASCII are written as JSON escapes, since base64 takes only one byte per
+ * character.
  */
-const encodeCursor = ({ order, locale, position }: Cursor) =>
-  toBase64Url(
-    JSON.stringify([
-      order.field,
-      order.direction,
-      locale,
-      typeof position.value === "string" ? position.value : position.value.key,
-      position.slug,
-    ]).replace(
+const encodeCursor = ({ order, locale, position }: Cursor) => {
+  const name = position.name?.key ?? null;
+  const value =
+    order.field === "NAME"
+      ? name
+      : order.field === "UPDATED_AT"
+        ? position.primary
+        : [position.primary, name];
+  return toBase64Url(
+    JSON.stringify([order.field, order.direction, locale, value, position.slug]).replace(
       /[\u0080-\uffff]/g,
       (character) => `\\u${character.charCodeAt(0).toString(16).padStart(4, "0")}`,
     ),
   );
+};
 
 const isDate = (value: unknown): value is string =>
   typeof value === "string" &&
   /^\d{4}-\d{2}-\d{2}$/.test(value) &&
   !Number.isNaN(Date.parse(value)) &&
   new Date(value).toISOString().startsWith(value);
+
+const isKey = (value: unknown): value is string => typeof value === "string" && value !== "";
+
+/** The position a cursor's value and slug stand for in `field`, or null for a malformed one. */
+const positionFrom = (
+  field: OrderField,
+  locale: LocaleCode,
+  value: unknown,
+  slug: string,
+): Position | null => {
+  const nameOf = (key: string) => collationKeyOf(locale, { name: key, reading: null });
+  switch (field) {
+    case "NAME":
+      return isKey(value) ? { primary: null, name: nameOf(value), slug } : null;
+    case "UPDATED_AT":
+      return isDate(value) ? { primary: value, name: null, slug } : null;
+    case "HEIGHT":
+    case "WEIGHT": {
+      if (!Array.isArray(value) || value.length !== 2) return null;
+      const [size, key]: unknown[] = value;
+      if (size !== null && !(typeof size === "number" && Number.isFinite(size))) return null;
+      return isKey(key) ? { primary: size, name: nameOf(key), slug } : null;
+    }
+  }
+};
 
 const decodeCursor = (text: string): Cursor | null => {
   const json = fromBase64Url(text);
@@ -286,37 +385,17 @@ const decodeCursor = (text: string): Cursor | null => {
     return null;
   }
   if (!Array.isArray(parts) || parts.length !== 5) return null;
-  const [field, direction, locale, , slug]: unknown[] = parts;
+  const [field, direction, locale, value, slug]: unknown[] = parts;
   if (!ORDER_FIELDS.includes(field as OrderField)) return null;
   if (!DIRECTIONS.includes(direction as Direction)) return null;
-  if (!isLocale(locale) || typeof slug !== "string" || slug === "") return null;
-  let value: CollationKey | string;
-  if (field === "NAME") {
-    if (typeof parts[3] !== "string" || parts[3] === "") return null;
-    value = collationKeyOf(locale, { name: parts[3], reading: null });
-  } else {
-    if (!isDate(parts[3])) return null;
-    value = parts[3];
-  }
+  if (!isLocale(locale) || !isKey(slug)) return null;
+  const position = positionFrom(field as OrderField, locale, value, slug);
+  if (!position) return null;
   return {
     order: { field: field as OrderField, direction: direction as Direction },
     locale,
-    position: { value, slug },
+    position,
   };
-};
-
-const positionOf = (entry: BreedListEntry, field: OrderField): Position => ({
-  value: field === "NAME" ? entry.nameKey : entry.updatedAt,
-  slug: entry.record.breed.slug,
-});
-
-/** Compares positions of one order and language, as the list is ordered. */
-const positionComparator = (locale: LocaleCode) => {
-  const compareNames = collationComparator(locale);
-  return (left: Position, right: Position) =>
-    (typeof left.value === "string" || typeof right.value === "string"
-      ? compareText(String(left.value), String(right.value))
-      : compareNames(left.value, right.value)) || compareText(left.slug, right.slug);
 };
 
 // --- Connection -----------------------------------------------------------------------------
@@ -327,6 +406,7 @@ export type BreedConnectionArgs = Readonly<{
   after?: string | null;
   last?: number | null;
   before?: string | null;
+  offset?: number | null;
   orderBy?: BreedOrder | null;
 }>;
 
@@ -344,22 +424,46 @@ const checkSize = (context: GraphqlContext, name: string, size: number | null | 
     throw badInput(context, `\`${name}\` must be from 0 to ${MAX_PAGE_SIZE}, not ${size}.`);
 };
 
-/** The breeds a connection pages through, in ascending order. */
+const isGiven = <Value>(value: Value | null | undefined): value is Value =>
+  value !== null && value !== undefined;
+
+/** `offset` counts from the start of the list, so it goes with `first` alone. */
+const checkOffset = (context: GraphqlContext, args: BreedConnectionArgs) => {
+  const { offset, first, last, after, before } = args;
+  if (!isGiven(offset)) return;
+  if (offset < 0) throw badInput(context, `\`offset\` must be 0 or more, not ${offset}.`);
+  if (isGiven(last))
+    throw badInput(
+      context,
+      "Pass `offset` with `first`, not with `last`; `offset` counts from the start.",
+    );
+  if (isGiven(after) || isGiven(before))
+    throw badInput(
+      context,
+      `Pass \`offset\` or \`${isGiven(after) ? "after" : "before"}\`, not both; to go on from an offset page, pass its \`endCursor\` as \`after\` without \`offset\`.`,
+    );
+  if (!isGiven(first))
+    throw badInput(
+      context,
+      "Pass `first` with `offset`: how many breeds to return after the ones skipped.",
+    );
+};
+
+/** The breeds a connection pages through, in the order asked for. */
 const matchedBreeds = (
   reference: Reference,
   scope: BreedConnectionScope,
-  field: OrderField,
+  order: BreedOrder,
 ): readonly BreedListEntry[] => {
-  if ("value" in scope) return reference.scopedBreeds(scope.value, field);
-  const index = reference.breedList();
-  const ascending = field === "NAME" ? index.byName : index.byUpdatedAt;
+  if ("value" in scope) return reference.scopedBreeds(scope.value, order);
+  const ordered = orderedBreeds(reference.breedList(), order).entries;
   const { filter, search } = scope;
   const allowed = filter ? allowedBreeds(filter, reference) : null;
   const term = searchTermOf(search ?? "");
   const wantsReviewed = filter?.isHumanReviewed;
   const reviewed = wantsReviewed !== null && wantsReviewed !== undefined;
-  if (allowed === null && term === null && !reviewed) return ascending;
-  return ascending.filter(
+  if (allowed === null && term === null && !reviewed) return ordered;
+  return ordered.filter(
     (entry) =>
       (allowed === null || allowed.has(entry.record.breed.slug)) &&
       (!reviewed || entry.isHumanReviewed === wantsReviewed) &&
@@ -409,13 +513,13 @@ export const breedConnection = (
   scope: BreedConnectionScope,
   args: BreedConnectionArgs,
 ): BreedConnection => {
-  const { first, last, after, before } = args;
+  const { first, last, after, before, offset } = args;
   const order: BreedOrder = args.orderBy ?? { field: "NAME", direction: "ASC" };
   const { locale } = reference;
-  if (first !== null && first !== undefined && last !== null && last !== undefined)
-    throw badInput(context, "Pass `first` or `last`, not both.");
+  if (isGiven(first) && isGiven(last)) throw badInput(context, "Pass `first` or `last`, not both.");
   checkSize(context, "first", first);
   checkSize(context, "last", last);
+  checkOffset(context, args);
   const cursorOf = (name: string, text: string | null | undefined) => {
     if (text === null || text === undefined) return null;
     const cursor = decodeCursor(text);
@@ -442,35 +546,24 @@ export const breedConnection = (
     last ?? null,
     after ?? null,
     before ?? null,
+    offset ?? null,
   ]);
   const known = context.connections.get(memoKey);
   if (known) return known;
 
-  // Paged as the order runs: ascending as the list is sorted, or the mirror of it.
-  const matched = matchedBreeds(reference, scope, order.field);
+  const matched = matchedBreeds(reference, scope, order);
   const total = matched.length;
-  const ascending = order.direction === "ASC";
-  const compare = positionComparator(locale);
-  const below = (position: Position) => countBefore(matched, order.field, compare, position, false);
-  const atOrBelow = (position: Position) =>
-    countBefore(matched, order.field, compare, position, true);
-  let start = 0;
-  let end = total;
-  if (afterCursor) {
-    const { position } = afterCursor;
-    start = ascending ? atOrBelow(position) : total - below(position);
-  }
-  if (beforeCursor) {
-    const { position } = beforeCursor;
-    end = Math.max(start, ascending ? below(position) : total - atOrBelow(position));
-  }
-  const size = first ?? (last === null || last === undefined ? DEFAULT_PAGE_SIZE : null);
+  const compare = orderComparator(order, locale);
+  const count = (position: Position, orEqual: boolean) =>
+    countBefore(matched, order.field, compare, position, orEqual);
+  let start = afterCursor ? count(afterCursor.position, true) : 0;
+  let end = beforeCursor ? Math.max(start, count(beforeCursor.position, false)) : total;
+  if (isGiven(offset)) start = Math.min(offset, total);
+  const size = first ?? (isGiven(last) ? null : DEFAULT_PAGE_SIZE);
   if (size !== null) end = Math.min(end, start + size);
-  if (last !== null && last !== undefined) start = Math.max(start, end - last);
+  if (isGiven(last)) start = Math.max(start, end - last);
 
-  const page = ascending
-    ? matched.slice(start, end)
-    : matched.slice(total - end, total - start).reverse();
+  const page = matched.slice(start, end);
   const cursorFor = (entry: BreedListEntry) =>
     encodeCursor({ order, locale, position: positionOf(entry, order.field) });
   // Built only when asked for: a document that asks a connection for its totalCount alone,
@@ -541,13 +634,17 @@ const connectionTypeDefs = /* GraphQL */ `
     NAME
     "The date \`Breed.updatedAt\` returns in the language asked for; breeds of the same date by slug."
     UPDATED_AT
+    "The breed's height (\`heightCm\`): its min, or its max when only that is known. Breeds of the same height by name in the language asked for, then by slug. Breeds whose height is not known come last in both directions."
+    HEIGHT
+    "The breed's weight (\`weightKg\`): its min, or its max when only that is known. Breeds of the same weight by name in the language asked for, then by slug. Breeds whose weight is not known come last in both directions."
+    WEIGHT
   }
 
   "Which way to order."
   enum OrderDirection {
-    "From the first to the last: A to Z, oldest first."
+    "From the first to the last: A to Z, oldest first, smallest first."
     ASC
-    "From the last to the first: Z to A, newest first. The exact reverse of ASC, ties included."
+    "From the last to the first: Z to A, newest first, largest first. The exact reverse of ASC, ties included, except that breeds of unknown height or weight stay last."
     DESC
   }
 

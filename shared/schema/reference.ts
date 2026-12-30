@@ -5,7 +5,7 @@
 import type * as Rows from "../dataset/rows";
 import { ATTRIBUTE_KINDS, type AttributeKindName } from "../registry/attributes";
 import type { LocaleCode } from "../registry/locales";
-import type { BreedListEntry, BreedListIndex } from "./breedList";
+import type { BreedListEntry, BreedListIndex, BreedOrder } from "./breedList";
 import { frozenList, frozenMap } from "./frozen";
 import type { BreedScope, Snapshot } from "./snapshot";
 import { childrenIndex } from "./tree";
@@ -121,7 +121,7 @@ export type Reference = Readonly<{
   /** Every breed as the list orders, filters and searches it, built when first asked for. */
   breedList: () => BreedListIndex;
   /** A value's breeds in an order of the list, built when first asked for and kept. */
-  scopedBreeds: (scope: BreedScope, field: "NAME" | "UPDATED_AT") => readonly BreedListEntry[];
+  scopedBreeds: (scope: BreedScope, order: BreedOrder) => readonly BreedListEntry[];
 }>;
 
 export const indexAttributes = (

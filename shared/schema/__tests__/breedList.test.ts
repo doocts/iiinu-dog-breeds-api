@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { SourceBreed, SourceData } from "../../data/load";
-import { createTestApi } from "./testApi";
+import { createTestApi, REAL_DATA } from "./testApi";
 
 /*
  * The fixture tree has four breeds. By name in English: affenpinscher, akita,
@@ -274,6 +274,232 @@ describe("order", () => {
       const next = await breeds(`${orderBy}, first: 2, after: "${first.pageInfo.endCursor}"`);
       expect([slugsOf(first), slugsOf(next)]).toEqual(expected);
     }
+  });
+});
+
+describe("order by size", () => {
+  /*
+   * Heights: affenpinscher 25 to 99 (its min counts), akita up to 35 (no min, so its max
+   * counts), shiba-inu 35 to 41, norwegian-elkhound unknown. akita and shiba-inu tie at 35, and
+   * their names order the other way round in Japanese. Weights: shiba-inu alone has one.
+   */
+  const sized = createTestApi({
+    change: (data) => {
+      breedIn(data, "affenpinscher").heightCm = { min: 25, max: 99 };
+      breedIn(data, "akita").heightCm = { max: 35 };
+    },
+  });
+  const slugsIn = async (args: string) => {
+    const data = await sized.executeQuery(`{ breeds(${args}, first: 2000) { nodes { slug } } }`);
+    return slugsOf(data.breeds as Connection);
+  };
+
+  it.each([
+    ["ASC", "EN", ["affenpinscher", "akita", "shiba-inu", "norwegian-elkhound"]],
+    ["ASC", "JA", ["affenpinscher", "shiba-inu", "akita", "norwegian-elkhound"]],
+    ["DESC", "EN", ["shiba-inu", "akita", "affenpinscher", "norwegian-elkhound"]],
+    ["DESC", "JA", ["akita", "shiba-inu", "affenpinscher", "norwegian-elkhound"]],
+  ])(
+    "orders by height %s in %s: the min when known, else the max, ties by the language's name order, unknown last",
+    async (direction, locale, expected) => {
+      expect(
+        await slugsIn(`orderBy: { field: HEIGHT, direction: ${direction} }, locale: ${locale}`),
+      ).toEqual(expected);
+    },
+  );
+
+  it("orders by weight, keeping the breeds of unknown weight last either way and mirrored among themselves", async () => {
+    expect(await slugsIn("orderBy: { field: WEIGHT }")).toEqual([
+      "shiba-inu",
+      "affenpinscher",
+      "akita",
+      "norwegian-elkhound",
+    ]);
+    expect(await slugsIn("orderBy: { field: WEIGHT, direction: DESC }")).toEqual([
+      "shiba-inu",
+      "norwegian-elkhound",
+      "akita",
+      "affenpinscher",
+    ]);
+  });
+
+  const removing = (slug: string) => (data: SourceData) => {
+    breedIn(data, "affenpinscher").heightCm = { min: 25, max: 99 };
+    breedIn(data, "akita").heightCm = { max: 35 };
+    data.breeds = data.breeds.filter((breed) => breed.slug !== slug);
+  };
+
+  it.each(
+    ["ASC", "DESC"].flatMap((direction) => ["EN", "JA"].map((locale) => [direction, locale])),
+  )(
+    "keeps a cursor between the same breeds, %s in %s, when a breed is removed",
+    async (direction, locale) => {
+      const args = `locale: ${locale}, orderBy: { field: HEIGHT, direction: ${direction} }`;
+      const data = await sized.executeQuery(`{ breeds(${args}) { ${CONNECTION} } }`);
+      const { edges } = data.breeds as Connection;
+      const order = edges.map((edge) => edge.node.slug);
+      for (const removed of order) {
+        const other = createTestApi({ change: removing(removed) });
+        for (const [place, { cursor }] of edges.entries()) {
+          const pages = await other.executeQuery(`{
+            after: breeds(${args}, after: "${cursor}") { nodes { slug } }
+            before: breeds(${args}, before: "${cursor}") { nodes { slug } }
+          }`);
+          const left = (slugs: string[]) => slugs.filter((slug) => slug !== removed);
+          expect({
+            removed,
+            cursorOf: order[place],
+            after: slugsOf(pages.after as Connection),
+            before: slugsOf(pages.before as Connection),
+          }).toEqual({
+            removed,
+            cursorOf: order[place],
+            after: left(order.slice(place + 1)),
+            before: left(order.slice(0, place)),
+          });
+        }
+      }
+    },
+  );
+
+  it("refuses a height cursor with the weight order or another language", async () => {
+    const data = await sized.executeQuery(
+      `{ breeds(orderBy: { field: HEIGHT }, first: 1) { pageInfo { endCursor } } }`,
+    );
+    const cursor = (data.breeds as Connection).pageInfo.endCursor;
+    for (const args of [
+      `orderBy: { field: WEIGHT }`,
+      `orderBy: { field: HEIGHT, direction: DESC }`,
+      `orderBy: { field: HEIGHT }, locale: JA`,
+    ]) {
+      const { errors } = await sized.runQuery(
+        `{ breeds(${args}, after: "${cursor}") { totalCount } }`,
+      );
+      expect(errors?.map((error) => error.extensions.code)).toEqual(["BAD_USER_INPUT"]);
+    }
+  });
+});
+
+describe("offset", () => {
+  it("skips that many breeds, then returns first, with cursors to go on from", async () => {
+    const page = await breeds("first: 1, offset: 1");
+    expect(slugsOf(page)).toEqual(["akita"]);
+    expect(page.pageInfo).toMatchObject({ hasNextPage: true, hasPreviousPage: true });
+    expect(page.totalCount).toBe(4);
+    const next = await breeds(`first: 1, after: "${page.pageInfo.endCursor}"`);
+    expect(slugsOf(next)).toEqual(["norwegian-elkhound"]);
+    const previous = await breeds(`last: 5, before: "${page.pageInfo.startCursor}"`);
+    expect(slugsOf(previous)).toEqual(["affenpinscher"]);
+  });
+
+  it.each([
+    ["at the end", 4],
+    ["past the end", 10],
+  ])(
+    "returns no breeds for an offset %s, with the count and a previous page",
+    async (_case, offset) => {
+      expect(await breeds(`first: 2, offset: ${offset}`)).toEqual({
+        edges: [],
+        nodes: [],
+        pageInfo: { hasNextPage: false, hasPreviousPage: true, startCursor: null, endCursor: null },
+        totalCount: 4,
+      });
+    },
+  );
+
+  it("has no previous page past the end of a list with no breeds", async () => {
+    const page = await breeds(`filter: { sizes: ["huge"] }, first: 2, offset: 3`);
+    expect(page.pageInfo).toMatchObject({ hasNextPage: false, hasPreviousPage: false });
+  });
+
+  it("tells two pages of different offsets apart in one request", async () => {
+    const data = await executeQuery(`{
+      one: breeds(first: 1, offset: 0) { nodes { slug } }
+      three: breeds(first: 1, offset: 2) { nodes { slug } }
+    }`);
+    expect([slugsOf(data.one as Connection), slugsOf(data.three as Connection)]).toEqual([
+      ["affenpinscher"],
+      ["norwegian-elkhound"],
+    ]);
+  });
+
+  it("pages a value's breeds too", async () => {
+    const data = await executeQuery(
+      `{ kennelClub(slug: "fci") { breeds(first: 1, offset: 2) { nodes { slug } totalCount } } }`,
+    );
+    expect(data.kennelClub).toEqual({ breeds: { nodes: [{ slug: "shiba-inu" }], totalCount: 3 } });
+  });
+
+  it.each([
+    ["a negative offset", "first: 1, offset: -1"],
+    ["an offset without first", "offset: 1"],
+    ["an offset with last", "last: 1, offset: 1"],
+    ["an offset with after", "first: 1, offset: 1, after: CURSOR"],
+    ["an offset with before", "first: 1, offset: 1, before: CURSOR"],
+  ])("rejects %s as bad input", async (_case, args) => {
+    const { pageInfo } = await breeds("first: 1");
+    const document = `{ breeds(${args.replace("CURSOR", `"${pageInfo.endCursor}"`)}) { totalCount } }`;
+    const { errors } = await runQuery(document);
+    expect(errors?.map((error) => [error.extensions.code, error.message])).toEqual([
+      ["BAD_USER_INPUT", expect.stringContaining("offset")],
+    ]);
+  });
+});
+
+describe("the whole list of the data", () => {
+  const real = createTestApi({ dataRoot: REAL_DATA });
+  const PAGE = "nodes { slug } pageInfo { hasNextPage hasPreviousPage startCursor endCursor }";
+  const page = async (args: string) => {
+    const data = await real.executeQuery(`{ breeds(${args}) { ${PAGE} totalCount } }`);
+    return data.breeds as Connection;
+  };
+
+  it.each(["ASC", "DESC"])(
+    "pages by cursor through the height order %s, forward and backward, as one page lists it",
+    async (direction) => {
+      const orderBy = `orderBy: { field: HEIGHT, direction: ${direction} }, locale: JA`;
+      const all = slugsOf(await page(`${orderBy}, first: 2000`));
+      expect(all.length).toBeGreaterThan(1000);
+      const forward: string[] = [];
+      let after: string | null = null;
+      for (;;) {
+        const next: Connection = await page(
+          `${orderBy}, first: 97${after ? `, after: "${after}"` : ""}`,
+        );
+        forward.push(...slugsOf(next));
+        if (!next.pageInfo.hasNextPage) break;
+        after = next.pageInfo.endCursor;
+      }
+      const backward: string[][] = [];
+      let before: string | null = null;
+      for (;;) {
+        const previous: Connection = await page(
+          `${orderBy}, last: 97${before ? `, before: "${before}"` : ""}`,
+        );
+        backward.unshift(slugsOf(previous));
+        if (!previous.pageInfo.hasPreviousPage) break;
+        before = previous.pageInfo.startCursor;
+      }
+      expect(forward).toEqual(all);
+      expect(backward.flat()).toEqual(all);
+    },
+  );
+
+  it.each([
+    ["by name", "orderBy: { field: NAME }", 100],
+    ["by name in Japanese, Z to A", "orderBy: { field: NAME, direction: DESC }, locale: JA", 333],
+    ["by date, newest first", "orderBy: { field: UPDATED_AT, direction: DESC }", 250],
+    ["by height", "orderBy: { field: HEIGHT }", 7],
+    ["by weight, heaviest first", "orderBy: { field: WEIGHT, direction: DESC }, locale: JA", 64],
+    ["filtered by size", `filter: { sizes: ["small"] }, orderBy: { field: HEIGHT }`, 30],
+    ["searched", `search: "terrier", orderBy: { field: WEIGHT }`, 9],
+  ])("lists by offset pages, %s, what one page lists", async (_case, args, size) => {
+    const all = await page(`${args}, first: 2000`);
+    expect(all.totalCount).toBeGreaterThan(size);
+    const pages: string[] = [];
+    for (let offset = 0; offset <= all.totalCount; offset += size)
+      pages.push(...slugsOf(await page(`${args}, first: ${size}, offset: ${offset}`)));
+    expect(pages).toEqual(slugsOf(all));
   });
 });
 

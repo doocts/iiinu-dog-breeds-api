@@ -62,7 +62,7 @@ query {
 | `breeds(locale:)` returns `[Breed!]!` | `breeds(locale:) { nodes { … } totalCount pageInfo { … } }` |
 | `filter: String` (a search over the names and descriptions) | `search: String` (the names, readings and other names; descriptions are no longer searched) |
 | — | `filter: BreedFilter`: slugs per attribute kind, diseases, clubs and a club's group |
-| `sort: "asc"` / `"desc"` | `orderBy: { field: NAME, direction: DESC }`; also `UPDATED_AT` |
+| `sort: "asc"` / `"desc"` | `orderBy: { field: NAME, direction: DESC }`; also `UPDATED_AT`, `HEIGHT` and `WEIGHT` |
 | `sortOrder` on each breed | The order of the list itself |
 
 ```text
@@ -79,7 +79,7 @@ query {
 }
 ```
 
-To list every breed in one request, pass `first: 2000`. To page, pass `pageInfo.endCursor` as `after`.
+To list every breed in one request, pass `first: 2000`. To page, pass `pageInfo.endCursor` as `after`; to jump to a numbered page, pass `offset` with `first` (see [Page numbers](./api.md#page-numbers)).
 
 ## The discovery index
 
@@ -195,5 +195,5 @@ query {
 
 ## Errors and limits
 
-- A `first` or `last` outside 0 to 2,000, `first` with `last`, or a cursor the API did not make is an error with the code `BAD_USER_INPUT`.
+- A `first` or `last` outside 0 to 2,000, `first` with `last`, an `offset` that is negative or not with `first` alone, or a cursor the API did not make is an error with the code `BAD_USER_INPUT`.
 - Documents are also limited by an estimated cost of 300,000, next to the depth, token, field and alias limits, and by a response of about 10 MB. A page of breeds that asks for the breeds of each breed's values is rejected before it runs; ask for the values' `breedIds` once instead. The old lists returned every breed with every text in one response; page through them instead (100 breeds with every field is about 2 MB). See [Limits](./api.md#limits).

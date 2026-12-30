@@ -156,9 +156,31 @@ query {
 ### Paging
 
 - Page forward with `first` and `after`, or backward with `last` and `before`. `after` and `before` together return the breeds between the two cursors.
+- Or jump to a page by number with `first` and `offset`: see [Page numbers](#page-numbers).
 - `first` defaults to 100 when neither `first` nor `last` is given. Both go up to 2,000, so one page can hold every breed.
 - `first` and `last` together, a size outside 0 to 2,000, or a cursor the API did not make is an error with the code `BAD_USER_INPUT`.
 - `hasNextPage` and `hasPreviousPage` are exact in both directions. `first: 0` returns no breeds, null cursors and the full `totalCount`.
+
+### Page numbers
+
+`offset` skips that many breeds from the start of the list (searched, filtered and ordered), then `first` returns the page. With `totalCount`, that is enough for numbered pages: page `n` of `size` breeds is `first: size, offset: (n - 1) * size`, and there are `ceil(totalCount / size)` pages.
+
+```graphql
+query {
+  breeds(filter: { sizes: ["small"] }, orderBy: { field: HEIGHT }, first: 20, offset: 40, locale: JA) {
+    totalCount
+    nodes { slug name heightCm { min max } }
+    pageInfo { hasNextPage hasPreviousPage endCursor }
+  }
+}
+```
+
+- `offset` is 0 or more and goes only with `first`. Passing it with `last`, `after` or `before`, or without `first`, is a `BAD_USER_INPUT` error.
+- An offset at or past the end returns no breeds, with the full `totalCount`; `hasPreviousPage` is true when there are breeds before it.
+- The cursors of an offset page work as any others: pass its `endCursor` as `after` (without `offset`) to go on from it.
+- `offset` costs nothing of its own: an offset page counts toward the [limits](#limits) as the same page from the start does.
+
+Prefer cursors when you walk through a list (infinite scroll, "next" links, an export): a cursor holds a breed's place, so the next page neither repeats nor skips a breed when a data release adds or removes breeds in between, while an offset just counts again. Use `offset` where a page has to be reached by its number, such as a `?page=3` link.
 
 ### Order
 
@@ -166,12 +188,20 @@ query {
 
 - `NAME` (the default): the alphabetical order of the language asked for, letter by letter as dictionaries order it: spaces, punctuation and symbols (middle dots, hyphens, apostrophes, full stops, brackets, equals signs …) are ignored (Bulldog comes before Bull Terrier, German Spitz Klein before German Spitz (Mittel)), and decide only between names that are otherwise the same. In Japanese it is the order of the reading under the gojūon row headings (the long vowel mark ー reads as the vowel before it); breeds without a Japanese text, which return their English name, come after the Japanese ones.
 - `UPDATED_AT`: the date `updatedAt` returns in the language asked for, breeds of the same date by slug.
+- `HEIGHT` and `WEIGHT`: the breed's `heightCm` or `weightKg`, by the range's `min`, or by its `max` when only that is known. Breeds of the same height or weight come in the `NAME` order of the language asked for, then by slug.
 
-`DESC` is the exact reverse of `ASC`, ties included.
+| Field | `ASC` | `DESC` |
+|---|---|---|
+| `NAME` | A to Z (in Japanese, by the reading) | Z to A |
+| `UPDATED_AT` | Oldest first | Newest first |
+| `HEIGHT` | Shortest first, unknown heights last | Tallest first, unknown heights last |
+| `WEIGHT` | Lightest first, unknown weights last | Heaviest first, unknown weights last |
+
+`DESC` is the exact reverse of `ASC`, ties included, with one exception: breeds whose height (for `HEIGHT`) or weight (for `WEIGHT`) is not known come last in both directions. Among themselves they stay in reverse order too, so `DESC` reverses the breeds with a value and, after them, the breeds without one.
 
 ### Cursors
 
-A cursor is opaque. It works only with the order, direction and language it was made with; using it with another is a `BAD_USER_INPUT` error. A cursor holds the breed's place in the order, not an offset, so after a data release it still points between the same breeds, even when its own breed has been removed.
+A cursor is opaque. It works only with the order, direction and language it was made with; using it with another is a `BAD_USER_INPUT` error. A cursor holds the breed's place in the order (for `HEIGHT` and `WEIGHT`, its height or weight and its name), not an offset, so after a data release it still points between the same breeds, even when its own breed has been removed.
 
 ### Search
 
@@ -208,7 +238,7 @@ query {
 
 ### The breeds of a value
 
-Every attribute value, disease, kennel club and kennel club group has a `breeds` connection with the same paging and ordering arguments as the root `breeds` (`first`, `after`, `last`, `before`, `orderBy`), in the language of the root field. For a value it lists the breeds `breedIds` lists; for a kennel club, the breeds it recognizes at any status; for a group, the breeds in it and in the groups below it. Countries and roles also take `includeDescendants` (true by default).
+Every attribute value, disease, kennel club and kennel club group has a `breeds` connection with the same paging and ordering arguments as the root `breeds` (`first`, `after`, `last`, `before`, `offset`, `orderBy`), in the language of the root field. For a value it lists the breeds `breedIds` lists; for a kennel club, the breeds it recognizes at any status; for a group, the breeds in it and in the groups below it. Countries and roles also take `includeDescendants` (true by default).
 
 ```graphql
 query {
@@ -373,7 +403,7 @@ The server caches successful results of POST and GET queries until the data or t
 |---|---|
 | A slug, or an id, that names nothing | The field is null; no error |
 | A malformed document, an unknown field, a value outside an enum (such as a `Locale` the API does not have) | A validation error, code `GRAPHQL_VALIDATION_FAILED` |
-| `first` with `last`, a page size outside 0 to 2,000, a cursor the API did not make or made for another order or language | An error with code `BAD_USER_INPUT`, with a message saying what to change |
+| `first` with `last`, a page size outside 0 to 2,000, a negative `offset` or one without `first` or with `last`, `after` or `before`, a cursor the API did not make or made for another order or language | An error with code `BAD_USER_INPUT`, with a message saying what to change |
 | A document over a [limit](#limits) | An error with code `OPERATION_TOO_LARGE`, before anything runs (over the token limit, a syntax error) |
 | A server-side failure, such as data that could not be loaded | An error with the message `Unexpected error.`, never empty data presented as complete |
 | A path other than `/`, `/health` and `/graphql` | HTTP 404, `{ "error": "Not Found" }` |
@@ -418,7 +448,7 @@ The server also rejects a fragment that spreads itself and a document that defin
 
 **Cost** estimates how many values the response can hold, in the common way (as graphql-query-complexity's simple estimator, GitHub's node limit and the `@listSize` of the GraphQL cost directives do): every field costs one for each object it is selected on, and a list holds as many objects as the data can give it. The sizes it counts with are upper bounds of the data, which the tests check against it: about 1,300 breeds; for each attribute kind, the diseases and the kennel clubs, how many values the list holds, the most breeds one value has, and the breeds of all its values added up; and for each list field of a breed, the most values one breed has.
 
-- A `breeds` connection holds its page size (`first` or `last`, or 100 when neither is given), and no more than the breeds it can return: every breed at the root, one value's breeds inside a value. Each connection also costs 10 for each object it is selected on, even with `first: 0`, for the work of finding and counting its breeds.
+- A `breeds` connection holds its page size (`first` or `last`, or 100 when neither is given), and no more than the breeds it can return: every breed at the root, one value's breeds inside a value. `offset` does not change it. Each connection also costs 10 for each object it is selected on, even with `first: 0`, for the work of finding and counting its breeds.
 - A list of values holds the values of its kind, and inside a breed, the most a breed has.
 - Where the objects of a level are each different, as the values of a root list or the breeds of the root page are, a list below them holds no more than the data has in all: the breeds of every color together are the links between breeds and colors, about 3,700, not 156 colors times 598 breeds. Where they repeat, as the colors of a page of breeds do, each counts again.
 - A page size passed as a variable counts with its value.

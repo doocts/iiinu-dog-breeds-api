@@ -11,7 +11,13 @@
 import type { Dataset } from "../dataset/rows";
 import { type AttributeKindName, BREED_FIELDS } from "../registry/attributes";
 import { LOCALES, type LocaleCode } from "../registry/locales";
-import { type BreedListEntry, type BreedListIndex, indexBreedList } from "./breedList";
+import {
+  type BreedListEntry,
+  type BreedListIndex,
+  indexBreedList,
+  orderedBreeds,
+  orderKey,
+} from "./breedList";
 import { deepFreeze, frozenList, frozenMap } from "./frozen";
 import type { NodeValue } from "./module";
 import {
@@ -377,13 +383,14 @@ export const buildSnapshot = (dataset: Dataset): Snapshot => {
             }
             return breedList;
           },
-          scopedBreeds: (scope, field) => {
-            const key = `${scopeKey(scope)}:${field}`;
+          scopedBreeds: (scope, order) => {
+            const key = `${scopeKey(scope)}:${orderKey(order)}`;
             let list = ordered.get(key);
             if (!list) {
-              const index = (reference as Reference).breedList();
-              const all = field === "NAME" ? index.byName : index.byUpdatedAt;
-              const rank = field === "NAME" ? index.nameRank : index.updatedAtRank;
+              const { entries: all, places: rank } = orderedBreeds(
+                (reference as Reference).breedList(),
+                order,
+              );
               const places = breedSlugs(scope)
                 .map((slug) => rank.get(slug))
                 .filter((place): place is number => place !== undefined)

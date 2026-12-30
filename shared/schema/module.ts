@@ -28,10 +28,12 @@ export type SchemaModule = Readonly<{
 /** The `locale` argument every root field that returns language-dependent data takes. */
 export const LOCALE_ARGUMENT = `"The language to answer in. Every field below this one answers in it." locale: Locale = EN`;
 
-/** The arguments of every `breeds` connection: forward or backward paging and the order. */
+/** The arguments of every `breeds` connection: forward, backward or offset paging and the order. */
 export const BREED_CONNECTION_ARGUMENTS = `
     "Return at most this many breeds from the start of the range (0 to 2,000). Defaults to 100 when neither first nor last is given; not together with last."
     first: Int
+    "Skip this many breeds from the start of the range, in the order asked for, then return \`first\` breeds: for page numbers (\`offset: (page - 1) * first\`). 0 or more, and only together with first, not with last, after or before. An offset at or past the end returns no breeds, with totalCount and pageInfo as usual. To go on from an offset page, pass its endCursor as after. Prefer cursors to page through a list: when the data changes an offset counts again, while a cursor keeps its place."
+    offset: Int
     "Return the breeds after the breed of this cursor."
     after: String
     "Return at most this many breeds from the end of the range (0 to 2,000); not together with first."
