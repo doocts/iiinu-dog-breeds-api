@@ -1,29 +1,23 @@
 slug: short-legged-indian-dog
-heightCm: { min: 30, max: 40 }
-weightKg: { min: 10, max: 20 }
-lifeExpectancyYears: 12
-size: medium
 breedType: landrace
 status: extinct
 coatType: short
-bodyShape: other
+bodyShape: rectangular
 headShape: other
 legLength: short
 country: north-america
 roles:
   - hunt
 colors:
-  - brown
-  - fawn
-  - other
+  - brown-and-white
 patterns:
-  - solid
+  - piebald
 eyeColors:
   - brown
 earTypes:
-  - prick
+  - drop
 tailTypes:
-  - other
+  - drop
 diseases: []
 recognitions: []
-updatedAt: "2026-12-30"
+updatedAt: "2026-12-31"

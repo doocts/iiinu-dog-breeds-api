@@ -1,27 +1,12 @@
 slug: russian-tracker
-heightCm: { min: 71, max: 76 }
-weightKg: { min: 45, max: 68 }
-size: giant
-breedType: purebred
-status: extinct
-coatType: double
-bodyShape: rectangular
-headShape: dolichocephalic
-legLength: long
+status: legendary
 country: russia
-roles:
-  - retriever
-colors:
-  - gold
-  - yellow
-patterns:
-  - solid
-eyeColors:
-  - other
-earTypes:
-  - drop
-tailTypes:
-  - other
+roles: []
+colors: []
+patterns: []
+eyeColors: []
+earTypes: []
+tailTypes: []
 diseases: []
 recognitions: []
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-31"

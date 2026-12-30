@@ -2,7 +2,7 @@ slug: zanzibar-greyhound
 heightCm: { min: 68, max: 68 }
 size: large
 breedType: landrace
-status: rare
+status: extinct
 coatType: short
 bodyShape: rectangular
 headShape: dolichocephalic
@@ -10,17 +10,18 @@ legLength: long
 country: tanzania
 roles:
   - sight
+  - guard
 colors:
-  - black
-  - other
+  - black-and-white
+  - red-and-white
 patterns:
-  - solid
+  - bicolor
 eyeColors:
   - brown
 earTypes:
-  - other
+  - prick
 tailTypes:
-  - whip
+  - saber
 diseases: []
 recognitions: []
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-31"

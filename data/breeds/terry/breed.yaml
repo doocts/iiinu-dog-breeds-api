@@ -1,24 +1,24 @@
 slug: terry
-size: unknown
+size: small
 breedType: purebred
 status: extinct
-coatType: unknown
+coatType: smooth
 bodyShape: unknown
 headShape: unknown
-legLength: unknown
+legLength: long
 country: united-kingdom
 roles:
   - terrier
 colors:
-  - unknown
+  - sandy
 patterns:
   - unknown
 eyeColors:
   - unknown
 earTypes:
-  - unknown
+  - semi-prick
 tailTypes:
-  - unknown
+  - dock
 diseases: []
 recognitions: []
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-31"

@@ -1,26 +1,14 @@
 slug: yayoi-dog
-heightCm: { min: 42, max: 55 }
-weightKg: { min: 12, max: 20 }
-size: medium
+size: small
 breedType: landrace
 status: extinct
-coatType: short
-bodyShape: rectangular
-headShape: mesocephalic
-legLength: moderate
 country: japan
-roles:
-  - hunt
-colors:
-  - other
-patterns:
-  - other
-eyeColors:
-  - other
-earTypes:
-  - prick
-tailTypes:
-  - sickle
+roles: []
+colors: []
+patterns: []
+eyeColors: []
+earTypes: []
+tailTypes: []
 diseases: []
 recognitions: []
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-31"

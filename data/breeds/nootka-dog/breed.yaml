@@ -1,24 +1,24 @@
 slug: nootka-dog
-size: medium
+size: large
 breedType: landrace
 status: extinct
-coatType: double
+coatType: long
 bodyShape: other
 headShape: other
-legLength: other
+legLength: long
 country: canada
 roles:
   - other
 colors:
-  - other
+  - tricolor
 patterns:
-  - other
+  - tricolor
 eyeColors:
   - other
 earTypes:
-  - other
+  - prick
 tailTypes:
   - other
 diseases: []
 recognitions: []
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-31"

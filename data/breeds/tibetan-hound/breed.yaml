@@ -1,10 +1,9 @@
 slug: tibetan-hound
-heightCm: { min: 61, max: 76 }
-weightKg: { min: 32, max: 77 }
-size: giant
+heightCm: { min: 55, max: 60 }
+size: large
 breedType: landrace
-status: rare
-coatType: unknown
+status: unidentified
+coatType: short
 bodyShape: rectangular
 headShape: dolichocephalic
 legLength: long
@@ -12,16 +11,14 @@ country: china
 roles:
   - hound
 colors:
-  - other
-patterns:
-  - solid
-  - tan
+  - black-and-grey
+patterns: []
 eyeColors:
   - brown
 earTypes:
-  - unknown
+  - drop
 tailTypes:
-  - unknown
+  - curl
 diseases: []
 recognitions: []
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-31"

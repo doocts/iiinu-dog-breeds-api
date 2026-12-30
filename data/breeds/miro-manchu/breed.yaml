@@ -2,11 +2,11 @@ slug: miro-manchu
 size: unknown
 breedType: unknown
 status: unidentified
-coatType: unknown
+coatType: hairless
 bodyShape: unknown
 headShape: unknown
 legLength: unknown
-country: unknown
+country: china
 roles:
   - unknown
 colors:
@@ -21,4 +21,4 @@ tailTypes:
   - unknown
 diseases: []
 recognitions: []
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-31"

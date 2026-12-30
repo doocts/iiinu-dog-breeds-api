@@ -1,26 +1,24 @@
 slug: tripuri-dog
-heightCm: { min: 30, max: 40 }
-size: small
+size: medium
 breedType: landrace
 status: endangered
 coatType: short
-bodyShape: other
+bodyShape: rectangular
 headShape: other
-legLength: moderate
+legLength: long
 country: india
 roles:
   - hunt
 colors:
-  - fawn
-  - brown
+  - black-and-white
 patterns:
-  - solid
+  - bicolor
 eyeColors:
   - brown
 earTypes:
   - prick
 tailTypes:
-  - whip
+  - drop
 diseases: []
 recognitions: []
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-31"
