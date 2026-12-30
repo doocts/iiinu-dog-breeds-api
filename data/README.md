@@ -93,7 +93,7 @@ updatedAt: "2026-12-22"
 - Every slug must exist: attribute slugs in `attributes/<kind>/values.yaml`, diseases in `diseases/values.yaml`, a recognition's `group` in that club's `groups.yaml`.
 - `recognitions` follow the order of `kennel-clubs/values.yaml`, one per club. `status` is `recognized`, `provisional`, `foundation-stock` or `miscellaneous`. `standardNumber` is the club's standard number (FCI) and is always written in double quotes, so `"015"` keeps its zero; `lint:data` reports one that is not.
 - `formerSlugs` (optional, after `slug`) lists slugs the breed had before, so that links to them still find it. A former slug is never the slug of a breed, and only one breed may list it.
-- `images/` holds only `side.png` and `front.png`, as PNG files. The API reads each picture's width and height from the file. Its URL holds a hash of the file's bytes, so a replaced picture gets a new URL; the file keeps its name.
+- `images/` holds only `side.png` and `front.png`, as PNG files. The API reads each picture's width and height from the file. To add or replace a picture, add or replace the file under the same name: the release uploads it, and its URL holds a hash of the file's bytes, so a replaced picture gets a new URL.
 - `updatedAt` is the day the breed's data last changed, written in double quotes as `"YYYY-MM-DD"` (here and in the language files).
 
 ### `breeds/<slug>/<tag>.yaml`

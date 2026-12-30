@@ -14,9 +14,23 @@ Wrangler bundles the file as a Text module (its default rule for `.txt`), so the
 
 ## Releases
 
-Production is released only by the [Deploy workflow](../.github/workflows/deploy.yml): a push to `main` that changes more than documentation runs CI and, when it passes, `pnpm worker:release` in the `production` environment. Start the workflow by hand to release `main` again. The environment holds the secret `CLOUDFLARE_API_TOKEN_API` (the "Edit Cloudflare Workers" template) and the variable `CLOUDFLARE_ACCOUNT_ID`. Forks run CI but skip the release.
+Production is released only by the [Deploy workflow](../.github/workflows/deploy.yml): a push to `main` that changes more than documentation runs CI and, when it passes, `pnpm upload:images` and then `pnpm worker:release` in the `production` environment. Start the workflow by hand to release `main` again. Forks run CI but skip the release, and pull requests never run the Deploy workflow.
+
+The `production` environment holds:
+
+| Name | Kind | What it is |
+|---|---|---|
+| `CLOUDFLARE_ACCOUNT_ID` | Variable | The Cloudflare account. Both steps use it. |
+| `CLOUDFLARE_API_TOKEN_API` | Secret | An API token from the "Edit Cloudflare Workers" template, for `wrangler deploy`. |
+| `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | Secrets | An R2 API token with **Object Read & Write** on the `iiinu-io` bucket only (R2, Manage API tokens), for the picture upload. Its access key id and secret access key are the S3 credentials. |
 
 A change to the data is a release like any other: the data is bundled with the code, so both change in one deploy, with no step in between where one is new and the other old. Rolling the Worker back to an earlier version (Cloudflare keeps the recent ones; see [rollbacks](https://developers.cloudflare.com/workers/configuration/versions-and-deployments/rollbacks/)) brings back that version's data with its code.
+
+## The pictures
+
+The breed pictures are not in the bundle. They are served from the R2 bucket `iiinu-io` at `IMAGE_BASE_URL` (`https://images.iiinu.io/`), with `cache-control: public, max-age=31536000`. A picture's path holds the first 16 hex characters of the SHA-256 of its bytes (`breeds/<slug>/<view>.<hash>.png`, made by `breedImagePath` in `shared/dataset/build.ts`), so a changed picture has a new path and the object at a path never changes.
+
+`pnpm upload:images` (`scripts/upload-images.ts`, logic in `scripts/images.ts`) runs in the Deploy workflow before `worker:release`, so the API never returns a URL with no file behind it. It reads `data/` with the same loader as the dataset build and, through R2's S3-compatible API, checks each picture's key (HEAD) and uploads the missing ones with `Content-Type: image/png` and `Cache-Control: public, max-age=31536000, immutable`, 16 at a time, retrying network errors, 429 and 5xx answers. It never deletes or overwrites an object: old paths keep serving cached pages, earlier Worker versions after a rollback and links from elsewhere. Without `CLOUDFLARE_ACCOUNT_ID`, `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY`, or on any failure, it exits 1 with the keys it could not handle, and the release does not run. `pnpm upload:images --dry-run` needs no credentials: it lists every picture's key without contacting the bucket.
 
 ## Release order
 

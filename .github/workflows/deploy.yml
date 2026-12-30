@@ -40,6 +40,14 @@ jobs:
           cache: pnpm
       # Install scripts never run in the job that holds the production secrets.
       - run: pnpm install --frozen-lockfile --ignore-scripts
+      # Pictures before the Worker: the release returns their URLs, so each file must already be
+      # served. Only pictures whose hashed key is not in the bucket are uploaded (worker/README.md).
+      - name: Upload new breed pictures to R2
+        run: pnpm upload:images
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
       # Builds the data from data/, then deploys the Worker with it bundled (worker/README.md).
       - name: Release to Cloudflare Workers
         run: pnpm worker:release

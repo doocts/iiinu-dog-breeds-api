@@ -21,7 +21,7 @@ pnpm test                              # Vitest (Node)
 pnpm test:worker                       # Vitest in workerd, against the bundled data
 ```
 
-Run `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm test:worker` before opening a pull request. Do not run the `worker:release` or `worker:deploy` scripts: they change production.
+Run `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm test:worker` before opening a pull request. Do not run the `worker:release`, `worker:deploy` or `upload:images` scripts (`upload:images --dry-run` is fine): they change production.
 
 ## Rules
 

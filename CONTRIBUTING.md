@@ -76,7 +76,7 @@ Two limits keep a single document within these bounds. The cost estimate in `sha
 | Reading and checking `data/` | `shared/data/__tests__/` |
 | The rows built from `data/`, and the dataset file and its version | `shared/dataset/__tests__/` |
 | The Worker in workerd, answering from the bundled dataset | `worker/test/` (`pnpm test:worker`) |
-| The edge cache's version | `worker/scripts/__tests__/` |
+| The edge cache's version, and which pictures a release uploads under which keys | `worker/scripts/__tests__/` |
 
 Test behaviour that lives in `shared/` once, there. A runtime's own tests check only its wiring.
 
@@ -130,11 +130,13 @@ No code changes: clubs and their groups are data, and the fixture tree needs non
 2. Add the old slug to `formerSlugs`, so that `breed(slug:)` and ids made from the old slug still find the breed.
 3. Run `pnpm lint:data` and the tests.
 
-A picture's URL holds the slug (`breeds/<slug>/side.png` on the image host), and the image host is not part of a pull request: say in the pull request that the breed's pictures must be copied to the new path, or its `images` will point at files that do not exist.
+A picture's URL holds the slug (`breeds/<slug>/side.<hash>.png` on the image host). The release uploads the pictures under the new slug; the old URLs keep working.
 
 ### How a change reaches the API
 
-A change to `data/` is a release like a change to the code. When it is merged into `main`, the Deploy workflow builds the dataset from `data/` and deploys the Worker with it bundled, so the data and the code go live together ([worker/README.md](./worker/README.md#the-bundled-data)). To undo a release, roll the Worker back to the previous version: its data comes back with it.
+A change to `data/` is a release like a change to the code. When it is merged into `main`, the Deploy workflow uploads any new or replaced picture to the image host, then builds the dataset from `data/` and deploys the Worker with it bundled, so the data and the code go live together ([worker/README.md](./worker/README.md#the-bundled-data)). To undo a release, roll the Worker back to the previous version: its data comes back with it, and so do the URLs of its pictures.
+
+To add or replace a picture, add or replace `side.png` or `front.png` in the breed's `images/` folder; the file keeps its name. The release publishes it under a new URL ([worker/README.md](./worker/README.md#the-pictures)), and the previous picture stays at its old URL.
 
 The API is being rebuilt (see the [README](./README.md#the-api-is-being-rebuilt)): until the rebuilt API is released, `api.iiinu.io` serves the previous one, and a correction made in `data/` reaches it with that release.
 
