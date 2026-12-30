@@ -2,7 +2,7 @@
  * The built dataset as one file, which the Worker bundles (worker/scripts/build-dataset.ts).
  * Node only.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { loadSeedData } from "../data/load";
 import { buildDataset } from "./build";
@@ -38,6 +38,10 @@ export const writeDatasetFile = (
   const existing = readDatasetHeader(file);
   if (existing?.version === dataset.version) return { ...existing, written: false };
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, serializeDataset(dataset));
+  // Written beside the file and renamed over it, so a bundler or a second build never reads a
+  // file cut short.
+  const partial = `${file}.${process.pid}.partial`;
+  writeFileSync(partial, serializeDataset(dataset));
+  renameSync(partial, file);
   return { version: dataset.version, builtAt: dataset.builtAt, written: true };
 };
