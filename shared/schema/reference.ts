@@ -2,6 +2,7 @@
  * The reference data (attribute values, diseases and kennel clubs with their texts) for one
  * language, joined in memory from the snapshot's rows (snapshot.ts).
  */
+import type * as Rows from "../dataset/rows";
 import { ATTRIBUTE_KINDS, type AttributeKindName } from "../registry/attributes";
 import type { LocaleCode } from "../registry/locales";
 import type { BreedListEntry, BreedListIndex } from "./breedList";
@@ -9,74 +10,14 @@ import { frozenList, frozenMap } from "./frozen";
 import type { BreedScope, Snapshot } from "./snapshot";
 import { childrenIndex } from "./tree";
 
-export type AttributeRow = Readonly<{
-  kind: string;
-  slug: string;
-  parentSlug: string | null;
-  position: number;
-  hexCodes: string | null;
-  isoCode: string | null;
-  countryKind: string | null;
-}>;
-
-export type AttributeTranslationRow = Readonly<{
-  kind: string;
-  slug: string;
-  locale: string;
-  name: string;
-  description: string | null;
-  reading: string | null;
-  sortOrder: number;
-  indexHeading: string | null;
-  isFallback: boolean;
-}>;
-
-export type DiseaseRow = Readonly<{ slug: string; position: number }>;
-
-export type DiseaseTranslationRow = Readonly<{
-  diseaseSlug: string;
-  locale: string;
-  name: string;
-  reading: string | null;
-  sortOrder: number;
-  indexHeading: string;
-  description: string | null;
-  sourceUrl: string | null;
-  sourceTitle: string | null;
-  sourcePublisher: string | null;
-  isFallback: boolean;
-}>;
-
-export type KennelClubRow = Readonly<{
-  slug: string;
-  abbreviation: string;
-  countrySlug: string | null;
-  websiteUrl: string | null;
-  position: number;
-}>;
-
-export type KennelClubTranslationRow = Readonly<{
-  kennelClubSlug: string;
-  locale: string;
-  name: string;
-  isFallback: boolean;
-}>;
-
-export type KennelClubGroupRow = Readonly<{
-  kennelClubSlug: string;
-  slug: string;
-  parentSlug: string | null;
-  position: number;
-}>;
-
-export type KennelClubGroupTranslationRow = Readonly<{
-  kennelClubSlug: string;
-  groupSlug: string;
-  locale: string;
-  name: string;
-  description: string | null;
-  isFallback: boolean;
-}>;
+export type AttributeRow = Readonly<Rows.AttributeRow>;
+export type AttributeTranslationRow = Readonly<Rows.AttributeTranslationRow>;
+export type DiseaseRow = Readonly<Rows.DiseaseRow>;
+export type DiseaseTranslationRow = Readonly<Rows.DiseaseTranslationRow>;
+export type KennelClubRow = Readonly<Rows.KennelClubRow>;
+export type KennelClubTranslationRow = Readonly<Rows.KennelClubTranslationRow>;
+export type KennelClubGroupRow = Readonly<Rows.KennelClubGroupRow>;
+export type KennelClubGroupTranslationRow = Readonly<Rows.KennelClubGroupTranslationRow>;
 
 /** An attribute value with its text in one language. */
 export type AttributeEntry = Readonly<{
@@ -202,7 +143,7 @@ export const indexAttributes = (
           slug: row.slug,
           parentSlug: row.parentSlug,
           position: row.position,
-          hexCodes: row.hexCodes === null ? [] : (JSON.parse(row.hexCodes) as string[]),
+          hexCodes: row.hexCodes ?? [],
           isoCode: row.isoCode,
           countryKind: row.countryKind,
           name: text.name,

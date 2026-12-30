@@ -84,18 +84,18 @@ describe("buildRows", () => {
     });
   });
 
-  it("keeps the order of a multi-valued field in position, and the field's kind and cardinality", () => {
+  it("keeps the order of a multi-valued field in position", () => {
     expect(
       rows.BreedAttribute.filter((row) => row.breedSlug === "shiba-inu" && row.field === "colors"),
     ).toEqual([
-      expect.objectContaining({ slug: "red", position: 0, kind: "colors", cardinality: "many" }),
-      expect.objectContaining({ slug: "black", position: 1, kind: "colors", cardinality: "many" }),
+      expect.objectContaining({ slug: "red", position: 0 }),
+      expect.objectContaining({ slug: "black", position: 1 }),
     ]);
     expect(
       rows.BreedAttribute.find(
         (row) => row.breedSlug === "shiba-inu" && row.field === "kennelClubSize",
       ),
-    ).toMatchObject({ slug: "small", kind: "sizes", cardinality: "one" });
+    ).toMatchObject({ slug: "small", position: 0 });
   });
 
   it("writes what the data does not give as null and leaves out a field without a value", () => {
@@ -125,7 +125,7 @@ describe("buildRows", () => {
       parentSlug: "europe-continent",
     });
     expect(rows.Attribute.find((row) => row.kind === "colors" && row.slug === "red")).toMatchObject(
-      { hexCodes: '["#b9814d"]' },
+      { hexCodes: ["#b9814d"] },
     );
   });
 

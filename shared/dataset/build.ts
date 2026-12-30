@@ -10,7 +10,6 @@ import { ATTRIBUTE_KINDS, BREED_FIELDS } from "../registry/attributes";
 import { DEFAULT_LOCALE, LOCALES, type LocaleCode } from "../registry/locales";
 import type { Dataset, DatasetRows } from "./rows";
 
-const KENNEL_CLUB_COUNTRY_KIND = "countries";
 const IMAGE_CONTENT_TYPE = "image/png";
 
 type Localized<T> = { locale: LocaleCode; value: T; isFallback: boolean };
@@ -61,29 +60,6 @@ function collate<T>(
 
 const named = ({ name, reading }: Named) => ({ name, reading: reading ?? null });
 
-/**
- * The rows of a tree, each with its position in the file, ordered so that each parent comes
- * before its children (the seed inserts them in this order); otherwise as given.
- */
-function treeRowsParentsFirst<T extends { slug: string; parent?: string | undefined }>(
-  rows: readonly T[],
-): Array<{ row: T; position: number }> {
-  const placed = new Set<string>();
-  const ordered: Array<{ row: T; position: number }> = [];
-  let remaining = rows.map((row, position) => ({ row, position }));
-  while (remaining.length > 0) {
-    const next = remaining.filter(({ row }) => row.parent === undefined || placed.has(row.parent));
-    if (next.length === 0)
-      throw new Error(`A parent is missing or forms a loop: ${remaining[0]?.row.slug}`);
-    for (const entry of next) {
-      placed.add(entry.row.slug);
-      ordered.push(entry);
-    }
-    remaining = remaining.filter(({ row }) => !placed.has(row.slug));
-  }
-  return ordered;
-}
-
 export function buildRows(data: SeedData): DatasetRows {
   const rows: DatasetRows = {
     Locale: LOCALES.map(({ code, tag }, position) => {
@@ -98,13 +74,6 @@ export function buildRows(data: SeedData): DatasetRows {
         imageAltTemplate: words.imageAlt,
       };
     }),
-    AttributeKind: ATTRIBUTE_KINDS.map(({ kind }, position) => ({ kind, position })),
-    BreedField: BREED_FIELDS.map(({ field, kind, cardinality, listsBreeds }) => ({
-      field,
-      kind,
-      cardinality,
-      listsBreeds,
-    })),
     Attribute: [],
     AttributeTranslation: [],
     Disease: [],
@@ -129,18 +98,16 @@ export function buildRows(data: SeedData): DatasetRows {
       values.map((value) => [value, inEveryLanguage(value.translations, `${kind}/${value.slug}`)]),
     );
     const collation = collate(localized);
-    for (const { row: value, position } of treeRowsParentsFirst(values)) {
+    values.forEach((value, position) => {
       rows.Attribute.push({
         kind,
         slug: value.slug,
         parentSlug: value.parent ?? null,
         position,
-        hexCodes: value.hexCodes === undefined ? null : JSON.stringify(value.hexCodes),
+        hexCodes: value.hexCodes ?? null,
         isoCode: value.isoCode ?? null,
         countryKind: value.countryKind ?? null,
       });
-    }
-    values.forEach((value, position) => {
       // Kinds without readings, such as sizes, are not indexed: their names have no
       // alphabetical order that means anything, so they keep the order of the values file.
       const order = (locale: LocaleCode) =>
@@ -191,7 +158,6 @@ export function buildRows(data: SeedData): DatasetRows {
     rows.KennelClub.push({
       slug: club.slug,
       abbreviation: club.abbreviation,
-      countryAttributeKind: KENNEL_CLUB_COUNTRY_KIND,
       countrySlug: club.country ?? null,
       websiteUrl: club.websiteUrl ?? null,
       position,
@@ -204,15 +170,13 @@ export function buildRows(data: SeedData): DatasetRows {
         isFallback,
       });
     }
-    for (const { row: group, position } of treeRowsParentsFirst(club.groups)) {
+    club.groups.forEach((group, position) => {
       rows.KennelClubGroup.push({
         kennelClubSlug: club.slug,
         slug: group.slug,
         parentSlug: group.parent ?? null,
         position,
       });
-    }
-    for (const group of club.groups) {
       const texts = inEveryLanguage(group.translations, `${club.slug}/${group.slug}`);
       for (const { locale, value, isFallback } of texts) {
         rows.KennelClubGroupTranslation.push({
@@ -224,7 +188,7 @@ export function buildRows(data: SeedData): DatasetRows {
           isFallback,
         });
       }
-    }
+    });
   });
 
   const breedTexts = new Map(
@@ -280,18 +244,11 @@ export function buildRows(data: SeedData): DatasetRows {
         contentType: IMAGE_CONTENT_TYPE,
       });
     }
-    for (const { field, kind, cardinality } of BREED_FIELDS) {
+    for (const { field } of BREED_FIELDS) {
       const value: string | string[] | undefined = breed[field];
       const slugs = value === undefined ? [] : typeof value === "string" ? [value] : value;
       slugs.forEach((slug, position) => {
-        rows.BreedAttribute.push({
-          breedSlug: breed.slug,
-          field,
-          kind,
-          slug,
-          position,
-          cardinality,
-        });
+        rows.BreedAttribute.push({ breedSlug: breed.slug, field, slug, position });
       });
     }
     breed.diseases.forEach((diseaseSlug, position) => {

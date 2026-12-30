@@ -17,21 +17,12 @@ export type LocaleRow = {
   imageAltTemplate: string;
 };
 
-export type AttributeKindRow = { kind: string; position: number };
-
-export type BreedFieldRow = {
-  field: string;
-  kind: string;
-  cardinality: string;
-  listsBreeds: boolean;
-};
-
 export type AttributeRow = {
   kind: string;
   slug: string;
   parentSlug: string | null;
   position: number;
-  hexCodes: string | null;
+  hexCodes: string[] | null;
   isoCode: string | null;
   countryKind: string | null;
 };
@@ -67,7 +58,6 @@ export type DiseaseTranslationRow = {
 export type KennelClubRow = {
   slug: string;
   abbreviation: string;
-  countryAttributeKind: string;
   countrySlug: string | null;
   websiteUrl: string | null;
   position: number;
@@ -143,13 +133,12 @@ export type BreedImageRow = {
   contentType: string;
 };
 
+/** A breed's value of a field. The field's kind and cardinality are in the registry (BREED_FIELDS). */
 export type BreedAttributeRow = {
   breedSlug: string;
   field: string;
-  kind: string;
   slug: string;
   position: number;
-  cardinality: string;
 };
 
 export type BreedDiseaseRow = { breedSlug: string; diseaseSlug: string; position: number };
@@ -165,8 +154,6 @@ export type BreedRecognitionRow = {
 /** The rows of each table. */
 export type DatasetRows = {
   Locale: LocaleRow[];
-  AttributeKind: AttributeKindRow[];
-  BreedField: BreedFieldRow[];
   Attribute: AttributeRow[];
   AttributeTranslation: AttributeTranslationRow[];
   Disease: DiseaseRow[];
