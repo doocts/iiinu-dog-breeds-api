@@ -1,5 +1,5 @@
 import { serve } from "@hono/node-server";
-import { loadSeedData } from "../shared/data/load";
+import { loadSourceData } from "../shared/data/load";
 import { buildDataset } from "../shared/dataset/build";
 import type { Dataset } from "../shared/dataset/rows";
 import { createApp } from "./app";
@@ -11,12 +11,12 @@ import { env } from "./config/env";
 // `meta.releasedAt` is this time.
 const dataRoot = findDataRoot();
 const builtAt = new Date();
-let startupDataset: Dataset | undefined = buildDataset(loadSeedData(dataRoot), builtAt);
+let startupDataset: Dataset | undefined = buildDataset(loadSourceData(dataRoot), builtAt);
 
 // Handed over once, so the process does not hold the rows the snapshot leaves out. A retry after
 // a failed snapshot build reads data/ again, with the same build time.
 const app = createApp(() => {
-  const dataset = startupDataset ?? buildDataset(loadSeedData(dataRoot), builtAt);
+  const dataset = startupDataset ?? buildDataset(loadSourceData(dataRoot), builtAt);
   startupDataset = undefined;
   return dataset;
 });

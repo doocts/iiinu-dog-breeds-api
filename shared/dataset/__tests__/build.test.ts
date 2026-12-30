@@ -1,12 +1,12 @@
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { headingRankOf } from "../../collation";
-import { loadSeedData } from "../../data/load";
+import { loadSourceData } from "../../data/load";
 import { LOCALES } from "../../registry/locales";
 import { buildRows } from "../build";
 
 const FIXTURE = join(__dirname, "../../data/__tests__/fixtures/data");
-const rows = buildRows(loadSeedData(FIXTURE));
+const rows = buildRows(loadSourceData(FIXTURE));
 
 const breedTranslation = (breedSlug: string, locale: string) =>
   rows.BreedTranslation.find((row) => row.breedSlug === breedSlug && row.locale === locale);
@@ -70,7 +70,7 @@ describe("buildRows", () => {
   });
 
   it("gives a fallback disease row no source, though the English row cites one", () => {
-    const data = loadSeedData(FIXTURE);
+    const data = loadSourceData(FIXTURE);
     for (const disease of data.diseases) delete disease.translations.ja;
     const fallback = buildRows(data).DiseaseTranslation.find(
       (row) => row.diseaseSlug === "patellar-luxation" && row.locale === "ja",
@@ -274,7 +274,7 @@ describe("buildRows", () => {
 });
 
 describe("buildRows on the real data", () => {
-  const real = buildRows(loadSeedData(join(__dirname, "../../../data")));
+  const real = buildRows(loadSourceData(join(__dirname, "../../../data")));
 
   /** Lists whose headings go out of sequence when read in sortOrder, as `table locale: …`. */
   const outOfSequence = (

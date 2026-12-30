@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { SeedData } from "../../data/load";
+import type { SourceData } from "../../data/load";
 import { encodeId } from "../ids";
 import { createTestApi } from "./testApi";
 
@@ -10,7 +10,7 @@ const SECTION_5 = "section-5-asian-spitz-and-related-breeds";
  * A third club with a group of the same slug as one of FCI's and no Japanese texts, and akita
  * filed in it; a description on FCI's group.
  */
-const addClub = (data: SeedData) => {
+const addClub = (data: SourceData) => {
   data.kennelClubs.push({
     slug: "jkc",
     abbreviation: "JKC",

@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import type { SeedData } from "../../data/load";
+import type { SourceData } from "../../data/load";
 import { LOCALES } from "../../registry/locales";
 import { createTestApi } from "./testApi";
 
 /** The fixture with hundreds more colors, diseases and breeds that use them. */
-const grow = (data: SeedData) => {
+const grow = (data: SourceData) => {
   const colors = Array.from({ length: 150 }, (_, index) => `color-${index}`);
   for (const slug of colors) {
     data.attributes.colors.push({

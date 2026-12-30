@@ -4,7 +4,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
-import { loadSeedData } from "../data/load";
+import { loadSourceData } from "../data/load";
 import { buildDataset } from "./build";
 import type { Dataset } from "./rows";
 
@@ -34,7 +34,7 @@ export const writeDatasetFile = (
   file: string,
   now: Date = new Date(),
 ): Pick<Dataset, "version" | "builtAt"> & { written: boolean } => {
-  const dataset = buildDataset(loadSeedData(dataRoot), now);
+  const dataset = buildDataset(loadSourceData(dataRoot), now);
   const existing = readDatasetHeader(file);
   if (existing?.version === dataset.version) return { ...existing, written: false };
   mkdirSync(dirname(file), { recursive: true });

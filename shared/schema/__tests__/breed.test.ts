@@ -1,17 +1,17 @@
 import { describe, expect, it } from "vitest";
-import type { SeedBreed, SeedData } from "../../data/load";
+import type { SourceBreed, SourceData } from "../../data/load";
 import { LOCALES } from "../../registry/locales";
 import { encodeId } from "../ids";
 import { createTestApi } from "./testApi";
 
-const breedIn = (data: SeedData, slug: string): SeedBreed => {
+const breedIn = (data: SourceData, slug: string): SourceBreed => {
   const breed = data.breeds.find((candidate) => candidate.slug === slug);
   if (!breed) throw new Error(`The fixture has no ${slug}`);
   return breed;
 };
 
 /** Cases the fixture tree does not have on its own. */
-const addCases = (data: SeedData) => {
+const addCases = (data: SourceData) => {
   const shiba = breedIn(data, "shiba-inu");
   // Orders that are neither the values' position nor their slugs' or names' spelling.
   data.attributes.colors.push({

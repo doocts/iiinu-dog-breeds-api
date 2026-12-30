@@ -1,5 +1,5 @@
 /**
- * pnpm data:schemas [root]: writes the JSON Schemas of the seed data files to `<root>/schemas/`
+ * pnpm data:schemas [root]: writes the JSON Schemas of the source data files to `<root>/schemas/`
  * (default `data/schemas/`), from the zod definitions in shared/data/schema.ts. Slugs come from
  * the values files, so editors can complete them. CI regenerates the schemas and fails when the
  * committed ones differ.

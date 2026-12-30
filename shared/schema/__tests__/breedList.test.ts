@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { SeedBreed, SeedData } from "../../data/load";
+import type { SourceBreed, SourceData } from "../../data/load";
 import { createTestApi } from "./testApi";
 
 /*
@@ -10,14 +10,14 @@ import { createTestApi } from "./testApi";
  * affenpinscher and norwegian-elkhound 2026-12-21, shiba-inu 2026-12-22.
  */
 
-const breedIn = (data: SeedData, slug: string): SeedBreed => {
+const breedIn = (data: SourceData, slug: string): SourceBreed => {
   const breed = data.breeds.find((candidate) => candidate.slug === slug);
   if (!breed) throw new Error(`The fixture has no ${slug}`);
   return breed;
 };
 
 /** The Japanese text of affenpinscher reviewed, unlike its English one. */
-const reviewJapanese = (data: SeedData) => {
+const reviewJapanese = (data: SourceData) => {
   const affenpinscher = breedIn(data, "affenpinscher");
   const japanese = affenpinscher.translations.ja;
   if (japanese) affenpinscher.translations.ja = { ...japanese, isHumanReviewed: true };
@@ -144,20 +144,20 @@ describe("paging", () => {
 });
 
 describe("cursors after the data is reloaded", () => {
-  const withAidi = (data: SeedData) => {
+  const withAidi = (data: SourceData) => {
     const template = breedIn(data, "affenpinscher");
     data.breeds.push({
       ...template,
       slug: "aidi",
       translations: { en: { ...template.translations.en, name: "Aidi", alternativeNames: [] } },
-    } as SeedBreed);
+    } as SourceBreed);
   };
-  const withoutAkita = (data: SeedData) => {
+  const withoutAkita = (data: SourceData) => {
     withAidi(data);
     data.breeds = data.breeds.filter((breed) => breed.slug !== "akita");
   };
 
-  const afterAkitaIn = async (change: (data: SeedData) => void) => {
+  const afterAkitaIn = async (change: (data: SourceData) => void) => {
     const { pageInfo } = await breeds("first: 2");
     const other = createTestApi({ change });
     const data = await other.executeQuery(
@@ -177,7 +177,7 @@ describe("cursors after the data is reloaded", () => {
 
   // In Japanese the name order (affenpinscher, shiba-inu, norwegian-elkhound, akita) is not the
   // slug order, so a cursor that fell back on slugs would land in the wrong place.
-  const removing = (slug: string) => (data: SeedData) => {
+  const removing = (slug: string) => (data: SourceData) => {
     data.breeds = data.breeds.filter((breed) => breed.slug !== slug);
   };
 
@@ -365,7 +365,7 @@ describe("search", () => {
   });
 
   describe("folding", () => {
-    const withNames = (data: SeedData) => {
+    const withNames = (data: SourceData) => {
       const template = breedIn(data, "norwegian-elkhound");
       const { en, ja } = template.translations;
       if (!ja) throw new Error("The fixture's norwegian-elkhound has no Japanese text");
@@ -375,7 +375,7 @@ describe("search", () => {
           slug: "kromfohrlander",
           formerSlugs: [],
           translations: { en: { ...en, name: "Kromfohrländer", alternativeNames: [] } },
-        } as SeedBreed,
+        } as SourceBreed,
         {
           ...template,
           slug: "yorkshire-terrier",
@@ -389,7 +389,7 @@ describe("search", () => {
               alternativeNames: [],
             },
           },
-        } as SeedBreed,
+        } as SourceBreed,
         ...[
           ["aqualate-spaniel", "Aqualate Spaniel", "アクアレート・スパニエル"],
           ["alano-espanol", "Alano Español", "アラノ・エスパニョール"],
@@ -404,7 +404,7 @@ describe("search", () => {
                 en: { ...en, name, alternativeNames: [] },
                 ja: { ...ja, name: japanese, reading: japanese, alternativeNames: [] },
               },
-            }) as SeedBreed,
+            }) as SourceBreed,
         ),
       );
     };
@@ -509,7 +509,7 @@ describe("the breeds of a value", () => {
 });
 
 /** The fixture with 2,100 breeds and 150 countries under asia-continent, a breed in each. */
-const grow = (data: SeedData) => {
+const grow = (data: SourceData) => {
   const countries = Array.from({ length: 150 }, (_, index) => `country-${index}`);
   for (const slug of countries) {
     data.attributes.countries.push({
@@ -529,8 +529,8 @@ const grow = (data: SeedData) => {
       translations: {
         en: { ...template.translations.en, name: `Breed ${index}` },
         ja: { ...template.translations.ja, name: `犬${index}`, reading: "イヌ" },
-      } as SeedBreed["translations"],
-    } as SeedBreed);
+      } as SourceBreed["translations"],
+    } as SourceBreed);
   }
 };
 

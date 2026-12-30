@@ -1,11 +1,11 @@
 /**
- * Turns the data that loadSeedData read into the dataset's rows (rows.ts), and gives them their
+ * Turns the data that loadSourceData read into the dataset's rows (rows.ts), and gives them their
  * version. Node only: the Worker reads the rows this builds from the file `pnpm data:build`
  * writes, and Node builds them when it starts.
  */
 import { createHash } from "node:crypto";
 import { assignSortOrders, indexHeadingOf } from "../collation";
-import type { SeedData, Translations } from "../data/load";
+import type { SourceData, Translations } from "../data/load";
 import { ATTRIBUTE_KINDS, BREED_FIELDS } from "../registry/attributes";
 import { DEFAULT_LOCALE, LOCALES, type LocaleCode } from "../registry/locales";
 import type { Dataset, DatasetRows } from "./rows";
@@ -60,7 +60,7 @@ function collate<T>(
 
 const named = ({ name, reading }: Named) => ({ name, reading: reading ?? null });
 
-export function buildRows(data: SeedData): DatasetRows {
+export function buildRows(data: SourceData): DatasetRows {
   const rows: DatasetRows = {
     Locale: LOCALES.map(({ code, tag }, position) => {
       const words = data.localeWords[code];
@@ -273,7 +273,7 @@ export const datasetVersion = (rowsJson: string): string =>
   createHash("sha256").update(rowsJson).digest("hex").slice(0, 16);
 
 /** The dataset of `data`, built at `builtAt`. */
-export function buildDataset(data: SeedData, builtAt: Date): Dataset {
+export function buildDataset(data: SourceData, builtAt: Date): Dataset {
   const rows = buildRows(data);
   return { version: datasetVersion(JSON.stringify(rows)), builtAt: builtAt.toISOString(), rows };
 }

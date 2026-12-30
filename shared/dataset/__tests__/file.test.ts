@@ -2,7 +2,7 @@ import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:f
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { DataProblemsError, loadSeedData } from "../../data/load";
+import { DataProblemsError, loadSourceData } from "../../data/load";
 import { buildDataset } from "../build";
 import { readDatasetHeader, serializeDataset, writeDatasetFile } from "../file";
 
@@ -22,15 +22,15 @@ const folder = () => {
 
 describe("the built dataset", () => {
   it("is the same bytes for the same data and build time, and its version ignores the time", () => {
-    const first = buildDataset(loadSeedData(FIXTURE), MONDAY);
-    expect(serializeDataset(buildDataset(loadSeedData(FIXTURE), MONDAY))).toBe(
+    const first = buildDataset(loadSourceData(FIXTURE), MONDAY);
+    expect(serializeDataset(buildDataset(loadSourceData(FIXTURE), MONDAY))).toBe(
       serializeDataset(first),
     );
-    expect(buildDataset(loadSeedData(FIXTURE), TUESDAY).version).toBe(first.version);
+    expect(buildDataset(loadSourceData(FIXTURE), TUESDAY).version).toBe(first.version);
   });
 
   it("has another version when any value of the data changes", () => {
-    const data = loadSeedData(FIXTURE);
+    const data = loadSourceData(FIXTURE);
     const before = buildDataset(data, MONDAY).version;
     const shiba = data.breeds.find((breed) => breed.slug === "shiba-inu");
     if (!shiba?.translations.ja) throw new Error("The fixture has no Japanese shiba-inu");

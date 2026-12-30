@@ -43,28 +43,28 @@ export type { DataProblem } from "./yaml";
 export type Translations<T> = Partial<Record<LocaleCode, T>>;
 
 /** A picture in the breed's `images/` folder, with the size its PNG header gives. */
-export type SeedBreedImage = { view: BreedImageView; width: number; height: number };
-export type SeedBreed = BreedFile & {
+export type SourceBreedImage = { view: BreedImageView; width: number; height: number };
+export type SourceBreed = BreedFile & {
   translations: Translations<BreedLocaleFile>;
   /** In the order of BREED_IMAGE_VIEWS; a view without a file is left out. */
-  images: SeedBreedImage[];
+  images: SourceBreedImage[];
 };
-export type SeedAttribute = AttributeValue & { translations: Translations<AttributeLocaleEntry> };
-export type SeedDisease = { slug: string; translations: Translations<DiseaseLocaleEntry> };
-export type SeedKennelClubGroup = KennelClubGroupValue & {
+export type SourceAttribute = AttributeValue & { translations: Translations<AttributeLocaleEntry> };
+export type SourceDisease = { slug: string; translations: Translations<DiseaseLocaleEntry> };
+export type SourceKennelClubGroup = KennelClubGroupValue & {
   translations: Translations<KennelClubLocaleFile["groups"][string]>;
 };
-export type SeedKennelClub = KennelClubFile & {
+export type SourceKennelClub = KennelClubFile & {
   translations: Translations<{ name: string }>;
-  groups: SeedKennelClubGroup[];
+  groups: SourceKennelClubGroup[];
 };
 
 /** Lists keep the order of the files, which is the order (position) of the rows. */
-export type SeedData = {
-  breeds: SeedBreed[];
-  attributes: Record<AttributeKindName, SeedAttribute[]>;
-  diseases: SeedDisease[];
-  kennelClubs: SeedKennelClub[];
+export type SourceData = {
+  breeds: SourceBreed[];
+  attributes: Record<AttributeKindName, SourceAttribute[]>;
+  diseases: SourceDisease[];
+  kennelClubs: SourceKennelClub[];
   localeWords: Record<LocaleCode, LocaleWords>;
 };
 
@@ -89,7 +89,7 @@ const defaultLocale = LOCALES.find((locale) => locale.code === DEFAULT_LOCALE) ?
 
 type LocaleFile<T> = { locale: Locale; value: T; parsed: ParsedDataFile; file: string };
 
-export function loadSeedData(root: string): SeedData {
+export function loadSourceData(root: string): SourceData {
   const problems: DataProblem[] = [];
   const report = (file: string, message: string, line = 1, column = 1) =>
     problems.push({ file, line, column, message });
@@ -289,7 +289,7 @@ export function loadSeedData(root: string): SeedData {
     ATTRIBUTE_KINDS.map(({ kind }) => kind),
     "unknown attribute kind",
   );
-  const attributes = {} as Record<AttributeKindName, SeedAttribute[]>;
+  const attributes = {} as Record<AttributeKindName, SourceAttribute[]>;
   for (const { kind } of ATTRIBUTE_KINDS) {
     const folder = `attributes/${kind}`;
     attributes[kind] = [];
@@ -320,7 +320,7 @@ export function loadSeedData(root: string): SeedData {
     }));
   }
 
-  let diseases: SeedDisease[] = [];
+  let diseases: SourceDisease[] = [];
   slugSets.diseases = new Set();
   if (isDirectory("diseases")) {
     checkFolderEntries("diseases", [VALUES_FILE]);
@@ -345,7 +345,7 @@ export function loadSeedData(root: string): SeedData {
     }
   }
 
-  const kennelClubs: SeedKennelClub[] = [];
+  const kennelClubs: SourceKennelClub[] = [];
   const clubsFile = `kennel-clubs/${VALUES_FILE}`;
   checkFolderNames("kennel-clubs", [VALUES_FILE, ...foldersIn("kennel-clubs")], "unexpected file");
   const parsedClubs = read(clubsFile);
@@ -434,7 +434,7 @@ export function loadSeedData(root: string): SeedData {
   }
 
   /** The pictures in `folder`; any other file there is a problem. */
-  const readImages = (folder: string): SeedBreedImage[] => {
+  const readImages = (folder: string): SourceBreedImage[] => {
     const imageFile = (view: BreedImageView) => `${view}.png`;
     const expected = BREED_IMAGE_VIEWS.map(imageFile);
     for (const entry of entriesOf(folder)) {
@@ -457,7 +457,7 @@ export function loadSeedData(root: string): SeedData {
     });
   };
 
-  const breeds: SeedBreed[] = [];
+  const breeds: SourceBreed[] = [];
   /** Where each breed's formerSlugs are written, to check them against every breed. */
   const formerSlugLists: {
     breed: string;

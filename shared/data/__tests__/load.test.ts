@@ -2,7 +2,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { type DataProblem, DataProblemsError, loadSeedData } from "../load";
+import { type DataProblem, DataProblemsError, loadSourceData } from "../load";
 
 const FIXTURE = join(__dirname, "fixtures", "data");
 
@@ -13,7 +13,7 @@ afterEach(() => {
 
 /** A copy of the valid fixture tree, for a test to break in one place. */
 const copyFixture = () => {
-  const root = mkdtempSync(join(tmpdir(), "seed-data-"));
+  const root = mkdtempSync(join(tmpdir(), "source-data-"));
   copies.push(root);
   cpSync(FIXTURE, root, { recursive: true });
   return root;
@@ -33,7 +33,7 @@ const lineOf = (root: string, file: string, text: string) =>
 
 const problemsOf = (root: string): DataProblem[] => {
   try {
-    loadSeedData(root);
+    loadSourceData(root);
     return [];
   } catch (error) {
     if (error instanceof DataProblemsError) return error.problems;
@@ -48,9 +48,9 @@ const problem = (file: string, message: string, line?: number) =>
     ...(line === undefined ? {} : { line }),
   });
 
-describe("loadSeedData", () => {
+describe("loadSourceData", () => {
   it("reads a valid tree into rows with their translations, keeping strings as written", () => {
-    const data = loadSeedData(FIXTURE);
+    const data = loadSourceData(FIXTURE);
     const shiba = data.breeds.find((breed) => breed.slug === "shiba-inu");
     expect(shiba?.translations.ja?.reading).toBe("シバイヌ");
     expect(shiba?.recognitions[0]?.standardNumber).toBe("257");
@@ -145,7 +145,7 @@ describe("loadSeedData", () => {
   });
 
   it("accepts a disease whose translation cites no source though English does", () => {
-    const disease = loadSeedData(FIXTURE).diseases[0];
+    const disease = loadSourceData(FIXTURE).diseases[0];
     expect(disease?.translations.en?.source).toBeDefined();
     expect(disease?.translations.ja).toBeDefined();
     expect(disease?.translations.ja?.source).toBeUndefined();
@@ -333,7 +333,7 @@ describe("loadSeedData", () => {
   });
 
   it("lists the kennel clubs in the order of their values file, not of their folders", () => {
-    expect(loadSeedData(FIXTURE).kennelClubs.map((club) => club.slug)).toEqual(["fci", "akc"]);
+    expect(loadSourceData(FIXTURE).kennelClubs.map((club) => club.slug)).toEqual(["fci", "akc"]);
   });
 
   it("reports a kennel club folder the values file lacks, and a listed club without a folder", () => {

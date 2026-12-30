@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { makeExecutableSchema } from "@graphql-tools/schema";
 import type { ExecutionResult } from "graphql";
 import { DateResolver, DateTimeResolver, HexColorCodeResolver, URLResolver } from "graphql-scalars";
-import { loadSeedData, type SeedData } from "../../data/load";
+import { loadSourceData, type SourceData } from "../../data/load";
 import { buildDataset } from "../../dataset/build";
 import type { Dataset } from "../../dataset/rows";
 import { createContext, type GraphqlContext } from "../context";
@@ -50,7 +50,7 @@ type TestApiOptions = {
   /** The data tree to load: the fixture by default, or `data/` itself for what only its size shows. */
   dataRoot?: string;
   /** Changes the fixture data before its rows are built, for a case the tree does not have. */
-  change?: (data: SeedData) => void;
+  change?: (data: SourceData) => void;
 };
 
 /**
@@ -58,7 +58,7 @@ type TestApiOptions = {
  * its requests share one snapshot, built when the first of them needs it.
  */
 export const createTestApi = ({ dataRoot = FIXTURE, change }: TestApiOptions = {}): TestApi => {
-  const data = loadSeedData(dataRoot);
+  const data = loadSourceData(dataRoot);
   change?.(data);
   const dataset = buildDataset(data, BUILT_AT);
 
