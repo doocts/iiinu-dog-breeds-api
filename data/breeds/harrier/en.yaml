@@ -1,6 +1,5 @@
 name: Harrier
 alternativeNames:
-  - Harrier
   - Harry
   - Hare-hound
 description: |-
@@ -18,4 +17,4 @@ notes: |-
 origin: |-
   England
 isHumanReviewed: true
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-30"

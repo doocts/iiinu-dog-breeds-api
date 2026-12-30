@@ -1,6 +1,5 @@
 name: Fox Beagle
-alternativeNames:
-  - Fox-Beagle
+alternativeNames: []
 description: |-
   The Fox Beagle was a small hunting hound once known in England. Described as a smaller, slower version of the Foxhound, it was distinguished as one variety of beagle in the mid-19th century. It is not the same as today’s Beagle, and it later disappeared as a distinct type. Few records of its exact size or temperament survive.
 history: |-
@@ -16,4 +15,4 @@ notes: |-
 origin: |-
   England
 isHumanReviewed: false
-updatedAt: "2026-12-17"
+updatedAt: "2026-12-30"
