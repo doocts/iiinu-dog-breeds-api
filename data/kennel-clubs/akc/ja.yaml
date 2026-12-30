@@ -1,20 +1,20 @@
 name: アメリカン・ケネル・クラブ
 groups:
   sporting-group:
-    name: Sporting Group
+    name: スポーティング・グループ
   hound-group:
-    name: Hound Group
+    name: ハウンド・グループ
   working-group:
-    name: Working Group
+    name: ワーキング・グループ
   terrier-group:
-    name: Terrier Group
+    name: テリア・グループ
   toy-group:
-    name: Toy Group
+    name: トイ・グループ
   non-sporting-group:
-    name: Non-Sporting Group
+    name: ノンスポーティング・グループ
   herding-group:
-    name: Herding Group
+    name: ハーディング・グループ
   miscellaneous-class:
-    name: Miscellaneous Class
+    name: ミセレイニアス・クラス
   foundation-stock-service:
-    name: Foundation Stock Service
+    name: ファウンデーション・ストック・サービス

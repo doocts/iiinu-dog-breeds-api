@@ -1,18 +1,18 @@
 name: ユナイテッド・ケネル・クラブ
 groups:
   companion-dog:
-    name: Companion Dog
+    name: コンパニオン・ドッグ
   guardian-dog:
-    name: Guardian Dog
+    name: ガーディアン・ドッグ
   gun-dog:
-    name: Gun Dog
+    name: ガン・ドッグ
   herding-dog:
-    name: Herding Dog
+    name: ハーディング・ドッグ
   northern-breed:
-    name: Northern Breed
+    name: ノーザン・ブリード
   scenthound:
-    name: Scenthound
+    name: セントハウンド
   sighthound-and-pariah:
-    name: Sighthound and Pariah
+    name: サイトハウンド・パリア
   terrier:
-    name: Terrier
+    name: テリア
