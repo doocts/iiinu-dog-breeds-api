@@ -1,31 +1,23 @@
 slug: camas-cur
-heightCm: { min: 41, max: 64 }
-weightKg: { min: 16, max: 45 }
-lifeExpectancyYears: 13
-size: large
+size: medium
 breedType: purebred
 status: rare
 coatType: short
-bodyShape: other
-headShape: other
-legLength: other
+legLength: long
 country: usa
 roles:
+  - tree
   - cur
 colors:
-  - yellow
-  - fawn
-  - brown
-  - black
+  - red
 patterns:
   - solid
   - brindle
-eyeColors:
-  - brown
+eyeColors: []
 earTypes:
-  - prick
+  - drop
 tailTypes:
-  - other
+  - drop
 diseases: []
 recognitions: []
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-31"

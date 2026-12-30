@@ -1,32 +1,20 @@
 slug: powinder-dog
-heightCm: { min: 71, max: 81 }
-weightKg: { min: 45, max: 65 }
-size: giant
+size: large
 breedType: landrace
 status: rare
-coatType: double
-bodyShape: other
+coatType: short
 headShape: dolichocephalic
-legLength: other
+legLength: long
 country: afghanistan
 roles:
-  - mastiff
-colors:
-  - black
-  - cream
-  - fawn
-  - red
-  - tan
-  - white
-patterns:
-  - solid
-  - tan
-eyeColors:
-  - brown
+  - guard
+colors: []
+patterns: []
+eyeColors: []
 earTypes:
-  - other
+  - prick
 tailTypes:
-  - other
+  - saber
 diseases: []
 recognitions: []
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-31"

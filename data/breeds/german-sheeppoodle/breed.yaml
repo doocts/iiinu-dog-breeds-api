@@ -1,29 +1,30 @@
 slug: german-sheeppoodle
-heightCm: { min: 55, max: 70 }
-weightKg: { min: 25, max: 45 }
-lifeExpectancyYears: 12
-size: large
-breedType: designer-cross
-status: existent
-coatType: curly
+heightCm: { min: 45, max: 60 }
+weightKg: { min: 17, max: 25 }
+size: medium
+breedType: landrace
+status: rare
+coatType: long
 bodyShape: rectangular
-headShape: mesocephalic
-legLength: moderate
 country: germany
 roles:
+  - herding
   - sheep
 colors:
+  - white
+  - light-grey
+  - silver
+  - blue
+  - wheaten
   - black
-  - brown
 patterns:
   - solid
+  - piebald
 eyeColors:
   - brown
 earTypes:
-  - prick
-tailTypes:
-  - whip
-diseases:
-  - hip-dysplasia
+  - drop
+tailTypes: []
+diseases: []
 recognitions: []
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-31"

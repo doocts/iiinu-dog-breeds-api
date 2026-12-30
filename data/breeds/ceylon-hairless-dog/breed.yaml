@@ -1,28 +1,20 @@
 slug: ceylon-hairless-dog
-heightCm: { min: 56, max: 66 }
-weightKg: { min: 16, max: 43 }
-size: large
+heightCm: { min: 48, max: 48 }
+size: medium
 breedType: purebred
 status: extinct
 coatType: hairless
-bodyShape: other
-headShape: dolichocephalic
-legLength: other
+legLength: long
 country: sri-lanka
 roles:
   - other
-colors:
-  - other
-patterns:
-  - solid
-  - tan
-  - tricolor
-eyeColors:
-  - brown
+colors: []
+patterns: []
+eyeColors: []
 earTypes:
-  - prick
+  - semi-prick
 tailTypes:
-  - brush
+  - drop
 diseases: []
 recognitions: []
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-31"

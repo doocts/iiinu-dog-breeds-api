@@ -1,26 +1,21 @@
 slug: kuchi
-heightCm: { min: 61, max: 74 }
-weightKg: { min: 38, max: 80 }
-size: giant
+weightKg: { min: 7, max: 7 }
+size: small
 breedType: landrace
-status: rare
+status: existent
 coatType: long
-bodyShape: square
-headShape: other
-legLength: moderate
-country: afghanistan
+headShape: mesocephalic
+country: india
 roles:
-  - mastiff
+  - hunt
 colors:
-  - other
-patterns:
-  - other
-eyeColors:
-  - other
+  - brown
+patterns: []
+eyeColors: []
 earTypes:
-  - prick
+  - rose
 tailTypes:
-  - other
+  - sickle
 diseases: []
 recognitions: []
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-31"

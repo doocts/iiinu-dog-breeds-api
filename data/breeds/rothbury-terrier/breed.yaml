@@ -2,26 +2,23 @@ slug: rothbury-terrier
 size: small
 breedType: purebred
 status: extinct
-coatType: curly
-bodyShape: other
-headShape: other
+coatType: wire
+bodyShape: rectangular
 legLength: short
 country: united-kingdom
 roles:
   - terrier
 colors:
-  - blue
+  - white
   - brown
-  - fawn
-  - tan
+  - light-grey
 patterns:
-  - other
-eyeColors:
-  - other
+  - roan
+eyeColors: []
 earTypes:
   - drop
 tailTypes:
-  - whip
+  - saber
 diseases: []
 recognitions: []
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-31"

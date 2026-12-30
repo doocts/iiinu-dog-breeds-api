@@ -1,27 +1,15 @@
 slug: aquarius
-heightCm: { min: 51, max: 61 }
-weightKg: { min: 25, max: 30 }
 size: large
 breedType: purebred
 status: extinct
-coatType: curly
-bodyShape: other
-headShape: other
-legLength: moderate
 country: united-kingdom
 roles:
-  - water
-colors:
-  - black
-  - blue
-patterns:
-  - solid
-eyeColors:
-  - black
-earTypes:
-  - drop
-tailTypes:
-  - other
+  - work
+colors: []
+patterns: []
+eyeColors: []
+earTypes: []
+tailTypes: []
 diseases: []
 recognitions: []
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-31"
