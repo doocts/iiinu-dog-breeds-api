@@ -11,7 +11,7 @@ import { cors } from "hono/cors";
 import { HTTPException } from "hono/http-exception";
 import { secureHeaders } from "hono/secure-headers";
 import { createGraphqlApp } from "../../shared/http/graphqlApp";
-import { d1ReadTables } from "./db";
+import { readBundledDataset } from "./dataset";
 import { responseCache } from "./middleware/responseCache";
 import { type MonitoringBindings, sentryOptions } from "./monitoring";
 
@@ -34,10 +34,7 @@ export const app = createGraphqlApp<Bindings>({
   },
   runtime: "cloudflare-workers",
   logTag: "worker",
-  readTables: ({ DB }) => d1ReadTables(DB),
-  // The data version the edge cache is keyed by, so both let go of old data at once.
-  dataVersion: ({ CACHE_VERSION }) => CACHE_VERSION,
-  shareLoads: false,
+  loadDataset: readBundledDataset,
   responseCache: responseCache(),
 });
 

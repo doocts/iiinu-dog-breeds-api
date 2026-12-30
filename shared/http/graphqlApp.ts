@@ -15,11 +15,11 @@ import type { bodyLimit } from "hono/body-limit";
 import type { cors } from "hono/cors";
 import type { HTTPException } from "hono/http-exception";
 import type { secureHeaders } from "hono/secure-headers";
+import type { Dataset } from "../dataset/rows";
 import { createContext, type GraphqlContext } from "../schema/context";
 import { createResolvers } from "../schema/resolvers";
 import type { ScalarResolvers } from "../schema/scalars";
-import { loadSnapshot, type ReadTables } from "../schema/snapshot";
-import { createSnapshotStore } from "../schema/snapshotStore";
+import { buildSnapshot, type Snapshot } from "../schema/snapshot";
 import { createTypeDefs } from "../schema/typeDefs";
 import {
   GRAPHQL_CORS_OPTIONS,
@@ -53,18 +53,18 @@ export type GraphqlAppLibraries = {
   scalars: ScalarResolvers;
 };
 
-type GraphqlAppOptions<Bindings extends object> = {
+type GraphqlAppOptions = {
   libraries: GraphqlAppLibraries;
   /** The runtime named by the root route. */
   runtime: Parameters<typeof serviceInfo>[0];
   /** The tag that opens the unexpected-error log line, such as "server" or "worker". */
   logTag: string;
-  /** How the snapshot's tables are read in one consistent read, given the runtime's bindings. */
-  readTables: (bindings: Bindings) => ReadTables;
-  /** The data version a snapshot is kept for; a new one loads a new snapshot. One by default. */
-  dataVersion?: (bindings: Bindings) => string;
-  /** Whether requests wait on a snapshot load another request started (snapshotStore.ts). */
-  shareLoads: boolean;
+  /**
+   * The dataset the API answers from: the Worker's bundled file or the rows Node built when it
+   * started. Called once, by the first request that needs the data, and again only if that
+   * call or the snapshot built from it fails.
+   */
+  loadDataset: () => Dataset;
   /** The runtime's response cache, run on the GraphQL path after the body limit. */
   responseCache: MiddlewareHandler;
 };
@@ -73,14 +73,18 @@ export const createGraphqlApp = <Bindings extends object>({
   libraries,
   runtime,
   logTag,
-  readTables,
-  dataVersion,
-  shareLoads,
+  loadDataset,
   responseCache,
-}: GraphqlAppOptions<Bindings>): Hono<{ Bindings: Bindings }> => {
+}: GraphqlAppOptions): Hono<{ Bindings: Bindings }> => {
   const { Hono, HTTPException, bodyLimit, cors, secureHeaders } = libraries;
-  // One per app, which each runtime builds once: the Worker per isolate, Node per process.
-  const snapshots = createSnapshotStore({ shareLoads });
+  // One per app, which each runtime builds once: the Worker per isolate, Node per process. The
+  // build runs inside one request without awaiting anything, so no other request sees it half
+  // done; the dataset it was built from is not kept, so its rows can be collected.
+  let snapshot: Snapshot | undefined;
+  const currentSnapshot = () => {
+    snapshot ??= buildSnapshot(loadDataset());
+    return snapshot;
+  };
 
   const yoga = libraries.createYoga<Bindings>({
     ...GRAPHQL_YOGA_OPTIONS,
@@ -88,12 +92,7 @@ export const createGraphqlApp = <Bindings extends object>({
       typeDefs: createTypeDefs(),
       resolvers: createResolvers(libraries.scalars),
     }),
-    context: (bindings) =>
-      createContext(
-        () =>
-          snapshots.get(dataVersion?.(bindings) ?? "", () => loadSnapshot(readTables(bindings))),
-        libraries.GraphQLError,
-      ),
+    context: () => createContext(currentSnapshot, libraries.GraphQLError),
     plugins: [
       // Token, field and alias limits run before the built-in validation rules.
       useOperationLimits(libraries.GraphQLError),

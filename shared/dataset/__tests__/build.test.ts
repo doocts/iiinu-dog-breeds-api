@@ -1,11 +1,11 @@
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { headingRankOf } from "../../../shared/collation";
-import { loadSeedData } from "../../../shared/data/load";
-import { LOCALES } from "../../../shared/registry/locales";
-import { buildRows } from "../rows";
+import { headingRankOf } from "../../collation";
+import { loadSeedData } from "../../data/load";
+import { LOCALES } from "../../registry/locales";
+import { buildRows } from "../build";
 
-const FIXTURE = join(__dirname, "../../../shared/data/__tests__/fixtures/data");
+const FIXTURE = join(__dirname, "../../data/__tests__/fixtures/data");
 const rows = buildRows(loadSeedData(FIXTURE));
 
 const breedTranslation = (breedSlug: string, locale: string) =>

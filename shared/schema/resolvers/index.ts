@@ -16,21 +16,20 @@ const foundationResolvers = {
     __resolveType: (value: NodeValue) => value.typeName,
   },
   Query: {
-    node: async (
+    node: (
       _root: unknown,
       { id, locale }: { id: string; locale: LocaleCode },
       context: GraphqlContext,
-    ): Promise<NodeValue | null> => {
+    ): NodeValue | null => {
       const decoded = decodeId(id);
       const load = decoded && nodeLoaders.get(decoded.typeName);
       if (!decoded || !load) return null;
-      return load(decoded.key, locale, await context.snapshot());
+      return load(decoded.key, locale, context.snapshot());
     },
-    locales: async (_root: unknown, _args: unknown, context: GraphqlContext) =>
-      (await context.snapshot()).locales.map(({ code, tag, endonym }) => ({ code, tag, endonym })),
-    // The release recorded with the data the snapshot holds, so that it names what is served.
-    meta: async (_root: unknown, _args: unknown, context: GraphqlContext) =>
-      (await context.snapshot()).meta,
+    locales: (_root: unknown, _args: unknown, context: GraphqlContext) =>
+      context.snapshot().locales.map(({ code, tag, endonym }) => ({ code, tag, endonym })),
+    // The version and build time of the dataset the snapshot was built from.
+    meta: (_root: unknown, _args: unknown, context: GraphqlContext) => context.snapshot().meta,
   },
 };
 

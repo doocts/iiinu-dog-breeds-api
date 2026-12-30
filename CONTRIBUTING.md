@@ -47,24 +47,23 @@ See [docs/getting-started.md](./docs/getting-started.md) for the full local setu
 - **Style**: Biome formats the code (`pnpm format`). ESLint and `biome check` lint it (`pnpm lint`). Run `pnpm format` before you commit.
 - **Comments**: Write a comment only to explain why the code doesn't take the obvious approach. Don't restate what the code does.
 - **Tests**: Write a test when you can name the realistic bug it catches. Test behavior through public entry points, such as a GraphQL request through `app.request()` or an exported helper. You don't need a running server.
-- **Two runtimes**: `src/` (Node.js) and `worker/` (Cloudflare Workers) share the GraphQL schema, the resolvers and the server settings in `shared/`. Change them once, in `shared/`. Only code for one runtime goes in `src/` or `worker/src/`: the database client, the response cache and start-up.
+- **Two runtimes**: `src/` (Node.js) and `worker/` (Cloudflare Workers) share the GraphQL schema, the resolvers and the server settings in `shared/`. Change them once, in `shared/`. Only code for one runtime goes in `src/` or `worker/src/`: where the dataset comes from, the response cache and start-up.
 - **Schema changes**: After you edit `prisma/schema.prisma`, run `pnpm prisma:generate`, then `pnpm prisma:reset` and `pnpm worker:generate`, and commit the SQL in `worker/migrations/` with the change. CI fails when that SQL is out of date.
 - **Registry**: The languages (`shared/registry/locales.ts`), the attribute kinds and the breed fields (`shared/registry/attributes.ts`) are each listed once. The GraphQL `Locale` enum and the data checks come from them.
 - **Images**: The image host is one constant, `IMAGE_BASE_URL` in `shared/schema/images.ts`. The tables hold each picture's path on the host, so moving the pictures changes that constant, not the data.
 
 ---
 
-## Query budget
+## Read strategy
 
-The API answers from a database that charges per statement and per row read. The data is small (about a thousand breeds) and changes only with a release, so the API reads all of it at once and answers from memory. The tests in `shared/schema/__tests__/snapshot.test.ts` count the statements each kind of request sends and fail when a change breaks these rules.
+The data is small (about a thousand breeds), read-only, and changes only with a release, so the API holds all of it in memory and answers every request from there. These rules keep it that way:
 
-- **One snapshot per isolate.** The first request a Worker isolate (or the Node process) serves reads every table whole, in one consistent read: one D1 batch on the Worker, one transaction on Node (`SNAPSHOT_STATEMENTS` in `shared/schema/snapshot.ts`). The rows are indexed in memory and kept for as long as the data version stays the same (`CACHE_VERSION` on the Worker; for the life of the process on Node, so restart it after you reload the database). A warm isolate sends no statement at all, whatever the document asks for; a cold one sends exactly the snapshot's statements.
-- **Resolvers never read the database.** They answer from the snapshot, synchronously; only the root fields wait for it to be loaded. A new field reads what it needs from `Snapshot` (or a language's `Reference`), and a new table or column is read in `SNAPSHOT_STATEMENTS` (`shared/schema/__tests__/snapshotColumns.test.ts` fails on a column that is neither read nor listed there as left out on purpose).
-- **No bound values.** The snapshot's statements take no parameters, so D1's limit of 100 bound values per statement does not come into play.
-- **A failed load is not kept.** The next request tries again. On Node, requests that start while the snapshot loads wait for the same load; on the Worker a promise made in one request cannot be awaited in another, so a request that finds a load running waits on its own timer for the snapshot, and loads it itself when that load fails or takes over a second, with at most two loads at once (`shared/schema/snapshotStore.ts`): each load holds a whole copy of the data while it builds.
-- **The snapshot is immutable.** It is frozen when built, and so is every view of it built later (each language's indexes and breed list, a value's breeds in an order): build a new value from it, never change one in place.
+- **One dataset, built from `data/`.** `buildRows` (`shared/dataset/build.ts`) turns the checked YAML into the rows of every table (`shared/dataset/rows.ts`). The Worker bundles those rows as one JSON file that `pnpm data:build` writes ([worker/README.md](./worker/README.md#the-bundled-data)); the Node server builds them when it starts. There is no database.
+- **One immutable snapshot per isolate.** The first request a Worker isolate (or the Node process) serves builds the snapshot from the rows (`buildSnapshot` in `shared/schema/snapshot.ts`), indexed for the resolvers, and every later request shares it (`shared/http/graphqlApp.ts`). The build runs synchronously inside that request, so no other request sees it half done; one that fails is not kept, and the next request builds it again.
+- **No I/O in resolvers.** Resolvers answer synchronously from the snapshot (or a language's `Reference`), never from a file, a network call or a timer. A new field reads what it needs from `Snapshot`; a new table or column is added to the rows in `buildRows` and read in `buildSnapshot`.
+- **The snapshot is immutable.** It is frozen when built, and so is every view of it built later (each language's indexes and breed list, a value's breeds in an order): build a new value from it, never change one in place. `shared/schema/__tests__/snapshot.test.ts` tries to change every value it holds and checks that the languages and orders of one request do not leak into another.
 
-Two limits keep a single document within these bounds. The cost estimate in `shared/http/operationLimits.ts` counts each list with upper bounds of the data (`SIZE_BOUNDS`, `VALUE_BOUNDS`, `BREED_LIST_BOUNDS`, and `listBound` to pick one), and the response budget in `shared/http/responseBudget.ts` stops a document whose response passes about 10 MB, or that is still running 5 seconds after the data was loaded (the load, which D1's overload retries can stretch, does not count). `shared/http/__tests__/sizeBounds.test.ts` loads `data/` and fails when the data outgrows a bound (raise it to about a quarter above what the test reports) or when a list field of the schema has none, and checks that the largest documents in `clientDocuments.ts` pass and those in `abusiveDocuments.ts` do not.
+Two limits keep a single document within these bounds. The cost estimate in `shared/http/operationLimits.ts` counts each list with upper bounds of the data (`SIZE_BOUNDS`, `VALUE_BOUNDS`, `BREED_LIST_BOUNDS`, and `listBound` to pick one), and the response budget in `shared/http/responseBudget.ts` stops a document whose response passes about 10 MB, or that is still running 5 seconds after it started (the first request's build of the snapshot does not count). `shared/http/__tests__/sizeBounds.test.ts` loads `data/` and fails when the data outgrows a bound (raise it to about a quarter above what the test reports) or when a list field of the schema has none, and checks that the largest documents in `clientDocuments.ts` pass and those in `abusiveDocuments.ts` do not.
 
 ---
 
@@ -73,14 +72,15 @@ Two limits keep a single document within these bounds. The cost estimate in `sha
 | What | Where |
 |---|---|
 | The GraphQL contract: every field, argument and description | `shared/schema/__tests__/schema.test.ts` and its snapshot `__snapshots__/schema.graphql`. Update the snapshot on purpose (`pnpm test -u`) and read the diff. |
-| What each part of the schema answers | `shared/schema/__tests__/` (`attributes`, `breed`, `breedList`, `diseases`, `kennelClubs`, `foundation`), against a database seeded from the fixture in `shared/data/__tests__/fixtures/` |
-| How many statements a request sends | `shared/schema/__tests__/snapshot.test.ts` |
+| What each part of the schema answers | `shared/schema/__tests__/` (`attributes`, `breed`, `breedList`, `diseases`, `kennelClubs`, `foundation`), against the dataset built from the fixture in `shared/data/__tests__/fixtures/` |
+| That the snapshot is immutable and keeps each language and order apart | `shared/schema/__tests__/snapshot.test.ts` |
 | The order of names in each language | `shared/__tests__/collation.test.ts` |
 | The query limits, and that every graphql example in the docs runs | `shared/http/__tests__/operationLimits.test.ts` |
 | The HTTP layer: caching, CORS, errors | `shared/http/__tests__/http.test.ts`, and the wiring in `src/__tests__/app.test.ts` |
 | Reading and checking `data/` | `shared/data/__tests__/` |
-| The Worker with a local D1 | `worker/test/` (`pnpm test:worker`), for what only D1 can show |
-| The generated SQL and the release script | `worker/scripts/__tests__/` |
+| The rows built from `data/`, and the dataset file and its version | `shared/dataset/__tests__/` |
+| The Worker in workerd, answering from the bundled dataset | `worker/test/` (`pnpm test:worker`) |
+| The edge cache's version | `worker/scripts/__tests__/` |
 
 Test behaviour that lives in `shared/` once, there. A runtime's own tests check only its wiring.
 

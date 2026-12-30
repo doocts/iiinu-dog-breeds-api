@@ -1,9 +1,4 @@
-import {
-  type CloudflareOptions,
-  captureConsoleIntegration,
-  type ErrorEvent,
-} from "@sentry/cloudflare";
-import { mentionsOverload } from "./d1Retry";
+import { type CloudflareOptions, captureConsoleIntegration } from "@sentry/cloudflare";
 
 /** The Worker bindings (variables and secrets) the error reporting reads. All are optional. */
 export type MonitoringBindings = {
@@ -36,13 +31,12 @@ export function sentryOptions(bindings: MonitoringBindings): CloudflareOptions {
       urlQueryParams: false,
     },
     integrations: [captureConsoleIntegration({ levels: ["error"] })],
-    // GraphQL Yoga logs a failed field's error with the error D1 threw inside it; at the default
-    // depth of 3 that inner error is cut to its name and D1's message is lost.
+    // GraphQL Yoga logs a failed field's error with the error thrown inside it; at the default
+    // depth of 3 that inner error is cut to its name and its message is lost.
     normalizeDepth: 5,
     // A caller that hangs up before the answer (a page left, a server render that dropped a
     // prefetch) is not a fault of the API, and at real traffic it buries the errors that are.
     ignoreErrors: [CLIENT_DISCONNECTED],
-    beforeSend: groupOverloads,
     // Breadcrumbs would carry every console line and every request the Worker made.
     beforeBreadcrumb: () => null,
   };
@@ -50,17 +44,3 @@ export function sentryOptions(bindings: MonitoringBindings): CloudflareOptions {
 
 /** The message workerd gives a request whose caller has gone away. */
 const CLIENT_DISCONNECTED = /The client has disconnected/;
-
-/** One Sentry issue for every report of an overloaded D1, whichever route it was logged by. */
-export const D1_OVERLOADED_FINGERPRINT = ["d1-overloaded"];
-
-/**
- * A single overload is reported several times (the error of the failed load, and GraphQL Yoga's
- * log of each root field that waited for it), and each would open an issue of its own. They are
- * grouped under one fingerprint so a burst reads as one incident.
- */
-export function groupOverloads(event: ErrorEvent): ErrorEvent {
-  const text = JSON.stringify([event.message, event.exception?.values, event.extra]);
-  if (mentionsOverload(text)) event.fingerprint = D1_OVERLOADED_FINGERPRINT;
-  return event;
-}

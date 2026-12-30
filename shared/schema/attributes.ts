@@ -347,22 +347,22 @@ const kindResolvers = (kind: RegisteredKind) => {
 
   type RootArgs = { locale: LocaleCode; slug?: string; orderBy?: AttributeOrder | null };
   const query = {
-    [listFieldOf(kind)]: async (
+    [listFieldOf(kind)]: (
       _root: unknown,
       { locale, orderBy }: RootArgs,
       context: GraphqlContext,
     ) => {
-      const reference = (await context.snapshot()).reference(locale);
+      const reference = context.snapshot().reference(locale);
       return inOrder(kindIndex(reference, kind.kind).values, orderBy).map((entry) =>
         view(entry, reference),
       );
     },
-    [singleFieldOf(kind)]: async (
+    [singleFieldOf(kind)]: (
       _root: unknown,
       { locale, slug }: RootArgs,
       context: GraphqlContext,
     ) => {
-      const reference = (await context.snapshot()).reference(locale);
+      const reference = context.snapshot().reference(locale);
       const entry = kindIndex(reference, kind.kind).bySlug.get(slug ?? "");
       return entry ? view(entry, reference) : null;
     },

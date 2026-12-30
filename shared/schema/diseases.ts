@@ -79,18 +79,18 @@ export const diseasesModule: SchemaModule = {
       sources: ({ entry }: DiseaseView) => (entry.source ? [entry.source] : []),
     },
     Query: {
-      diseases: async (
+      diseases: (
         _root: unknown,
         { locale, orderBy }: RootArgs & { orderBy?: Parameters<typeof inOrder>[1] },
         context: GraphqlContext,
       ) => {
-        const reference = (await context.snapshot()).reference(locale);
+        const reference = context.snapshot().reference(locale);
         return inOrder(reference.diseases.values, orderBy).map((entry) =>
           diseaseView(entry, reference),
         );
       },
-      disease: async (_root: unknown, { locale, slug }: RootArgs, context: GraphqlContext) =>
-        find((await context.snapshot()).reference(locale), slug ?? ""),
+      disease: (_root: unknown, { locale, slug }: RootArgs, context: GraphqlContext) =>
+        find(context.snapshot().reference(locale), slug ?? ""),
     },
   },
   nodeLoaders: { [TYPE_NAME]: nodeLoader },

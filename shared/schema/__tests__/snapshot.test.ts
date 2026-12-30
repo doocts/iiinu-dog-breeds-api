@@ -1,10 +1,7 @@
-import { afterAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import type { SeedData } from "../../data/load";
-import { CLUB_PAGE, FULL_BREED_LIST, WHOLE_BREED } from "../../http/__tests__/clientDocuments";
-import { ATTRIBUTE_KINDS } from "../../registry/attributes";
 import { LOCALES } from "../../registry/locales";
-import { SNAPSHOT_STATEMENTS } from "../snapshot";
-import { createTestDatabase } from "./testDatabase";
+import { createTestApi } from "./testApi";
 
 /** The fixture with hundreds more colors, diseases and breeds that use them. */
 const grow = (data: SeedData) => {
@@ -47,71 +44,8 @@ const grow = (data: SeedData) => {
   }
 };
 
-const camelCase = (kind: string) =>
-  kind.replace(/-(.)/g, (_, letter: string) => letter.toUpperCase());
-
-/** Every attribute list and the disease list, with the breeds and texts of every value. */
-const EVERY_LIST = `{
-  ${ATTRIBUTE_KINDS.map(
-    ({ kind, isTree }) => `${camelCase(kind)}(locale: JA) {
-      id slug name breedIds breedCount translatedLocales translations { name }
-      ${isTree ? "parent { slug } children { breedIds } ancestors { slug }" : ""}
-    }`,
-  ).join("\n")}
-  diseases(locale: JA) {
-    id slug name breedIds breedCount translatedLocales translations { name } sources { url }
-  }
-}`;
-
-const small = createTestDatabase();
-const large = createTestDatabase({ change: grow });
-
-afterAll(async () => {
-  await small.close();
-  await large.close();
-});
-
-/** The snapshot's statements, in one transaction: Prisma logs its COMMIT, not its BEGIN. */
-const LOAD = [...SNAPSHOT_STATEMENTS, "COMMIT"];
-
-/** Documents that between them touch every table, in both languages. */
-const DOCUMENTS = {
-  "every list with its breeds' ids": EVERY_LIST,
-  "one breed with every field": WHOLE_BREED,
-  "every breed on one page": FULL_BREED_LIST,
-  "a kennel club's page": CLUB_PAGE,
-  "a filtered, searched page": `{
-    breeds(search: "a", filter: { countries: ["asia-continent"], colors: ["black"] }) {
-      totalCount nodes { slug }
-    }
-  }`,
-  "a breed by a former slug": `{ breed(slug: "akita-inu") { slug } }`,
-  "the release": "{ meta { dataVersion } locales { code } }",
-};
-
-describe("statements a document sends", () => {
-  it.each(Object.entries(DOCUMENTS))(
-    "for %s: the load of the snapshot when the runtime has none, then none at all",
-    async (_case, document) => {
-      for (const database of [small, large]) {
-        database.forgetSnapshot();
-        const cold = await database.measureQuery(document, { slug: "shiba-inu" });
-        expect(cold.sent).toEqual(LOAD);
-        // Nothing is bound, so D1's limit of 100 bound values holds for any data.
-        expect(cold.maxBoundValues).toBe(0);
-        const warm = await database.measureQuery(document, { slug: "shiba-inu" });
-        expect(warm.sent).toEqual([]);
-      }
-    },
-  );
-
-  it("loads the snapshot once for requests that start without one at the same time", async () => {
-    large.forgetSnapshot();
-    const start = large.statements.length;
-    await Promise.all([large.executeQuery(EVERY_LIST), large.executeQuery(FULL_BREED_LIST)]);
-    expect(large.statements.slice(start).map(({ sql }) => sql)).toEqual(LOAD);
-  });
-});
+const small = createTestApi();
+const large = createTestApi({ change: grow });
 
 describe("views of the snapshot asked for together", () => {
   /** What each field of `document` answers when it is the only one, on a new snapshot. */
@@ -213,7 +147,7 @@ describe("the snapshot", () => {
     const before = await small.executeQuery(document);
     // A snapshot no request has read yet, so that only its own freezing guards it.
     small.forgetSnapshot();
-    const snapshot = await small.createContext().snapshot();
+    const snapshot = small.createContext().snapshot();
     // Whatever a resolver could do to what it was handed: overwrite every value, and reorder,
     // cut and empty every list and map the snapshot holds, then the same in both languages.
     const tamper = (value: unknown, seen: Set<unknown>) => {

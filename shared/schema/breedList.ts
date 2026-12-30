@@ -584,17 +584,11 @@ export const breedListModule: SchemaModule = {
   typeDefs: connectionTypeDefs,
   resolvers: {
     Query: {
-      breeds: async (
+      breeds: (
         _root: unknown,
         { search, filter, locale, ...args }: BreedsArgs,
         context: GraphqlContext,
-      ) =>
-        breedConnection(
-          context,
-          (await context.snapshot()).reference(locale),
-          { search, filter },
-          args,
-        ),
+      ) => breedConnection(context, context.snapshot().reference(locale), { search, filter }, args),
     },
   },
   nodeLoaders: {},

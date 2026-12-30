@@ -1,42 +1,26 @@
 /**
- * The whole dataset in memory: every table read once, in one consistent read, and indexed for
- * the resolvers, which then answer from memory without another statement. The data changes only
- * with a data release, and all of it fits in a few tens of megabytes, so a runtime keeps one
- * snapshot for as long as its data version lasts (snapshotStore.ts) and every request shares it.
+ * The whole dataset in memory, indexed for the resolvers, which then answer from memory without
+ * any I/O. The rows come from the dataset (shared/dataset/rows.ts), which changes only with a
+ * deploy, so a runtime builds one snapshot the first time a request needs it and every later
+ * request shares it (shared/http/graphqlApp.ts).
  *
  * Everything reachable from a snapshot is frozen: every later request reads the same objects.
  * The views that depend on a language (the reference indexes and the breed list) and the breeds
- * of each value are built from the loaded rows the first time a request asks for them, and kept.
+ * of each value are built from the rows the first time a request asks for them, and kept.
  */
+import type { Dataset } from "../dataset/rows";
 import { type AttributeKindName, BREED_FIELDS } from "../registry/attributes";
 import { LOCALES, type LocaleCode } from "../registry/locales";
 import { type BreedListEntry, type BreedListIndex, indexBreedList } from "./breedList";
 import { deepFreeze, frozenList, frozenMap } from "./frozen";
 import type { NodeValue } from "./module";
 import {
-  type AttributeRow,
-  type AttributeTranslationRow,
-  type DiseaseRow,
-  type DiseaseTranslationRow,
   indexAttributes,
   indexDiseases,
   indexKennelClubGroups,
   indexKennelClubs,
-  type KennelClubGroupRow,
-  type KennelClubGroupTranslationRow,
-  type KennelClubRow,
-  type KennelClubTranslationRow,
   type Reference,
 } from "./reference";
-
-/** Rows as a raw read hands them back: column name to value. */
-export type TableRows = readonly Readonly<Record<string, unknown>>[];
-
-/**
- * Sends `statements` as one read of one state of the database (on D1 a batch, on SQLite a
- * transaction) and returns each statement's rows, in order.
- */
-export type ReadTables = (statements: readonly string[]) => Promise<readonly TableRows[]>;
 
 export type LocaleRow = Readonly<{
   code: string;
@@ -145,9 +129,9 @@ export const scopeKey = (scope: BreedScope): string => {
 };
 
 export type Snapshot = Readonly<{
-  /** The rows of `_meta` the release recorded, read with the rest of the data. */
-  meta: Readonly<{ dataVersion: string | null; releasedAt: string | null }>;
-  /** The rows of the Locale table, in the registry's order. */
+  /** The dataset's version and when it was built. */
+  meta: Readonly<{ dataVersion: string; releasedAt: string }>;
+  /** The languages, in the registry's order. */
   locales: readonly LocaleRow[];
   /** Every breed by its current slug. */
   breeds: ReadonlyMap<string, BreedRecord>;
@@ -170,46 +154,6 @@ export type Snapshot = Readonly<{
 export const attributeKey = (kind: string, slug: string) => `${kind}:${slug}`;
 export const groupKey = (kennelClubSlug: string, groupSlug: string) =>
   `${kennelClubSlug}:${groupSlug}`;
-
-/**
- * The statements of the load, one per table, each read whole. No ORDER BY: D1 counts a sort in
- * a temporary B-tree as reading every row twice, so rows are put in order in memory.
- */
-const TABLES = {
-  meta: `SELECT "key", "value" FROM "_meta"`,
-  locales: `SELECT "code", "tag", "position", "endonym", "imageViewSide", "imageViewFront", "imageAltTemplate" FROM "Locale"`,
-  attributes: `SELECT "kind", "slug", "parentSlug", "position", "hexCodes", "isoCode", "countryKind" FROM "Attribute"`,
-  attributeTranslations: `SELECT "kind", "slug", "locale", "name", "description", "reading", "sortOrder", "indexHeading", "isFallback" FROM "AttributeTranslation"`,
-  diseases: `SELECT "slug", "position" FROM "Disease"`,
-  diseaseTranslations: `SELECT "diseaseSlug", "locale", "name", "reading", "sortOrder", "indexHeading", "description", "sourceUrl", "sourceTitle", "sourcePublisher", "isFallback" FROM "DiseaseTranslation"`,
-  kennelClubs: `SELECT "slug", "abbreviation", "countrySlug", "websiteUrl", "position" FROM "KennelClub"`,
-  kennelClubTranslations: `SELECT "kennelClubSlug", "locale", "name", "isFallback" FROM "KennelClubTranslation"`,
-  kennelClubGroups: `SELECT "kennelClubSlug", "slug", "parentSlug", "position" FROM "KennelClubGroup"`,
-  kennelClubGroupTranslations: `SELECT "kennelClubSlug", "groupSlug", "locale", "name", "description", "isFallback" FROM "KennelClubGroupTranslation"`,
-  breeds: `SELECT "slug", "heightMin", "heightMax", "weightMin", "weightMax", "lifeExpectancy", "updatedAt" FROM "Breed"`,
-  formerSlugs: `SELECT "formerSlug", "breedSlug" FROM "BreedFormerSlug"`,
-  breedTranslations: `SELECT "breedSlug", "locale", "name", "reading", "indexHeading", "description", "history", "features", "traits", "health", "notes", "origin", "isFallback", "isHumanReviewed", "updatedAt" FROM "BreedTranslation"`,
-  alternativeNames: `SELECT "breedSlug", "locale", "name", "position" FROM "BreedAlternativeName"`,
-  breedAttributes: `SELECT "breedSlug", "field", "slug", "position" FROM "BreedAttribute"`,
-  breedDiseases: `SELECT "breedSlug", "diseaseSlug", "position" FROM "BreedDisease"`,
-  breedImages: `SELECT "breedSlug", "view", "path", "width", "height", "contentType" FROM "BreedImage"`,
-  recognitions: `SELECT "breedSlug", "kennelClubSlug", "groupSlug", "status", "standardNumber" FROM "BreedRecognition"`,
-} as const;
-
-type TableName = keyof typeof TABLES;
-const TABLE_NAMES = Object.keys(TABLES) as TableName[];
-
-/** The statements a snapshot is loaded with: the whole of what a runtime ever sends. */
-export const SNAPSHOT_STATEMENTS: readonly string[] = TABLE_NAMES.map((name) => TABLES[name]);
-
-// Raw reads hand values back as SQLite stores them: booleans as 0 and 1 (or as booleans, by
-// driver), whole numbers as numbers.
-const text = (value: unknown) => value as string;
-const textOrNull = (value: unknown) => (value === null || value === undefined ? null : text(value));
-const numberOf = (value: unknown) => Number(value);
-const numberOrNull = (value: unknown) =>
-  value === null || value === undefined ? null : Number(value);
-const isTrue = (value: unknown) => Number(value) === 1;
 
 const isLocale = (value: unknown): value is LocaleCode =>
   LOCALES.some((locale) => locale.code === value);
@@ -238,168 +182,61 @@ const LISTING_FIELDS: ReadonlyMap<string, string> = new Map(
   BREED_FIELDS.filter((field) => field.listsBreeds).map((field) => [field.field, field.kind]),
 );
 
-/** The load's rows by table. */
-const tablesOf = (results: readonly TableRows[]): Record<TableName, TableRows> => {
-  if (results.length !== TABLE_NAMES.length)
-    throw new Error(`The load returned ${results.length} tables, not ${TABLE_NAMES.length}`);
-  return Object.fromEntries(
-    TABLE_NAMES.map((name, index) => [name, results[index] ?? []]),
-  ) as Record<TableName, TableRows>;
-};
-
-const metaValue = (rows: TableRows, key: string) =>
-  textOrNull(rows.find((row) => row.key === key)?.value ?? null);
-
 /**
- * Builds a snapshot from the rows of the load, in SNAPSHOT_STATEMENTS order. No function made
- * here may name `results` or `rows`: the snapshot's lazy views would keep every raw row alive.
+ * Builds the snapshot of a dataset. The snapshot keeps the rows it needs and lets go of the rest,
+ * so no function made here may name `dataset`: the lazy views would keep every row alive.
  */
-export const buildSnapshot = (results: readonly TableRows[]): Snapshot => {
-  const rows = tablesOf(results);
-  const meta = {
-    dataVersion: metaValue(rows.meta, "dataVersion"),
-    releasedAt: metaValue(rows.meta, "releasedAt"),
-  };
+export const buildSnapshot = (dataset: Dataset): Snapshot => {
+  const meta = { dataVersion: dataset.version, releasedAt: dataset.builtAt };
+  const {
+    Locale: localeRows,
+    Attribute: attributes,
+    AttributeTranslation: attributeTranslations,
+    Disease: diseases,
+    DiseaseTranslation: diseaseTranslations,
+    KennelClub: kennelClubs,
+    KennelClubTranslation: kennelClubTranslations,
+    KennelClubGroup: kennelClubGroups,
+    KennelClubGroupTranslation: kennelClubGroupTranslations,
+    Breed: breedRows,
+    BreedTranslation: breedTranslations,
+    BreedAlternativeName: alternativeNameRows,
+    BreedFormerSlug: formerSlugRows,
+    BreedImage: breedImages,
+    BreedAttribute: breedAttributeRows,
+    BreedDisease: breedDiseaseRows,
+    BreedRecognition: recognitions,
+  } = dataset.rows;
 
-  const locales = rows.locales
-    .map(
-      (row): LocaleRow => ({
-        code: text(row.code),
-        tag: text(row.tag),
-        position: numberOf(row.position),
-        endonym: text(row.endonym),
-        imageViewSide: text(row.imageViewSide),
-        imageViewFront: text(row.imageViewFront),
-        imageAltTemplate: text(row.imageAltTemplate),
-      }),
-    )
+  const locales = localeRows
+    .map(({ code, tag, position, endonym, imageViewSide, imageViewFront, imageAltTemplate }) => ({
+      code,
+      tag,
+      position,
+      endonym,
+      imageViewSide,
+      imageViewFront,
+      imageAltTemplate,
+    }))
     .sort((left, right) => left.position - right.position);
-
-  // --- The reference tables ---------------------------------------------------------------
-  const attributes = rows.attributes.map(
-    (row): AttributeRow => ({
-      kind: text(row.kind),
-      slug: text(row.slug),
-      parentSlug: textOrNull(row.parentSlug),
-      position: numberOf(row.position),
-      hexCodes: textOrNull(row.hexCodes),
-      isoCode: textOrNull(row.isoCode),
-      countryKind: textOrNull(row.countryKind),
-    }),
-  );
-  const attributeTranslations = rows.attributeTranslations.map(
-    (row): AttributeTranslationRow => ({
-      kind: text(row.kind),
-      slug: text(row.slug),
-      locale: text(row.locale),
-      name: text(row.name),
-      description: textOrNull(row.description),
-      reading: textOrNull(row.reading),
-      sortOrder: numberOf(row.sortOrder),
-      indexHeading: textOrNull(row.indexHeading),
-      isFallback: isTrue(row.isFallback),
-    }),
-  );
-  const diseases = rows.diseases.map(
-    (row): DiseaseRow => ({ slug: text(row.slug), position: numberOf(row.position) }),
-  );
-  const diseaseTranslations = rows.diseaseTranslations.map(
-    (row): DiseaseTranslationRow => ({
-      diseaseSlug: text(row.diseaseSlug),
-      locale: text(row.locale),
-      name: text(row.name),
-      reading: textOrNull(row.reading),
-      sortOrder: numberOf(row.sortOrder),
-      indexHeading: text(row.indexHeading),
-      description: textOrNull(row.description),
-      sourceUrl: textOrNull(row.sourceUrl),
-      sourceTitle: textOrNull(row.sourceTitle),
-      sourcePublisher: textOrNull(row.sourcePublisher),
-      isFallback: isTrue(row.isFallback),
-    }),
-  );
-  const kennelClubs = rows.kennelClubs.map(
-    (row): KennelClubRow => ({
-      slug: text(row.slug),
-      abbreviation: text(row.abbreviation),
-      countrySlug: textOrNull(row.countrySlug),
-      websiteUrl: textOrNull(row.websiteUrl),
-      position: numberOf(row.position),
-    }),
-  );
-  const kennelClubTranslations = rows.kennelClubTranslations.map(
-    (row): KennelClubTranslationRow => ({
-      kennelClubSlug: text(row.kennelClubSlug),
-      locale: text(row.locale),
-      name: text(row.name),
-      isFallback: isTrue(row.isFallback),
-    }),
-  );
-  const kennelClubGroups = rows.kennelClubGroups.map(
-    (row): KennelClubGroupRow => ({
-      kennelClubSlug: text(row.kennelClubSlug),
-      slug: text(row.slug),
-      parentSlug: textOrNull(row.parentSlug),
-      position: numberOf(row.position),
-    }),
-  );
-  const kennelClubGroupTranslations = rows.kennelClubGroupTranslations.map(
-    (row): KennelClubGroupTranslationRow => ({
-      kennelClubSlug: text(row.kennelClubSlug),
-      groupSlug: text(row.groupSlug),
-      locale: text(row.locale),
-      name: text(row.name),
-      description: textOrNull(row.description),
-      isFallback: isTrue(row.isFallback),
-    }),
-  );
 
   // --- The breeds -------------------------------------------------------------------------
   const translationsOf = new Map<string, Map<LocaleCode, BreedTranslationRow>>();
-  for (const row of rows.breedTranslations) {
+  for (const row of breedTranslations) {
     if (!isLocale(row.locale)) continue;
-    const slug = text(row.breedSlug);
-    let translations = translationsOf.get(slug);
+    let translations = translationsOf.get(row.breedSlug);
     if (!translations) {
       translations = new Map();
-      translationsOf.set(slug, translations);
+      translationsOf.set(row.breedSlug, translations);
     }
-    translations.set(row.locale, {
-      name: text(row.name),
-      reading: textOrNull(row.reading),
-      indexHeading: text(row.indexHeading),
-      description: textOrNull(row.description),
-      history: textOrNull(row.history),
-      features: textOrNull(row.features),
-      traits: textOrNull(row.traits),
-      health: textOrNull(row.health),
-      notes: textOrNull(row.notes),
-      origin: textOrNull(row.origin),
-      isFallback: isTrue(row.isFallback),
-      isHumanReviewed: isTrue(row.isHumanReviewed),
-      updatedAt: text(row.updatedAt),
-    });
+    translations.set(row.locale, row);
   }
   const namesOf = new Map<string, { locale: LocaleCode; name: string }[]>();
-  const alternativeNames = byPosition(
-    rows.alternativeNames.map((row) => ({
-      breedSlug: text(row.breedSlug),
-      locale: row.locale,
-      name: text(row.name),
-      position: numberOf(row.position),
-    })),
-  );
+  const alternativeNames = byPosition([...alternativeNameRows]);
   for (const { breedSlug, locale, name } of alternativeNames)
     if (isLocale(locale)) pushTo(namesOf, breedSlug, { locale, name });
   const attributesOf = new Map<string, Map<string, string[]>>();
-  const breedAttributes = byPosition(
-    rows.breedAttributes.map((row) => ({
-      breedSlug: text(row.breedSlug),
-      field: text(row.field),
-      slug: text(row.slug),
-      position: numberOf(row.position),
-    })),
-  );
+  const breedAttributes = byPosition([...breedAttributeRows]);
   for (const { breedSlug, field, slug } of breedAttributes) {
     let fields = attributesOf.get(breedSlug);
     if (!fields) {
@@ -408,61 +245,32 @@ export const buildSnapshot = (results: readonly TableRows[]): Snapshot => {
     }
     pushTo(fields, field, slug);
   }
-  const breedDiseases = byPosition(
-    rows.breedDiseases.map((row) => ({
-      breedSlug: text(row.breedSlug),
-      diseaseSlug: text(row.diseaseSlug),
-      position: numberOf(row.position),
-    })),
-  );
+  const breedDiseases = byPosition([...breedDiseaseRows]);
   const diseasesOf = new Map<string, string[]>();
   for (const { breedSlug, diseaseSlug } of breedDiseases)
     pushTo(diseasesOf, breedSlug, diseaseSlug);
   const imagesOf = new Map<string, BreedImageRow[]>();
-  for (const row of rows.breedImages)
-    pushTo(imagesOf, text(row.breedSlug), {
-      view: text(row.view),
-      path: text(row.path),
-      width: numberOf(row.width),
-      height: numberOf(row.height),
-      contentType: text(row.contentType),
-    });
-  const recognitions = rows.recognitions.map((row) => ({
-    breedSlug: text(row.breedSlug),
-    kennelClubSlug: text(row.kennelClubSlug),
-    groupSlug: textOrNull(row.groupSlug),
-    status: text(row.status),
-    standardNumber: textOrNull(row.standardNumber),
-  }));
+  for (const { breedSlug, ...image } of breedImages) pushTo(imagesOf, breedSlug, image);
   const recognitionsOf = new Map<string, BreedRecognitionRow[]>();
   for (const { breedSlug, ...recognition } of recognitions)
     pushTo(recognitionsOf, breedSlug, recognition);
 
   const breeds = frozenMap(
-    rows.breeds.map((row) => {
-      const slug = text(row.slug);
+    breedRows.map((breed) => {
       const record: BreedRecord = {
-        breed: {
-          slug,
-          heightMin: numberOrNull(row.heightMin),
-          heightMax: numberOrNull(row.heightMax),
-          weightMin: numberOrNull(row.weightMin),
-          weightMax: numberOrNull(row.weightMax),
-          lifeExpectancy: numberOrNull(row.lifeExpectancy),
-          updatedAt: text(row.updatedAt),
-        },
-        translations: frozenMap(translationsOf.get(slug) ?? []),
-        alternativeNames: namesOf.get(slug) ?? [],
-        attributes: frozenMap(attributesOf.get(slug) ?? []),
-        diseases: diseasesOf.get(slug) ?? [],
-        images: imagesOf.get(slug) ?? [],
-        recognitions: recognitionsOf.get(slug) ?? [],
+        breed,
+        translations: frozenMap(translationsOf.get(breed.slug) ?? []),
+        alternativeNames: namesOf.get(breed.slug) ?? [],
+        attributes: frozenMap(attributesOf.get(breed.slug) ?? []),
+        diseases: diseasesOf.get(breed.slug) ?? [],
+        images: imagesOf.get(breed.slug) ?? [],
+        recognitions: recognitionsOf.get(breed.slug) ?? [],
       };
-      return [slug, record] as const;
+      return [breed.slug, record] as const;
     }),
   );
   const formerSlugs = new Map(
-    rows.formerSlugs.map((row) => [text(row.formerSlug), text(row.breedSlug)] as const),
+    formerSlugRows.map(({ formerSlug, breedSlug }) => [formerSlug, breedSlug] as const),
   );
 
   // --- The breeds of every value ----------------------------------------------------------
@@ -601,7 +409,3 @@ export const buildSnapshot = (results: readonly TableRows[]): Snapshot => {
   deepFreeze(snapshot);
   return snapshot;
 };
-
-/** Reads every table in one read and builds the snapshot of what it returned. */
-export const loadSnapshot = async (readTables: ReadTables): Promise<Snapshot> =>
-  buildSnapshot(await readTables(SNAPSHOT_STATEMENTS));

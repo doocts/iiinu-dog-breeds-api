@@ -1,17 +1,9 @@
-import { afterAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { LOCALES } from "../../registry/locales";
 import { decodeId, encodeId } from "../ids";
-import { createTestDatabase } from "./testDatabase";
+import { BUILT_AT, createTestApi } from "./testApi";
 
-const fresh = createTestDatabase();
-const released = createTestDatabase({
-  meta: { dataVersion: "0123abcd", releasedAt: "2026-12-29T09:30:00.000Z" },
-});
-
-afterAll(async () => {
-  await fresh.close();
-  await released.close();
-});
+const fresh = createTestApi();
 
 describe("locales", () => {
   it("lists each language's code, BCP 47 tag and name in itself, in the registry's order", async () => {
@@ -29,15 +21,9 @@ describe("locales", () => {
 });
 
 describe("meta", () => {
-  it("returns null for the version and release time of a database no release has loaded", async () => {
+  it("returns the version and build time of the dataset the API answers from", async () => {
     expect(await fresh.executeQuery("{ meta { dataVersion releasedAt } }")).toEqual({
-      meta: { dataVersion: null, releasedAt: null },
-    });
-  });
-
-  it("returns the version and release time the release recorded", async () => {
-    expect(await released.executeQuery("{ meta { dataVersion releasedAt } }")).toEqual({
-      meta: { dataVersion: "0123abcd", releasedAt: "2026-12-29T09:30:00.000Z" },
+      meta: { dataVersion: fresh.dataset.version, releasedAt: BUILT_AT.toISOString() },
     });
   });
 });

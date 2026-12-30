@@ -5,8 +5,8 @@ import depthLimit from "graphql-depth-limit";
 import { DateResolver, DateTimeResolver, HexColorCodeResolver, URLResolver } from "graphql-scalars";
 import { createRequire } from "module";
 import { join } from "path";
-import { afterAll, describe, expect, it } from "vitest";
-import { createTestDatabase } from "../../schema/__tests__/testDatabase";
+import { describe, expect, it } from "vitest";
+import { createTestApi } from "../../schema/__tests__/testApi";
 import { createResolvers } from "../../schema/resolvers";
 import { createTypeDefs } from "../../schema/typeDefs";
 import { GRAPHQL_DEPTH_LIMIT } from "../graphqlServer";
@@ -34,8 +34,7 @@ const schema = makeExecutableSchema({
   resolvers: createResolvers({ DateResolver, DateTimeResolver, HexColorCodeResolver, URLResolver }),
 });
 
-const database = createTestDatabase();
-afterAll(() => database.close());
+const database = createTestApi();
 
 const getEnveloped = envelop({
   plugins: [
@@ -279,12 +278,10 @@ describe("the cost limit", () => {
       WHOLE_BREED.indexOf("{", WHOLE_BREED.indexOf("breed(")) + 1,
       WHOLE_BREED.lastIndexOf("}", WHOLE_BREED.lastIndexOf("}") - 1),
     );
-    const start = database.statements.length;
     const result = await run(aliased(20, `breeds(first: 2000) { nodes { ${wholeBreed} } }`));
     // So large a document stops at the token limit, before any field is counted.
     expect(result.errors?.[0]?.message).toMatch(/2000 tokens/);
     expect(result.data).toBeUndefined();
-    expect(database.statements.length).toBe(start);
   });
 
   it("rejects 20 aliases of a full page that stay within the field and alias limits", async () => {
@@ -293,13 +290,11 @@ describe("the cost limit", () => {
       "breeds(first: 2000) { nodes { slug name reading size { name } country { name } translations { name description } } }",
     );
     expect(measureDocument(graphql.parse(source)).fields).toBeLessThan(GRAPHQL_MAX_FIELDS);
-    const start = database.statements.length;
     const result = await run(source);
     expect(result.errors).toHaveLength(1);
     expect(result.errors?.[0]?.message).toMatch(/cost/);
     expect(result.errors?.[0]?.extensions).toMatchObject({ code: OPERATION_LIMIT_ERROR_CODE });
     expect(result.data).toBeUndefined();
-    expect(database.statements.length).toBe(start);
   });
 
   it.each([
@@ -325,10 +320,9 @@ describe("the cost limit", () => {
   });
 
   it("rejects a page of every breed that lists the breed ids of each breed's values", async () => {
-    const start = database.statements.length;
     const result = await run(BREED_IDS_OF_EVERY_VALUE);
     expect(result.errors?.[0]?.extensions).toMatchObject({ code: OPERATION_LIMIT_ERROR_CODE });
-    expect(database.statements.length).toBe(start);
+    expect(result.data).toBeUndefined();
   });
 
   it("charges each connection for finding its breeds, even for a page of none", () => {

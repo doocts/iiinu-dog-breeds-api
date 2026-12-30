@@ -5,27 +5,26 @@
  */
 import type { GraphQLError } from "graphql";
 import type { BreedConnection } from "./breedList";
-import { once } from "./once";
 import type { Snapshot } from "./snapshot";
 
 export type GraphqlContext = Readonly<{
   /** The runtime's own GraphQLError, so that Yoga shows the message instead of masking it. */
   GraphQLError: typeof GraphQLError;
   /**
-   * The dataset (snapshot.ts). Root fields await it; every field below answers from the value
-   * the root field returned, without waiting.
+   * The dataset (snapshot.ts), built on the first call of the runtime's first request. Root
+   * fields read it; every field below answers from the value the root field returned.
    */
-  snapshot: () => Promise<Snapshot>;
+  snapshot: () => Snapshot;
   /** The connections the request has worked out, so that one asked for twice is worked out once. */
   connections: Map<string, BreedConnection>;
 }>;
 
-/** The context of one request, which reads the snapshot with `snapshot` when it first needs it. */
+/** The context of one request. */
 export const createContext = (
-  snapshot: () => Promise<Snapshot>,
+  snapshot: () => Snapshot,
   GraphQLErrorClass: typeof GraphQLError,
 ): GraphqlContext => ({
   GraphQLError: GraphQLErrorClass,
-  snapshot: once(snapshot),
+  snapshot,
   connections: new Map(),
 });

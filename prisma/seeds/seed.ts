@@ -4,8 +4,9 @@
  */
 import type { PrismaPromise } from "@prisma/client";
 import { loadSeedData } from "../../shared/data/load";
+import { buildRows } from "../../shared/dataset/build";
+import type { DatasetRows as DatabaseRows } from "../../shared/dataset/rows";
 import { prisma } from "./client";
-import { buildRows, type DatabaseRows } from "./rows";
 
 type Table = keyof DatabaseRows;
 

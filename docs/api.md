@@ -355,7 +355,7 @@ query {
 
 ## Release information and caching
 
-`meta { dataVersion releasedAt }` says which data release the API serves. `dataVersion` changes with every release, so a client that caches answers can keep them until it changes; `releasedAt` is when the release was published. Both are null in a database no release has loaded.
+`meta { dataVersion releasedAt }` says which data the API answers from. `dataVersion` is a hash of the data: it changes whenever any value changes, and stays the same across releases that change only code, so a client that caches answers can keep them until it changes. `releasedAt` is when that data was built, which on the public API is when the release that deployed it ran. Neither is ever null.
 
 ```graphql
 query {

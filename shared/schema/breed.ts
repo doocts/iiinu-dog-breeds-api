@@ -332,11 +332,11 @@ export const breedModule: SchemaModule = {
     BreedTranslation: translationResolvers,
     ImageView: enumResolver(IMAGE_VIEWS),
     Query: {
-      breed: async (
+      breed: (
         _root: unknown,
         { slug, locale }: { slug: string; locale: LocaleCode },
         context: GraphqlContext,
-      ) => find(await context.snapshot(), slug, locale),
+      ) => find(context.snapshot(), slug, locale),
     },
   },
   nodeLoaders: { [TYPE_NAME]: nodeLoader },

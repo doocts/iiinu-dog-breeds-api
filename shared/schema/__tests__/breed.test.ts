@@ -1,8 +1,8 @@
-import { afterAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import type { SeedBreed, SeedData } from "../../data/load";
 import { LOCALES } from "../../registry/locales";
 import { encodeId } from "../ids";
-import { createTestDatabase } from "./testDatabase";
+import { createTestApi } from "./testApi";
 
 const breedIn = (data: SeedData, slug: string): SeedBreed => {
   const breed = data.breeds.find((candidate) => candidate.slug === slug);
@@ -33,10 +33,8 @@ const addCases = (data: SeedData) => {
     affenpinscher.translations.ja = { ...japanese, isHumanReviewed: true, updatedAt: "2026-12-23" };
 };
 
-const database = createTestDatabase({ change: addCases });
+const database = createTestApi({ change: addCases });
 const { executeQuery } = database;
-
-afterAll(() => database.close());
 
 describe("attribute fields", () => {
   it("returns null for a single-valued field the breed has no value in", async () => {

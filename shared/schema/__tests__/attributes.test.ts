@@ -1,12 +1,10 @@
-import { afterAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { LOCALES } from "../../registry/locales";
 import { encodeId } from "../ids";
-import { createTestDatabase } from "./testDatabase";
+import { createTestApi } from "./testApi";
 
-const database = createTestDatabase();
+const database = createTestApi();
 const { executeQuery } = database;
-
-afterAll(() => database.close());
 
 const breedIds = (...slugs: string[]) => slugs.map((slug) => encodeId("Breed", slug));
 

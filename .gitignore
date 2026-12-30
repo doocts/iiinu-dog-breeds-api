@@ -66,3 +66,6 @@ worker/worker-configuration.d.ts
 
 # ESLint cache
 .eslintcache
+
+# Built from data/ by `pnpm data:build`; the Worker bundles it
+worker/generated/

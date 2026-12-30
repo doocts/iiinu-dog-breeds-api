@@ -1,7 +1,7 @@
-import { afterAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import type { SeedData } from "../../data/load";
 import { encodeId } from "../ids";
-import { createTestDatabase } from "./testDatabase";
+import { createTestApi } from "./testApi";
 
 const GROUP_5 = "group-5-spitz-and-primitive-types";
 const SECTION_5 = "section-5-asian-spitz-and-related-breeds";
@@ -28,10 +28,8 @@ const addClub = (data: SeedData) => {
     ?.recognitions.push({ kennelClub: "jkc", group: GROUP_5, status: "recognized" });
 };
 
-const database = createTestDatabase({ change: addClub });
+const database = createTestApi({ change: addClub });
 const { executeQuery } = database;
-
-afterAll(() => database.close());
 
 const breedIds = (...slugs: string[]) => slugs.map((slug) => encodeId("Breed", slug));
 

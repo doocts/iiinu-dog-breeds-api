@@ -1,6 +1,6 @@
-import { afterAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import type { SeedBreed, SeedData } from "../../data/load";
-import { createTestDatabase, type TestDatabase } from "./testDatabase";
+import { createTestApi } from "./testApi";
 
 /*
  * The fixture tree has four breeds. By name in English: affenpinscher, akita,
@@ -23,10 +23,8 @@ const reviewJapanese = (data: SeedData) => {
   if (japanese) affenpinscher.translations.ja = { ...japanese, isHumanReviewed: true };
 };
 
-const database = createTestDatabase({ change: reviewJapanese });
+const database = createTestApi({ change: reviewJapanese });
 const { executeQuery, runQuery } = database;
-
-afterAll(() => database.close());
 
 type PageInfo = {
   hasNextPage: boolean;
@@ -158,13 +156,10 @@ describe("cursors after the data is reloaded", () => {
     withAidi(data);
     data.breeds = data.breeds.filter((breed) => breed.slug !== "akita");
   };
-  const reloaded: TestDatabase[] = [];
-  afterAll(() => Promise.all(reloaded.map((other) => other.close())));
 
   const afterAkitaIn = async (change: (data: SeedData) => void) => {
     const { pageInfo } = await breeds("first: 2");
-    const other = createTestDatabase({ change });
-    reloaded.push(other);
+    const other = createTestApi({ change });
     const data = await other.executeQuery(
       `{ breeds(after: "${pageInfo.endCursor}") { nodes { slug } } }`,
     );
@@ -194,8 +189,7 @@ describe("cursors after the data is reloaded", () => {
       const order = edges.map((edge) => edge.node.slug);
       expect(order).toHaveLength(4);
       for (const removed of order) {
-        const other = createTestDatabase({ change: removing(removed) });
-        reloaded.push(other);
+        const other = createTestApi({ change: removing(removed) });
         for (const [place, { cursor }] of edges.entries()) {
           const data = await other.executeQuery(`{
             after: breeds(${args}, after: "${cursor}") { nodes { slug } }
@@ -414,8 +408,7 @@ describe("search", () => {
         ),
       );
     };
-    const named = createTestDatabase({ change: withNames });
-    afterAll(() => named.close());
+    const named = createTestApi({ change: withNames });
 
     it.each([
       ["hiragana as katakana", "てりあ", "JA", ["yorkshire-terrier"]],
@@ -570,8 +563,7 @@ describe("connections in one request", () => {
 });
 
 describe("a list of thousands of breeds", () => {
-  const large = createTestDatabase({ change: grow });
-  afterAll(() => large.close());
+  const large = createTestApi({ change: grow });
 
   const LIST_PAGE = `{
     breeds(first: 2000, locale: JA) {

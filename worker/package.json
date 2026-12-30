@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "wrangler dev",
+    "dev": "pnpm --dir .. worker:dev",
     "deploy": "pnpm --dir .. worker:deploy",
     "test": "vitest run",
     "test:watch": "vitest",

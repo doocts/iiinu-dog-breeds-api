@@ -18,7 +18,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) an
 
 - `node(id:)` and opaque global ids made from the type and the slug, so they stay the same across data releases unless the slug changes. A breed's former slug still finds it, by `breed(slug:)` and by `node(id:)`.
 - `locales { code tag endonym }`: the languages the data is written in.
-- `meta { dataVersion releasedAt }`: the data release the API serves, so a client can tell when cached answers are stale.
+- `meta { dataVersion releasedAt }`: a hash of the data the API answers from and when it was built, so a client can tell when cached answers are stale. Neither is null.
 - The `Locale` enum (`EN`, `JA`) for every `locale` argument, and the `Date`, `DateTime`, `URL` and `HexColorCode` scalars.
 - `isFallback` and `translatedLocales` on breeds, attribute values, diseases, kennel clubs and groups, and `isFallback` on each entry of `translations(locales:)`.
 - One type per attribute kind behind the `Attribute` interface, each with a list and a lookup by slug: `position`, `breedIds`, `breedCount`, `breeds` and `translations(locales:)`. Countries and roles have `parent`, `children` and `ancestors`; countries have `kind`.
@@ -38,7 +38,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) an
 - A breed's colors, patterns, eye colors, ear types and tail types are lists instead of connections.
 - Each language's order goes by index heading, then by the reading or name letter by letter, as dictionaries order it: accents, case and voicing marks folded, and spaces, punctuation and symbols (middle dots, hyphens, apostrophes, full stops, brackets, equals signs …) ignored. In Japanese the long vowel mark reads as the vowel before it.
 - Life expectancy keeps its decimal: 66 breeds hold half a year, such as 13.5.
-- The database is rebuilt from `data/`: keys are slugs, one table holds every attribute kind, every translation is a row per language, and every reference is a foreign key. A data release records when it was published.
+- The API has no database. The data in `data/` is checked and built into one dataset, which is bundled with the Worker, so a change to the data is a deploy and rolling the Worker back rolls the data back with it. The Node server builds the same dataset when it starts. Every rule the database used to enforce (unique slugs, references that resolve, one kind per field, no loops in parents) is a check in `pnpm lint:data`.
 
 ### Removed
 

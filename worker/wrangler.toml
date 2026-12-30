@@ -24,8 +24,9 @@ enabled = true
 invocation_logs = false
 
 [vars]
-# Local-dev default only. Deploys set CACHE_VERSION from the committed SQL and
-# schema (worker/scripts/deploy.ts), so this value is never used in production.
+# Default for a plain `wrangler dev` only. worker:dev and deploys set CACHE_VERSION
+# from the dataset's version and the code (worker/scripts/releaseVersion.ts), so this
+# value is never used in production.
 CACHE_VERSION = "1"
 
 [[d1_databases]]

@@ -316,18 +316,18 @@ export const kennelClubsModule: SchemaModule = {
     RecognitionStatus: enumResolver(STATUSES),
     Breed: { recognitions },
     Query: {
-      kennelClubs: async (_root: unknown, { locale }: RootArgs, context: GraphqlContext) => {
-        const reference = (await context.snapshot()).reference(locale);
+      kennelClubs: (_root: unknown, { locale }: RootArgs, context: GraphqlContext) => {
+        const reference = context.snapshot().reference(locale);
         return reference.kennelClubs.values.map((entry) => clubView(entry, reference));
       },
-      kennelClub: async (_root: unknown, { locale, slug }: RootArgs, context: GraphqlContext) =>
-        findClub((await context.snapshot()).reference(locale), slug ?? ""),
-      kennelClubGroup: async (
+      kennelClub: (_root: unknown, { locale, slug }: RootArgs, context: GraphqlContext) =>
+        findClub(context.snapshot().reference(locale), slug ?? ""),
+      kennelClubGroup: (
         _root: unknown,
         { locale, kennelClub, slug }: RootArgs,
         context: GraphqlContext,
       ) => {
-        const reference = (await context.snapshot()).reference(locale);
+        const reference = context.snapshot().reference(locale);
         const entry = findGroup(reference, kennelClub ?? "", slug ?? "");
         return entry ? groupView(entry, reference) : null;
       },

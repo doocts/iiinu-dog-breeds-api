@@ -1,6 +1,6 @@
 # Getting started
 
-This guide sets up the API on your machine. You run it on Node.js with a local SQLite database, directly or in Docker, and you can also run the Cloudflare Worker with a local D1 database.
+This guide sets up the API on your machine. You run it on Node.js, directly or in Docker, and you can also run the Cloudflare Worker locally. Neither needs a database: both answer from the data in `data/`.
 
 ## Prerequisites
 
@@ -26,29 +26,13 @@ cd iiinu-dog-breeds-api
 pnpm install
 ```
 
-## Set the environment variables
-
-```bash
-cp .env.example .env
-```
-
-The defaults work as they are. `DATABASE_URL` points at `prisma/dev.db`, and `PORT` is `3000`.
-
-## Set up the database
-
-```bash
-pnpm prisma:generate   # Generate the Prisma client
-pnpm prisma:push       # Create the tables from the schema
-pnpm prisma:seed       # Load the seed data
-```
-
 ## Start the server
 
 ```bash
 pnpm start:dev
 ```
 
-The server listens on `http://localhost:3000` and restarts when you change a file. Open `http://localhost:3000/graphql` in a browser for the playground, and run this query to check it:
+The server reads and checks `data/` when it starts, which takes a few seconds, and stops with every problem listed if the data has any. It listens on `http://localhost:3000` (set `PORT` to change it; see `.env.example`) and restarts when you change a code file. It doesn't watch `data/`: restart it after you edit the data. Open `http://localhost:3000/graphql` in a browser for the playground, and run this query to check it:
 
 ```graphql
 query {
@@ -67,28 +51,21 @@ If you'd rather not install Node.js and pnpm, run the server in a container. You
 docker compose up
 ```
 
-The first run builds the image. Each start creates the tables and seeds the database, which takes about a minute, and then the server listens on `http://localhost:3000`, reachable from your machine only. It restarts when you change a file.
+The first run builds the image. Then the server reads `data/` from your checkout and listens on `http://localhost:3000`, reachable from your machine only. It restarts when you change a code file; restart the container after you edit the data.
 
-The container gets its settings from `docker-compose.yml`, so you don't need a `.env` file, and it can't read one you have. Its database lives inside the container and is seeded from your checkout, so a change to the schema or the seed data takes effect on the next `docker compose up`. To start from an empty database, remove the container first:
-
-```bash
-docker compose down
-```
-
-After you change the dependencies, rebuild the image with `docker compose build`.
+The container gets its settings from `docker-compose.yml`, so you don't need a `.env` file, and it can't read one you have. After you change the dependencies, rebuild the image with `docker compose build`.
 
 This setup is for local development. Production runs on Cloudflare Workers.
 
 ## Run the Worker locally
 
-Production runs on Cloudflare Workers with D1. To try the same code locally, load the committed SQL into a local D1 database, then start Wrangler:
+Production runs on Cloudflare Workers, with the data bundled into the Worker. To try the same code locally:
 
 ```bash
-pnpm exec tsx worker/scripts/sync-d1.ts   # Load worker/migrations into a local D1
-pnpm worker:dev                           # http://localhost:8787/graphql
+pnpm worker:dev   # http://localhost:8787/graphql
 ```
 
-The local D1 database lives in `worker/.wrangler/`, which Git ignores. You don't need a Cloudflare account for these steps. After you change the seed data, run `pnpm worker:generate` to rewrite the SQL in `worker/migrations/`, then sync again.
+`pnpm worker:dev` first builds the data into `worker/generated/dataset.txt` (as `pnpm data:build` does; Git ignores the file), then starts Wrangler. You don't need a Cloudflare account. After you change the data, stop it and run it again. See [worker/README.md](../worker/README.md#the-bundled-data) for how the data reaches the Worker.
 
 ## Project structure
 

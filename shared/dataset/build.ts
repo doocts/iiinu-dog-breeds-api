@@ -1,38 +1,14 @@
 /**
- * Turns the data that loadSeedData read into the rows of every table, without touching a
- * database. Values are taken as the data writes them; what the data leaves out becomes null.
+ * Turns the data that loadSeedData read into the dataset's rows (rows.ts), and gives them their
+ * version. Node only: the Worker reads the rows this builds from the file `pnpm data:build`
+ * writes, and Node builds them when it starts.
  */
-import type { Prisma } from "@prisma/client";
-import { assignSortOrders, indexHeadingOf } from "../../shared/collation";
-import type { SeedData, Translations } from "../../shared/data/load";
-import { ATTRIBUTE_KINDS, BREED_FIELDS } from "../../shared/registry/attributes";
-import { DEFAULT_LOCALE, LOCALES, type LocaleCode } from "../../shared/registry/locales";
-
-/** Every column spelled out, so that a column the seed forgets fails to compile. */
-type Row<T> = Required<T>;
-
-/** The rows of each table, keyed by table, in an order that inserts parents before children. */
-export type DatabaseRows = {
-  Locale: Row<Prisma.LocaleCreateManyInput>[];
-  AttributeKind: Row<Prisma.AttributeKindCreateManyInput>[];
-  BreedField: Row<Prisma.BreedFieldCreateManyInput>[];
-  Attribute: Row<Prisma.AttributeCreateManyInput>[];
-  AttributeTranslation: Row<Prisma.AttributeTranslationCreateManyInput>[];
-  Disease: Row<Prisma.DiseaseCreateManyInput>[];
-  DiseaseTranslation: Row<Prisma.DiseaseTranslationCreateManyInput>[];
-  KennelClub: Row<Prisma.KennelClubCreateManyInput>[];
-  KennelClubTranslation: Row<Prisma.KennelClubTranslationCreateManyInput>[];
-  KennelClubGroup: Row<Prisma.KennelClubGroupCreateManyInput>[];
-  KennelClubGroupTranslation: Row<Prisma.KennelClubGroupTranslationCreateManyInput>[];
-  Breed: Row<Prisma.BreedCreateManyInput>[];
-  BreedTranslation: Row<Prisma.BreedTranslationCreateManyInput>[];
-  BreedAlternativeName: Row<Prisma.BreedAlternativeNameCreateManyInput>[];
-  BreedFormerSlug: Row<Prisma.BreedFormerSlugCreateManyInput>[];
-  BreedImage: Row<Prisma.BreedImageCreateManyInput>[];
-  BreedAttribute: Row<Prisma.BreedAttributeCreateManyInput>[];
-  BreedDisease: Row<Prisma.BreedDiseaseCreateManyInput>[];
-  BreedRecognition: Row<Prisma.BreedRecognitionCreateManyInput>[];
-};
+import { createHash } from "node:crypto";
+import { assignSortOrders, indexHeadingOf } from "../collation";
+import type { SeedData, Translations } from "../data/load";
+import { ATTRIBUTE_KINDS, BREED_FIELDS } from "../registry/attributes";
+import { DEFAULT_LOCALE, LOCALES, type LocaleCode } from "../registry/locales";
+import type { Dataset, DatasetRows } from "./rows";
 
 const KENNEL_CLUB_COUNTRY_KIND = "countries";
 const IMAGE_CONTENT_TYPE = "image/png";
@@ -108,8 +84,8 @@ function treeRowsParentsFirst<T extends { slug: string; parent?: string | undefi
   return ordered;
 }
 
-export function buildRows(data: SeedData): DatabaseRows {
-  const rows: DatabaseRows = {
+export function buildRows(data: SeedData): DatasetRows {
+  const rows: DatasetRows = {
     Locale: LOCALES.map(({ code, tag }, position) => {
       const words = data.localeWords[code];
       return {
@@ -333,4 +309,14 @@ export function buildRows(data: SeedData): DatabaseRows {
   }
 
   return rows;
+}
+
+/** The version of rows whose JSON is `rowsJson`: the first 16 hex characters of its SHA-256. */
+export const datasetVersion = (rowsJson: string): string =>
+  createHash("sha256").update(rowsJson).digest("hex").slice(0, 16);
+
+/** The dataset of `data`, built at `builtAt`. */
+export function buildDataset(data: SeedData, builtAt: Date): Dataset {
+  const rows = buildRows(data);
+  return { version: datasetVersion(JSON.stringify(rows)), builtAt: builtAt.toISOString(), rows };
 }

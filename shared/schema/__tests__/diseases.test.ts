@@ -1,18 +1,13 @@
-import { afterAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { encodeId } from "../ids";
-import { createTestDatabase } from "./testDatabase";
+import { createTestApi } from "./testApi";
 
-const database = createTestDatabase();
+const database = createTestApi();
 // Japanese without a diseases file: every Japanese row is a copy of the English one.
-const withoutJapanese = createTestDatabase({
+const withoutJapanese = createTestApi({
   change: (data) => {
     for (const disease of data.diseases) delete disease.translations.ja;
   },
-});
-
-afterAll(async () => {
-  await database.close();
-  await withoutJapanese.close();
 });
 
 describe("diseases", () => {

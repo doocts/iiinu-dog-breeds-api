@@ -198,11 +198,11 @@ type BudgetOptions = {
   /** The clock, in milliseconds; tests pass their own. */
   now?: () => number;
   /**
-   * What the operation waits for before the deadline starts, given its context: the data's load,
-   * which D1's overload retries can stretch past the deadline. Its failure is the resolvers' to
-   * report, so it is ignored here.
+   * What runs before the deadline starts, given the operation's context: the first request's
+   * build of the snapshot, which is the runtime's work, not the document's. Its failure is the
+   * resolvers' to report, so it is ignored here.
    */
-  startsWhen?: (context: object) => Promise<unknown>;
+  startsWhen?: (context: object) => void;
 };
 
 /**
@@ -254,8 +254,12 @@ export const useResponseBudget = (
           },
         };
       };
-      const ready = startsWhen?.(context);
-      return ready ? ready.then(start, start) : start();
+      try {
+        startsWhen?.(context);
+      } catch {
+        // The resolvers that need what failed report it.
+      }
+      return start();
     },
   };
 };

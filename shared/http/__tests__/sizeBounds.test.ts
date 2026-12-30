@@ -7,9 +7,9 @@ import { makeExecutableSchema } from "@graphql-tools/schema";
 import depthLimit from "graphql-depth-limit";
 import { DateResolver, DateTimeResolver, HexColorCodeResolver, URLResolver } from "graphql-scalars";
 import { createRequire } from "module";
-import { afterAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { ATTRIBUTE_KINDS, BREED_FIELDS } from "../../registry/attributes";
-import { createTestDatabase, REAL_DATA } from "../../schema/__tests__/testDatabase";
+import { createTestApi, REAL_DATA } from "../../schema/__tests__/testApi";
 import { createResolvers } from "../../schema/resolvers";
 import { createTypeDefs } from "../../schema/typeDefs";
 import { GRAPHQL_DEPTH_LIMIT } from "../graphqlServer";
@@ -42,8 +42,7 @@ const schema = makeExecutableSchema({
   resolvers: createResolvers({ DateResolver, DateTimeResolver, HexColorCodeResolver, URLResolver }),
 });
 
-const database = createTestDatabase({ dataRoot: REAL_DATA });
-afterAll(() => database.close());
+const database = createTestApi({ dataRoot: REAL_DATA });
 
 const camelCase = (kind: string) =>
   kind.replace(/-(.)/g, (_, letter: string) => letter.toUpperCase());

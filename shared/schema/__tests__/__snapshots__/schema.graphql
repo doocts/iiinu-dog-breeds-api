@@ -44,14 +44,14 @@ type LocaleInfo {
 """About the data release the API serves."""
 type Meta {
   """
-  Changes with every release of the data, so a client can tell when cached answers are stale. Null in a database no release has loaded.
+  A hash of the data the API answers from. It changes whenever any value does, so a client can tell when cached answers are stale.
   """
-  dataVersion: String
+  dataVersion: String!
 
   """
-  When the data release was published. Null in a database no release has loaded.
+  When the data the API answers from was built from its source files: on the public API, by the release that deployed it.
   """
-  releasedAt: DateTime
+  releasedAt: DateTime!
 }
 
 """An object with a global id, which `node` finds again."""

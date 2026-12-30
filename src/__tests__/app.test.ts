@@ -1,13 +1,18 @@
 import { serve } from "@hono/node-server";
-import type { PrismaClient } from "@prisma/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ABUSIVE_DOCUMENTS } from "../../shared/http/__tests__/abusiveDocuments";
 import { GRAPHQL_MAX_BODY_BYTES } from "../../shared/http/graphqlServer";
 import { EXECUTION_DEADLINE_MS } from "../../shared/http/responseBudget";
-import { createTestDatabase, REAL_DATA } from "../../shared/schema/__tests__/testDatabase";
+import { createTestApi, REAL_DATA } from "../../shared/schema/__tests__/testApi";
 import { createApp } from "../app";
 
-const app = createApp({} as PrismaClient);
+// These tests never get as far as reading the data.
+const appWithoutData = () =>
+  createApp(() => {
+    throw new Error("This app has no data");
+  });
+
+const app = appWithoutData();
 
 const post = (body: string, headers: Record<string, string> = {}) =>
   app.request("/graphql", {
@@ -26,7 +31,7 @@ const bodyOfSize = (bytes: number): string => {
 };
 
 describe("Node GraphQL app", () => {
-  it("answers the health check without touching the database", async () => {
+  it("answers the health check without reading the data", async () => {
     const res = await app.request("/health");
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ ok: true });
@@ -91,7 +96,7 @@ describe("Node GraphQL app", () => {
     expect(json.errors[0]?.extensions?.code).toBe("OPERATION_TOO_LARGE");
   });
 
-  // The app's Prisma client is empty here, so a document that ran would fail differently.
+  // The app has no data here, so a document that ran would fail differently.
   it("rejects a document over the cost limit before it runs", async () => {
     const query = `query ($size: Int) { ${Array.from(
       { length: 20 },
@@ -106,23 +111,19 @@ describe("Node GraphQL app", () => {
   });
 
   it("stops a document whose response would pass the size budget, on the data in data/", async () => {
-    const database = createTestDatabase({ dataRoot: REAL_DATA });
-    try {
-      const res = await createApp(database.prisma).request("/graphql", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          query: ABUSIVE_DOCUMENTS["the texts of every breed of every color, in two languages"],
-        }),
-      });
-      const json = (await res.json()) as { data?: unknown; errors: { message: string }[] };
-      expect(json.data).toBeUndefined();
-      expect(json.errors).toHaveLength(1);
-      expect(json.errors[0]?.message).toMatch(/larger than/);
-    } finally {
-      await database.close();
-    }
-    // Loading every breed into a database of its own takes seconds while other suites run.
+    const { dataset } = createTestApi({ dataRoot: REAL_DATA });
+    const res = await createApp(() => dataset).request("/graphql", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        query: ABUSIVE_DOCUMENTS["the texts of every breed of every color, in two languages"],
+      }),
+    });
+    const json = (await res.json()) as { data?: unknown; errors: { message: string }[] };
+    expect(json.data).toBeUndefined();
+    expect(json.errors).toHaveLength(1);
+    expect(json.errors[0]?.message).toMatch(/larger than/);
+    // Building every breed's rows and snapshot takes seconds while other suites run.
   }, 30_000);
 
   it("rejects a query deeper than the depth limit without a 5xx", async () => {
@@ -139,12 +140,11 @@ describe("Node GraphQL app", () => {
   });
 });
 
-describe("database failures", () => {
-  it("answer with a masked error that is not cached", async () => {
-    const failing = createApp({
-      $queryRawUnsafe: () => undefined,
-      $transaction: () => Promise.reject(new Error("D1 down")),
-    } as unknown as PrismaClient);
+describe("data that fails to load", () => {
+  it("answers with a masked error that is not cached", async () => {
+    const failing = createApp(() => {
+      throw new SyntaxError("Unexpected end of JSON input");
+    });
     const send = () =>
       failing.request("/graphql", {
         method: "POST",
@@ -162,31 +162,24 @@ describe("database failures", () => {
   });
 });
 
-describe("a slow load of the data", () => {
+describe("the first request's build of the snapshot", () => {
   afterEach(() => vi.restoreAllMocks());
 
   it("does not count against the execution deadline", async () => {
-    const database = createTestDatabase();
-    // A load that outlasts the deadline, as D1's overload retries can.
+    const { dataset } = createTestApi();
+    // A build that outlasts the deadline, as the whole dataset's can on a slow machine.
     let clock = 0;
     vi.spyOn(Date, "now").mockImplementation(() => clock);
-    const slow = {
-      $queryRawUnsafe: (sql: string) => database.prisma.$queryRawUnsafe(sql),
-      $transaction: async (reads: Parameters<PrismaClient["$transaction"]>[0]) => {
-        clock += EXECUTION_DEADLINE_MS + 1_000;
-        return database.prisma.$transaction(reads as never);
-      },
-    } as unknown as PrismaClient;
-    try {
-      const res = await createApp(slow).request("/graphql", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query: '{ breed(slug: "shiba-inu") { slug } }' }),
-      });
-      expect(await res.json()).toEqual({ data: { breed: { slug: "shiba-inu" } } });
-    } finally {
-      await database.close();
-    }
+    const slow = createApp(() => {
+      clock += EXECUTION_DEADLINE_MS + 1_000;
+      return dataset;
+    });
+    const res = await slow.request("/graphql", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query: '{ breed(slug: "shiba-inu") { slug } }' }),
+    });
+    expect(await res.json()).toEqual({ data: { breed: { slug: "shiba-inu" } } });
   });
 });
 
@@ -199,7 +192,7 @@ describe("over HTTP", () => {
   });
   const listen = () =>
     new Promise<string>((resolve) => {
-      server = serve({ fetch: createApp({} as PrismaClient).fetch, port: 0 }, (info) =>
+      server = serve({ fetch: appWithoutData().fetch, port: 0 }, (info) =>
         resolve(`http://127.0.0.1:${info.port}/graphql`),
       );
     });
