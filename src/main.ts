@@ -3,18 +3,20 @@ import { loadSeedData } from "../shared/data/load";
 import { buildDataset } from "../shared/dataset/build";
 import type { Dataset } from "../shared/dataset/rows";
 import { createApp } from "./app";
+import { findDataRoot } from "./config/dataRoot";
 import { env } from "./config/env";
 
-// `data/` (under the working directory) is read and checked once, when the server starts, so a
+// The repository's `data/` is read and checked once, when the server starts, so a
 // problem in it stops the start with every problem listed instead of failing the first request.
 // `meta.releasedAt` is this time.
+const dataRoot = findDataRoot();
 const builtAt = new Date();
-let startupDataset: Dataset | undefined = buildDataset(loadSeedData("data"), builtAt);
+let startupDataset: Dataset | undefined = buildDataset(loadSeedData(dataRoot), builtAt);
 
 // Handed over once, so the process does not hold the rows the snapshot leaves out. A retry after
 // a failed snapshot build reads data/ again, with the same build time.
 const app = createApp(() => {
-  const dataset = startupDataset ?? buildDataset(loadSeedData("data"), builtAt);
+  const dataset = startupDataset ?? buildDataset(loadSeedData(dataRoot), builtAt);
   startupDataset = undefined;
   return dataset;
 });
