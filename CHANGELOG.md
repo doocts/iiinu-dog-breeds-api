@@ -12,6 +12,8 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) an
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-30
+
 **A breaking release.** The GraphQL contract is replaced by a new one, and every client has to change its queries. [docs/migrating-to-v2.md](./docs/migrating-to-v2.md) maps each old type, query and field to the new one. Slugs do not change: every breed, attribute value, disease, kennel club and group keeps its slug. Until this release is deployed, `api.iiinu.io` serves the previous contract.
 
 ### Added
