@@ -78,6 +78,18 @@ describe("breedSchema", () => {
     expect(messages[0]).toContain("data/attributes/colors/values.yaml");
   });
 
+  it("rejects a slug of another kind in a field, and accepts the kind two fields share", () => {
+    const schema = breedSchema(slugs);
+    const messages = messagesOf(schema.safeParse(breed({ size: "red" })));
+    expect(messages).toHaveLength(1);
+    expect(messages[0]).toContain("data/attributes/sizes/values.yaml");
+    expect(schema.safeParse(breed({ kennelClubSize: "small" })).success).toBe(true);
+  });
+
+  it("rejects a list in a single-valued field", () => {
+    expect(breedSchema(slugs).safeParse(breed({ size: ["small"] })).success).toBe(false);
+  });
+
   it("rejects a range whose minimum is above its maximum, and accepts a range with one end", () => {
     const schema = breedSchema(slugs);
     expect(schema.safeParse(breed({ heightCm: { min: 41, max: 35 } })).success).toBe(false);
@@ -87,6 +99,22 @@ describe("breedSchema", () => {
   it("rejects a standard number written as a number, which loses leading zeros", () => {
     const recognitions = [{ kennelClub: "fci", status: "recognized", standardNumber: 257 }];
     expect(breedSchema(slugs).safeParse(breed({ recognitions })).success).toBe(false);
+  });
+
+  it("rejects a recognition in a group of another kennel club, and accepts one in no group", () => {
+    const schema = breedSchema(slugs);
+    const elsewhere = [
+      {
+        kennelClub: "akc",
+        group: "section-5-asian-spitz-and-related-breeds",
+        status: "recognized",
+      },
+    ];
+    const messages = messagesOf(schema.safeParse(breed({ recognitions: elsewhere })));
+    expect(messages).toHaveLength(1);
+    expect(messages[0]).toContain("data/kennel-clubs/akc/groups.yaml");
+    const ungrouped = [{ kennelClub: "akc", status: "recognized" }];
+    expect(schema.safeParse(breed({ recognitions: ungrouped })).success).toBe(true);
   });
 
   it("rejects two recognitions by the same kennel club", () => {

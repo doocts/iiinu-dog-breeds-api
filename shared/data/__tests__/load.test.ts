@@ -179,6 +179,31 @@ describe("loadSeedData", () => {
     );
   });
 
+  it("reports a slug a values file lists twice", () => {
+    const root = copyFixture();
+    const file = "attributes/roles/values.yaml";
+    replaceIn(root, file, "- slug: hunting\n", "- slug: hunting\n- slug: hunting\n");
+    expect(problemsOf(root)).toEqual([problem(file, "'hunting' is listed twice", 3)]);
+  });
+
+  it("reports parents that form a loop", () => {
+    const root = copyFixture();
+    const file = "kennel-clubs/fci/groups.yaml";
+    replaceIn(
+      root,
+      file,
+      "- slug: group-5-spitz-and-primitive-types\n",
+      "- slug: group-5-spitz-and-primitive-types\n  parent: section-5-asian-spitz-and-related-breeds\n",
+    );
+    expect(problemsOf(root)).toEqual(expect.arrayContaining([problem(file, "form a loop", 2)]));
+  });
+
+  it("reports an attribute kind the registry does not list", () => {
+    const root = copyFixture();
+    cpSync(join(root, "attributes/sizes"), join(root, "attributes/weights"), { recursive: true });
+    expect(problemsOf(root)).toEqual([problem("attributes/weights", "unknown attribute kind")]);
+  });
+
   it("reports every problem in the tree, not only the first", () => {
     const root = copyFixture();
     replaceIn(root, "breeds/shiba-inu/breed.yaml", "- black", "- creme");
@@ -317,6 +342,20 @@ describe("loadSeedData", () => {
         problem("kennel-clubs/values.yaml", "'jkc'", 3),
       ]),
     );
+  });
+
+  it("reports a kennel club whose country is not a value of countries", () => {
+    const root = copyFixture();
+    const file = "kennel-clubs/akc/club.yaml";
+    replaceIn(root, file, "abbreviation: AKC\n", "abbreviation: AKC\ncountry: usa\n");
+    expect(problemsOf(root)).toEqual([problem(file, "unknown country 'usa'", 3)]);
+  });
+
+  it("reports an abbreviation that another kennel club has", () => {
+    const root = copyFixture();
+    const file = "kennel-clubs/akc/club.yaml";
+    replaceIn(root, file, "abbreviation: AKC", "abbreviation: FCI");
+    expect(problemsOf(root)).toEqual([problem(file, "'FCI' is also the abbreviation of fci", 2)]);
   });
 
   it("reports a former slug that is the slug of a breed, which would make the link ambiguous", () => {

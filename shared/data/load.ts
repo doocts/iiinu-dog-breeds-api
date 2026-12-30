@@ -368,6 +368,8 @@ export function loadSeedData(root: string): SeedData {
       );
     }
   });
+  /** The club that has each abbreviation: an abbreviation names one club. */
+  const abbreviationOwners = new Map<string, string>();
   for (const club of listedClubs.filter((listed) => clubFolders.includes(listed))) {
     const folder = `kennel-clubs/${club}`;
     checkFolderEntries(folder, ["club.yaml", "groups.yaml"]);
@@ -378,6 +380,17 @@ export function loadSeedData(root: string): SeedData {
         `slug '${clubFile.value.slug}' differs from the folder name '${club}'`,
         ...positionArguments(clubFile.parsed, ["slug"]),
       );
+    }
+    const abbreviation = clubFile?.value.abbreviation;
+    if (clubFile && abbreviation !== undefined) {
+      const owner = abbreviationOwners.get(abbreviation);
+      if (owner === undefined) abbreviationOwners.set(abbreviation, club);
+      else
+        report(
+          `${folder}/club.yaml`,
+          `'${abbreviation}' is also the abbreviation of ${owner}`,
+          ...positionArguments(clubFile.parsed, ["abbreviation"]),
+        );
     }
     const country = clubFile?.value.country;
     if (clubFile && country !== undefined && !slugSets.countries?.has(country)) {

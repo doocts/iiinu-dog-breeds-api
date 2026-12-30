@@ -188,7 +188,7 @@ groups:
     name: Group 5 - Spitz and primitive types
 ```
 
-`club.yaml` may also hold `country` (a slug from `attributes/countries/values.yaml`) and `websiteUrl` (`https://…`).
+`club.yaml` may also hold `country` (a slug from `attributes/countries/values.yaml`) and `websiteUrl` (`https://…`). No two clubs share an abbreviation.
 
 ### `locales/<tag>.yaml`
 
