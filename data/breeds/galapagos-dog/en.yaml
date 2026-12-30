@@ -1,7 +1,7 @@
 name: Galapagos Dog
 alternativeNames: []
 description: |-
-  Galapagos Dogs are feral populations descended from dogs introduced to the Galápagos Islands. They lack formal breed recognition but have adapted to the harsh island environment. Arriving via human boats, they prey on native wildlife like iguanas and marine mammals, posing threats that lead to control efforts. Genetically, they trace back to shepherd breeds like German Shepherds. Modern populations show admixture with mastiffs, Asian spitz breeds, and sporting dogs. Strict management prioritizes ecosystem protection, placing these populations in endangered status.
+  Galapagos Dogs are feral populations descended from dogs introduced to the Galápagos Islands. They lack formal breed recognition but have adapted to the harsh island environment. Arriving via human boats, they prey on native wildlife like iguanas and marine mammals, posing threats that lead to control efforts. Genetically, they trace back to shepherd breeds like German Shepherds. Modern populations show admixture with mastiffs, Asian spitz breeds, and sporting dogs. Strict management prioritizes ecosystem protection.
 history: |-
   Dogs arrived in the Galápagos Islands in the early 1800s via human boats for livestock management and hunting, quickly feralizing across the archipelago. Free-living populations existed by the 1830s. Eradication programs began in the 1970s-1980s by the Galapagos National Park Service, succeeding notably on Isabela Island. Genetic studies link historical dogs strongly to shepherd breeds like German Shepherds, while modern ones mix with mastiffs, Asian spitz, and sporting dogs. Despite controls, no genetic bottlenecks appear, and reestablishment in remote areas remains rare.
 features: |-
@@ -15,4 +15,4 @@ notes: |-
 origin: |-
   Galápagos Islands
 isHumanReviewed: false
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-31"

@@ -1,7 +1,6 @@
 name: Dingo
 alternativeNames:
   - Australian Dingo
-  - New Guinea Singing Dog
   - Warrigal
   - Australian Native Dog
   - Boolomo
@@ -23,4 +22,4 @@ notes: |-
 origin: |-
   Australia continent-wide, especially northern arid regions and highlands
 isHumanReviewed: false
-updatedAt: "2026-12-30"
+updatedAt: "2026-12-31"
