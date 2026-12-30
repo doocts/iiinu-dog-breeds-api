@@ -46,7 +46,7 @@ See [docs/getting-started.md](./docs/getting-started.md) for the full local setu
 - **Two runtimes**: `src/` (Node.js) and `worker/` (Cloudflare Workers) share the GraphQL schema, the resolvers and the server settings in `shared/`. Change them once, in `shared/`. Only code for one runtime goes in `src/` or `worker/src/`: where the dataset comes from, the response cache and start-up.
 - **Data shape changes**: The rows the dataset holds are typed in `shared/dataset/rows.ts`, built in `shared/dataset/build.ts` and read in `shared/schema/snapshot.ts`; change all three together. Nothing else stores them: there is no database, migration or generated file to commit. [docs/dataset.md](./docs/dataset.md) describes the tables.
 - **Registry**: The languages (`shared/registry/locales.ts`), the attribute kinds and the breed fields (`shared/registry/attributes.ts`) are each listed once. The GraphQL `Locale` enum and the data checks come from them.
-- **Images**: The image host is one constant, `IMAGE_BASE_URL` in `shared/schema/images.ts`. The tables hold each picture's path on the host, so moving the pictures changes that constant, not the data.
+- **Images**: The image host is one constant, `IMAGE_BASE_URL` in `shared/schema/images.ts`. The tables hold each picture's path on the host, so moving the pictures changes that constant, not the data. The path holds the first 16 hex characters of the SHA-256 of the picture's bytes (`breeds/<slug>/<view>.<hash>.png`, made by `breedImagePath` in `shared/dataset/build.ts`), so a replaced picture gets a new URL and browsers can keep each one for good.
 
 ---
 

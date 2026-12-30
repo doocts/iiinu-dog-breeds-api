@@ -375,7 +375,7 @@ query {
 
 ## Images
 
-`images` lists a breed's pictures, side view first; `image(view:)` returns one view (`SIDE` by default), or null when the breed has no picture from that side (a few breeds have a front view only). Each picture has its `view`, `url`, `width` and `height` in pixels, `contentType` and an `alt` text in the language asked for, made from the breed's name and the view.
+`images` lists a breed's pictures, side view first; `image(view:)` returns one view (`SIDE` by default), or null when the breed has no picture from that side (a few breeds have a front view only). Each picture has its `view`, `url`, `width` and `height` in pixels, `contentType` and an `alt` text in the language asked for, made from the breed's name and the view. A picture's `url` holds a hash of its bytes (`https://images.iiinu.io/breeds/akita/side.<hash>.png`): when a picture is replaced, its URL changes, and the file at a URL never does, so you can cache it for as long as you like. Take the URL from the API rather than building it from the slug.
 
 ```graphql
 query {

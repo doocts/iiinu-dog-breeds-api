@@ -19,7 +19,8 @@ const schema = makeExecutableSchema({
   resolvers: createResolvers({ DateResolver, DateTimeResolver, HexColorCodeResolver, URLResolver }),
 });
 
-const FIXTURE = join(__dirname, "../../data/__tests__/fixtures/data");
+/** The fixture tree the tests answer from by default. */
+export const FIXTURE = join(__dirname, "../../data/__tests__/fixtures/data");
 /** The data in `data/`, for tests of what only its size shows. */
 export const REAL_DATA = join(__dirname, "../../../data");
 /** When every test dataset was built. */

@@ -1,8 +1,12 @@
+import { createHash } from "node:crypto";
+import { appendFileSync, cpSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { SourceBreed, SourceData } from "../../data/load";
 import { LOCALES } from "../../registry/locales";
 import { encodeId } from "../ids";
-import { createTestApi } from "./testApi";
+import { createTestApi, FIXTURE } from "./testApi";
 
 const breedIn = (data: SourceData, slug: string): SourceBreed => {
   const breed = data.breeds.find((candidate) => candidate.slug === slug);
@@ -25,7 +29,15 @@ const addCases = (data: SourceData) => {
   const english = shiba.translations.en;
   if (english) english.alternativeNames = ["Shiba", "Japanese Shiba Inu"];
   // A breed with a front picture only.
-  breedIn(data, "akita").images = [{ view: "front", width: 3, height: 5 }];
+  breedIn(data, "akita").images = [
+    {
+      view: "front",
+      file: "breeds/akita/images/front.png",
+      width: 3,
+      height: 5,
+      contentHash: "0123456789abcdef",
+    },
+  ];
   // The Japanese text reviewed on another day than the English one.
   const affenpinscher = breedIn(data, "affenpinscher");
   const japanese = affenpinscher.translations.ja;
@@ -133,8 +145,16 @@ describe("alternative names", () => {
   });
 });
 
+/** The first 16 hex characters of the SHA-256 of a file, which a picture's URL holds. */
+const hashOfFile = (file: string) =>
+  createHash("sha256").update(readFileSync(file)).digest("hex").slice(0, 16);
+const shibaPicture = (root: string, view: string) =>
+  join(root, "breeds/shiba-inu/images", `${view}.png`);
+
 describe("images", () => {
-  it("builds each picture's URL from the image host and its path, and its alt text from the language's words", async () => {
+  it("builds each picture's URL from the image host, the slug, the view and the hash of its bytes, and its alt text from the language's words", async () => {
+    const sideHash = hashOfFile(shibaPicture(FIXTURE, "side"));
+    const frontHash = hashOfFile(shibaPicture(FIXTURE, "front"));
     expect(
       await executeQuery(`{
         ja: breed(slug: "shiba-inu", locale: JA) { images { view url width height contentType alt } }
@@ -145,7 +165,7 @@ describe("images", () => {
         images: [
           {
             view: "SIDE",
-            url: "https://images.iiinu.io/breeds/shiba-inu/side.png",
+            url: `https://images.iiinu.io/breeds/shiba-inu/side.${sideHash}.png`,
             width: 4,
             height: 3,
             contentType: "image/png",
@@ -153,7 +173,7 @@ describe("images", () => {
           },
           {
             view: "FRONT",
-            url: "https://images.iiinu.io/breeds/shiba-inu/front.png",
+            url: `https://images.iiinu.io/breeds/shiba-inu/front.${frontHash}.png`,
             width: 3,
             height: 5,
             contentType: "image/png",
@@ -163,6 +183,28 @@ describe("images", () => {
       },
       en: { image: { alt: "Shiba Inu, side view" }, front: { alt: "Shiba Inu, front view" } },
     });
+  });
+
+  it("gives a picture a new URL when any of its bytes change, not only its header", async () => {
+    const root = mkdtempSync(join(tmpdir(), "breed-images-"));
+    try {
+      cpSync(FIXTURE, root, { recursive: true });
+      const sideUrl = async () => {
+        const { breed } = await createTestApi({ dataRoot: root }).executeQuery(
+          `{ breed(slug: "shiba-inu") { image { url } } }`,
+        );
+        return (breed as { image: { url: string } }).image.url;
+      };
+      const before = await sideUrl();
+      appendFileSync(shibaPicture(root, "side"), Buffer.from([0]));
+      const after = await sideUrl();
+      expect(after).not.toBe(before);
+      expect(after).toBe(
+        `https://images.iiinu.io/breeds/shiba-inu/side.${hashOfFile(shibaPicture(root, "side"))}.png`,
+      );
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 
   it("returns null for a view the breed has no picture of", async () => {

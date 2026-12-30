@@ -8,7 +8,7 @@ import { join } from "node:path";
 import type { z } from "zod";
 import { ATTRIBUTE_KINDS, type AttributeKindName } from "../registry/attributes";
 import { DEFAULT_LOCALE, LOCALES, type Locale, type LocaleCode } from "../registry/locales";
-import { readPngSize } from "./png";
+import { readPng } from "./png";
 import {
   type AttributeLocaleEntry,
   type AttributeValue,
@@ -42,8 +42,17 @@ export type { DataProblem } from "./yaml";
 /** A language's version of a row; a language without a file has no key. */
 export type Translations<T> = Partial<Record<LocaleCode, T>>;
 
-/** A picture in the breed's `images/` folder, with the size its PNG header gives. */
-export type SourceBreedImage = { view: BreedImageView; width: number; height: number };
+/**
+ * A picture in the breed's `images/` folder: its file (relative to the data root), the size its
+ * PNG header gives and the hash of its bytes.
+ */
+export type SourceBreedImage = {
+  view: BreedImageView;
+  file: string;
+  width: number;
+  height: number;
+  contentHash: string;
+};
 export type SourceBreed = BreedFile & {
   translations: Translations<BreedLocaleFile>;
   /** In the order of BREED_IMAGE_VIEWS; a view without a file is left out. */
@@ -448,12 +457,12 @@ export function loadSourceData(root: string): SourceData {
     return BREED_IMAGE_VIEWS.flatMap((view) => {
       const file = `${folder}/${imageFile(view)}`;
       if (!exists(file)) return [];
-      const size = readPngSize(absolute(file));
-      if (!size) {
+      const picture = readPng(absolute(file));
+      if (!picture) {
         report(file, "this is not a PNG file");
         return [];
       }
-      return [{ view, ...size }];
+      return [{ view, file, ...picture }];
     });
   };
 

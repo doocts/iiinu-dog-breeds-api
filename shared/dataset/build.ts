@@ -5,12 +5,23 @@
  */
 import { createHash } from "node:crypto";
 import { assignSortOrders, indexHeadingOf } from "../collation";
-import type { SourceData, Translations } from "../data/load";
+import type { SourceBreedImage, SourceData, Translations } from "../data/load";
 import { ATTRIBUTE_KINDS, BREED_FIELDS } from "../registry/attributes";
 import { DEFAULT_LOCALE, LOCALES, type LocaleCode } from "../registry/locales";
 import type { Dataset, DatasetRows } from "./rows";
 
-const IMAGE_CONTENT_TYPE = "image/png";
+export const IMAGE_CONTENT_TYPE = "image/png";
+
+/**
+ * A picture's path on the image host: `breeds/<slug>/<view>.<contentHash>.png`. The hash of the
+ * bytes is in the path because the host lets browsers keep a picture for a year: a replaced
+ * picture gets a new URL instead of staying stale under the old one. The release uploads each
+ * picture under this same path (worker/scripts/images.ts), before the Worker that returns it.
+ */
+export const breedImagePath = (
+  breedSlug: string,
+  { view, contentHash }: Pick<SourceBreedImage, "view" | "contentHash">,
+): string => `breeds/${breedSlug}/${view}.${contentHash}.png`;
 
 type Localized<T> = { locale: LocaleCode; value: T; isFallback: boolean };
 
@@ -234,13 +245,13 @@ export function buildRows(data: SourceData): DatasetRows {
     for (const formerSlug of breed.formerSlugs) {
       rows.BreedFormerSlug.push({ formerSlug, breedSlug: breed.slug });
     }
-    for (const { view, width, height } of breed.images) {
+    for (const image of breed.images) {
       rows.BreedImage.push({
         breedSlug: breed.slug,
-        view,
-        path: `breeds/${breed.slug}/${view}.png`,
-        width,
-        height,
+        view: image.view,
+        path: breedImagePath(breed.slug, image),
+        width: image.width,
+        height: image.height,
         contentType: IMAGE_CONTENT_TYPE,
       });
     }

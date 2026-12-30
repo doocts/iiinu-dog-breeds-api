@@ -217,7 +217,7 @@ describe("buildRows", () => {
       {
         breedSlug: "shiba-inu",
         view: "side",
-        path: "breeds/shiba-inu/side.png",
+        path: expect.stringMatching(/^breeds\/shiba-inu\/side\.[0-9a-f]{16}\.png$/),
         width: 4,
         height: 3,
         contentType: "image/png",
@@ -225,7 +225,7 @@ describe("buildRows", () => {
       {
         breedSlug: "shiba-inu",
         view: "front",
-        path: "breeds/shiba-inu/front.png",
+        path: expect.stringMatching(/^breeds\/shiba-inu\/front\.[0-9a-f]{16}\.png$/),
         width: 3,
         height: 5,
         contentType: "image/png",
