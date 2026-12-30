@@ -3,8 +3,8 @@ import { LOCALES } from "../../registry/locales";
 import { encodeId } from "../ids";
 import { createTestApi } from "./testApi";
 
-const database = createTestApi();
-const { executeQuery } = database;
+const api = createTestApi();
+const { executeQuery } = api;
 
 const breedIds = (...slugs: string[]) => slugs.map((slug) => encodeId("Breed", slug));
 

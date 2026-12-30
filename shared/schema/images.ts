@@ -1,7 +1,7 @@
 /**
  * Where the breed pictures are served from. The tables hold each picture's path on the host
  * (`breeds/<slug>/<view>.png`), so moving the pictures changes this one value, not the data.
- * Both runtimes serve the same public host: a local database holds the same paths as D1.
+ * Both runtimes serve the same public host, since they answer from the same dataset.
  */
 export const IMAGE_BASE_URL = "https://images.iiinu.io/";
 

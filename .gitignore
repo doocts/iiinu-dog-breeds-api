@@ -39,14 +39,11 @@ Thumbs.db
 .env
 .env*
 !.env.example
-*.db
 worker/node_modules/
 worker/.wrangler/
 worker/.dev.vars*
 
 # sample
-prisma/seeds/breeds/_pose/
-prisma/seeds/breeds_draft/
 script/*
 !script/README.md
 !script/lint-data.ts

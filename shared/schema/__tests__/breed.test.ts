@@ -33,8 +33,8 @@ const addCases = (data: SeedData) => {
     affenpinscher.translations.ja = { ...japanese, isHumanReviewed: true, updatedAt: "2026-12-23" };
 };
 
-const database = createTestApi({ change: addCases });
-const { executeQuery } = database;
+const api = createTestApi({ change: addCases });
+const { executeQuery } = api;
 
 describe("attribute fields", () => {
   it("returns null for a single-valued field the breed has no value in", async () => {
@@ -297,7 +297,7 @@ describe("slugs", () => {
 
 describe("finding a breed by slug", () => {
   it("finds aliased breeds and nodes in one document, by current and former slugs", async () => {
-    const data = await database.executeQuery(`{
+    const data = await api.executeQuery(`{
       a: breed(slug: "shiba-inu") { slug }
       b: breed(slug: "akita-inu") { slug }
       c: breed(slug: "no-such-breed") { slug }

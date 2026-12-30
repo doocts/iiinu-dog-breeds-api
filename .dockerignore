@@ -15,8 +15,6 @@ README.md
 **/.env
 **/.env.*
 !.env.example
-**/*.db
-**/*.db-journal
 worker/.wrangler/
 
 # Operator-only material and local tooling

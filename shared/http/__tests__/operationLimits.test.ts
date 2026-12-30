@@ -34,13 +34,13 @@ const schema = makeExecutableSchema({
   resolvers: createResolvers({ DateResolver, DateTimeResolver, HexColorCodeResolver, URLResolver }),
 });
 
-const database = createTestApi();
+const api = createTestApi();
 
 const getEnveloped = envelop({
   plugins: [
     useEngine(graphql),
     useSchema(schema),
-    useExtendContext(() => database.createContext()),
+    useExtendContext(() => api.createContext()),
     useOperationLimits(graphql.GraphQLError),
     useValidationRule(depthLimit(GRAPHQL_DEPTH_LIMIT)),
   ],
@@ -61,7 +61,7 @@ type RunResult = {
   data?: unknown;
 };
 
-/** Parses, validates and runs a document on the fixture database as Yoga does. */
+/** Parses, validates and runs a document on the fixture as Yoga does. */
 const run = async (source: string, variables?: Record<string, unknown>): Promise<RunResult> => {
   const { parse, validate, contextFactory, execute } = getEnveloped();
   let document: ReturnType<typeof parse>;

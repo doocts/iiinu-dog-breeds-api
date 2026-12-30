@@ -28,8 +28,8 @@ const addClub = (data: SeedData) => {
     ?.recognitions.push({ kennelClub: "jkc", group: GROUP_5, status: "recognized" });
 };
 
-const database = createTestApi({ change: addClub });
-const { executeQuery } = database;
+const api = createTestApi({ change: addClub });
+const { executeQuery } = api;
 
 const breedIds = (...slugs: string[]) => slugs.map((slug) => encodeId("Breed", slug));
 

@@ -71,14 +71,11 @@ pnpm worker:dev   # http://localhost:8787/graphql
 
 ```
 .
-├── data/                    # Seed data as YAML (data/README.md)
-├── prisma/
-│   ├── schema.prisma        # Database schema
-│   ├── dev.db               # Local SQLite database (ignored by Git)
-│   └── seeds/               # Seed entry point and the rows it builds
+├── data/                    # The data as YAML (data/README.md)
 ├── shared/                  # Code both runtimes use
 │   ├── collation.ts         # The order of names in each language
 │   ├── data/                # Reads and checks the YAML data
+│   ├── dataset/             # Builds the dataset's rows from it (docs/dataset.md)
 │   ├── http/                # GraphQL server, query limits, cache rules
 │   ├── registry/            # Languages, attribute kinds and breed fields
 │   └── schema/              # GraphQL types and resolvers, one module per part
@@ -87,11 +84,10 @@ pnpm worker:dev   # http://localhost:8787/graphql
 │   ├── app.ts               # Hono app
 │   ├── config/              # Environment variables
 │   ├── middleware/          # Response cache
-│   └── services/            # Prisma client
 ├── worker/                  # Cloudflare Workers runtime (production)
-│   ├── src/                 # Worker entry point, D1 client, monitoring
-│   ├── scripts/             # SQL generation, D1 sync, deploy
-│   └── migrations/          # Generated schema and seed SQL
+│   ├── src/                 # Worker entry point, the bundled dataset, monitoring
+│   ├── scripts/             # Data build, local run, deploy
+│   └── generated/           # The built dataset (ignored by Git)
 └── script/                  # Data checks and JSON Schema generation
 ```
 
@@ -99,6 +95,6 @@ pnpm worker:dev   # http://localhost:8787/graphql
 
 - [API guide](./api.md): how the API behaves, with examples
 - [Migrating to v2](./migrating-to-v2.md): the previous contract mapped to this one
-- [Database](./database.md): reset the local database
+- [Dataset](./dataset.md): the tables the data is built into
 - [Data guide](../data/README.md): add or correct a breed
 - [Contributing](../CONTRIBUTING.md): workflow and checks

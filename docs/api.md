@@ -17,7 +17,7 @@ The Iiinu Dog Breeds API serves data on more than 1,000 dog breeds in English an
 | Languages | English (`EN`) and Japanese (`JA`) |
 | Limits | See [Limits](#limits) |
 
-You fetch all data with GraphQL queries. There are no REST endpoints for data. `GET /health` returns `{"ok":true}` for uptime checks and doesn't read the database.
+You fetch all data with GraphQL queries. There are no REST endpoints for data. `GET /health` returns `{"ok":true}` for uptime checks and doesn't read the data.
 
 Open the endpoint in a browser for a playground where you can browse the schema and run queries.
 
@@ -255,7 +255,7 @@ query {
 }
 ```
 
-`breedIds` on every list in one request is a good way to filter breeds on the client: the API answers it with a fixed number of database reads, however many values and breeds there are.
+`breedIds` on every list in one request is a good way to filter breeds on the client: the API answers it from memory, and each list's `breedIds` is computed once and shared by every request.
 
 ```graphql
 query {
@@ -375,7 +375,7 @@ The server caches successful results of POST and GET queries until the data or t
 | A malformed document, an unknown field, a value outside an enum (such as a `Locale` the API does not have) | A validation error, code `GRAPHQL_VALIDATION_FAILED` |
 | `first` with `last`, a page size outside 0 to 2,000, a cursor the API did not make or made for another order or language | An error with code `BAD_USER_INPUT`, with a message saying what to change |
 | A document over a [limit](#limits) | An error with code `OPERATION_TOO_LARGE`, before anything runs (over the token limit, a syntax error) |
-| A server-side failure, such as a database error | An error with the message `Unexpected error.`, never empty data presented as complete |
+| A server-side failure, such as data that could not be loaded | An error with the message `Unexpected error.`, never empty data presented as complete |
 | A path other than `/`, `/health` and `/graphql` | HTTP 404, `{ "error": "Not Found" }` |
 | A request body over 64 KiB | HTTP 413, `{ "error": "Payload Too Large" }` |
 

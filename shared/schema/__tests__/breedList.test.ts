@@ -23,8 +23,8 @@ const reviewJapanese = (data: SeedData) => {
   if (japanese) affenpinscher.translations.ja = { ...japanese, isHumanReviewed: true };
 };
 
-const database = createTestApi({ change: reviewJapanese });
-const { executeQuery, runQuery } = database;
+const api = createTestApi({ change: reviewJapanese });
+const { executeQuery, runQuery } = api;
 
 type PageInfo = {
   hasNextPage: boolean;
@@ -538,14 +538,14 @@ describe("connections in one request", () => {
   it("works out each distinct connection once, however many fields ask for it", async () => {
     // The request's connections, counting each one worked out.
     let workedOut = 0;
-    const context = database.createContext();
+    const context = api.createContext();
     const connections = context.connections;
     const set = connections.set.bind(connections);
     connections.set = (key, value) => {
       workedOut += 1;
       return set(key, value);
     };
-    const { data, errors } = await database.runQuery(
+    const { data, errors } = await api.runQuery(
       `{
         a: colors { breeds(first: 0) { totalCount } }
         b: colors { breeds(first: 0) { totalCount } }

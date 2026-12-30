@@ -67,7 +67,7 @@ export const responseCache = (): MiddlewareHandler<{ Bindings: CacheBindings }> 
     const response = c.res;
     if (cfCache && response.status === 200 && isWithinCachedResponseSize(response.headers)) {
       const responseBody = await response.clone().text();
-      // Results with errors (e.g. a failed database query) must not live for days.
+      // Results with errors (e.g. data that failed to load) must not live for days.
       if (!isCacheableResponseBody(response.headers.get("Content-Type"), responseBody)) return;
       const cacheHeaders = new Headers(response.headers);
       cacheHeaders.set("Cache-Control", CACHE_CONTROL);

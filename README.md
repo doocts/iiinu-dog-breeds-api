@@ -17,7 +17,7 @@
 
 ## This branch is being rebuilt
 
-This branch rebuilds the API with a new GraphQL contract and a new database built from the YAML files in [`data/`](./data/README.md). The new contract breaks the previous one; [docs/migrating-to-v2.md](./docs/migrating-to-v2.md) maps one to the other. The API that `https://api.iiinu.io/graphql` serves today is built from the `main` branch, which keeps running until the rebuilt API replaces it.
+This branch rebuilds the API with a new GraphQL contract, answering from the YAML files in [`data/`](./data/README.md) with no database. The new contract breaks the previous one; [docs/migrating-to-v2.md](./docs/migrating-to-v2.md) maps one to the other. The API that `https://api.iiinu.io/graphql` serves today is built from the `main` branch, which keeps running until the rebuilt API replaces it.
 
 ## Overview
 
@@ -115,10 +115,6 @@ Part of the data was written with the help of AI. A person has checked the breed
 git clone https://github.com/doocts/iiinu-dog-breeds-api.git
 cd iiinu-dog-breeds-api
 pnpm install
-cp .env.example .env
-pnpm prisma:generate
-pnpm prisma:push
-pnpm prisma:seed
 pnpm start:dev
 ```
 
@@ -127,15 +123,13 @@ Then open the playground at `http://localhost:3000/graphql`. For the full setup,
 ### Commands
 
 ```bash
-pnpm start:dev          # Start the local server and restart it on changes
-pnpm prisma:generate    # Generate the Prisma client
-pnpm prisma:push        # Apply the schema to the local database
-pnpm prisma:seed        # Load the data in data/ into the local database
-pnpm prisma:reset       # Delete the local database, then push and seed again
+pnpm start:dev          # Start the local server, which reads data/, and restart it on code changes
+pnpm worker:dev         # Build the data and run the Worker locally
+pnpm data:build         # Build the data the Worker bundles
 pnpm lint               # ESLint, biome check and lint:data
 pnpm typecheck          # Type-check the Node side and the Worker
 pnpm test               # Vitest (Node)
-pnpm test:worker        # Vitest in workerd with a local D1
+pnpm test:worker        # Vitest in workerd, against the bundled data
 ```
 
 ## Stack
@@ -144,8 +138,7 @@ pnpm test:worker        # Vitest in workerd with a local D1
 |---|---|
 | Runtime | [Hono](https://hono.dev/) on Node.js (local) and Cloudflare Workers (production) |
 | GraphQL | [GraphQL Yoga](https://the-guild.dev/graphql/yoga-server) + [@graphql-tools/schema](https://the-guild.dev/graphql/tools) |
-| ORM | [Prisma](https://www.prisma.io/) |
-| Database | SQLite (local) and [Cloudflare D1](https://developers.cloudflare.com/d1/) (production) |
+| Data | YAML in `data/`, checked and built into one dataset that ships with the Worker; no database |
 
 ## Documentation
 
@@ -154,7 +147,7 @@ pnpm test:worker        # Vitest in workerd with a local D1
 | [API guide](./docs/api.md) | How the API behaves: ids, languages, the breed list, attributes, kennel clubs, errors, limits |
 | [Migrating to v2](./docs/migrating-to-v2.md) | The previous contract mapped to this one |
 | [Getting started](./docs/getting-started.md) | Run the API and the Worker on your machine |
-| [Database](./docs/database.md) | Reset and seed the local database |
+| [Dataset](./docs/dataset.md) | The tables the data is built into |
 | [Data guide](./data/README.md) | Add or correct a breed in `data/` |
 | [Contributing](./CONTRIBUTING.md) | Workflow, checks, code standards and how to extend the data |
 | [Changelog](./CHANGELOG.md) | Changes to the contract |

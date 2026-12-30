@@ -10,10 +10,6 @@ This page covers the local setup, the pull request workflow and the code standar
 git clone https://github.com/doocts/iiinu-dog-breeds-api.git
 cd iiinu-dog-breeds-api
 pnpm install
-cp .env.example .env
-pnpm prisma:generate
-pnpm prisma:push
-pnpm prisma:seed
 pnpm start:dev
 ```
 
@@ -48,7 +44,7 @@ See [docs/getting-started.md](./docs/getting-started.md) for the full local setu
 - **Comments**: Write a comment only to explain why the code doesn't take the obvious approach. Don't restate what the code does.
 - **Tests**: Write a test when you can name the realistic bug it catches. Test behavior through public entry points, such as a GraphQL request through `app.request()` or an exported helper. You don't need a running server.
 - **Two runtimes**: `src/` (Node.js) and `worker/` (Cloudflare Workers) share the GraphQL schema, the resolvers and the server settings in `shared/`. Change them once, in `shared/`. Only code for one runtime goes in `src/` or `worker/src/`: where the dataset comes from, the response cache and start-up.
-- **Schema changes**: After you edit `prisma/schema.prisma`, run `pnpm prisma:generate`, then `pnpm prisma:reset` and `pnpm worker:generate`, and commit the SQL in `worker/migrations/` with the change. CI fails when that SQL is out of date.
+- **Data shape changes**: The rows the dataset holds are typed in `shared/dataset/rows.ts`, built in `shared/dataset/build.ts` and read in `shared/schema/snapshot.ts`; change all three together. Nothing else stores them: there is no database, migration or generated file to commit. [docs/dataset.md](./docs/dataset.md) describes the tables.
 - **Registry**: The languages (`shared/registry/locales.ts`), the attribute kinds and the breed fields (`shared/registry/attributes.ts`) are each listed once. The GraphQL `Locale` enum and the data checks come from them.
 - **Images**: The image host is one constant, `IMAGE_BASE_URL` in `shared/schema/images.ts`. The tables hold each picture's path on the host, so moving the pictures changes that constant, not the data.
 
@@ -94,8 +90,7 @@ To add or correct a breed, edit the YAML files in `data/`, following the [data g
 |---|---|---|
 | Check the files | `pnpm lint:data` (`pnpm lint` runs it too) | "Lint, typecheck, build and run Node tests" |
 | Rewrite the JSON Schemas editors check the files with, and commit `data/schemas/`: they list the slugs, so any added, removed or renamed slug changes them, and so does a change to the registry | `pnpm data:schemas` | "Check that the committed data schemas match the definitions" |
-| Load the data locally | `pnpm prisma:reset` | |
-| Rewrite the SQL a release loads into D1, and commit `worker/migrations/` with the change | `pnpm worker:generate` | "Check that the committed D1 SQL matches the seeds" |
+| See the change locally: restart `pnpm start:dev` or `pnpm worker:dev`, which read `data/` when they start | | |
 | Run the tests | `pnpm test`, `pnpm test:worker` | "Lint, typecheck, build and run Node tests" and the `pnpm test:worker` step |
 
 The tests run against a small tree of their own, `shared/data/__tests__/fixtures/data/`, not against `data/`. It must hold what the loader requires of any tree: every registered attribute kind's folder (`values.yaml` and `en.yaml`) and every registered language's `locales/<tag>.yaml`. Everything else in it is optional: a breed may leave out any list, and a language other than English may have no files at all.
@@ -107,25 +102,25 @@ The tests run against a small tree of their own, `shared/data/__tests__/fixtures
 3. Add the folder `data/attributes/<kind>/` with `values.yaml`, `en.yaml` and the other languages' files. Set the field in the breeds that have a value; a breed that leaves out a `many` field has none, so the other breeds need no edit.
 4. Add the same folder, with at least one value, to the fixture tree `shared/data/__tests__/fixtures/data/attributes/`.
 5. In `shared/http/operationLimits.ts`, add the kind to `VALUE_BOUNDS`, and each `many` field to `BREED_LIST_BOUNDS` (typecheck asks for both); `sizeBounds.test.ts` reports what the data holds. Each kind adds about ten fields to the largest document a client sends: if `operationLimits.test.ts` reports that the field limit leaves less than twice that document, raise `GRAPHQL_MAX_FIELDS` by about 20 per kind.
-6. Run `pnpm data:schemas`, `pnpm prisma:reset`, `pnpm worker:generate` and the tests, and update the schema snapshot (`pnpm test -u`) after reading its diff. The GraphQL type, its list and lookup, the `Breed` field, the `BreedFilter` key, the tables' rows and the data checks all come from the registry.
+6. Run `pnpm data:schemas` and the tests, and update the schema snapshot (`pnpm test -u`) after reading its diff. The GraphQL type, its list and lookup, the `Breed` field, the `BreedFilter` key, the tables' rows and the data checks all come from the registry.
 
-The database needs no change: one table holds every kind.
+Nothing else changes: one table of the dataset holds every kind.
 
 ### Add a language
 
 1. Add an entry to `LOCALES` in `shared/registry/locales.ts`: `code`, `tag` (BCP 47), `enumName` (the `Locale` enum value) and `hasReading`.
 2. Add `data/locales/<tag>.yaml` with the language's name in itself and the words of the image alt text, and the same file to the fixture tree, `shared/data/__tests__/fixtures/data/locales/<tag>.yaml`.
 3. Add `<tag>.yaml` files beside the English ones in `data/`, for as many breeds, values, diseases and clubs as you translate. A language file is complete or absent; where it is absent, the API returns the English text and says so with `isFallback`.
-4. Run `pnpm data:schemas`, `pnpm prisma:reset`, `pnpm worker:generate` and the tests, and update the schema snapshot for the new `Locale` value.
+4. Run `pnpm data:schemas` and the tests, and update the schema snapshot for the new `Locale` value.
 
-The database needs no change: texts are rows per language. A language other than English and Japanese sorts with `Intl.Collator`; its index headings are the first letter, or for Korean the initial consonant (`shared/collation.ts`: add a rule there for another script that groups otherwise).
+Nothing else changes: texts are rows per language. A language other than English and Japanese sorts with `Intl.Collator`; its index headings are the first letter, or for Korean the initial consonant (`shared/collation.ts`: add a rule there for another script that groups otherwise).
 
 ### Add a kennel club
 
 1. Add the club's slug to `data/kennel-clubs/values.yaml`, at the place it should have in the list.
 2. Add `data/kennel-clubs/<club>/` with `club.yaml` (slug, abbreviation, and optionally country and website), `groups.yaml` (its groups in order, with `parent` for sections and classes), and `en.yaml` and the other languages' names.
 3. Add the club's recognitions to the breeds' `breed.yaml`, in the order of `values.yaml`.
-4. Run `pnpm data:schemas` (the breed schema lists the clubs and their groups), `pnpm prisma:reset`, `pnpm worker:generate` and the tests.
+4. Run `pnpm data:schemas` (the breed schema lists the clubs and their groups) and the tests.
 
 No code changes: clubs and their groups are data, and the fixture tree needs none.
 
@@ -133,11 +128,15 @@ No code changes: clubs and their groups are data, and the fixture tree needs non
 
 1. Rename the folder `data/breeds/<old>/` to the new slug, and change `slug` in its `breed.yaml`.
 2. Add the old slug to `formerSlugs`, so that `breed(slug:)` and ids made from the old slug still find the breed.
-3. Run `pnpm lint:data`, `pnpm prisma:reset`, `pnpm worker:generate` and the tests.
+3. Run `pnpm lint:data` and the tests.
 
 A picture's URL holds the slug (`breeds/<slug>/side.png` on the image host), and the image host is not part of a pull request: say in the pull request that the breed's pictures must be copied to the new path, or its `images` will point at files that do not exist.
 
-The API is being rebuilt on a database built from `data/` (see the [README](./README.md#this-branch-is-being-rebuilt)). A correction made in `data/` reaches the API when the rebuilt API is released.
+### How a change reaches the API
+
+A change to `data/` is a release like a change to the code. When it is merged into `main`, the Deploy workflow builds the dataset from `data/` and deploys the Worker with it bundled, so the data and the code go live together ([worker/README.md](./worker/README.md#the-bundled-data)). To undo a release, roll the Worker back to the previous version: its data comes back with it.
+
+The API is being rebuilt (see the [README](./README.md#this-branch-is-being-rebuilt)): until the rebuilt API is released, `api.iiinu.io` serves the previous one, and a correction made in `data/` reaches it with that release.
 
 ---
 

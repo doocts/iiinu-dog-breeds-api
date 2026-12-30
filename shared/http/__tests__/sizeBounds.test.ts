@@ -42,7 +42,7 @@ const schema = makeExecutableSchema({
   resolvers: createResolvers({ DateResolver, DateTimeResolver, HexColorCodeResolver, URLResolver }),
 });
 
-const database = createTestApi({ dataRoot: REAL_DATA });
+const api = createTestApi({ dataRoot: REAL_DATA });
 
 const camelCase = (kind: string) =>
   kind.replace(/-(.)/g, (_, letter: string) => letter.toUpperCase());
@@ -63,7 +63,7 @@ const withinBound = (actual: ValueBound, bound: ValueBound) =>
 
 describe("the size bounds", () => {
   it("cover what every list of values in the data holds", async () => {
-    const lists = await database.executeQuery(`{
+    const lists = await api.executeQuery(`{
       ${ATTRIBUTE_KINDS.map(({ kind }) => `${camelCase(kind)} { breedCount }`).join(" ")}
       diseases { breedCount }
       kennelClubs {
@@ -103,8 +103,7 @@ describe("the size bounds", () => {
       ...BREED_FIELDS.filter(({ cardinality }) => cardinality === "many").map(({ field }) => field),
       "diseases",
     ];
-    const { breeds, colors, diseases, countries, roles, kennelClubs } =
-      await database.executeQuery(`{
+    const { breeds, colors, diseases, countries, roles, kennelClubs } = await api.executeQuery(`{
       breeds(first: 2000) {
         totalCount
         nodes {
@@ -175,7 +174,7 @@ const getEnveloped = envelop({
   plugins: [
     useEngine(graphql),
     useSchema(schema),
-    useExtendContext(() => database.createContext()),
+    useExtendContext(() => api.createContext()),
     useOperationLimits(graphql.GraphQLError),
     useResponseBudget(graphql.GraphQLError),
     useValidationRule(depthLimit(GRAPHQL_DEPTH_LIMIT)),
@@ -267,7 +266,7 @@ describe("the execution deadline", () => {
       plugins: [
         useEngine(graphql),
         useSchema(schema),
-        useExtendContext(() => database.createContext()),
+        useExtendContext(() => api.createContext()),
         useResponseBudget(graphql.GraphQLError, { now: () => (time += step) }),
       ],
     })();

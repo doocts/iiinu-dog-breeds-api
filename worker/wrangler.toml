@@ -28,9 +28,3 @@ invocation_logs = false
 # from the dataset's version and the code (worker/scripts/releaseVersion.ts), so this
 # value is never used in production.
 CACHE_VERSION = "1"
-
-[[d1_databases]]
-binding = "DB"
-database_name = "iiinu-api"
-database_id = "6aa84fac-82a8-44c7-a896-07a5e0cd4acc"
-migrations_dir = "migrations"

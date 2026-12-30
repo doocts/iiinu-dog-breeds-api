@@ -16,5 +16,5 @@
     "isolatedModules": true,
     "noFallthroughCasesInSwitch": true
   },
-  "exclude": ["node_modules", "dist", "prisma.config.ts", "worker/src", "worker/test"]
+  "exclude": ["node_modules", "dist", "worker/src", "worker/test"]
 }

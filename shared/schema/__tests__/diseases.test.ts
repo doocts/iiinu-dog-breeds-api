@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { encodeId } from "../ids";
 import { createTestApi } from "./testApi";
 
-const database = createTestApi();
+const api = createTestApi();
 // Japanese without a diseases file: every Japanese row is a copy of the English one.
 const withoutJapanese = createTestApi({
   change: (data) => {
@@ -14,7 +14,7 @@ describe("diseases", () => {
   it("lists the diseases by name in the language asked for, when asked", async () => {
     // In Japanese, hip dysplasia (コカンセツ…) comes before patellar luxation (シツガイコツ…);
     // the file lists patellar luxation first.
-    const data = await database.executeQuery(
+    const data = await api.executeQuery(
       "{ byName: diseases(locale: JA, orderBy: { field: NAME }) { slug } byPosition: diseases(locale: JA) { slug } }",
     );
     expect(data).toEqual({
@@ -25,7 +25,7 @@ describe("diseases", () => {
 
   it("lists the diseases in the order of their data file and finds one by its slug", async () => {
     expect(
-      await database.executeQuery(`{
+      await api.executeQuery(`{
         diseases { slug }
         disease(slug: "hip-dysplasia") { slug name }
         missing: disease(slug: "rabies") { slug }
@@ -39,7 +39,7 @@ describe("diseases", () => {
 
   it("gives a disease its name, reading and breeds in the language asked for", async () => {
     expect(
-      await database.executeQuery(`{
+      await api.executeQuery(`{
         disease(slug: "patellar-luxation", locale: JA) {
           id name reading description breedIds breedCount
         }
@@ -58,7 +58,7 @@ describe("diseases", () => {
 
   it("cites only the sources of the language asked for, never the English ones in their place", async () => {
     expect(
-      await database.executeQuery(`{
+      await api.executeQuery(`{
         en: disease(slug: "patellar-luxation") { sources { url title publisher } }
         ja: disease(slug: "patellar-luxation", locale: JA) { sources { url } }
         jaHip: disease(slug: "hip-dysplasia", locale: JA) { sources { url title publisher } }
@@ -106,7 +106,7 @@ describe("diseases", () => {
   it("finds a disease by its id", async () => {
     const id = encodeId("Disease", "hip-dysplasia");
     expect(
-      await database.executeQuery(
+      await api.executeQuery(
         "query ($id: ID!) { node(id: $id, locale: JA) { __typename ... on Disease { name } } }",
         { id },
       ),

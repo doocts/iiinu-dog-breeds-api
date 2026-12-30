@@ -1,6 +1,6 @@
 /**
  * How each language orders its rows, which heading an index groups them under, and how a
- * search compares text. The seed numbers the rows in this order (`sortOrder`) and writes the
+ * search compares text. buildRows numbers the rows in this order (`sortOrder`) and writes the
  * headings into the translation tables; the breed list orders by the same comparator, and
  * compares a cursor's key with it, so a cursor keeps its place across a reload that renumbers
  * the rows.
@@ -13,9 +13,8 @@ type NamedRow = { reading: string | null; name: string };
 export const sortKeyOf = (row: NamedRow): string => row.reading ?? row.name;
 
 /**
- * Compares by Unicode code point, which is the byte order of UTF-8 and so the order SQLite's
- * default BINARY collation gives. Plain `<` compares UTF-16 code units, which puts characters
- * outside the BMP before U+E000–U+FFFF.
+ * Compares by Unicode code point, which is the byte order of UTF-8. Plain `<` compares UTF-16
+ * code units, which puts characters outside the BMP before U+E000–U+FFFF.
  */
 function compareCodePoints(left: string, right: string): number {
   let leftIndex = 0;

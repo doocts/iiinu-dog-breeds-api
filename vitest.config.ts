@@ -14,7 +14,6 @@ export default defineConfig({
       "src/**/*.test.ts",
       "shared/**/*.test.ts",
       "worker/src/**/*.test.ts",
-      "prisma/**/*.test.ts",
       "worker/scripts/**/*.test.ts",
       "script/**/*.test.ts",
     ],

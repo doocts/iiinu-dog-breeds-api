@@ -41,7 +41,7 @@ export const DEFAULT_PAGE_SIZE = 100;
 /** A breed as the list orders, filters and searches it in one language. */
 export type BreedListEntry = Readonly<{
   record: BreedRecord;
-  /** What the language's order compares: the same key the seed numbers sortOrder by. */
+  /** What the language's order compares: the same key buildRows numbers sortOrder by. */
   nameKey: CollationKey;
   /** What Breed.updatedAt returns in the language. */
   updatedAt: string;
