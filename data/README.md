@@ -125,7 +125,7 @@ updatedAt: "2026-12-22"
 - `reading` is written only in languages that sort by a reading (Japanese, in katakana). The English file has none.
 - `alternativeNames` lists each name once; left out, or `[]`, it means there are none.
 - The seven texts (`description`, `history`, `features`, `traits`, `health`, `notes`, `origin`) are literal blocks that start with `|-`, with no space or line break at either end. A text that is not known is left out.
-- `isHumanReviewed: true` means a person has checked this language's text against reliable sources. `updatedAt` is the day this language's text last changed. Each language file carries its own.
+- `isHumanReviewed: true` means a person has checked this language's text against reliable sources. Rewriting a text clears the mark, with two exceptions that keep it: a correction of an error checked against a cited source, and a fix of a typo that leaves the meaning unchanged. `updatedAt` is the day this language's text last changed. Each language file carries its own.
 
 ### `attributes/<kind>/values.yaml` and `<tag>.yaml`
 
