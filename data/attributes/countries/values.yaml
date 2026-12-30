@@ -75,7 +75,7 @@
   parent: south-america-continent
   countryKind: region
 - slug: afghanistan
-  parent: central-asia
+  parent: south-asia
   isoCode: AF
   countryKind: country
 - slug: albania
@@ -103,7 +103,7 @@
   isoCode: AR
   countryKind: country
 - slug: armenia
-  parent: central-asia
+  parent: middle-east
   isoCode: AM
   countryKind: country
 - slug: australia
@@ -115,7 +115,7 @@
   isoCode: AT
   countryKind: country
 - slug: azerbaijan
-  parent: central-asia
+  parent: middle-east
   isoCode: AZ
   countryKind: country
 - slug: bahamas
@@ -171,7 +171,7 @@
   isoCode: BR
   countryKind: country
 - slug: brunei
-  parent: east-asia
+  parent: southeast-asia
   isoCode: BN
   countryKind: country
 - slug: bulgaria
@@ -183,7 +183,7 @@
   isoCode: BF
   countryKind: country
 - slug: burundi
-  parent: central-africa
+  parent: east-africa
   isoCode: BI
   countryKind: country
 - slug: cabo-verde
@@ -223,7 +223,7 @@
   isoCode: CO
   countryKind: country
 - slug: comoros
-  parent: central-africa
+  parent: east-africa
   isoCode: KM
   countryKind: country
 - slug: congo
@@ -247,7 +247,7 @@
   isoCode: CU
   countryKind: country
 - slug: cyprus
-  parent: south-europe
+  parent: middle-east
   isoCode: CY
   countryKind: country
 - slug: czechia
@@ -331,7 +331,7 @@
   isoCode: GM
   countryKind: country
 - slug: georgia
-  parent: central-asia
+  parent: middle-east
   isoCode: GE
   countryKind: country
 - slug: germany
@@ -483,7 +483,7 @@
   isoCode: MG
   countryKind: country
 - slug: malawi
-  parent: southern-africa
+  parent: east-africa
   isoCode: MW
   countryKind: country
 - slug: malaysia
@@ -511,11 +511,11 @@
   isoCode: MR
   countryKind: country
 - slug: mauritius
-  parent: southern-africa
+  parent: east-africa
   isoCode: MU
   countryKind: country
 - slug: mexico
-  parent: north-america
+  parent: central-america
   isoCode: MX
   countryKind: country
 - slug: micronesia
@@ -539,7 +539,7 @@
   isoCode: MA
   countryKind: country
 - slug: mozambique
-  parent: southern-africa
+  parent: east-africa
   isoCode: MZ
   countryKind: country
 - slug: myanmar
@@ -687,7 +687,7 @@
   isoCode: RS
   countryKind: country
 - slug: seychelles
-  parent: southern-africa
+  parent: east-africa
   isoCode: SC
   countryKind: country
 - slug: sierra-leone
@@ -839,21 +839,26 @@
   isoCode: YE
   countryKind: country
 - slug: zambia
-  parent: southern-africa
+  parent: east-africa
   isoCode: ZM
   countryKind: country
 - slug: zimbabwe
-  parent: southern-africa
+  parent: east-africa
   isoCode: ZW
   countryKind: country
 - slug: greenland
-  parent: denmark
+  parent: north-america
   isoCode: GL
   countryKind: country
 - slug: tibet
   parent: china
-  countryKind: region
+  isoCode: CN-XZ
+  countryKind: subdivision
 - slug: taiwan
   parent: east-asia
   isoCode: TW
+  countryKind: country
+- slug: puerto-rico
+  parent: caribbean
+  isoCode: PR
   countryKind: country

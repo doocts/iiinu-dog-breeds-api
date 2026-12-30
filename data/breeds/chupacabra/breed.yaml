@@ -5,7 +5,7 @@ coatType: unknown
 bodyShape: unknown
 headShape: unknown
 legLength: unknown
-country: caribbean
+country: puerto-rico
 roles:
   - other
 colors:
@@ -20,4 +20,4 @@ tailTypes:
   - unknown
 diseases: []
 recognitions: []
-updatedAt: "2026-12-23"
+updatedAt: "2026-12-30"

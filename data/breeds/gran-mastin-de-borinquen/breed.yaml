@@ -9,7 +9,7 @@ coatType: short
 bodyShape: square
 headShape: brachycephalic
 legLength: moderate
-country: caribbean
+country: puerto-rico
 roles:
   - mastiff
 colors:
@@ -26,4 +26,4 @@ tailTypes:
 diseases:
   - hip-dysplasia
 recognitions: []
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-30"
