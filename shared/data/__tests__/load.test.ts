@@ -366,6 +366,13 @@ describe("loadSeedData", () => {
     expect(problemsOf(root)).toEqual([problem(file, "'FCI' is also the abbreviation of fci", 2)]);
   });
 
+  it("reports an abbreviation that differs from another club's only in case", () => {
+    const root = copyFixture();
+    const file = "kennel-clubs/akc/club.yaml";
+    replaceIn(root, file, "abbreviation: AKC", "abbreviation: Fci");
+    expect(problemsOf(root)).toEqual([problem(file, "'Fci' is also the abbreviation of fci", 2)]);
+  });
+
   it("reports a former slug that is the slug of a breed, which would make the link ambiguous", () => {
     const root = copyFixture();
     const file = "breeds/akita/breed.yaml";

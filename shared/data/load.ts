@@ -383,8 +383,11 @@ export function loadSeedData(root: string): SeedData {
     }
     const abbreviation = clubFile?.value.abbreviation;
     if (clubFile && abbreviation !== undefined) {
-      const owner = abbreviationOwners.get(abbreviation);
-      if (owner === undefined) abbreviationOwners.set(abbreviation, club);
+      // Compared without case, as slugs are (they are lowercase only): "AKC" and "Akc" would
+      // name one club to a reader.
+      const key = abbreviation.toLowerCase();
+      const owner = abbreviationOwners.get(key);
+      if (owner === undefined) abbreviationOwners.set(key, club);
       else
         report(
           `${folder}/club.yaml`,
