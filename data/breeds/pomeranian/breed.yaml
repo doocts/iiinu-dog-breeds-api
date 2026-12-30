@@ -1,4 +1,6 @@
 slug: pomeranian
+formerSlugs:
+  - german-toy-spitz
 heightCm: { min: 18, max: 24 }
 weightKg: { min: 1.4, max: 3.2 }
 lifeExpectancyYears: 14

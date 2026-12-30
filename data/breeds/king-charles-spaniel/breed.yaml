@@ -1,4 +1,6 @@
 slug: king-charles-spaniel
+formerSlugs:
+  - prince-charles-spaniel
 heightCm: { min: 23, max: 29 }
 weightKg: { min: 3.6, max: 6.4 }
 lifeExpectancyYears: 12
@@ -72,4 +74,4 @@ recognitions:
   - kennelClub: ukc
     group: companion-dog
     status: recognized
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-31"

@@ -1,4 +1,6 @@
 slug: poitevin
+formerSlugs:
+  - norman-poitevin
 heightCm: { min: 60, max: 72 }
 weightKg: { min: 20.5, max: 30.5 }
 lifeExpectancyYears: 11
@@ -38,4 +40,4 @@ recognitions:
   - kennelClub: ukc
     group: scenthound
     status: recognized
-updatedAt: "2026-12-17"
+updatedAt: "2026-12-31"

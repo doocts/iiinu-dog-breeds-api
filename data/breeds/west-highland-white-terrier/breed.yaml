@@ -1,4 +1,6 @@
 slug: west-highland-white-terrier
+formerSlugs:
+  - poltalloch-terrier
 heightCm: { min: 25, max: 28 }
 weightKg: { min: 6.8, max: 9.1 }
 lifeExpectancyYears: 13.4
@@ -60,4 +62,4 @@ recognitions:
   - kennelClub: ukc
     group: terrier
     status: recognized
-updatedAt: "2026-12-17"
+updatedAt: "2026-12-31"
