@@ -8,6 +8,7 @@
  * The views that depend on a language (the reference indexes and the breed list) and the breeds
  * of each value are built from the rows the first time a request asks for them, and kept.
  */
+import type { SearchText } from "../collation";
 import type { Dataset } from "../dataset/rows";
 import { type AttributeKindName, BREED_FIELDS } from "../registry/attributes";
 import { LOCALES, type LocaleCode } from "../registry/locales";
@@ -17,6 +18,7 @@ import {
   indexBreedList,
   orderedBreeds,
   orderKey,
+  searchTextsOf,
 } from "./breedList";
 import { deepFreeze, frozenList, frozenMap } from "./frozen";
 import type { NodeValue } from "./module";
@@ -145,6 +147,11 @@ export type Snapshot = Readonly<{
   findBreed: (slug: string) => BreedRecord | undefined;
   /** The data in one language. */
   reference: (locale: LocaleCode) => Reference;
+  /**
+   * What a search matches each breed by (searchTextsOf), by slug: one index for every language,
+   * built when a search first asks for it.
+   */
+  breedSearchTexts: () => ReadonlyMap<string, readonly SearchText[]>;
   /** The slugs of a value's breeds, in slug order. */
   breedSlugs: (scope: BreedScope) => readonly string[];
   /** The breeds of every attribute value (by `attributeKey`), for the list's filters. */
@@ -348,6 +355,7 @@ export const buildSnapshot = (dataset: Dataset): Snapshot => {
     return slugs;
   };
 
+  let searchTexts: ReadonlyMap<string, readonly SearchText[]> | undefined;
   const references = new Map<LocaleCode, Reference>();
   const snapshot: Snapshot = {
     meta,
@@ -406,6 +414,15 @@ export const buildSnapshot = (dataset: Dataset): Snapshot => {
         references.set(locale, reference);
       }
       return reference;
+    },
+    breedSearchTexts: () => {
+      if (!searchTexts) {
+        searchTexts = frozenMap(
+          [...breeds.values()].map((record) => [record.breed.slug, searchTextsOf(record)]),
+        );
+        deepFreeze(searchTexts);
+      }
+      return searchTexts;
     },
     breedSlugs,
     attributeBreeds,

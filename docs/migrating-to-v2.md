@@ -60,7 +60,7 @@ query {
 | Before | Now |
 |---|---|
 | `breeds(locale:)` returns `[Breed!]!` | `breeds(locale:) { nodes { … } totalCount pageInfo { … } }` |
-| `filter: String` (a search over the names and descriptions) | `search: String` (the names, readings and other names; descriptions are no longer searched) |
+| `filter: String` (a search over the names and descriptions) | `search: String` (every name, reading and other name of the breed in any language, whatever `locale` asks for; descriptions are no longer searched) |
 | — | `filter: BreedFilter`: slugs per attribute kind, diseases, clubs and a club's group |
 | `sort: "asc"` / `"desc"` | `orderBy: { field: NAME, direction: DESC }`; also `UPDATED_AT`, `HEIGHT` and `WEIGHT` |
 | `sortOrder` on each breed | The order of the list itself |

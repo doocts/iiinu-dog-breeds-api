@@ -493,6 +493,11 @@ describe("the whole list of the data", () => {
     ["by weight, heaviest first", "orderBy: { field: WEIGHT, direction: DESC }, locale: JA", 64],
     ["filtered by size", `filter: { sizes: ["small"] }, orderBy: { field: HEIGHT }`, 30],
     ["searched", `search: "terrier", orderBy: { field: WEIGHT }`, 9],
+    [
+      "searched in another language and filtered",
+      `search: "テリア", filter: { sizes: ["small"] }, orderBy: { field: HEIGHT }`,
+      4,
+    ],
   ])("lists by offset pages, %s, what one page lists", async (_case, args, size) => {
     const all = await page(`${args}, first: 2000`);
     expect(all.totalCount).toBeGreaterThan(size);
@@ -579,7 +584,7 @@ describe("search", () => {
     ["the reading", `"シバ"`, "JA", ["shiba-inu"]],
     ["an other name in Japanese", `"しばけん"`, "JA", ["shiba-inu"]],
     ["the English name in another language", `"inu"`, "JA", ["shiba-inu"]],
-    ["not the other names of another language", `"elghund"`, "JA", []],
+    ["the other names of another language", `"elghund"`, "JA", ["norwegian-elkhound"]],
     [
       "nothing for a blank term",
       `"  "`,
@@ -687,6 +692,60 @@ describe("search", () => {
         `{ breeds(search: ${JSON.stringify(term)}, locale: ${locale}) { nodes { slug } } }`,
       );
       expect(slugsOf(data.breeds as Connection)).toEqual(expected);
+    });
+  });
+
+  describe("in every language", () => {
+    /** affenpinscher has a Japanese other name with シバ in it; akita an English other name. */
+    const crossed = createTestApi({
+      change: (data) => {
+        const affenpinscher = breedIn(data, "affenpinscher").translations.ja;
+        if (affenpinscher) affenpinscher.alternativeNames = ["シバモドキ"];
+        const akita = breedIn(data, "akita").translations.en;
+        if (akita) akita.alternativeNames = ["Akita Inu"];
+      },
+    });
+    const found = async (term: string, locale: string, on = crossed) => {
+      const data = await on.executeQuery(
+        `{ breeds(search: ${JSON.stringify(term)}, locale: ${locale}) { totalCount nodes { slug name isFallback } } }`,
+      );
+      return data.breeds as { totalCount: number; nodes: { slug: string; name: string }[] };
+    };
+
+    it("finds a breed by its Japanese reading or other name on English results, named in English", async () => {
+      for (const term of ["しば", "しばけん", "ｼﾊﾞｲﾇ"])
+        expect({ term, ...(await found(term, "EN", api)) }).toEqual({
+          term,
+          totalCount: 1,
+          nodes: [{ slug: "shiba-inu", name: "Shiba Inu", isFallback: false }],
+        });
+    });
+
+    it("finds a breed by its English other name on Japanese results, named in Japanese", async () => {
+      expect((await found("norsk", "JA")).nodes).toEqual([
+        { slug: "norwegian-elkhound", name: "ノルウェジアン・エルクハウンド", isFallback: false },
+      ]);
+    });
+
+    it("finds a breed whose text in the language asked for is the English fallback by its English other name", async () => {
+      expect((await found("akita inu", "JA")).nodes).toEqual([
+        { slug: "akita", name: "Akita", isFallback: true },
+      ]);
+    });
+
+    it("returns each breed once when the term matches several of its names and another breed's", async () => {
+      for (const locale of ["EN", "JA"]) {
+        const result = await found("シバ", locale);
+        expect({
+          locale,
+          slugs: result.nodes.map((node) => node.slug),
+          total: result.totalCount,
+        }).toEqual({
+          locale,
+          slugs: ["affenpinscher", "shiba-inu"],
+          total: 2,
+        });
+      }
     });
   });
 
