@@ -16,6 +16,8 @@ README.md
 **/.env.*
 !.env.example
 worker/.wrangler/
+# Built from data/ for the Worker; the Node server builds its own at start-up
+worker/generated/
 
 # Operator-only material and local tooling
 .claude/
