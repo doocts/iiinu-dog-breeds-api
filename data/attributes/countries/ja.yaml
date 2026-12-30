@@ -8,8 +8,8 @@ asia-continent:
   name: アジア
   reading: アジア
 australia-continent:
-  name: オーストラリア大陸
-  reading: オーストラリアタイリク
+  name: オセアニア
+  reading: オセアニア
 europe-continent:
   name: ヨーロッパ
   reading: ヨーロッパ
@@ -197,7 +197,7 @@ comoros:
   name: コモロ
   reading: コモロ
 congo:
-  name: コンゴ共和国(ブラザビル)
+  name: コンゴ共和国（ブラザビル）
   reading: コンゴキョウワコク
 costa-rica:
   name: コスタリカ
@@ -434,7 +434,7 @@ mozambique:
   name: モザンビーク
   reading: モザンビーク
 myanmar:
-  name: ミャンマー (ビルマ)
+  name: ミャンマー（ビルマ）
   reading: ミャンマー
 namibia:
   name: ナミビア
