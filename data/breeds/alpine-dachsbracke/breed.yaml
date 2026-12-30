@@ -1,5 +1,5 @@
 slug: alpine-dachsbracke
-heightCm: { min: 33, max: 41 }
+heightCm: { min: 34, max: 42 }
 weightKg: { min: 15, max: 18 }
 size: medium
 breedType: purebred
@@ -38,4 +38,4 @@ recognitions:
   - kennelClub: ukc
     group: scenthound
     status: recognized
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-31"

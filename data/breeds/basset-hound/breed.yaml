@@ -10,7 +10,7 @@ coatType: smooth
 bodyShape: rectangular
 headShape: dolichocephalic
 legLength: short
-country: france
+country: united-kingdom
 roles:
   - scent
 colors:
@@ -64,4 +64,4 @@ recognitions:
   - kennelClub: ukc
     group: scenthound
     status: recognized
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-31"

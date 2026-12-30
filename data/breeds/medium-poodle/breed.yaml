@@ -1,5 +1,5 @@
 slug: medium-poodle
-heightCm: { min: 38, max: 45 }
+heightCm: { min: 35, max: 45 }
 weightKg: { min: 8, max: 15 }
 lifeExpectancyYears: 14
 size: medium
@@ -44,9 +44,6 @@ diseases:
   - otitis-externa
   - epilepsy
 recognitions:
-  - kennelClub: akc
-    group: non-sporting-group
-    status: recognized
   - kennelClub: fci
     group: section-2-poodle
     status: recognized
@@ -54,4 +51,4 @@ recognitions:
   - kennelClub: jkc
     group: group-9-companion-and-toy-dogs
     status: recognized
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-31"

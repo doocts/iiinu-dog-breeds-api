@@ -1,5 +1,5 @@
 slug: german-grosser-spitz
-heightCm: { min: 43, max: 50 }
+heightCm: { min: 40, max: 50 }
 weightKg: { min: 17, max: 18 }
 size: medium
 breedType: purebred
@@ -32,4 +32,4 @@ recognitions:
   - kennelClub: jkc
     group: group-5-spitz-and-primitive-types
     status: recognized
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-31"

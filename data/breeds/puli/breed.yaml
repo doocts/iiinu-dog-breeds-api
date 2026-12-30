@@ -1,6 +1,6 @@
 slug: puli
 heightCm: { min: 36, max: 45 }
-weightKg: { min: 10, max: 18 }
+weightKg: { min: 10, max: 15 }
 lifeExpectancyYears: 12
 size: medium
 kennelClubSize: medium
@@ -56,4 +56,4 @@ recognitions:
   - kennelClub: ukc
     group: herding-dog
     status: recognized
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-31"

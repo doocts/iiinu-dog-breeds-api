@@ -1,5 +1,5 @@
 slug: bluetick-coonhound
-heightCm: { min: 56, max: 69 }
+heightCm: { min: 53, max: 69 }
 weightKg: { min: 20, max: 36 }
 lifeExpectancyYears: 12
 size: large
@@ -44,4 +44,4 @@ recognitions:
   - kennelClub: ukc
     group: scenthound
     status: recognized
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-31"

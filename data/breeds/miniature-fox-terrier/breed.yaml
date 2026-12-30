@@ -1,5 +1,5 @@
 slug: miniature-fox-terrier
-heightCm: { min: 23, max: 25 }
+heightCm: { min: 24, max: 30.5 }
 weightKg: { min: 3.5, max: 5.5 }
 lifeExpectancyYears: 14
 size: small
@@ -36,4 +36,4 @@ diseases:
   - hip-dysplasia
   - eye-disease
 recognitions: []
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-31"

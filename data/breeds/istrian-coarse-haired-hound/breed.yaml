@@ -1,5 +1,5 @@
 slug: istrian-coarse-haired-hound
-heightCm: { min: 43, max: 58 }
+heightCm: { min: 48, max: 54 }
 weightKg: { min: 18, max: 25 }
 lifeExpectancyYears: 12
 size: medium
@@ -40,4 +40,4 @@ recognitions:
   - kennelClub: ukc
     group: scenthound
     status: recognized
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-31"

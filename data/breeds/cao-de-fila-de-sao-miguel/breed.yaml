@@ -1,6 +1,6 @@
 slug: cao-de-fila-de-sao-miguel
-heightCm: { min: 48, max: 61 }
-weightKg: { min: 21, max: 35 }
+heightCm: { min: 48, max: 60 }
+weightKg: { min: 20, max: 35 }
 lifeExpectancyYears: 14
 size: large
 breedType: purebred
@@ -28,7 +28,7 @@ diseases:
   - gastric-dilatation-volvulus
 recognitions:
   - kennelClub: fci
-    group: section-1-sheepdogs
+    group: section-2-molossian-type
     status: recognized
     standardNumber: "340"
-updatedAt: "2026-12-17"
+updatedAt: "2026-12-31"

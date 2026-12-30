@@ -5,7 +5,7 @@ lifeExpectancyYears: 12
 size: medium
 breedType: purebred
 status: rare
-coatType: long
+coatType: short
 bodyShape: rectangular
 headShape: dolichocephalic
 legLength: moderate
@@ -31,4 +31,4 @@ diseases:
   - hip-dysplasia
   - elbow-dysplasia
 recognitions: []
-updatedAt: "2026-12-17"
+updatedAt: "2026-12-31"

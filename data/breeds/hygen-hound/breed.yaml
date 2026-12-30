@@ -1,5 +1,5 @@
 slug: hygen-hound
-heightCm: { min: 48, max: 61 }
+heightCm: { min: 47, max: 58 }
 weightKg: { min: 20, max: 25 }
 lifeExpectancyYears: 11
 size: medium
@@ -36,4 +36,4 @@ recognitions:
   - kennelClub: ukc
     group: scenthound
     status: recognized
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-31"

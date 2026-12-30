@@ -1,5 +1,5 @@
 slug: braque-dauvergne
-heightCm: { min: 53, max: 65 }
+heightCm: { min: 53, max: 63 }
 weightKg: { min: 25, max: 30 }
 lifeExpectancyYears: 13
 size: large
@@ -42,4 +42,4 @@ recognitions:
   - kennelClub: ukc
     group: gun-dog
     status: recognized
-updatedAt: "2026-12-30"
+updatedAt: "2026-12-31"

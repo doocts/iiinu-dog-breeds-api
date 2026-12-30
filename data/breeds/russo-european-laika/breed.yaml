@@ -1,5 +1,5 @@
 slug: russo-european-laika
-heightCm: { min: 48, max: 60 }
+heightCm: { min: 48, max: 58 }
 weightKg: { min: 18, max: 25 }
 lifeExpectancyYears: 12
 size: medium
@@ -14,7 +14,6 @@ roles:
   - hunt
 colors:
   - black
-  - silver
   - white
 patterns:
   - bicolor
@@ -34,4 +33,4 @@ recognitions:
   - kennelClub: ukc
     group: northern-breed
     status: recognized
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-31"

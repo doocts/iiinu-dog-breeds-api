@@ -18,8 +18,6 @@ colors:
   - other
   - white
   - sesame
-  - black-and-tan
-  - brindle
 patterns:
   - solid
 eyeColors:
@@ -50,4 +48,4 @@ recognitions:
   - kennelClub: ukc
     group: northern-breed
     status: recognized
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-31"

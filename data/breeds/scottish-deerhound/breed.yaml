@@ -1,5 +1,5 @@
 slug: scottish-deerhound
-heightCm: { min: 70, max: 81 }
+heightCm: { min: 71, max: 81 }
 weightKg: { min: 34, max: 50 }
 lifeExpectancyYears: 10.5
 size: large
@@ -58,4 +58,4 @@ recognitions:
   - kennelClub: ukc
     group: sighthound-and-pariah
     status: recognized
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-31"

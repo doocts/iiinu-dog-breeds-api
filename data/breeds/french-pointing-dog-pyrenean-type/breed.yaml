@@ -1,5 +1,5 @@
 slug: french-pointing-dog-pyrenean-type
-heightCm: { min: 47, max: 58 }
+heightCm: { min: 49, max: 58 }
 weightKg: { min: 17, max: 25 }
 lifeExpectancyYears: 14
 size: medium
@@ -42,4 +42,4 @@ recognitions:
   - kennelClub: ukc
     group: gun-dog
     status: recognized
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-31"

@@ -1,5 +1,5 @@
 slug: prazsky-krysarik
-heightCm: { min: 20, max: 23 }
+heightCm: { min: 21, max: 23 }
 weightKg: { min: 1.5, max: 3.5 }
 lifeExpectancyYears: 12
 size: toy
@@ -49,4 +49,4 @@ recognitions:
   - kennelClub: jkc
     group: group-9-companion-and-toy-dogs
     status: recognized
-updatedAt: "2026-12-30"
+updatedAt: "2026-12-31"

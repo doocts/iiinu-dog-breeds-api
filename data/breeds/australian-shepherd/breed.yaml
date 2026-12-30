@@ -1,6 +1,6 @@
 slug: australian-shepherd
 heightCm: { min: 46, max: 58 }
-weightKg: { min: 16, max: 32 }
+weightKg: { min: 18, max: 29 }
 lifeExpectancyYears: 13.7
 size: medium
 kennelClubSize: medium
@@ -69,4 +69,4 @@ recognitions:
   - kennelClub: ukc
     group: herding-dog
     status: recognized
-updatedAt: "2026-12-17"
+updatedAt: "2026-12-31"

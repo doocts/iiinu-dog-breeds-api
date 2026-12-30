@@ -1,5 +1,5 @@
 slug: blue-picardy-spaniel
-heightCm: { min: 56, max: 61 }
+heightCm: { min: 55, max: 62 }
 weightKg: { min: 19.5, max: 20.5 }
 lifeExpectancyYears: 12
 size: medium
@@ -41,4 +41,4 @@ recognitions:
   - kennelClub: ukc
     group: gun-dog
     status: recognized
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-31"

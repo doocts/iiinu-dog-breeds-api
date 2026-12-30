@@ -1,6 +1,6 @@
 slug: estrela-mountain-dog
-heightCm: { min: 62, max: 72 }
-weightKg: { min: 45, max: 60 }
+heightCm: { min: 62, max: 73 }
+weightKg: { min: 35, max: 60 }
 lifeExpectancyYears: 12
 size: giant
 kennelClubSize: large
@@ -54,4 +54,4 @@ recognitions:
   - kennelClub: ukc
     group: guardian-dog
     status: recognized
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-31"

@@ -1,5 +1,5 @@
 slug: griffon-nivernais
-heightCm: { min: 55, max: 60 }
+heightCm: { min: 53, max: 62 }
 weightKg: { min: 20, max: 25 }
 lifeExpectancyYears: 12
 size: medium
@@ -46,4 +46,4 @@ recognitions:
   - kennelClub: ukc
     group: scenthound
     status: recognized
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-31"
