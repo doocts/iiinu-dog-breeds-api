@@ -28,11 +28,7 @@ tailTypes:
   - straight
 diseases: []
 recognitions:
-  - kennelClub: fci
-    group: group-6-scent-hounds-and-related-breeds
-    status: recognized
-    standardNumber: "024"
   - kennelClub: ukc
     group: scenthound
     status: recognized
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-30"

@@ -35,7 +35,7 @@ tailTypes:
 diseases: []
 recognitions:
   - kennelClub: fci
-    group: group-10-sighthounds
+    group: section-1-long-haired-or-fringed-sighthounds
     status: provisional
     standardNumber: "372"
-updatedAt: "2026-12-17"
+updatedAt: "2026-12-30"

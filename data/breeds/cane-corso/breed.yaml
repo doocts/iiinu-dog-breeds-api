@@ -51,8 +51,8 @@ recognitions:
     group: group-6-utility
     status: recognized
   - kennelClub: ckc
-    group: miscellaneous-and-other-breeds
-    status: recognized
+    group: working-dogs
+    status: miscellaneous
   - kennelClub: fci
     group: section-2-molossian-type
     status: recognized
@@ -66,4 +66,4 @@ recognitions:
   - kennelClub: ukc
     group: guardian-dog
     status: recognized
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-30"

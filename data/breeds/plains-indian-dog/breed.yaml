@@ -8,7 +8,7 @@ coatType: double
 bodyShape: other
 headShape: mesocephalic
 legLength: moderate
-country: north-america-continent
+country: north-america
 roles:
   - work
 colors:
@@ -28,4 +28,4 @@ tailTypes:
   - other
 diseases: []
 recognitions: []
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-30"

@@ -33,7 +33,7 @@ tailTypes:
 diseases: []
 recognitions:
   - kennelClub: fci
-    group: group-2-pinscher-and-schnauzer-molossoid-and-swiss-mountain-and-cattledogs
+    group: section-2-molossian-type
     status: provisional
     standardNumber: "368"
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-30"

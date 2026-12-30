@@ -40,7 +40,7 @@ recognitions:
     group: hounds
     status: recognized
   - kennelClub: fci
-    group: group-5-spitz-and-primitive-types
+    group: section-6-primitive-type
     status: recognized
     standardNumber: "248"
   - kennelClub: jkc
@@ -55,4 +55,4 @@ recognitions:
   - kennelClub: ukc
     group: sighthound-and-pariah
     status: recognized
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-30"

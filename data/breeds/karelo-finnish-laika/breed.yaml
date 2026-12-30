@@ -24,8 +24,5 @@ earTypes:
 tailTypes:
   - curl
 diseases: []
-recognitions:
-  - kennelClub: fci
-    status: recognized
-    standardNumber: "049"
-updatedAt: "2026-12-17"
+recognitions: []
+updatedAt: "2026-12-30"

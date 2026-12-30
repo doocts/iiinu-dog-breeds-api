@@ -8,7 +8,7 @@ coatType: double
 bodyShape: other
 headShape: other
 legLength: moderate
-country: north-europe
+country: greenland
 roles:
   - sled
 colors:
@@ -27,4 +27,4 @@ tailTypes:
   - curl
 diseases: []
 recognitions: []
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-30"

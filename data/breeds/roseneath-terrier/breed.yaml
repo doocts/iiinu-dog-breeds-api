@@ -4,7 +4,7 @@ weightKg: { min: 6.8, max: 9.1 }
 lifeExpectancyYears: 14
 size: small
 breedType: purebred
-status: existent
+status: extinct
 coatType: double
 bodyShape: square
 headShape: other
@@ -24,11 +24,5 @@ earTypes:
 tailTypes:
   - straight
 diseases: []
-recognitions:
-  - kennelClub: akc
-    group: terrier-group
-    status: recognized
-  - kennelClub: kc
-    group: terrier
-    status: recognized
-updatedAt: "2026-10-02"
+recognitions: []
+updatedAt: "2026-12-30"

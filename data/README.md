@@ -146,7 +146,7 @@ black:
 ```
 
 - Roles and countries form trees: a value may name its `parent`, another slug in the same file.
-- Countries carry `isoCode` (ISO 3166-1, such as `JP`; a subdivision would use its ISO 3166-2 code, such as `GB-SCT`, though the data has none yet) and `countryKind` (`continent`, `region`, `country` or `subdivision`). Colors and eye colors carry `hexCodes`, left out when the name stands for no single color.
+- Countries carry `isoCode` (ISO 3166-1, such as `JP`; a subdivision uses its ISO 3166-2 code, such as `CN-XZ`) and `countryKind` (`continent`, `region`, `country` or `subdivision`). Colors and eye colors carry `hexCodes`, left out when the name stands for no single color.
 - The English file lists every slug of `values.yaml` and no other; keep the order of `values.yaml`.
 - `reading` exists for roles, coat types, countries, colors and patterns, in Japanese. `description` is left out when there is none.
 

@@ -42,8 +42,8 @@ recognitions:
     group: group-6-utility
     status: recognized
   - kennelClub: ckc
-    group: miscellaneous-and-other-breeds
-    status: recognized
+    group: working-dogs
+    status: miscellaneous
   - kennelClub: fci
     group: section-1-nordic-sledge-dogs
     status: provisional
@@ -54,4 +54,4 @@ recognitions:
   - kennelClub: kc
     group: working
     status: recognized
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-30"

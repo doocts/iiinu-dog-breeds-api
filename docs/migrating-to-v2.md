@@ -121,7 +121,7 @@ Every attribute type implements `Attribute` instead of `Localized`. Other change
 - `breedIds(includeDescendants:)` on countries and roles now defaults to true: a continent lists the breeds of its countries. Pass `false` for the old behaviour. `breedCount` and `breeds` follow the same rule.
 - `breeds(locale:)` on a value is `breeds(first:, after:, orderBy:)` and follows its root field's language. Like the root list, it is a connection that returns 100 breeds unless you pass `first` (up to 2,000): `breeds { nodes { slug } }` on a value with more breeds than that returns the first 100 only. The same holds for `breeds` on a disease, a kennel club and a group.
 - `Color.hexCode` is gone. Use `hexCodes[0]`.
-- `Country.isoCode` can hold a subdivision code such as `GB-SCT` (the data has none yet), and `Country.kind` says whether a place is a continent, a region, a country or a subdivision.
+- `Country.isoCode` can hold a subdivision code such as `CN-XZ`, and `Country.kind` says whether a place is a continent, a region, a country or a subdivision.
 - A disease's `sourceUrl`, `sourceTitle` and `sourceSiteName` are `sources { url title publisher }`, a list, and only that language's own sources: `[]` instead of the English ones.
 
 ```text

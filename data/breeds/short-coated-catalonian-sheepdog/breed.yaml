@@ -1,4 +1,6 @@
-slug: short-coated-catalnian-sheepdog
+slug: short-coated-catalonian-sheepdog
+formerSlugs:
+  - short-coated-catalnian-sheepdog
 heightCm: { min: 46, max: 51 }
 weightKg: { min: 16, max: 27 }
 lifeExpectancyYears: 12
@@ -35,14 +37,10 @@ diseases:
   - cataracts
   - progressive-retinal-atrophy
 recognitions:
-  - kennelClub: fci
-    group: group-1-sheepdogs-and-cattledogs-except-swiss-cattledogs
-    status: recognized
-    standardNumber: "087"
   - kennelClub: kc
     group: pastoral
     status: recognized
   - kennelClub: ukc
     group: herding-dog
     status: recognized
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-30"

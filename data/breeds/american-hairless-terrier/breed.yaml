@@ -46,12 +46,12 @@ recognitions:
     group: group-2-terriers
     status: recognized
   - kennelClub: ckc
-    group: miscellaneous-and-other-breeds
-    status: recognized
+    group: terriers
+    status: miscellaneous
   - kennelClub: nzkc
     group: terriers
     status: recognized
   - kennelClub: ukc
     group: terrier
     status: recognized
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-30"

@@ -35,8 +35,8 @@ recognitions:
     group: group-5-working-dogs
     status: recognized
   - kennelClub: ckc
-    group: miscellaneous-and-other-breeds
-    status: recognized
+    group: herding-dogs
+    status: miscellaneous
   - kennelClub: fci
     group: section-3-nordic-watchdogs-and-herders
     status: recognized
@@ -50,4 +50,4 @@ recognitions:
   - kennelClub: ukc
     group: northern-breed
     status: recognized
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-30"

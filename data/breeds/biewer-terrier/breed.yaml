@@ -37,12 +37,12 @@ recognitions:
     group: toy-group
     status: recognized
   - kennelClub: ckc
-    group: miscellaneous-and-other-breeds
-    status: recognized
+    group: toy-dogs
+    status: miscellaneous
   - kennelClub: nzkc
     group: toys
     status: recognized
   - kennelClub: ukc
     group: companion-dog
     status: recognized
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-30"

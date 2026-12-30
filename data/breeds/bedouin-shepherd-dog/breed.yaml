@@ -35,8 +35,5 @@ diseases:
   - hip-dysplasia
   - eye-disease
   - hypothyroidism
-recognitions:
-  - kennelClub: akc
-    group: herding-group
-    status: recognized
-updatedAt: "2026-12-22"
+recognitions: []
+updatedAt: "2026-12-30"

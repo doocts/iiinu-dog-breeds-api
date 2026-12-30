@@ -281,7 +281,7 @@ Each attribute kind has a list and a lookup by slug:
 Every type implements the `Attribute` interface: `id`, `slug`, `name`, `description`, `position` (the place in the data file, from 0; a list comes in this order), `breedIds` and `breedCount` (the breeds with the value; `breedIds` are the breeds' `id`s, in slug order), `breeds`, `translatedLocales`, `isFallback` and `translations(locales:)`. Some kinds add their own fields:
 
 - `Color` and `EyeColor`: `hexCodes`, the colors the name lists as `#rrggbb`, to draw a swatch with (`[]` for a value that stands for no single color, such as `unknown` and `other`).
-- `Country`: `isoCode` (the ISO 3166 code: a country code such as `JP`, and it can hold a subdivision code such as `JP-13`, though the data has no subdivisions yet; null for continents, regions and `unknown`) and `kind` (`CONTINENT`, `REGION`, `COUNTRY` or `SUBDIVISION`; null for `unknown`).
+- `Country`: `isoCode` (the ISO 3166 code: a country code such as `JP`, and it can hold a subdivision code such as `CN-XZ`; null for continents, regions and `unknown`) and `kind` (`CONTINENT`, `REGION`, `COUNTRY` or `SUBDIVISION`; null for `unknown`).
 - `Country`, `Role`, `Color`, `Pattern` and `CoatType`: `reading` and `indexHeading`, for a Japanese index. Their lists, and `diseases`, take `orderBy: { field: NAME, direction: ASC }` for the alphabetical order of the language asked for, as the breed list orders names (in Japanese, the dictionary order of the readings); `POSITION`, the default, is the order of the data file. A value's `children` always come in position order.
 
 ```graphql

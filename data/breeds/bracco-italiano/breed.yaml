@@ -47,8 +47,8 @@ recognitions:
     group: group-3-gundogs
     status: recognized
   - kennelClub: ckc
-    group: miscellaneous-and-other-breeds
-    status: recognized
+    group: sporting-dogs
+    status: miscellaneous
   - kennelClub: fci
     group: section-1-continental-pointing-dogs
     status: recognized
@@ -65,4 +65,4 @@ recognitions:
   - kennelClub: ukc
     group: gun-dog
     status: recognized
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-30"
