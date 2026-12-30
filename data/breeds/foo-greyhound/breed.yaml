@@ -1,15 +1,11 @@
 slug: foo-greyhound
-heightCm: { min: 68, max: 76 }
-weightKg: { min: 27, max: 34 }
-lifeExpectancyYears: 12
-size: large
 breedType: purebred
 status: existent
 coatType: short
 bodyShape: other
 headShape: dolichocephalic
 legLength: long
-country: united-kingdom
+country: china
 roles:
   - sight
 colors:
@@ -23,10 +19,9 @@ patterns:
   - brindle
 eyeColors:
   - brown
-earTypes:
-  - prick
+earTypes: []
 tailTypes:
   - other
 diseases: []
 recognitions: []
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-31"
