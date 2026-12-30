@@ -87,6 +87,8 @@ updatedAt: "2026-12-22"
 - Keep the keys in this order.
 - A field that holds one slug (`size`, `country` …) is left out when it is not recorded. A field that holds a list (`colors`, `diseases`, `recognitions` …) may be left out, which reads as `[]`: so a list field added to the registry needs no edit of every breed. The files in this folder write every list, as `[]` when it is empty; either is fine.
 - `heightCm` and `weightKg` are left out when neither end is known; when only one end is known, write only that one.
+- `size` comes from the weight, so that every breed is sized on one scale: take the midpoint of `weightKg` (or the one end that is known) and pick `toy` under 4 kg, `small` under 10 kg, `medium` under 25 kg, `large` under 45 kg, and `giant` from 45 kg. When no weight is recorded, use the size the American Kennel Club (`akc`) gives the breed, then the Royal Kennel Club's (`kc`).
+- `kennelClubSize` is the size the American Kennel Club gives the breed (the Royal Kennel Club's when the AKC does not list it). It may differ from `size`, and it is left out when neither club lists the breed.
 - `unknown` is a value, meaning "looked into, not known". It is different from leaving the key out, which means "not recorded".
 - Every slug must exist: attribute slugs in `attributes/<kind>/values.yaml`, diseases in `diseases/values.yaml`, a recognition's `group` in that club's `groups.yaml`.
 - `recognitions` follow the order of `kennel-clubs/values.yaml`, one per club. `status` is `recognized`, `provisional`, `foundation-stock` or `miscellaneous`. `standardNumber` is the club's standard number (FCI) and is always written in double quotes, so `"015"` keeps its zero; `lint:data` reports one that is not.
