@@ -1,5 +1,5 @@
 slug: swedish-white-elkhound
-heightCm: { min: 52, max: 65 }
+heightCm: { min: 49, max: 60 }
 weightKg: { min: 25, max: 35 }
 lifeExpectancyYears: 10
 size: large
@@ -27,4 +27,4 @@ diseases:
   - elbow-dysplasia
   - degenerative-myelopathy
 recognitions: []
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-31"

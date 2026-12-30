@@ -1,5 +1,5 @@
 slug: landseer
-heightCm: { min: 66, max: 71 }
+heightCm: { min: 67, max: 80 }
 weightKg: { min: 45, max: 68 }
 lifeExpectancyYears: 10
 size: giant
@@ -9,7 +9,7 @@ coatType: long
 bodyShape: rectangular
 headShape: mesocephalic
 legLength: moderate
-country: canada
+country: germany
 roles:
   - water
 colors:
@@ -38,4 +38,4 @@ recognitions:
   - kennelClub: nzkc
     group: utility
     status: recognized
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-31"

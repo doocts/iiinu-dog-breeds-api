@@ -1,5 +1,4 @@
 slug: old-pug
-lifeExpectancyYears: 27
 size: small
 breedType: purebred
 status: extinct
@@ -26,4 +25,4 @@ tailTypes:
   - curl
 diseases: []
 recognitions: []
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-31"

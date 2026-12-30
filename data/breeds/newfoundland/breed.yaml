@@ -1,6 +1,6 @@
 slug: newfoundland
 heightCm: { min: 66, max: 71 }
-weightKg: { min: 55, max: 80 }
+weightKg: { min: 45, max: 68 }
 lifeExpectancyYears: 9
 size: giant
 kennelClubSize: giant
@@ -57,4 +57,4 @@ recognitions:
   - kennelClub: ukc
     group: guardian-dog
     status: recognized
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-31"

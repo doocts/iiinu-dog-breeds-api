@@ -1,5 +1,5 @@
 slug: tibetan-mastiff
-heightCm: { min: 61, max: 76 }
+heightCm: { min: 61 }
 weightKg: { min: 30, max: 70 }
 lifeExpectancyYears: 13
 size: giant
@@ -66,4 +66,4 @@ recognitions:
   - kennelClub: ukc
     group: guardian-dog
     status: recognized
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-31"

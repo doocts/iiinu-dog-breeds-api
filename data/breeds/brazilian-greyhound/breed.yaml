@@ -1,5 +1,5 @@
 slug: brazilian-greyhound
-heightCm: { min: 56, max: 65 }
+heightCm: { min: 47, max: 59 }
 weightKg: { min: 21, max: 33 }
 size: large
 breedType: purebred
@@ -12,20 +12,17 @@ country: brazil
 roles:
   - sight
 colors:
-  - black
-  - blue
-  - brown
   - white
+  - yellow
+  - fawn
 patterns:
   - solid
-  - tan
-  - tricolor
 eyeColors:
   - brown
 earTypes:
-  - prick
+  - rose
 tailTypes:
   - brush
 diseases: []
 recognitions: []
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-31"

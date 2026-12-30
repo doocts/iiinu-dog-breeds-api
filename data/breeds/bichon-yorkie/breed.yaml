@@ -1,6 +1,6 @@
 slug: bichon-yorkie
 heightCm: { min: 23, max: 31 }
-weightKg: { min: 2.3, max: 6 }
+weightKg: { min: 3, max: 6 }
 lifeExpectancyYears: 14
 size: small
 breedType: designer-cross
@@ -27,4 +27,4 @@ tailTypes:
   - other
 diseases: []
 recognitions: []
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-31"

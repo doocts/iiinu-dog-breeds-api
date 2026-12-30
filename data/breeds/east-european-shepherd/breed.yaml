@@ -9,7 +9,7 @@ coatType: double
 bodyShape: rectangular
 headShape: dolichocephalic
 legLength: moderate
-country: russia
+country: belarus
 roles:
   - work
 colors:
@@ -34,4 +34,4 @@ diseases:
   - elbow-dysplasia
   - gastric-dilatation-volvulus
 recognitions: []
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-31"

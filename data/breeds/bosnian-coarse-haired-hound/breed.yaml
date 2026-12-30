@@ -1,6 +1,6 @@
 slug: bosnian-coarse-haired-hound
 heightCm: { min: 46, max: 56 }
-weightKg: { min: 16, max: 27 }
+weightKg: { min: 16, max: 24 }
 lifeExpectancyYears: 12
 size: medium
 breedType: purebred
@@ -40,4 +40,4 @@ recognitions:
   - kennelClub: ukc
     group: scenthound
     status: recognized
-updatedAt: "2026-12-17"
+updatedAt: "2026-12-31"
