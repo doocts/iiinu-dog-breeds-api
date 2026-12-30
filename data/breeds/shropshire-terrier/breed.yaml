@@ -1,28 +1,24 @@
 slug: shropshire-terrier
-heightCm: { min: 25, max: 30 }
-weightKg: { min: 4.5, max: 6.8 }
 size: small
 breedType: purebred
 status: extinct
-coatType: wire
+coatType: smooth
 bodyShape: other
-headShape: other
-legLength: short
+headShape: dolichocephalic
+legLength: long
 country: united-kingdom
 roles:
   - terrier
+  - guard
 colors:
-  - black
-  - silver
-  - other
+  - white
 patterns:
-  - solid
-eyeColors:
-  - brown
+  - piebald
+eyeColors: []
 earTypes:
-  - other
+  - button
 tailTypes:
-  - other
+  - drop
 diseases: []
 recognitions: []
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-31"

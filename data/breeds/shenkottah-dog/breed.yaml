@@ -7,21 +7,28 @@ status: endangered
 coatType: short
 bodyShape: rectangular
 headShape: mesocephalic
-legLength: moderate
+legLength: long
 country: india
 roles:
   - hound
 colors:
-  - red
+  - black
+  - black-and-white
+  - black-and-tan
+  - reddish-brown
+  - brindle
 patterns:
   - solid
+  - bicolor
+  - tan
+  - brindle
 eyeColors:
   - brown
 earTypes:
   - prick
 tailTypes:
-  - whip
+  - sickle
 diseases:
   - hip-dysplasia
 recognitions: []
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-31"

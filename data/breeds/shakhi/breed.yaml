@@ -1,32 +1,27 @@
 slug: shakhi
-heightCm: { min: 45, max: 56 }
-weightKg: { min: 15, max: 25 }
-size: medium
+size: large
 breedType: landrace
 status: rare
-coatType: short
+coatType: long
 bodyShape: rectangular
 headShape: mesocephalic
-legLength: moderate
+legLength: long
 country: china
 roles:
-  - mastiff
+  - guard
+  - livestock
 colors:
   - black
-  - brown
-  - tan
+  - red
+  - sandy
 patterns:
-  - solid
-  - tan
+  - bicolor
 eyeColors:
   - brown
 earTypes:
-  - prick
+  - drop
 tailTypes:
-  - other
-diseases:
-  - hip-dysplasia
-  - eye-disease
-  - skin-disease
+  - drop
+diseases: []
 recognitions: []
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-31"

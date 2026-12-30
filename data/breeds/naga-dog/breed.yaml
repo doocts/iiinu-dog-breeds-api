@@ -1,5 +1,5 @@
 slug: naga-dog
-size: large
+size: medium
 breedType: landrace
 status: rare
 coatType: long
@@ -8,9 +8,11 @@ headShape: other
 legLength: other
 country: india
 roles:
-  - hunt
-colors:
   - other
+colors:
+  - white
+  - cream
+  - black
 patterns:
   - other
 eyeColors:
@@ -18,7 +20,7 @@ eyeColors:
 earTypes:
   - prick
 tailTypes:
-  - other
+  - curl
 diseases: []
 recognitions: []
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-31"

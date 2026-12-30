@@ -1,28 +1,25 @@
 slug: stdomingo-dog
-heightCm: { min: 42, max: 52 }
-weightKg: { min: 16, max: 22 }
-size: medium
+heightCm: { min: 70, max: 70 }
+size: large
 breedType: landrace
 status: extinct
 coatType: short
 bodyShape: other
-headShape: mesocephalic
-legLength: moderate
+headShape: dolichocephalic
+legLength: long
 country: dominican-republic
 roles:
-  - hunt
+  - guard
 colors:
-  - other
+  - grey-blue
 patterns:
   - solid
-  - tan
-  - tricolor
 eyeColors:
   - brown
 earTypes:
-  - prick
+  - semi-prick
 tailTypes:
-  - brush
+  - saber
 diseases: []
 recognitions: []
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-31"

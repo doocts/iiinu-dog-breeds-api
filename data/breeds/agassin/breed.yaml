@@ -8,7 +8,7 @@ headShape: unknown
 legLength: short
 country: united-kingdom
 roles:
-  - terrier
+  - scent
 colors:
   - unknown
 patterns:
@@ -21,4 +21,4 @@ tailTypes:
   - unknown
 diseases: []
 recognitions: []
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-31"

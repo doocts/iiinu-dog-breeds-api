@@ -7,23 +7,25 @@ status: extinct
 coatType: short
 bodyShape: rectangular
 headShape: mesocephalic
-legLength: moderate
+legLength: long
 country: australia
 roles:
   - cattle
 colors:
-  - tan
-  - other
+  - yellow
+  - red
+  - black-and-tan
+  - blue-and-tan
 patterns:
   - solid
   - tan
-  - tricolor
 eyeColors:
   - brown
 earTypes:
-  - semi-prick
+  - prick
 tailTypes:
-  - whip
+  - drop
+  - dock
 diseases: []
 recognitions: []
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-31"

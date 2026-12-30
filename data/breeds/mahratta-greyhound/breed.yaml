@@ -1,10 +1,10 @@
 slug: mahratta-greyhound
-heightCm: { min: 54, max: 56 }
-lifeExpectancyYears: 13
-size: medium
+heightCm: { min: 56, max: 76 }
+weightKg: { min: 23, max: 32 }
+size: large
 breedType: landrace
-status: rare
-coatType: short
+status: extinct
+coatType: smooth
 bodyShape: rectangular
 headShape: dolichocephalic
 legLength: long
@@ -12,21 +12,17 @@ country: india
 roles:
   - sight
 colors:
-  - black
-  - fawn
+  - white
+  - blue
   - tan
 patterns:
-  - solid
-  - tan
+  - piebald
 eyeColors:
   - brown
 earTypes:
   - prick
 tailTypes:
   - sickle
-diseases:
-  - hip-dysplasia
-  - eye-disease
-  - gastric-dilatation-volvulus
+diseases: []
 recognitions: []
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-31"

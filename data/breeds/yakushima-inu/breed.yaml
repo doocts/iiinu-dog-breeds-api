@@ -5,15 +5,16 @@ size: medium
 breedType: landrace
 status: endangered
 coatType: short
-bodyShape: square
+bodyShape: rectangular
 headShape: mesocephalic
-legLength: moderate
+legLength: long
 country: japan
 roles:
   - hunt
 colors:
   - red
-  - tan
+  - sesame
+  - red-sesame
 patterns:
   - solid
 eyeColors:
@@ -21,7 +22,7 @@ eyeColors:
 earTypes:
   - prick
 tailTypes:
-  - whip
+  - straight
 diseases: []
 recognitions: []
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-31"

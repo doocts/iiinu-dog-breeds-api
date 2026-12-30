@@ -1,30 +1,16 @@
 slug: maltese-pocket-dog
-heightCm: { min: 20, max: 23 }
-weightKg: { min: 3, max: 4 }
-lifeExpectancyYears: 14
-size: toy
 breedType: landrace
 status: rare
-coatType: silky
-bodyShape: cobby
-headShape: brachycephalic
-legLength: short
 country: malta
 roles:
   - other
-colors:
-  - white
-patterns:
-  - solid
+colors: []
+patterns: []
 eyeColors:
   - brown
 earTypes:
-  - drop
-tailTypes:
-  - curl
-diseases:
-  - patellar-luxation
-  - heart-disease
-  - cataracts
+  - prick
+tailTypes: []
+diseases: []
 recognitions: []
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-31"

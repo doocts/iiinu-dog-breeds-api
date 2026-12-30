@@ -1,30 +1,21 @@
 slug: ceylon-greyhound
-heightCm: { min: 51, max: 66 }
-weightKg: { min: 27, max: 45 }
-lifeExpectancyYears: 12
-size: large
+size: medium
 breedType: purebred
 status: extinct
 coatType: short
 bodyShape: other
-headShape: dolichocephalic
-legLength: moderate
+legLength: long
 country: sri-lanka
 roles:
   - sight
-colors:
-  - other
-patterns:
-  - solid
-  - tan
-  - tricolor
+colors: []
+patterns: []
 eyeColors:
   - brown
 earTypes:
-  - prick
+  - semi-prick
 tailTypes:
-  - other
-diseases:
-  - hip-dysplasia
+  - drop
+diseases: []
 recognitions: []
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-31"

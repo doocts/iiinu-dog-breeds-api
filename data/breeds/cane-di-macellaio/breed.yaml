@@ -1,35 +1,14 @@
 slug: cane-di-macellaio
-heightCm: { min: 60, max: 70 }
-weightKg: { min: 40, max: 50 }
-lifeExpectancyYears: 11
-size: giant
 breedType: purebred
 status: extinct
-coatType: short
-bodyShape: rectangular
-headShape: mesocephalic
-legLength: moderate
 country: italy
 roles:
   - mastiff
-colors:
-  - black
-  - fawn
-  - silver
-patterns:
-  - solid
-  - brindle
-eyeColors:
-  - brown
-earTypes:
-  - prick
-tailTypes:
-  - dock
-diseases:
-  - hip-dysplasia
-  - elbow-dysplasia
-  - entropion
-  - ectropion
-  - gastric-dilatation-volvulus
+colors: []
+patterns: []
+eyeColors: []
+earTypes: []
+tailTypes: []
+diseases: []
 recognitions: []
 updatedAt: "2026-12-31"

@@ -5,24 +5,31 @@ lifeExpectancyYears: 14
 size: large
 breedType: landrace
 status: rare
-coatType: short
+coatType: long
 bodyShape: other
 headShape: other
 legLength: moderate
 country: usa
 roles:
   - hunt
+  - sled
+  - guard
+  - companion
 colors:
   - white
+  - black-and-white
+  - black
+  - other
 patterns:
   - solid
+  - bicolor
 eyeColors:
   - brown
 earTypes:
   - prick
 tailTypes:
-  - whip
+  - drop
 diseases:
   - hip-dysplasia
 recognitions: []
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-31"

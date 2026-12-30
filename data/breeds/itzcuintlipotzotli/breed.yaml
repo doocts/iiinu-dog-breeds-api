@@ -1,6 +1,5 @@
 slug: itzcuintlipotzotli
-size: medium
-status: legendary
+status: extinct
 coatType: hairless
 bodyShape: other
 headShape: other
@@ -11,16 +10,13 @@ roles:
 colors:
   - black
   - brown
-  - cream
   - white
-patterns:
-  - solid
+patterns: []
 eyeColors:
   - brown
-earTypes:
-  - drop
+earTypes: []
 tailTypes:
   - bob
 diseases: []
 recognitions: []
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-31"
