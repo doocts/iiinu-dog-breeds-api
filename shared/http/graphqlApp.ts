@@ -79,7 +79,8 @@ export const createGraphqlApp = <Bindings extends object>({
   const { Hono, HTTPException, bodyLimit, cors, secureHeaders } = libraries;
   // One per app, which each runtime builds once: the Worker per isolate, Node per process. The
   // build runs inside one request without awaiting anything, so no other request sees it half
-  // done; the dataset it was built from is not kept, so its rows can be collected.
+  // done. The app does not keep the dataset: the snapshot keeps the rows it uses, and the rest
+  // can be collected unless the loader holds them (the Worker's bundled text it always does).
   let snapshot: Snapshot | undefined;
   const currentSnapshot = () => {
     snapshot ??= buildSnapshot(loadDataset());
