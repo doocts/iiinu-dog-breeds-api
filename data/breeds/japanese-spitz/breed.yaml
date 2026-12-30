@@ -1,0 +1,58 @@
+slug: japanese-spitz
+heightCm: { min: 30, max: 38 }
+weightKg: { min: 5, max: 10 }
+lifeExpectancyYears: 13
+size: small
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: japan
+roles:
+  - companion
+colors:
+  - white
+patterns:
+  - solid
+eyeColors:
+  - black
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases:
+  - patellar-luxation
+  - tracheal-collapse
+  - epiphora
+  - progressive-retinal-atrophy
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: ankc
+    group: group-7-non-sporting
+    status: recognized
+  - kennelClub: ckc
+    group: non-sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-5-asian-spitz-and-related-breeds
+    status: recognized
+    standardNumber: "262"
+  - kennelClub: jkc
+    group: group-5-spitz-and-primitive-types
+    status: recognized
+  - kennelClub: nzkc
+    group: non-sporting
+    status: recognized
+  - kennelClub: kc
+    group: utility
+    status: recognized
+  - kennelClub: ukc
+    group: northern-breed
+    status: recognized
+updatedAt: "2026-12-19"

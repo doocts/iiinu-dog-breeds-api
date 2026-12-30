@@ -1,0 +1,34 @@
+slug: saintongeois-hound
+heightCm: { min: 62, max: 72 }
+weightKg: { min: 30, max: 36 }
+lifeExpectancyYears: 11
+size: large
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: france
+roles:
+  - scent
+colors:
+  - white
+  - black
+  - tan
+patterns:
+  - solid
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - hip-dysplasia
+  - gastric-dilatation-volvulus
+  - otitis-externa
+recognitions: []
+updatedAt: "2026-10-02"

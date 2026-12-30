@@ -1,0 +1,12 @@
+unknown:
+  name: Unknown
+giant:
+  name: Giant Breeds
+large:
+  name: Large Breeds
+medium:
+  name: Medium Breeds
+small:
+  name: Small Breeds
+toy:
+  name: Toy Breeds

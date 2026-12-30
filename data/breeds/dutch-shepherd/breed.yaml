@@ -1,0 +1,59 @@
+slug: dutch-shepherd
+heightCm: { min: 55, max: 62 }
+weightKg: { min: 30, max: 32 }
+lifeExpectancyYears: 12
+size: large
+kennelClubSize: medium
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: netherlands
+roles:
+  - herding
+colors:
+  - gold
+  - silver
+  - sandy
+  - chestnut-red
+patterns:
+  - brindle
+  - mask
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - saber
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - allergies
+  - atopic-dermatitis
+  - masticatory-muscle-myositis
+  - pannus
+  - cryptorchidism
+  - inflammatory-bowel-disease
+recognitions:
+  - kennelClub: akc
+    group: miscellaneous-class
+    status: miscellaneous
+  - kennelClub: ankc
+    group: group-5-working-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-sheepdogs
+    status: recognized
+    standardNumber: "223"
+  - kennelClub: jkc
+    group: group-1-sheepdogs-and-cattle-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: working
+    status: recognized
+  - kennelClub: ukc
+    group: herding-dog
+    status: recognized
+updatedAt: "2026-12-20"

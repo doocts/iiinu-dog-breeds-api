@@ -1,0 +1,29 @@
+slug: seppala-siberian-sleddog
+heightCm: { min: 56, max: 58 }
+weightKg: { min: 18, max: 23 }
+size: medium
+breedType: purebred
+status: rare
+coatType: double
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: usa
+roles:
+  - sled
+colors:
+  - other
+patterns:
+  - solid
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+  - blue
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

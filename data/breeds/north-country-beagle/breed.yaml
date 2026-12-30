@@ -1,0 +1,24 @@
+slug: north-country-beagle
+size: medium
+breedType: purebred
+status: extinct
+coatType: medium
+bodyShape: other
+headShape: mesocephalic
+legLength: short
+country: united-kingdom
+roles:
+  - scent
+colors:
+  - other
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

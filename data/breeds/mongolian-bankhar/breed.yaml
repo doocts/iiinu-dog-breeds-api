@@ -1,0 +1,30 @@
+slug: mongolian-bankhar
+heightCm: { min: 66, max: 75 }
+weightKg: { min: 50, max: 60 }
+lifeExpectancyYears: 16
+size: giant
+breedType: landrace
+status: endangered
+coatType: double
+bodyShape: other
+headShape: mesocephalic
+legLength: moderate
+country: mongolia
+roles:
+  - mastiff
+colors:
+  - red
+  - black
+  - tan
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

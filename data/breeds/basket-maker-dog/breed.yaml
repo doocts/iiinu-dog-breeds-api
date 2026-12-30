@@ -1,0 +1,26 @@
+slug: basket-maker-dog
+heightCm: { min: 45, max: 55 }
+weightKg: { min: 15, max: 25 }
+size: medium
+breedType: landrace
+status: extinct
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: usa
+roles:
+  - hunt
+colors:
+  - other
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - whip
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

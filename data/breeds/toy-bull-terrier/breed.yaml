@@ -1,0 +1,30 @@
+slug: toy-bull-terrier
+size: toy
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: cobby
+headShape: brachycephalic
+legLength: short
+country: united-kingdom
+roles:
+  - terrier
+colors:
+  - white
+  - black
+  - red
+  - fawn
+  - other
+patterns:
+  - solid
+  - brindle
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - dock
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,29 @@
+slug: northern-inuit-dog
+heightCm: { min: 58, max: 71 }
+weightKg: { min: 25, max: 48 }
+size: large
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: united-kingdom
+roles:
+  - work
+colors:
+  - white
+  - silver
+  - black
+  - brown
+patterns:
+  - other
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

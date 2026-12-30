@@ -7,7 +7,6 @@
 
 import type { useValidationRule } from "@envelop/core";
 import type { makeExecutableSchema } from "@graphql-tools/schema";
-import type { PrismaClient } from "@prisma/client";
 import type { GraphQLError } from "graphql";
 import type depthLimit from "graphql-depth-limit";
 import type { createYoga } from "graphql-yoga";
@@ -16,8 +15,12 @@ import type { bodyLimit } from "hono/body-limit";
 import type { cors } from "hono/cors";
 import type { HTTPException } from "hono/http-exception";
 import type { secureHeaders } from "hono/secure-headers";
-import { resolvers } from "../schema/resolvers";
-import { typeDefs } from "../schema/typeDefs";
+import type { Dataset } from "../dataset/rows";
+import { createContext, type GraphqlContext } from "../schema/context";
+import { createResolvers } from "../schema/resolvers";
+import type { ScalarResolvers } from "../schema/scalars";
+import { buildSnapshot, type Snapshot } from "../schema/snapshot";
+import { createTypeDefs } from "../schema/typeDefs";
 import {
   GRAPHQL_CORS_OPTIONS,
   GRAPHQL_DEPTH_LIMIT,
@@ -32,6 +35,7 @@ import {
   serviceInfo,
 } from "./graphqlServer";
 import { useOperationLimits } from "./operationLimits";
+import { useResponseBudget } from "./responseBudget";
 
 /** The library exports the app is built from, imported by each runtime. */
 export type GraphqlAppLibraries = {
@@ -45,16 +49,22 @@ export type GraphqlAppLibraries = {
   useValidationRule: typeof useValidationRule;
   depthLimit: typeof depthLimit;
   GraphQLError: typeof GraphQLError;
+  /** The resolvers of the custom scalars, from graphql-scalars. */
+  scalars: ScalarResolvers;
 };
 
-type GraphqlAppOptions<Bindings extends object> = {
+type GraphqlAppOptions = {
   libraries: GraphqlAppLibraries;
   /** The runtime named by the root route. */
   runtime: Parameters<typeof serviceInfo>[0];
   /** The tag that opens the unexpected-error log line, such as "server" or "worker". */
   logTag: string;
-  /** The Prisma client for one GraphQL request, given the runtime's bindings. */
-  createPrisma: (bindings: Bindings) => PrismaClient;
+  /**
+   * The dataset the API answers from: the Worker's bundled file or the rows Node built when it
+   * started. Called once, by the first request that needs the data, and again only if that
+   * call or the snapshot built from it fails.
+   */
+  loadDataset: () => Dataset;
   /** The runtime's response cache, run on the GraphQL path after the body limit. */
   responseCache: MiddlewareHandler;
 };
@@ -63,21 +73,35 @@ export const createGraphqlApp = <Bindings extends object>({
   libraries,
   runtime,
   logTag,
-  createPrisma,
+  loadDataset,
   responseCache,
-}: GraphqlAppOptions<Bindings>): Hono<{ Bindings: Bindings }> => {
+}: GraphqlAppOptions): Hono<{ Bindings: Bindings }> => {
   const { Hono, HTTPException, bodyLimit, cors, secureHeaders } = libraries;
+  // One per app, which each runtime builds once: the Worker per isolate, Node per process. The
+  // build runs inside one request without awaiting anything, so no other request sees it half
+  // done. The app does not keep the dataset: the snapshot keeps the rows it uses, and the rest
+  // can be collected unless the loader holds them (the Worker's bundled text it always does).
+  let snapshot: Snapshot | undefined;
+  const currentSnapshot = () => {
+    snapshot ??= buildSnapshot(loadDataset());
+    return snapshot;
+  };
 
   const yoga = libraries.createYoga<Bindings>({
     ...GRAPHQL_YOGA_OPTIONS,
-    schema: libraries.makeExecutableSchema({ typeDefs, resolvers }),
-    context: (bindings) => ({
-      prisma: createPrisma(bindings),
-      GraphQLError: libraries.GraphQLError,
+    schema: libraries.makeExecutableSchema({
+      typeDefs: createTypeDefs(),
+      resolvers: createResolvers(libraries.scalars),
     }),
+    context: () => createContext(currentSnapshot, libraries.GraphQLError),
     plugins: [
       // Token, field and alias limits run before the built-in validation rules.
       useOperationLimits(libraries.GraphQLError),
+      // Bounds the bytes and the time a document can take, whatever the cost estimate made of
+      // it; the time from when the data is loaded.
+      useResponseBudget(libraries.GraphQLError, {
+        startsWhen: (context) => (context as GraphqlContext).snapshot(),
+      }),
       libraries.useValidationRule(libraries.depthLimit(GRAPHQL_DEPTH_LIMIT)),
     ],
   });

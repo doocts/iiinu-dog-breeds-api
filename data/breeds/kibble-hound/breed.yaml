@@ -1,0 +1,33 @@
+slug: kibble-hound
+heightCm: { min: 30, max: 38 }
+weightKg: { min: 15, max: 29 }
+lifeExpectancyYears: 12
+size: medium
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: short
+country: united-kingdom
+roles:
+  - scent
+colors:
+  - black
+  - brown
+  - white
+  - tan
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - other
+diseases:
+  - hip-dysplasia
+  - otitis-externa
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,39 @@
+slug: briquet-griffon-vendeen
+heightCm: { min: 48, max: 55 }
+weightKg: { min: 20, max: 25 }
+lifeExpectancyYears: 12
+size: medium
+breedType: purebred
+status: existent
+coatType: wire
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: france
+roles:
+  - scent
+colors:
+  - black
+  - fawn
+  - tan
+  - white
+patterns:
+  - tricolor
+  - tan
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "019"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-20"

@@ -1,0 +1,31 @@
+slug: canis-panther
+heightCm: { min: 62, max: 77 }
+weightKg: { min: 38, max: 63 }
+lifeExpectancyYears: 10
+size: giant
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: other
+headShape: other
+legLength: other
+country: usa
+roles:
+  - other
+colors:
+  - black
+  - brown
+  - fawn
+  - blue
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - cropped
+tailTypes:
+  - dock
+diseases:
+  - hip-dysplasia
+recognitions: []
+updatedAt: "2026-12-22"

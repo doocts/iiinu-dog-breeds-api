@@ -1,0 +1,25 @@
+slug: tengger-dog
+size: unknown
+breedType: landrace
+status: extinct
+coatType: short
+bodyShape: other
+headShape: other
+legLength: other
+country: indonesia
+roles:
+  - hunt
+colors:
+  - brown
+  - tan
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - unknown
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

@@ -1,0 +1,69 @@
+slug: tibetan-mastiff
+heightCm: { min: 61, max: 76 }
+weightKg: { min: 30, max: 70 }
+lifeExpectancyYears: 13
+size: giant
+kennelClubSize: giant
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: china
+roles:
+  - mastiff
+colors:
+  - black
+  - red
+  - gold
+  - blue
+  - brown
+  - other
+  - black-and-tan
+patterns:
+  - solid
+  - tan
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - curl
+  - brush
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - hypothyroidism
+  - progressive-retinal-atrophy
+  - cataracts
+  - entropion
+  - polyneuropathy
+recognitions:
+  - kennelClub: akc
+    group: working-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-6-utility
+    status: recognized
+  - kennelClub: ckc
+    group: working-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-2-molossian-type
+    status: recognized
+    standardNumber: "230"
+  - kennelClub: jkc
+    group: group-2-pinscher-and-schnauzer-molossoid-swiss-mountain-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: utility
+    status: recognized
+  - kennelClub: kc
+    group: working
+    status: recognized
+  - kennelClub: ukc
+    group: guardian-dog
+    status: recognized
+updatedAt: "2026-12-20"

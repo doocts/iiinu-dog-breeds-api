@@ -1,0 +1,58 @@
+slug: black-russian-terrier
+heightCm: { min: 68, max: 76 }
+weightKg: { min: 45, max: 60 }
+lifeExpectancyYears: 10.9
+size: giant
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: wire
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: russia
+roles:
+  - work
+colors:
+  - black
+  - black-with-gray-hairs
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - dock
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - urolithiasis
+  - laryngeal-paralysis
+  - hypertrophic-osteodystrophy
+  - panosteitis
+  - subaortic-stenosis
+recognitions:
+  - kennelClub: akc
+    group: working-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-6-utility
+    status: recognized
+  - kennelClub: ckc
+    group: working-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-pinscher-and-schnauzer-type
+    status: recognized
+    standardNumber: "327"
+  - kennelClub: nzkc
+    group: utility
+    status: recognized
+  - kennelClub: kc
+    group: working
+    status: recognized
+  - kennelClub: ukc
+    group: guardian-dog
+    status: recognized
+updatedAt: "2026-12-22"

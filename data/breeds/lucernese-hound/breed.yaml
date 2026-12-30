@@ -1,0 +1,35 @@
+slug: lucernese-hound
+heightCm: { min: 47, max: 59 }
+weightKg: { min: 16, max: 20 }
+size: medium
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: switzerland
+roles:
+  - scent
+colors:
+  - blue
+  - black
+  - white
+  - tan
+patterns:
+  - tricolor
+  - saddle
+  - ticked
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "059c"
+updatedAt: "2026-12-17"

@@ -1,0 +1,35 @@
+slug: white-collie
+heightCm: { min: 51, max: 61 }
+weightKg: { min: 18, max: 29 }
+lifeExpectancyYears: 12
+size: medium
+breedType: purebred
+status: existent
+coatType: long
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: united-kingdom
+roles:
+  - sheep
+colors:
+  - white
+patterns:
+  - solid
+  - piebald
+eyeColors:
+  - other
+earTypes:
+  - semi-prick
+tailTypes:
+  - whip
+diseases:
+  - collie-eye-anomaly
+  - progressive-retinal-atrophy
+  - mdr1-gene-mutation
+  - hip-dysplasia
+  - gastric-dilatation-volvulus
+  - epilepsy
+  - cyclic-neutropenia
+recognitions: []
+updatedAt: "2026-12-22"

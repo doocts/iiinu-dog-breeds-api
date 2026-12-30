@@ -1,0 +1,32 @@
+slug: sinhala-hound
+heightCm: { min: 45, max: 60 }
+weightKg: { min: 10, max: 25 }
+lifeExpectancyYears: 12
+size: medium
+breedType: landrace
+status: rare
+coatType: short
+bodyShape: other
+headShape: dolichocephalic
+legLength: long
+country: sri-lanka
+roles:
+  - hunt
+colors:
+  - brown
+  - fawn
+  - black
+  - white
+  - other
+patterns:
+  - solid
+  - other
+eyeColors:
+  - brown
+earTypes:
+  - other
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

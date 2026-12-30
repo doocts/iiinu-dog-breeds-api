@@ -1,0 +1,30 @@
+slug: long-haired-pueblo-dog
+heightCm: { min: 43, max: 48 }
+weightKg: { min: 11, max: 16 }
+size: medium
+breedType: landrace
+status: extinct
+coatType: long
+bodyShape: other
+headShape: other
+legLength: moderate
+country: usa
+roles:
+  - hunt
+colors:
+  - yellow
+  - black
+  - blue
+  - white
+patterns:
+  - solid
+  - other
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

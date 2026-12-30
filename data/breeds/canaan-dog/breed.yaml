@@ -1,0 +1,59 @@
+slug: canaan-dog
+heightCm: { min: 45, max: 60 }
+weightKg: { min: 16, max: 25 }
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: square
+headShape: dolichocephalic
+legLength: moderate
+country: israel
+roles:
+  - herding
+colors:
+  - black
+  - brown
+  - cream
+  - gold
+  - red
+  - fawn
+  - white
+patterns:
+  - solid
+  - tan
+  - spot
+  - piebald
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+  - brush
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: herding-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-7-non-sporting
+    status: recognized
+  - kennelClub: ckc
+    group: working-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-6-primitive-type
+    status: recognized
+    standardNumber: "273"
+  - kennelClub: nzkc
+    group: non-sporting
+    status: recognized
+  - kennelClub: kc
+    group: utility
+    status: recognized
+  - kennelClub: ukc
+    group: sighthound-and-pariah
+    status: recognized
+updatedAt: "2026-12-17"

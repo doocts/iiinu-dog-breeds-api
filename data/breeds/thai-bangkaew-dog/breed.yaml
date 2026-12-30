@@ -1,0 +1,39 @@
+slug: thai-bangkaew-dog
+heightCm: { min: 46, max: 55 }
+weightKg: { min: 16, max: 23 }
+size: medium
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: thailand
+roles:
+  - work
+colors:
+  - white
+  - black
+  - brown
+  - tan
+patterns:
+  - solid
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases:
+  - eye-disease
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: fci
+    group: section-5-asian-spitz-and-related-breeds
+    status: recognized
+    standardNumber: "358"
+updatedAt: "2026-12-19"

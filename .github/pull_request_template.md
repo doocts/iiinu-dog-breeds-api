@@ -25,7 +25,6 @@ Closes #
 - [ ] `pnpm typecheck` passes
 - [ ] `pnpm test` and `pnpm test:worker` pass
 - [ ] A test covers the changed behavior, if it can catch a realistic bug
-- [ ] After a Prisma schema change: `pnpm prisma:generate` and `pnpm --dir worker prisma:generate` ran
 
 ## Notes for Reviewer
 

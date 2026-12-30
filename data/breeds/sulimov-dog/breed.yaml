@@ -1,0 +1,30 @@
+slug: sulimov-dog
+heightCm: { min: 44, max: 51 }
+weightKg: { min: 16, max: 25 }
+size: medium
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: other
+headShape: dolichocephalic
+legLength: moderate
+country: russia
+roles:
+  - work
+colors:
+  - gold
+  - tan
+  - black
+  - white
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

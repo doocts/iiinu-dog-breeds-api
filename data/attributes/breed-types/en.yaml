@@ -1,0 +1,16 @@
+unknown:
+  name: Unknown
+  description: |-
+    Too little is recorded about the dog to tell what kind of breed it was.
+purebred:
+  name: Purebred
+  description: |-
+    A breed with a fixed type maintained by controlled breeding, usually with a written standard.
+landrace:
+  name: Landrace
+  description: |-
+    A regional dog population shaped mainly by local use and environment rather than a closed studbook.
+designer-cross:
+  name: Designer Cross
+  description: |-
+    A deliberate cross between two established breeds. It is not a formally recognised breed.

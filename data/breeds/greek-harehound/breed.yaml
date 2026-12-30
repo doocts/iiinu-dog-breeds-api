@@ -1,0 +1,35 @@
+slug: greek-harehound
+heightCm: { min: 46, max: 56 }
+weightKg: { min: 17, max: 20 }
+lifeExpectancyYears: 13
+size: medium
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: greece
+roles:
+  - scent
+colors:
+  - black
+  - tan
+patterns:
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "214"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-10-02"

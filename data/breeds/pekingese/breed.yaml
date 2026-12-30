@@ -1,0 +1,79 @@
+slug: pekingese
+heightCm: { min: 15, max: 23 }
+weightKg: { min: 3.2, max: 6.4 }
+lifeExpectancyYears: 13.3
+size: small
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: long
+bodyShape: rectangular
+headShape: brachycephalic
+legLength: short
+country: china
+roles:
+  - companion
+colors:
+  - black
+  - blue
+  - cream
+  - fawn
+  - gold
+  - silver
+  - red
+  - tan
+  - white
+  - sable
+  - black-and-tan
+patterns:
+  - solid
+  - tan
+  - tricolor
+  - tuxedo
+  - sable
+  - bicolor
+  - mask
+  - parti
+eyeColors:
+  - dark-brown
+earTypes:
+  - drop
+tailTypes:
+  - plume
+diseases:
+  - brachycephalic-obstructive-airway-syndrome
+  - intervertebral-disc-disease
+  - keratoconjunctivitis-sicca
+  - progressive-retinal-atrophy
+  - allergies
+  - heatstroke
+  - corneal-ulcer
+  - heart-disease
+  - skin-fold-dermatitis
+recognitions:
+  - kennelClub: akc
+    group: toy-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-1-toys
+    status: recognized
+  - kennelClub: ckc
+    group: toy-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-8-japan-chin-and-pekingese
+    status: recognized
+    standardNumber: "207"
+  - kennelClub: jkc
+    group: group-9-companion-and-toy-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: toys
+    status: recognized
+  - kennelClub: kc
+    group: toy
+    status: recognized
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-23"

@@ -1,0 +1,53 @@
+slug: swedish-lapphund
+heightCm: { min: 40, max: 51 }
+weightKg: { min: 19, max: 21 }
+lifeExpectancyYears: 12
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: sweden
+roles:
+  - herding
+colors:
+  - black
+  - brown
+  - other
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: ankc
+    group: group-5-working-dogs
+    status: recognized
+  - kennelClub: ckc
+    group: miscellaneous-and-other-breeds
+    status: recognized
+  - kennelClub: fci
+    group: section-3-nordic-watchdogs-and-herders
+    status: recognized
+    standardNumber: "135"
+  - kennelClub: nzkc
+    group: working
+    status: recognized
+  - kennelClub: kc
+    group: pastoral
+    status: recognized
+  - kennelClub: ukc
+    group: northern-breed
+    status: recognized
+updatedAt: "2026-12-20"

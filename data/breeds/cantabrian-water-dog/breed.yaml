@@ -1,0 +1,31 @@
+slug: cantabrian-water-dog
+heightCm: { min: 40, max: 45 }
+weightKg: { min: 12, max: 17 }
+lifeExpectancyYears: 14
+size: medium
+breedType: purebred
+status: rare
+coatType: curly
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: spain
+roles:
+  - water
+colors:
+  - white
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases:
+  - hip-dysplasia
+  - allergies
+  - glaucoma
+  - hypothyroidism
+recognitions: []
+updatedAt: "2026-10-02"

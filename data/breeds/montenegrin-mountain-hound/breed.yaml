@@ -1,0 +1,35 @@
+slug: montenegrin-mountain-hound
+heightCm: { min: 44, max: 54 }
+weightKg: { min: 20, max: 25 }
+lifeExpectancyYears: 12
+size: medium
+breedType: purebred
+status: rare
+coatType: smooth
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: montenegro
+roles:
+  - scent
+colors:
+  - black
+  - tan
+patterns:
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "279"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-20"

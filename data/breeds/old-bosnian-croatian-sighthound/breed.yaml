@@ -1,0 +1,32 @@
+slug: old-bosnian-croatian-sighthound
+heightCm: { min: 50, max: 70 }
+weightKg: { min: 20, max: 30 }
+size: large
+breedType: landrace
+status: extinct
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: croatia
+roles:
+  - sight
+colors:
+  - white
+  - black
+  - brown
+  - red
+  - yellow
+  - fawn
+patterns:
+  - solid
+  - parti
+eyeColors:
+  - brown
+earTypes:
+  - semi-prick
+tailTypes:
+  - unknown
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

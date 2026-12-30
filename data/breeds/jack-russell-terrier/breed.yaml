@@ -1,0 +1,63 @@
+slug: jack-russell-terrier
+heightCm: { min: 25, max: 30 }
+weightKg: { min: 5, max: 6 }
+lifeExpectancyYears: 13
+size: small
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: smooth
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: united-kingdom
+roles:
+  - terrier
+colors:
+  - white
+  - tan
+  - black
+  - black-and-white
+  - tan-and-white
+patterns:
+  - tan
+  - tricolor
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - button
+  - drop
+tailTypes:
+  - dock
+  - raised
+diseases:
+  - patellar-luxation
+  - deafness
+recognitions:
+  - kennelClub: akc
+    group: terrier-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-2-terriers
+    status: recognized
+  - kennelClub: ckc
+    group: terriers
+    status: recognized
+  - kennelClub: fci
+    group: section-2-small-sized-terriers
+    status: recognized
+    standardNumber: "345"
+  - kennelClub: jkc
+    group: group-3-terriers
+    status: recognized
+  - kennelClub: nzkc
+    group: terriers
+    status: recognized
+  - kennelClub: kc
+    group: terrier
+    status: recognized
+  - kennelClub: ukc
+    group: terrier
+    status: recognized
+updatedAt: "2026-12-20"

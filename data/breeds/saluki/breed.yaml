@@ -1,0 +1,67 @@
+slug: saluki
+heightCm: { min: 58, max: 71 }
+weightKg: { min: 18, max: 32 }
+lifeExpectancyYears: 12
+size: large
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: silky
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: middle-east
+roles:
+  - sight
+colors:
+  - white
+  - cream
+  - fawn
+  - red
+  - gold
+  - tan
+  - other
+  - black-and-tan
+  - grizzle-and-tan
+patterns:
+  - solid
+  - tan
+  - tricolor
+  - grizzle
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - brush
+diseases:
+  - gastric-dilatation-volvulus
+  - neuronal-ceroid-lipofuscinosis
+recognitions:
+  - kennelClub: akc
+    group: hound-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-4-hounds
+    status: recognized
+  - kennelClub: ckc
+    group: hounds
+    status: recognized
+  - kennelClub: fci
+    group: section-1-long-haired-or-fringed-sighthounds
+    status: recognized
+    standardNumber: "269"
+  - kennelClub: jkc
+    group: group-10-sighthounds
+    status: recognized
+  - kennelClub: nzkc
+    group: hounds
+    status: recognized
+  - kennelClub: kc
+    group: hound
+    status: recognized
+  - kennelClub: ukc
+    group: sighthound-and-pariah
+    status: recognized
+updatedAt: "2026-10-02"

@@ -1,0 +1,27 @@
+slug: talbot-hound
+heightCm: { min: 55, max: 70 }
+weightKg: { min: 25, max: 35 }
+size: large
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: short
+country: united-kingdom
+roles:
+  - hound
+colors:
+  - white
+patterns:
+  - solid
+  - parti
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

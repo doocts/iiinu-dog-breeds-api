@@ -1,0 +1,32 @@
+slug: chinese-greyhound
+heightCm: { min: 60, max: 78 }
+weightKg: { min: 20, max: 30 }
+size: large
+breedType: landrace
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: china
+roles:
+  - sight
+colors:
+  - white
+  - cream
+  - buff
+  - black
+  - red
+  - grey-blue
+  - fawn
+patterns:
+  - solid
+eyeColors:
+  - unknown
+earTypes:
+  - drop
+tailTypes:
+  - unknown
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

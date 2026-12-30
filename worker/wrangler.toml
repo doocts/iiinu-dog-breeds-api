@@ -1,4 +1,6 @@
-name = "iiinu-api"
+# The rebuilt API runs beside the one at api.iiinu.io until its clients have moved, under its
+# own name so a deploy never replaces that Worker.
+name = "iiinu-api-next"
 main = "src/index.ts"
 # Keep this at or below the newest date the workerd under
 # @cloudflare/vitest-plugin supports, so the tests run at the production
@@ -9,9 +11,8 @@ compatibility_flags = ["nodejs_compat"]
 # them on Cloudflare for stack traces in Workers logs.
 upload_source_maps = true
 
-# Public endpoint. Wrangler turns workers.dev off unless it is named, so keep it
-# on as a fallback address; preview URLs stay off.
-routes = [{ pattern = "api.iiinu.io", custom_domain = true }]
+# Served at its workers.dev address only; api.iiinu.io is not routed here yet. Preview URLs
+# stay off.
 workers_dev = true
 preview_urls = false
 
@@ -23,13 +24,14 @@ enabled = true
 [observability.logs]
 invocation_logs = false
 
-[vars]
-# Local-dev default only. Deploys set CACHE_VERSION from the committed SQL and
-# schema (worker/scripts/deploy.ts), so this value is never used in production.
-CACHE_VERSION = "1"
+# The API's own limits reject expensive documents before they run, but its deadline cannot
+# stop pure computation (a Worker's clock only moves at I/O). This is the hard stop. The first
+# request of an isolate parses the bundled dataset, which takes a few hundred milliseconds.
+[limits]
+cpu_ms = 3000
 
-[[d1_databases]]
-binding = "DB"
-database_name = "iiinu-api"
-database_id = "6aa84fac-82a8-44c7-a896-07a5e0cd4acc"
-migrations_dir = "migrations"
+[vars]
+# Default for a plain `wrangler dev` only. worker:dev and deploys set CACHE_VERSION
+# from the dataset's version and the code (worker/scripts/releaseVersion.ts), so this
+# value is never used in production.
+CACHE_VERSION = "1"

@@ -1,0 +1,312 @@
+unknown:
+  name: Unknown
+black:
+  name: Black
+blue:
+  name: Blue
+brown:
+  name: Brown (Chocolate)
+cream:
+  name: Cream
+fawn:
+  name: Fawn
+gold:
+  name: Gold
+silver:
+  name: Silver (Grey)
+red:
+  name: Red
+tan:
+  name: Tan
+white:
+  name: White
+yellow:
+  name: Yellow
+other:
+  name: Other
+agouti:
+  name: Agouti
+amber:
+  name: Amber
+apricot:
+  name: Apricot
+apricot-fawn:
+  name: Apricot Fawn
+badger:
+  name: Badger
+beige:
+  name: Beige
+biscuit:
+  name: Biscuit
+black-and-blue:
+  name: Black And Blue
+black-and-cream:
+  name: Black And Cream
+black-and-gold:
+  name: Black And Gold
+black-and-grey:
+  name: Black And Grey
+black-and-mahogany:
+  name: Black And Mahogany
+black-and-reddish:
+  name: Black And Reddish
+black-and-silver:
+  name: Black And Silver
+black-and-tan:
+  name: Black And Tan
+black-and-white:
+  name: Black And White
+black-brindle:
+  name: Black Brindle
+black-sesame:
+  name: Black Sesame
+black-white-and-tan:
+  name: Black White And Tan
+black-with-brindle-trim:
+  name: Black With Brindle Trim
+black-with-gray-hairs:
+  name: Black With Gray Hairs
+blenheim:
+  name: Blenheim
+blonde:
+  name: Blonde
+blue-and-tan:
+  name: Blue And Tan
+blue-fawn:
+  name: Blue Fawn
+blue-merle:
+  name: Blue Merle
+blue-roan:
+  name: Blue Roan
+bluetick:
+  name: Bluetick
+boar-grey:
+  name: Boar Grey
+brindle:
+  name: Brindle
+bronze:
+  name: Bronze
+brown-and-tan:
+  name: Brown And Tan
+brown-and-white:
+  name: Brown And White
+brown-roan:
+  name: Brown Roan
+buff:
+  name: Buff
+cafe-au-lait:
+  name: Cafe Au Lait
+chestnut:
+  name: Chestnut
+chestnut-brown:
+  name: Chestnut Brown
+chestnut-red:
+  name: Chestnut Red
+chocolate-and-tan:
+  name: Chocolate And Tan
+chocolate-and-white:
+  name: Chocolate And White
+color-headed-white:
+  name: Color Headed White
+copper:
+  name: Copper
+copper-red:
+  name: Copper Red
+dark-grey:
+  name: Dark Grey
+dark-grizzle:
+  name: Dark Grizzle
+dark-wheaten:
+  name: Dark Wheaten
+dead-leaf:
+  name: Dead Leaf
+dove-grey:
+  name: Dove Grey
+elephant-grey:
+  name: Elephant Grey
+fawn-and-tan:
+  name: Fawn And Tan
+fulvous:
+  name: Fulvous
+ginger:
+  name: Ginger
+golden-liver:
+  name: Golden Liver
+golden-red:
+  name: Golden Red
+grey-and-white:
+  name: Grey And White
+grey-blue:
+  name: Grey Blue
+grey-brindle:
+  name: Grey Brindle
+grey-shaded:
+  name: Grey Shaded
+greyish-brown:
+  name: Greyish Brown
+greyish-yellow:
+  name: Greyish Yellow
+grizzle:
+  name: Grizzle
+grizzle-and-tan:
+  name: Grizzle And Tan
+hare-coat:
+  name: Hare Coat
+havana-brown:
+  name: Havana Brown
+hazelnut:
+  name: Hazelnut
+honey:
+  name: Honey
+iron-grey:
+  name: Iron Grey
+isabella:
+  name: Isabella
+isabella-and-tan:
+  name: Isabella And Tan
+ivory:
+  name: Ivory
+ivory-white:
+  name: Ivory White
+leaden:
+  name: Leaden
+lemon:
+  name: Lemon
+lemon-belton:
+  name: Lemon Belton
+light-grey:
+  name: Light Grey
+lilac:
+  name: Lilac
+liver:
+  name: Liver
+liver-and-tan:
+  name: Liver And Tan
+liver-and-white:
+  name: Liver And White
+liver-belton:
+  name: Liver Belton
+liver-red:
+  name: Liver Red
+liver-roan:
+  name: Liver Roan
+liver-white-and-tan:
+  name: Liver White And Tan
+mahogany:
+  name: Mahogany
+mantle:
+  name: Mantle
+mouse-grey:
+  name: Mouse Grey
+mustard:
+  name: Mustard
+orange:
+  name: Orange
+orange-belton:
+  name: Orange Belton
+orange-roan:
+  name: Orange Roan
+pale-ivory:
+  name: Pale Ivory
+pale-yellow:
+  name: Pale Yellow
+parti-color:
+  name: Parti Color
+pepper:
+  name: Pepper
+piebald:
+  name: Piebald
+pied:
+  name: Pied
+pink:
+  name: Pink
+red-and-tan:
+  name: Red And Tan
+red-and-white:
+  name: Red And White
+red-gold:
+  name: Red Gold
+red-grizzle:
+  name: Red Grizzle
+red-merle:
+  name: Red Merle
+red-sesame:
+  name: Red Sesame
+red-wheaten:
+  name: Red Wheaten
+reddish-brown:
+  name: Reddish Brown
+redtick:
+  name: Redtick
+roan:
+  name: Roan
+roe-grey:
+  name: Roe Grey
+ruby:
+  name: Ruby
+russet:
+  name: Russet
+sable:
+  name: Sable
+sable-and-white:
+  name: Sable And White
+sable-merle:
+  name: Sable Merle
+salt-and-pepper:
+  name: Salt And Pepper
+sandy:
+  name: Sandy
+seal:
+  name: Seal
+sesame:
+  name: Sesame
+shower-of-hail:
+  name: Shower Of Hail
+silver-fawn:
+  name: Silver Fawn
+silver-tipped:
+  name: Silver Tipped
+slate-colored:
+  name: Slate Colored
+slate-grey:
+  name: Slate Grey
+smoke-colored:
+  name: Smoke Colored
+stag-red:
+  name: Stag Red
+steel-grey:
+  name: Steel Grey
+straw:
+  name: Straw
+tan-and-white:
+  name: Tan And White
+tricolor:
+  name: Tricolor
+tricolor-with-ticking:
+  name: Tricolor With Ticking
+wheaten:
+  name: Wheaten
+white-and-biscuit:
+  name: White And Biscuit
+white-and-brindle:
+  name: White And Brindle
+white-and-gold:
+  name: White And Gold
+white-and-lemon:
+  name: White And Lemon
+white-and-orange:
+  name: White And Orange
+white-beige:
+  name: White Beige
+wild-boar:
+  name: Wild Boar
+wolf:
+  name: Wolf
+wolf-grey:
+  name: Wolf Grey
+wolf-sable:
+  name: Wolf Sable
+yellow-and-black:
+  name: Yellow And Black
+yellow-grey:
+  name: Yellow Grey

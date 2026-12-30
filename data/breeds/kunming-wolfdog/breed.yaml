@@ -1,0 +1,31 @@
+slug: kunming-wolfdog
+heightCm: { min: 60, max: 75 }
+weightKg: { min: 26, max: 42 }
+lifeExpectancyYears: 12
+size: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: china
+roles:
+  - work
+colors:
+  - silver
+  - yellow
+  - tan
+  - black
+patterns:
+  - saddle
+  - other
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

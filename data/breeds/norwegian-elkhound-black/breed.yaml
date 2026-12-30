@@ -1,0 +1,34 @@
+slug: norwegian-elkhound-black
+heightCm: { min: 40, max: 51 }
+weightKg: { min: 16, max: 20 }
+size: medium
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: norway
+roles:
+  - hunt
+colors:
+  - black
+  - blue
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases:
+  - glaucoma
+  - cerebellar-abiotrophy
+  - hip-dysplasia
+recognitions:
+  - kennelClub: fci
+    group: section-2-nordic-hunting-dogs
+    status: recognized
+    standardNumber: "268"
+updatedAt: "2026-12-20"

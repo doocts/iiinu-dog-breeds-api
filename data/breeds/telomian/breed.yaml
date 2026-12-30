@@ -1,0 +1,34 @@
+slug: telomian
+heightCm: { min: 38, max: 48 }
+weightKg: { min: 8.2, max: 12.7 }
+size: medium
+breedType: landrace
+status: rare
+coatType: short
+bodyShape: square
+headShape: dolichocephalic
+legLength: moderate
+country: malaysia
+roles:
+  - hunt
+colors:
+  - tan
+  - white
+  - black
+  - red
+  - yellow
+  - other
+patterns:
+  - solid
+  - tan
+  - tricolor
+  - parti
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

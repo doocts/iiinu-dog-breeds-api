@@ -1,0 +1,36 @@
+slug: karakachan-dog
+heightCm: { min: 60, max: 75 }
+weightKg: { min: 35, max: 55 }
+lifeExpectancyYears: 12
+size: giant
+breedType: purebred
+status: rare
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: bulgaria
+roles:
+  - work
+colors:
+  - black
+  - brown
+  - silver
+  - red
+  - tan
+  - white
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - skin-disease
+recognitions: []
+updatedAt: "2026-12-22"

@@ -1,0 +1,35 @@
+slug: german-grosser-spitz
+heightCm: { min: 43, max: 50 }
+weightKg: { min: 17, max: 18 }
+size: medium
+breedType: purebred
+status: rare
+coatType: double
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: germany
+roles:
+  - other
+colors:
+  - black
+  - brown
+  - white
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-4-european-spitz
+    status: recognized
+    standardNumber: "097b"
+  - kennelClub: jkc
+    group: group-5-spitz-and-primitive-types
+    status: recognized
+updatedAt: "2026-12-20"

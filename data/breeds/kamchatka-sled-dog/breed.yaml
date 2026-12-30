@@ -1,0 +1,28 @@
+slug: kamchatka-sled-dog
+size: large
+breedType: landrace
+status: rare
+coatType: double
+bodyShape: rectangular
+headShape: unknown
+legLength: long
+country: russia
+roles:
+  - sled
+colors:
+  - black
+  - dark-grey
+  - light-grey
+patterns:
+  - unknown
+eyeColors:
+  - yellow
+  - brown
+  - blue
+earTypes:
+  - prick
+tailTypes:
+  - unknown
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

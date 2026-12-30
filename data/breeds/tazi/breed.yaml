@@ -1,0 +1,41 @@
+slug: tazi
+heightCm: { min: 55, max: 72 }
+weightKg: { min: 20, max: 35 }
+lifeExpectancyYears: 14
+size: large
+breedType: purebred
+status: rare
+coatType: smooth
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: kazakhstan
+roles:
+  - sight
+colors:
+  - black
+  - white
+  - silver
+  - fawn
+  - other
+  - black-and-tan
+  - grey-and-white
+patterns:
+  - solid
+  - tan
+  - tricolor
+  - other
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - brush
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: group-10-sighthounds
+    status: provisional
+    standardNumber: "372"
+updatedAt: "2026-12-17"

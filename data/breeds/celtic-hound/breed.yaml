@@ -1,0 +1,28 @@
+slug: celtic-hound
+heightCm: { min: 70, max: 85 }
+weightKg: { min: 40, max: 55 }
+lifeExpectancyYears: 7
+size: giant
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: ireland
+roles:
+  - sight
+colors:
+  - other
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - whip
+diseases:
+  - hip-dysplasia
+recognitions: []
+updatedAt: "2026-10-02"

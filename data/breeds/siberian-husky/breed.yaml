@@ -1,0 +1,72 @@
+slug: siberian-husky
+heightCm: { min: 50.5, max: 60 }
+weightKg: { min: 15.5, max: 28 }
+lifeExpectancyYears: 14
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: russia
+roles:
+  - sled
+colors:
+  - black
+  - white
+  - silver
+  - sable
+  - red
+  - tan
+  - copper-red
+  - agouti
+patterns:
+  - solid
+  - bicolor
+  - tricolor
+  - piebald
+  - saddle
+eyeColors:
+  - blue
+  - brown
+  - grey
+earTypes:
+  - prick
+tailTypes:
+  - brush
+  - sickle
+diseases:
+  - hip-dysplasia
+  - cataracts
+  - progressive-retinal-atrophy
+  - glaucoma
+  - corneal-dystrophy
+recognitions:
+  - kennelClub: akc
+    group: working-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-6-utility
+    status: recognized
+  - kennelClub: ckc
+    group: working-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-nordic-sledge-dogs
+    status: recognized
+    standardNumber: "270"
+  - kennelClub: jkc
+    group: group-5-spitz-and-primitive-types
+    status: recognized
+  - kennelClub: nzkc
+    group: utility
+    status: recognized
+  - kennelClub: kc
+    group: working
+    status: recognized
+  - kennelClub: ukc
+    group: northern-breed
+    status: recognized
+updatedAt: "2026-12-20"

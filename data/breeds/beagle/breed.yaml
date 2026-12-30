@@ -1,0 +1,58 @@
+slug: beagle
+heightCm: { min: 33, max: 41 }
+weightKg: { min: 9, max: 11 }
+lifeExpectancyYears: 13.5
+size: medium
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: united-kingdom
+roles:
+  - scent
+colors:
+  - black
+  - tan
+  - white
+  - red-and-white
+patterns:
+  - tricolor
+  - bicolor
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - saber
+  - brush
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: hound-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-4-hounds
+    status: recognized
+  - kennelClub: ckc
+    group: hounds
+    status: recognized
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "161"
+  - kennelClub: jkc
+    group: group-6-scenthounds-and-related-breeds
+    status: recognized
+  - kennelClub: nzkc
+    group: hounds
+    status: recognized
+  - kennelClub: kc
+    group: hound
+    status: recognized
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-17"

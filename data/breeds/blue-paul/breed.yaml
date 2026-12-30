@@ -1,0 +1,28 @@
+slug: blue-paul
+heightCm: { min: 45, max: 55 }
+weightKg: { min: 15, max: 25 }
+size: medium
+breedType: purebred
+status: extinct
+coatType: smooth
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: united-kingdom
+roles:
+  - terrier
+colors:
+  - blue
+  - red
+patterns:
+  - solid
+  - brindle
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - drop
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

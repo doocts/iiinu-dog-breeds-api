@@ -1,0 +1,29 @@
+slug: coydog
+heightCm: { min: 43, max: 56 }
+weightKg: { min: 11, max: 20 }
+size: medium
+breedType: designer-cross
+status: rare
+coatType: short
+bodyShape: other
+headShape: other
+legLength: long
+country: usa
+roles:
+  - other
+colors:
+  - brown
+  - silver
+  - black
+  - cream
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-12-17"

@@ -1,0 +1,33 @@
+slug: jomon-dog
+heightCm: { min: 40, max: 47 }
+lifeExpectancyYears: 10
+size: small
+breedType: landrace
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: short
+country: japan
+roles:
+  - hunt
+colors:
+  - black
+  - brown
+  - fawn
+  - red
+  - tan
+  - white
+patterns:
+  - solid
+  - sable
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - whip
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,42 @@
+slug: swedish-elkhound
+heightCm: { min: 52, max: 65 }
+weightKg: { min: 25, max: 35 }
+lifeExpectancyYears: 12
+size: large
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: sweden
+roles:
+  - hunt
+colors:
+  - silver
+  - other
+  - black
+  - wolf-grey
+patterns:
+  - solid
+  - tan
+  - other
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases:
+  - hip-dysplasia
+  - joint-disease
+  - skin-disease
+recognitions:
+  - kennelClub: fci
+    group: section-2-nordic-hunting-dogs
+    status: recognized
+    standardNumber: "042"
+  - kennelClub: ukc
+    group: northern-breed
+    status: recognized
+updatedAt: "2026-12-17"

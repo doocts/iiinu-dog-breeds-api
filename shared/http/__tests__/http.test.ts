@@ -4,6 +4,8 @@ import {
   isCacheableResponseBody,
   isCanonicalJsonRequest,
   isMutation,
+  isWithinCachedResponseSize,
+  MAX_CACHED_RESPONSE_LENGTH,
   readCacheKey,
 } from "../cacheGuard";
 import { GRAPHQL_MAX_BODY_BYTES } from "../graphqlServer";
@@ -70,6 +72,31 @@ describe("isCacheableResponseBody", () => {
     expect(isCacheableResponseBody(json, "event: next")).toBe(false);
     expect(isCacheableResponseBody(json, '[{"data":{}}]')).toBe(false);
     expect(isCacheableResponseBody("text/event-stream", '{"data":{}}')).toBe(false);
+  });
+
+  it("stores a result up to the size limit, and not a larger one", () => {
+    const resultOf = (length: number) => {
+      const wrapper = '{"data":{"text":""}}';
+      return `{"data":{"text":"${"x".repeat(length - wrapper.length)}"}}`;
+    };
+    expect(resultOf(MAX_CACHED_RESPONSE_LENGTH)).toHaveLength(MAX_CACHED_RESPONSE_LENGTH);
+    expect(isCacheableResponseBody("application/json", resultOf(MAX_CACHED_RESPONSE_LENGTH))).toBe(
+      true,
+    );
+    expect(
+      isCacheableResponseBody("application/json", resultOf(MAX_CACHED_RESPONSE_LENGTH + 1)),
+    ).toBe(false);
+  });
+});
+
+describe("isWithinCachedResponseSize", () => {
+  it("lets a response whose Content-Length is over the size limit go unread, and reads the others", () => {
+    const withLength = (length?: number) =>
+      new Headers(length === undefined ? {} : { "Content-Length": String(length) });
+    expect(isWithinCachedResponseSize(withLength(MAX_CACHED_RESPONSE_LENGTH))).toBe(true);
+    expect(isWithinCachedResponseSize(withLength(MAX_CACHED_RESPONSE_LENGTH + 1))).toBe(false);
+    // Without the header only the body can tell, and isCacheableResponseBody checks it.
+    expect(isWithinCachedResponseSize(withLength())).toBe(true);
   });
 });
 

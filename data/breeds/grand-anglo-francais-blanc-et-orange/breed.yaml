@@ -1,0 +1,36 @@
+slug: grand-anglo-francais-blanc-et-orange
+heightCm: { min: 60, max: 70 }
+weightKg: { min: 28, max: 36 }
+lifeExpectancyYears: 12
+size: large
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: france
+roles:
+  - scent
+colors:
+  - white
+  - fawn
+  - lemon
+patterns:
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - straight
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "324"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-10-02"

@@ -1,0 +1,29 @@
+slug: old-pug
+lifeExpectancyYears: 27
+size: small
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: cobby
+headShape: brachycephalic
+legLength: short
+country: china
+roles:
+  - other
+colors:
+  - black
+  - fawn
+  - silver
+  - tan
+patterns:
+  - solid
+eyeColors:
+  - brown
+  - black
+earTypes:
+  - drop
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

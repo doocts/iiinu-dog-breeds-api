@@ -1,0 +1,34 @@
+slug: armant
+heightCm: { min: 50, max: 60 }
+weightKg: { min: 23, max: 29 }
+lifeExpectancyYears: 13
+size: large
+breedType: landrace
+status: endangered
+coatType: long
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: egypt
+roles:
+  - sheep
+colors:
+  - black
+  - silver
+  - yellow
+  - tan
+patterns:
+  - solid
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - other
+diseases:
+  - hip-dysplasia
+  - osteochondrosis
+recognitions: []
+updatedAt: "2026-12-22"

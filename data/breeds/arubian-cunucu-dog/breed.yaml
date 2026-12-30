@@ -1,0 +1,34 @@
+slug: arubian-cunucu-dog
+heightCm: { min: 41, max: 51 }
+weightKg: { min: 11, max: 18 }
+lifeExpectancyYears: 14
+size: medium
+breedType: landrace
+status: rare
+coatType: smooth
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: netherlands
+roles:
+  - sight
+colors:
+  - brown
+  - cream
+  - fawn
+  - tan
+  - white
+patterns:
+  - solid
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - folded
+tailTypes:
+  - curl
+diseases:
+  - otitis-externa
+recognitions: []
+updatedAt: "2026-10-02"

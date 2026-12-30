@@ -1,0 +1,29 @@
+slug: bhutia-sheepdog
+heightCm: { min: 66, max: 71 }
+size: large
+breedType: landrace
+status: unknown
+coatType: double
+bodyShape: unknown
+headShape: unknown
+legLength: unknown
+country: bhutan
+roles:
+  - livestock
+colors:
+  - black
+  - tan
+  - red
+  - grizzle
+patterns:
+  - tan
+  - grizzle
+eyeColors:
+  - unknown
+earTypes:
+  - unknown
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

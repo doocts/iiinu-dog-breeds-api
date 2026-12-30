@@ -1,0 +1,32 @@
+slug: kars-dog
+heightCm: { min: 65, max: 75 }
+weightKg: { min: 40, max: 50 }
+lifeExpectancyYears: 12
+size: giant
+breedType: landrace
+status: rare
+coatType: double
+bodyShape: other
+headShape: mesocephalic
+legLength: moderate
+country: turkey
+roles:
+  - mastiff
+colors:
+  - black
+  - white
+  - silver
+  - red
+  - yellow
+  - brown
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - other
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

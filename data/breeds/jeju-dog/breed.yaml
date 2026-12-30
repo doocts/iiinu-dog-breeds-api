@@ -1,0 +1,26 @@
+slug: jeju-dog
+heightCm: { min: 49, max: 55 }
+weightKg: { min: 12, max: 16 }
+size: medium
+breedType: landrace
+status: rare
+coatType: double
+bodyShape: square
+headShape: dolichocephalic
+legLength: moderate
+country: korea
+roles:
+  - hunt
+colors:
+  - white
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,64 @@
+slug: schipperke
+heightCm: { min: 25, max: 33 }
+weightKg: { min: 3, max: 9 }
+lifeExpectancyYears: 13
+size: small
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: belgium
+roles:
+  - herding
+colors:
+  - black
+  - cream
+  - brown
+  - blonde
+  - fawn
+  - liver-red
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - bob
+  - dock
+  - drop
+  - curl
+diseases:
+  - patellar-luxation
+  - legg-calve-perthes-disease
+  - epilepsy
+recognitions:
+  - kennelClub: akc
+    group: non-sporting-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-7-non-sporting
+    status: recognized
+  - kennelClub: ckc
+    group: non-sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-sheepdogs
+    status: recognized
+    standardNumber: "083"
+  - kennelClub: jkc
+    group: group-1-sheepdogs-and-cattle-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: non-sporting
+    status: recognized
+  - kennelClub: kc
+    group: utility
+    status: recognized
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-20"

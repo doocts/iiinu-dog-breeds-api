@@ -1,0 +1,57 @@
+slug: dalmatian
+heightCm: { min: 56, max: 61 }
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: smooth
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: croatia
+roles:
+  - other
+colors:
+  - black
+  - brown
+  - white
+patterns:
+  - spot
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - deafness
+  - hip-dysplasia
+  - urolithiasis
+  - dalmatian-bronzing-syndrome
+recognitions:
+  - kennelClub: akc
+    group: non-sporting-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-7-non-sporting
+    status: recognized
+  - kennelClub: ckc
+    group: non-sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-3-related-breeds
+    status: recognized
+    standardNumber: "153"
+  - kennelClub: jkc
+    group: group-6-scenthounds-and-related-breeds
+    status: recognized
+  - kennelClub: nzkc
+    group: non-sporting
+    status: recognized
+  - kennelClub: kc
+    group: utility
+    status: recognized
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-22"

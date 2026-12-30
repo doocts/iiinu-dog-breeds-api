@@ -1,0 +1,34 @@
+slug: latvian-hound
+heightCm: { min: 41, max: 48 }
+weightKg: { min: 16, max: 25 }
+lifeExpectancyYears: 12
+size: medium
+breedType: purebred
+status: rare
+coatType: long
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: latvia
+roles:
+  - scent
+colors:
+  - black
+  - tan
+  - brown
+  - black-and-tan
+  - wolf-grey
+  - bronze
+patterns:
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+recognitions: []
+updatedAt: "2026-12-17"

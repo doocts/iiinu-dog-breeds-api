@@ -1,10 +1,18 @@
 import { serve } from "@hono/node-server";
-import type { PrismaClient } from "@prisma/client";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { ABUSIVE_DOCUMENTS } from "../../shared/http/__tests__/abusiveDocuments";
 import { GRAPHQL_MAX_BODY_BYTES } from "../../shared/http/graphqlServer";
+import { EXECUTION_DEADLINE_MS } from "../../shared/http/responseBudget";
+import { createTestApi, REAL_DATA } from "../../shared/schema/__tests__/testApi";
 import { createApp } from "../app";
 
-const app = createApp({} as PrismaClient);
+// These tests never get as far as reading the data.
+const appWithoutData = () =>
+  createApp(() => {
+    throw new Error("This app has no data");
+  });
+
+const app = appWithoutData();
 
 const post = (body: string, headers: Record<string, string> = {}) =>
   app.request("/graphql", {
@@ -23,7 +31,7 @@ const bodyOfSize = (bytes: number): string => {
 };
 
 describe("Node GraphQL app", () => {
-  it("answers the health check without touching the database", async () => {
+  it("answers the health check without reading the data", async () => {
     const res = await app.request("/health");
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ ok: true });
@@ -88,30 +96,60 @@ describe("Node GraphQL app", () => {
     expect(json.errors[0]?.extensions?.code).toBe("OPERATION_TOO_LARGE");
   });
 
-  it("rejects a query deeper than the depth limit without a 5xx", async () => {
-    // The innermost `edges` sits at depth 8 (top-level fields are depth 0).
-    const res = await post(
-      JSON.stringify({
-        query:
-          "{ breeds { diseases { edges { node { breeds { edges { node { diseases { edges { cursor } } } } } } } } } }",
+  // The app has no data here, so a document that ran would fail differently.
+  it("rejects a document over the cost limit before it runs", async () => {
+    const query = `query ($size: Int) { ${Array.from(
+      { length: 20 },
+      (_, i) => `a${i}: breeds(first: $size) { nodes { size { breedIds } } }`,
+    ).join(" ")} }`;
+    const res = await post(JSON.stringify({ query, variables: { size: 2000 } }));
+    const json = (await res.json()) as {
+      errors: { message: string; extensions?: { code?: string } }[];
+    };
+    expect(json.errors[0]?.message).toMatch(/cost/);
+    expect(json.errors[0]?.extensions?.code).toBe("OPERATION_TOO_LARGE");
+  });
+
+  it("stops a document whose response would pass the size budget, on the data in data/", async () => {
+    const { dataset } = createTestApi({ dataRoot: REAL_DATA });
+    const res = await createApp(() => dataset).request("/graphql", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        query: ABUSIVE_DOCUMENTS["the texts of every breed of every color, in two languages"],
       }),
+    });
+    const json = (await res.json()) as { data?: unknown; errors: { message: string }[] };
+    expect(json.data).toBeUndefined();
+    expect(json.errors).toHaveLength(1);
+    expect(json.errors[0]?.message).toMatch(/larger than/);
+    // Building every breed's rows and snapshot takes seconds while other suites run.
+  }, 30_000);
+
+  it("rejects a query deeper than the depth limit without a 5xx", async () => {
+    // The innermost field sits at depth 8 (top-level fields are depth 0). The rule counts the
+    // document's nesting, so fields the schema lacks still show it.
+    const res = await post(
+      JSON.stringify({ query: "{ meta { a { b { c { d { e { f { g { h } } } } } } } } }" }),
     );
     expect(res.status).toBeLessThan(500);
     const json = (await res.json()) as { errors: { message: string }[] };
-    expect(json.errors[0]?.message).toMatch(/exceeds maximum operation depth/);
+    expect(json.errors.map((error) => error.message)).toContainEqual(
+      expect.stringMatching(/exceeds maximum operation depth/),
+    );
   });
 });
 
-describe("database failures", () => {
-  it("answer with a masked error that is not cached", async () => {
-    const failing = createApp({
-      breed: { findMany: () => Promise.reject(new Error("D1 down")) },
-    } as unknown as PrismaClient);
+describe("data that fails to load", () => {
+  it("answers with a masked error that is not cached", async () => {
+    const failing = createApp(() => {
+      throw new SyntaxError("Unexpected end of JSON input");
+    });
     const send = () =>
       failing.request("/graphql", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query: "{ breeds { id } }" }),
+        body: JSON.stringify({ query: "{ meta { dataVersion } }" }),
       });
     const first = await send();
     const json = (await first.json()) as {
@@ -124,6 +162,65 @@ describe("database failures", () => {
   });
 });
 
+describe("the first request's build of the snapshot", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it("does not count against the execution deadline", async () => {
+    const { dataset } = createTestApi();
+    // A build that outlasts the deadline, as the whole dataset's can on a slow machine.
+    let clock = 0;
+    vi.spyOn(Date, "now").mockImplementation(() => clock);
+    const slow = createApp(() => {
+      clock += EXECUTION_DEADLINE_MS + 1_000;
+      return dataset;
+    });
+    const res = await slow.request("/graphql", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query: '{ breed(slug: "shiba-inu") { slug } }' }),
+    });
+    expect(await res.json()).toEqual({ data: { breed: { slug: "shiba-inu" } } });
+  });
+});
+
+describe("the snapshot an app answers from", () => {
+  const { dataset } = createTestApi();
+  const post = (app: ReturnType<typeof createApp>, query: string) =>
+    app.request("/graphql", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query }),
+    });
+  // Distinct documents, so that none is answered by the response cache.
+  const DOCUMENTS = [
+    '{ breed(slug: "shiba-inu") { slug } }',
+    '{ breed(slug: "akita", locale: JA) { name } }',
+    "{ breeds(first: 1) { nodes { slug } } }",
+    "{ meta { dataVersion } colors { slug } }",
+  ];
+
+  it("is built from the data once, however many requests and fields read it", async () => {
+    const loadDataset = vi.fn(() => dataset);
+    const app = createApp(loadDataset);
+    for (const query of DOCUMENTS) expect((await post(app, query)).status).toBe(200);
+    expect(loadDataset).toHaveBeenCalledTimes(1);
+  });
+
+  it("is built again after a load that failed, and then kept", async () => {
+    let calls = 0;
+    const app = createApp(() => {
+      calls += 1;
+      if (calls === 1) throw new Error("The data could not be read");
+      return dataset;
+    });
+    for (const query of DOCUMENTS) await post(app, query);
+    expect(calls).toBe(2);
+    expect(await (await post(app, '{ breed(slug: "akita") { slug } }')).json()).toEqual({
+      data: { breed: { slug: "akita" } },
+    });
+  });
+});
+
 describe("over HTTP", () => {
   // @hono/node-server swaps in its own Response, which app.request() never shows.
   let server: ReturnType<typeof serve> | undefined;
@@ -133,7 +230,7 @@ describe("over HTTP", () => {
   });
   const listen = () =>
     new Promise<string>((resolve) => {
-      server = serve({ fetch: createApp({} as PrismaClient).fetch, port: 0 }, (info) =>
+      server = serve({ fetch: appWithoutData().fetch, port: 0 }, (info) =>
         resolve(`http://127.0.0.1:${info.port}/graphql`),
       );
     });

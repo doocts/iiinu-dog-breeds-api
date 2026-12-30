@@ -1,0 +1,29 @@
+slug: lhasa-poo
+size: small
+breedType: designer-cross
+status: existent
+coatType: curly
+bodyShape: unknown
+headShape: unknown
+legLength: unknown
+country: usa
+roles:
+  - companion
+colors:
+  - white
+  - tan
+  - black
+  - silver
+patterns:
+  - solid
+  - other
+eyeColors:
+  - unknown
+earTypes:
+  - drop
+tailTypes:
+  - unknown
+diseases:
+  - patellar-luxation
+recognitions: []
+updatedAt: "2026-12-17"

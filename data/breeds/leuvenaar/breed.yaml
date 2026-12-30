@@ -1,0 +1,26 @@
+slug: leuvenaar
+heightCm: { min: 50, max: 65 }
+weightKg: { min: 18, max: 40 }
+size: large
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: long
+country: belgium
+roles:
+  - sheep
+colors:
+  - black
+patterns:
+  - solid
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - straight
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

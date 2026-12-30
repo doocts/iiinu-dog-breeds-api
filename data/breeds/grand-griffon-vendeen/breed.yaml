@@ -1,0 +1,38 @@
+slug: grand-griffon-vendeen
+heightCm: { min: 62, max: 70 }
+weightKg: { min: 30, max: 35 }
+size: large
+breedType: purebred
+status: endangered
+coatType: wire
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: france
+roles:
+  - scent
+colors:
+  - white
+  - black
+  - fawn
+  - tan
+  - white-and-lemon
+patterns:
+  - tricolor
+  - bicolor
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "282"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-10-02"

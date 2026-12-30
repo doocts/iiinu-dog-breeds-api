@@ -1,0 +1,67 @@
+slug: shih-tzu
+heightCm: { min: 20, max: 28 }
+weightKg: { min: 4, max: 7.5 }
+lifeExpectancyYears: 12
+size: small
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: silky
+bodyShape: cobby
+headShape: brachycephalic
+legLength: short
+country: china
+roles:
+  - other
+colors:
+  - gold
+  - brown
+  - black
+  - silver
+  - white
+patterns:
+  - solid
+  - bicolor
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - curl
+diseases:
+  - brachycephalic-obstructive-airway-syndrome
+  - eye-disease
+  - cataracts
+  - progressive-retinal-atrophy
+  - intervertebral-disc-disease
+  - portosystemic-shunt
+  - hip-dysplasia
+  - allergies
+recognitions:
+  - kennelClub: akc
+    group: toy-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-7-non-sporting
+    status: recognized
+  - kennelClub: ckc
+    group: non-sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-5-tibetan-breeds
+    status: recognized
+    standardNumber: "208"
+  - kennelClub: jkc
+    group: group-9-companion-and-toy-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: non-sporting
+    status: recognized
+  - kennelClub: kc
+    group: utility
+    status: recognized
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-22"

@@ -1,0 +1,33 @@
+slug: dingo
+heightCm: { min: 48, max: 63 }
+weightKg: { min: 10, max: 20 }
+lifeExpectancyYears: 12
+size: medium
+breedType: landrace
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: australia
+roles:
+  - hunt
+colors:
+  - tan
+  - yellow
+  - cream
+  - fawn
+  - other
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

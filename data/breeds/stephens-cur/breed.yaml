@@ -1,0 +1,31 @@
+slug: stephens-cur
+heightCm: { min: 41, max: 58 }
+weightKg: { min: 16, max: 25 }
+lifeExpectancyYears: 14
+size: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: long
+country: usa
+roles:
+  - cur
+colors:
+  - black
+  - white
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - curl
+diseases: []
+recognitions:
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-10-02"

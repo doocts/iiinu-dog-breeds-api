@@ -1,0 +1,32 @@
+slug: trigg-hound
+heightCm: { min: 51, max: 61 }
+weightKg: { min: 16, max: 25 }
+size: medium
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: usa
+roles:
+  - hound
+colors:
+  - red
+  - tan
+  - other
+patterns:
+  - solid
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - other
+diseases:
+  - hip-dysplasia
+  - otitis-externa
+recognitions: []
+updatedAt: "2026-12-22"

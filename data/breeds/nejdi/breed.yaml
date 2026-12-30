@@ -1,0 +1,28 @@
+slug: nejdi
+heightCm: { min: 48, max: 66 }
+weightKg: { min: 16, max: 25 }
+size: medium
+breedType: landrace
+status: rare
+coatType: smooth
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: saudi-arabia
+roles:
+  - sight
+colors:
+  - fawn
+  - cream
+  - white
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - whip
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

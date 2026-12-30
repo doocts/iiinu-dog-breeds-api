@@ -1,0 +1,28 @@
+slug: chinese-chongqing-dog
+heightCm: { min: 35, max: 45 }
+weightKg: { min: 15, max: 25 }
+lifeExpectancyYears: 15
+size: medium
+breedType: landrace
+status: rare
+coatType: short
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: china
+roles:
+  - hound
+colors:
+  - red
+  - black
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - straight
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

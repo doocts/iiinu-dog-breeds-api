@@ -1,0 +1,310 @@
+- slug: unknown
+- slug: black
+  hexCodes: ["#1f1c1b"]
+- slug: blue
+  hexCodes: ["#6f7a86"]
+- slug: brown
+  hexCodes: ["#5c3a26"]
+- slug: cream
+  hexCodes: ["#f1e2c0"]
+- slug: fawn
+  hexCodes: ["#d2a878"]
+- slug: gold
+  hexCodes: ["#cf9a45"]
+- slug: silver
+  hexCodes: ["#b4b5b7"]
+- slug: red
+  hexCodes: ["#9c4a22"]
+- slug: tan
+  hexCodes: ["#b9814d"]
+- slug: white
+  hexCodes: ["#fbfaf6"]
+- slug: yellow
+  hexCodes: ["#e6c074"]
+- slug: other
+- slug: agouti
+  hexCodes: ["#8c7a63"]
+- slug: amber
+  hexCodes: ["#c98a3c"]
+- slug: apricot
+  hexCodes: ["#e3ab74"]
+- slug: apricot-fawn
+  hexCodes: ["#dba674"]
+- slug: badger
+  hexCodes: ["#8f867a"]
+- slug: beige
+  hexCodes: ["#dcc7a3"]
+- slug: biscuit
+  hexCodes: ["#e3c99c"]
+- slug: black-and-blue
+  hexCodes: ["#1f1c1b", "#6f7a86"]
+- slug: black-and-cream
+  hexCodes: ["#1f1c1b", "#f1e2c0"]
+- slug: black-and-gold
+  hexCodes: ["#1f1c1b", "#cf9a45"]
+- slug: black-and-grey
+  hexCodes: ["#1f1c1b", "#8e9093"]
+- slug: black-and-mahogany
+  hexCodes: ["#1f1c1b", "#6b2a1a"]
+- slug: black-and-reddish
+  hexCodes: ["#1f1c1b", "#9c4a22"]
+- slug: black-and-silver
+  hexCodes: ["#1f1c1b", "#b4b5b7"]
+- slug: black-and-tan
+  hexCodes: ["#1f1c1b", "#b9814d"]
+- slug: black-and-white
+  hexCodes: ["#1f1c1b", "#fbfaf6"]
+- slug: black-brindle
+  hexCodes: ["#2f2622"]
+- slug: black-sesame
+  hexCodes: ["#3b302a"]
+- slug: black-white-and-tan
+  hexCodes: ["#1f1c1b", "#fbfaf6", "#b9814d"]
+- slug: black-with-brindle-trim
+  hexCodes: ["#1f1c1b"]
+- slug: black-with-gray-hairs
+  hexCodes: ["#35322f"]
+- slug: blenheim
+  hexCodes: ["#a6532a"]
+- slug: blonde
+  hexCodes: ["#e8cf97"]
+- slug: blue-and-tan
+  hexCodes: ["#6f7a86", "#b9814d"]
+- slug: blue-fawn
+  hexCodes: ["#a39688"]
+- slug: blue-merle
+  hexCodes: ["#8e99a3"]
+- slug: blue-roan
+  hexCodes: ["#737c87"]
+- slug: bluetick
+  hexCodes: ["#565f6b"]
+- slug: boar-grey
+  hexCodes: ["#7f7a70"]
+- slug: brindle
+  hexCodes: ["#7a5638"]
+- slug: bronze
+  hexCodes: ["#8a6239"]
+- slug: brown-and-tan
+  hexCodes: ["#5c3a26", "#b9814d"]
+- slug: brown-and-white
+  hexCodes: ["#5c3a26", "#fbfaf6"]
+- slug: brown-roan
+  hexCodes: ["#86695a"]
+- slug: buff
+  hexCodes: ["#e0bd8a"]
+- slug: cafe-au-lait
+  hexCodes: ["#b8936c"]
+- slug: chestnut
+  hexCodes: ["#7b3f22"]
+- slug: chestnut-brown
+  hexCodes: ["#6a3b24"]
+- slug: chestnut-red
+  hexCodes: ["#8b4023"]
+- slug: chocolate-and-tan
+  hexCodes: ["#4a2c1d", "#b9814d"]
+- slug: chocolate-and-white
+  hexCodes: ["#4a2c1d", "#fbfaf6"]
+- slug: color-headed-white
+  hexCodes: ["#fbfaf6"]
+- slug: copper
+  hexCodes: ["#b0622f"]
+- slug: copper-red
+  hexCodes: ["#a4532a"]
+- slug: dark-grey
+  hexCodes: ["#55575a"]
+- slug: dark-grizzle
+  hexCodes: ["#4b4742"]
+- slug: dark-wheaten
+  hexCodes: ["#c79a5c"]
+- slug: dead-leaf
+  hexCodes: ["#a8703a"]
+- slug: dove-grey
+  hexCodes: ["#a9a7a5"]
+- slug: elephant-grey
+  hexCodes: ["#7d7d7e"]
+- slug: fawn-and-tan
+  hexCodes: ["#d2a878", "#b9814d"]
+- slug: fulvous
+  hexCodes: ["#c5823d"]
+- slug: ginger
+  hexCodes: ["#c27a3f"]
+- slug: golden-liver
+  hexCodes: ["#9a6a3a"]
+- slug: golden-red
+  hexCodes: ["#b8682f"]
+- slug: grey-and-white
+  hexCodes: ["#8e9093", "#fbfaf6"]
+- slug: grey-blue
+  hexCodes: ["#7c8791"]
+- slug: grey-brindle
+  hexCodes: ["#7d766e"]
+- slug: grey-shaded
+  hexCodes: ["#9a9a99"]
+- slug: greyish-brown
+  hexCodes: ["#7a6a5c"]
+- slug: greyish-yellow
+  hexCodes: ["#c9b88f"]
+- slug: grizzle
+  hexCodes: ["#827a70"]
+- slug: grizzle-and-tan
+  hexCodes: ["#827a70", "#b9814d"]
+- slug: hare-coat
+  hexCodes: ["#9c8466"]
+- slug: havana-brown
+  hexCodes: ["#4b2a1c"]
+- slug: hazelnut
+  hexCodes: ["#9a6b43"]
+- slug: honey
+  hexCodes: ["#d9a251"]
+- slug: iron-grey
+  hexCodes: ["#5f6265"]
+- slug: isabella
+  hexCodes: ["#c8ad8d"]
+- slug: isabella-and-tan
+  hexCodes: ["#c8ad8d", "#b9814d"]
+- slug: ivory
+  hexCodes: ["#f5ecd7"]
+- slug: ivory-white
+  hexCodes: ["#f8f2e4"]
+- slug: leaden
+  hexCodes: ["#6a6e73"]
+- slug: lemon
+  hexCodes: ["#f0d98c"]
+- slug: lemon-belton
+  hexCodes: ["#f0d98c"]
+- slug: light-grey
+  hexCodes: ["#c9cacb"]
+- slug: lilac
+  hexCodes: ["#a99a9c"]
+- slug: liver
+  hexCodes: ["#5e3423"]
+- slug: liver-and-tan
+  hexCodes: ["#5e3423", "#b9814d"]
+- slug: liver-and-white
+  hexCodes: ["#5e3423", "#fbfaf6"]
+- slug: liver-belton
+  hexCodes: ["#5e3423"]
+- slug: liver-red
+  hexCodes: ["#7c3d24"]
+- slug: liver-roan
+  hexCodes: ["#846459"]
+- slug: liver-white-and-tan
+  hexCodes: ["#5e3423", "#fbfaf6", "#b9814d"]
+- slug: mahogany
+  hexCodes: ["#6b2a1a"]
+- slug: mantle
+  hexCodes: ["#1f1c1b"]
+- slug: mouse-grey
+  hexCodes: ["#8b8680"]
+- slug: mustard
+  hexCodes: ["#c99a3a"]
+- slug: orange
+  hexCodes: ["#d98a43"]
+- slug: orange-belton
+  hexCodes: ["#d98a43"]
+- slug: orange-roan
+  hexCodes: ["#dba877"]
+- slug: pale-ivory
+  hexCodes: ["#f9f3e3"]
+- slug: pale-yellow
+  hexCodes: ["#f3e3b3"]
+- slug: parti-color
+  hexCodes: ["#fbfaf6"]
+- slug: pepper
+  hexCodes: ["#5a5855"]
+- slug: piebald
+  hexCodes: ["#fbfaf6"]
+- slug: pied
+  hexCodes: ["#fbfaf6"]
+- slug: pink
+  hexCodes: ["#e8bfb3"]
+- slug: red-and-tan
+  hexCodes: ["#9c4a22", "#b9814d"]
+- slug: red-and-white
+  hexCodes: ["#9c4a22", "#fbfaf6"]
+- slug: red-gold
+  hexCodes: ["#b96f33"]
+- slug: red-grizzle
+  hexCodes: ["#a0694a"]
+- slug: red-merle
+  hexCodes: ["#b07a5c"]
+- slug: red-sesame
+  hexCodes: ["#9a5530"]
+- slug: red-wheaten
+  hexCodes: ["#cf9560"]
+- slug: reddish-brown
+  hexCodes: ["#7f4527"]
+- slug: redtick
+  hexCodes: ["#a55f3f"]
+- slug: roan
+  hexCodes: ["#8d8583"]
+- slug: roe-grey
+  hexCodes: ["#8d8172"]
+- slug: ruby
+  hexCodes: ["#8e3a1e"]
+- slug: russet
+  hexCodes: ["#94492a"]
+- slug: sable
+  hexCodes: ["#8b6239"]
+- slug: sable-and-white
+  hexCodes: ["#8b6239", "#fbfaf6"]
+- slug: sable-merle
+  hexCodes: ["#a38a70"]
+- slug: salt-and-pepper
+  hexCodes: ["#d9d7d2", "#3a3836"]
+- slug: sandy
+  hexCodes: ["#dcbc8a"]
+- slug: seal
+  hexCodes: ["#2b1d19"]
+- slug: sesame
+  hexCodes: ["#7c5a3f"]
+- slug: shower-of-hail
+  hexCodes: ["#a9603c"]
+- slug: silver-fawn
+  hexCodes: ["#cbb79c"]
+- slug: silver-tipped
+  hexCodes: ["#a5a6a8"]
+- slug: slate-colored
+  hexCodes: ["#5d6872"]
+- slug: slate-grey
+  hexCodes: ["#69727b"]
+- slug: smoke-colored
+  hexCodes: ["#77757a"]
+- slug: stag-red
+  hexCodes: ["#a5552d"]
+- slug: steel-grey
+  hexCodes: ["#6c747b"]
+- slug: straw
+  hexCodes: ["#e6d199"]
+- slug: tan-and-white
+  hexCodes: ["#b9814d", "#fbfaf6"]
+- slug: tricolor
+  hexCodes: ["#1f1c1b"]
+- slug: tricolor-with-ticking
+  hexCodes: ["#1f1c1b"]
+- slug: wheaten
+  hexCodes: ["#e2c28c"]
+- slug: white-and-biscuit
+  hexCodes: ["#fbfaf6", "#e3c99c"]
+- slug: white-and-brindle
+  hexCodes: ["#fbfaf6", "#7a5638"]
+- slug: white-and-gold
+  hexCodes: ["#fbfaf6", "#cf9a45"]
+- slug: white-and-lemon
+  hexCodes: ["#fbfaf6", "#f0d98c"]
+- slug: white-and-orange
+  hexCodes: ["#fbfaf6", "#d98a43"]
+- slug: white-beige
+  hexCodes: ["#efe6d4"]
+- slug: wild-boar
+  hexCodes: ["#6b5a49"]
+- slug: wolf
+  hexCodes: ["#857d72"]
+- slug: wolf-grey
+  hexCodes: ["#8a8986"]
+- slug: wolf-sable
+  hexCodes: ["#7a6a58"]
+- slug: yellow-and-black
+  hexCodes: ["#e6c074", "#1f1c1b"]
+- slug: yellow-grey
+  hexCodes: ["#bfb08c"]

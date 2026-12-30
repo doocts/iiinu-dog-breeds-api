@@ -1,0 +1,29 @@
+slug: can-de-palleiro
+heightCm: { min: 57, max: 65 }
+weightKg: { min: 25, max: 38 }
+lifeExpectancyYears: 13
+size: large
+breedType: purebred
+status: endangered
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: spain
+roles:
+  - sheep
+colors:
+  - fawn
+  - other
+  - black
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,30 @@
+slug: altman-white-english-bulldog
+heightCm: { min: 38, max: 53 }
+weightKg: { min: 23, max: 36 }
+size: large
+breedType: purebred
+status: rare
+coatType: smooth
+bodyShape: cobby
+headShape: brachycephalic
+legLength: short
+country: usa
+roles:
+  - mastiff
+colors:
+  - white
+  - fawn
+  - red
+  - tan
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - folded
+tailTypes:
+  - dock
+diseases:
+  - brachycephalic-obstructive-airway-syndrome
+recognitions: []
+updatedAt: "2026-10-02"

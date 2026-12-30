@@ -1,0 +1,33 @@
+slug: askal
+heightCm: { min: 58, max: 70 }
+weightKg: { min: 16, max: 29 }
+size: medium
+breedType: landrace
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: philippines
+roles:
+  - other
+colors:
+  - black
+  - brown
+  - white
+  - red
+  - silver
+  - cream
+patterns:
+  - solid
+  - brindle
+  - spot
+eyeColors:
+  - brown
+earTypes:
+  - other
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

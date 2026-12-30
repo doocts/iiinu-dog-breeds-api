@@ -1,0 +1,16 @@
+unknown:
+  name: Unknown
+long:
+  name: Long-legged
+  description: |-
+    Refers to dog breeds with long legs that are proportionally longer compared to their body. Includes sighthound breeds like Greyhounds and Salukis.
+moderate:
+  name: Moderate-legged
+  description: |-
+    Refers to dog breeds with legs of moderate length that are in proportion to their body. This shape is commonly seen in many dog breeds.
+short:
+  name: Short-legged
+  description: |-
+    Refers to dog breeds with short legs that are proportionally shorter compared to their body. Includes short-legged breeds like Dachshunds and Corgis.
+other:
+  name: Other

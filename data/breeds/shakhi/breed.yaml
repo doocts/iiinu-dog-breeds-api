@@ -1,0 +1,32 @@
+slug: shakhi
+heightCm: { min: 45, max: 56 }
+weightKg: { min: 15, max: 25 }
+size: medium
+breedType: landrace
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: china
+roles:
+  - mastiff
+colors:
+  - black
+  - brown
+  - tan
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - other
+diseases:
+  - hip-dysplasia
+  - eye-disease
+  - skin-disease
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,34 @@
+slug: majestic-tree-hound
+heightCm: { min: 62, max: 76 }
+weightKg: { min: 34, max: 50 }
+size: large
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: usa
+roles:
+  - tree
+colors:
+  - black
+  - blue
+  - white
+  - tan
+patterns:
+  - solid
+  - tan
+  - other
+  - ticked
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - other
+diseases:
+  - hip-dysplasia
+  - otitis-externa
+recognitions: []
+updatedAt: "2026-12-17"

@@ -1,0 +1,42 @@
+slug: bedouin-shepherd-dog
+heightCm: { min: 45, max: 60 }
+weightKg: { min: 18, max: 25 }
+lifeExpectancyYears: 12
+size: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: square
+headShape: dolichocephalic
+legLength: moderate
+country: israel
+roles:
+  - sheep
+colors:
+  - fawn
+  - gold
+  - red
+  - cream
+  - brown
+  - white
+  - black
+patterns:
+  - solid
+  - spot
+  - bicolor
+  - piebald
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases:
+  - hip-dysplasia
+  - eye-disease
+  - hypothyroidism
+recognitions:
+  - kennelClub: akc
+    group: herding-group
+    status: recognized
+updatedAt: "2026-12-22"

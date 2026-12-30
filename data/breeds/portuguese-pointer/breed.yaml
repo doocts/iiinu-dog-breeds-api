@@ -1,0 +1,42 @@
+slug: portuguese-pointer
+heightCm: { min: 50, max: 60 }
+weightKg: { min: 16, max: 27 }
+lifeExpectancyYears: 13
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: portugal
+roles:
+  - pointer
+colors:
+  - yellow
+  - white
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - dock
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: fci
+    group: section-1-continental-pointing-dogs
+    status: recognized
+    standardNumber: "187"
+  - kennelClub: kc
+    group: gundog
+    status: recognized
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-10-02"

@@ -1,0 +1,35 @@
+slug: estonian-hound
+heightCm: { min: 46, max: 52 }
+weightKg: { min: 15, max: 20 }
+size: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: estonia
+roles:
+  - scent
+colors:
+  - black
+  - white
+  - tan
+  - red
+patterns:
+  - tricolor
+  - bicolor
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: group-6-scent-hounds-and-related-breeds
+    status: provisional
+    standardNumber: "366"
+updatedAt: "2026-12-17"

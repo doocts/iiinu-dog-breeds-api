@@ -1,0 +1,49 @@
+slug: greenland-dog
+heightCm: { min: 55, max: 70 }
+weightKg: { min: 30, max: 32 }
+size: large
+kennelClubSize: large
+breedType: purebred
+status: rare
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: greenland
+roles:
+  - sled
+colors:
+  - fawn
+  - black
+  - other
+  - black-and-tan
+  - black-and-white
+patterns:
+  - other
+  - bicolor
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - curl
+  - brush
+diseases: []
+recognitions:
+  - kennelClub: ckc
+    group: working-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-nordic-sledge-dogs
+    status: recognized
+    standardNumber: "274"
+  - kennelClub: jkc
+    group: group-5-spitz-and-primitive-types
+    status: recognized
+  - kennelClub: kc
+    group: working
+    status: recognized
+  - kennelClub: ukc
+    group: northern-breed
+    status: recognized
+updatedAt: "2026-12-20"

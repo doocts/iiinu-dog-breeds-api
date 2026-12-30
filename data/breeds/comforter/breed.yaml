@@ -1,0 +1,31 @@
+slug: comforter
+size: small
+breedType: purebred
+status: extinct
+coatType: long
+bodyShape: unknown
+headShape: unknown
+legLength: unknown
+country: united-kingdom
+roles:
+  - spaniel
+colors:
+  - black
+  - brown
+  - red
+  - white
+  - tan
+patterns:
+  - solid
+  - bicolor
+  - tricolor
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - unknown
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

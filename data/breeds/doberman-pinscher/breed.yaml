@@ -1,0 +1,63 @@
+slug: doberman-pinscher
+heightCm: { min: 63, max: 72 }
+weightKg: { min: 32, max: 45 }
+lifeExpectancyYears: 10
+size: large
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: square
+headShape: dolichocephalic
+legLength: moderate
+country: germany
+roles:
+  - work
+colors:
+  - black
+  - red
+  - blue
+  - fawn
+patterns:
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - drop
+  - cropped
+tailTypes:
+  - dock
+  - saber
+diseases:
+  - dilated-cardiomyopathy
+  - von-willebrand-disease
+  - hip-dysplasia
+  - gastric-dilatation-volvulus
+  - color-dilution-alopecia
+recognitions:
+  - kennelClub: akc
+    group: working-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-6-utility
+    status: recognized
+  - kennelClub: ckc
+    group: working-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-pinscher-and-schnauzer-type
+    status: recognized
+    standardNumber: "143"
+  - kennelClub: jkc
+    group: group-2-pinscher-and-schnauzer-molossoid-swiss-mountain-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: utility
+    status: recognized
+  - kennelClub: kc
+    group: working
+    status: recognized
+  - kennelClub: ukc
+    group: guardian-dog
+    status: recognized
+updatedAt: "2026-12-20"

@@ -1,0 +1,44 @@
+slug: romanian-mioritic-shepherd-dog
+heightCm: { min: 65, max: 75 }
+weightKg: { min: 45, max: 70 }
+lifeExpectancyYears: 13
+size: giant
+kennelClubSize: giant
+breedType: purebred
+status: existent
+coatType: long
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: romania
+roles:
+  - livestock
+colors:
+  - white
+  - cream
+  - silver
+patterns:
+  - solid
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - straight
+diseases:
+  - hip-dysplasia
+  - skin-disease
+  - eye-disease
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: fci
+    group: section-1-sheepdogs
+    status: recognized
+    standardNumber: "349"
+  - kennelClub: ukc
+    group: herding-dog
+    status: recognized
+updatedAt: "2026-10-02"

@@ -1,0 +1,37 @@
+slug: treeing-walker-coonhound
+heightCm: { min: 51, max: 69 }
+weightKg: { min: 23, max: 32 }
+lifeExpectancyYears: 12
+size: large
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: usa
+roles:
+  - scent
+colors:
+  - black
+  - tan
+  - white
+patterns:
+  - tricolor
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - unknown
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: hound-group
+    status: recognized
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-10-02"

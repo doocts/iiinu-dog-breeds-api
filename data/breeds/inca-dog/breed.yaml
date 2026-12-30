@@ -1,0 +1,24 @@
+slug: inca-dog
+size: unknown
+breedType: landrace
+status: unknown
+coatType: unknown
+bodyShape: unknown
+headShape: unknown
+legLength: short
+country: peru
+roles:
+  - herding
+colors:
+  - yellow
+patterns:
+  - unknown
+eyeColors:
+  - unknown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

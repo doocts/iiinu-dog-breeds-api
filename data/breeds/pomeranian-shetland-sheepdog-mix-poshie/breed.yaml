@@ -1,0 +1,42 @@
+slug: pomeranian-shetland-sheepdog-mix-poshie
+heightCm: { min: 23, max: 36 }
+weightKg: { min: 4, max: 11 }
+lifeExpectancyYears: 12
+size: small
+breedType: designer-cross
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: usa
+roles:
+  - sheep
+colors:
+  - black
+  - blue
+  - brown
+  - cream
+  - fawn
+  - gold
+  - silver
+  - red
+  - tan
+  - white
+patterns:
+  - solid
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases:
+  - hip-dysplasia
+  - patellar-luxation
+  - progressive-retinal-atrophy
+  - hypothyroidism
+recognitions: []
+updatedAt: "2026-10-02"

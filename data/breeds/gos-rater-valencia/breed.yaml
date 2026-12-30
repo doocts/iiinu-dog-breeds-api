@@ -1,0 +1,35 @@
+slug: gos-rater-valencia
+heightCm: { min: 29, max: 40 }
+weightKg: { min: 4, max: 8 }
+lifeExpectancyYears: 14
+size: small
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: square
+headShape: mesocephalic
+legLength: short
+country: spain
+roles:
+  - terrier
+colors:
+  - black
+  - brown
+  - tan
+  - white
+patterns:
+  - tricolor
+  - bicolor
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - dock
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: group-3-terriers
+    status: provisional
+    standardNumber: "370"
+updatedAt: "2026-10-02"

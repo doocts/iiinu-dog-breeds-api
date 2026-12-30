@@ -1,0 +1,57 @@
+slug: bordeaux-mastiff
+heightCm: { min: 58, max: 69 }
+weightKg: { min: 45, max: 68 }
+lifeExpectancyYears: 9
+size: giant
+kennelClubSize: giant
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: brachycephalic
+legLength: moderate
+country: france
+roles:
+  - guard
+colors:
+  - fawn
+  - red
+patterns:
+  - solid
+  - mask
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - straight
+diseases:
+  - hip-dysplasia
+  - dermatitis
+recognitions:
+  - kennelClub: akc
+    group: working-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-6-utility
+    status: recognized
+  - kennelClub: ckc
+    group: working-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-2-molossian-type
+    status: recognized
+    standardNumber: "116"
+  - kennelClub: jkc
+    group: group-2-pinscher-and-schnauzer-molossoid-swiss-mountain-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: utility
+    status: recognized
+  - kennelClub: kc
+    group: working
+    status: recognized
+  - kennelClub: ukc
+    group: guardian-dog
+    status: recognized
+updatedAt: "2026-12-19"

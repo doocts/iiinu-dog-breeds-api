@@ -1,0 +1,57 @@
+slug: lancashire-heeler
+heightCm: { min: 25, max: 30 }
+weightKg: { min: 6, max: 8 }
+lifeExpectancyYears: 15.4
+size: small
+kennelClubSize: small
+breedType: purebred
+status: endangered
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: short
+country: united-kingdom
+roles:
+  - cattle
+colors:
+  - black
+  - tan
+  - brown
+  - black-and-tan
+  - liver-and-tan
+patterns:
+  - bicolor
+  - tan
+eyeColors:
+  - other
+earTypes:
+  - prick
+  - semi-prick
+tailTypes:
+  - curl
+diseases:
+  - collie-eye-anomaly
+  - lens-luxation
+  - persistent-pupillary-membranes
+  - patellar-luxation
+recognitions:
+  - kennelClub: akc
+    group: herding-group
+    status: recognized
+  - kennelClub: ckc
+    group: miscellaneous-and-other-breeds
+    status: recognized
+  - kennelClub: fci
+    group: section-1-sheepdogs
+    status: provisional
+    standardNumber: "360"
+  - kennelClub: jkc
+    group: group-1-sheepdogs-and-cattle-dogs
+    status: recognized
+  - kennelClub: kc
+    group: pastoral
+    status: recognized
+  - kennelClub: ukc
+    group: herding-dog
+    status: recognized
+updatedAt: "2026-12-19"

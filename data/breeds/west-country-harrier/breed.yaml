@@ -1,0 +1,27 @@
+slug: west-country-harrier
+lifeExpectancyYears: 12
+size: medium
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: other
+headShape: mesocephalic
+legLength: other
+country: united-kingdom
+roles:
+  - hound
+colors:
+  - white
+  - cream
+  - yellow
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,66 @@
+slug: american-staffordshire-terrier
+heightCm: { min: 43, max: 48 }
+weightKg: { min: 18, max: 32 }
+lifeExpectancyYears: 12.5
+size: large
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: smooth
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: usa
+roles:
+  - terrier
+colors:
+  - black
+  - blue
+  - fawn
+  - red
+  - white
+  - liver
+  - black-and-tan
+  - black-and-white
+patterns:
+  - solid
+  - brindle
+  - parti
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - rose
+  - semi-prick
+  - cropped
+tailTypes:
+  - straight
+diseases:
+  - hip-dysplasia
+  - allergies
+  - demodicosis
+  - elbow-dysplasia
+  - congenital-heart-disease
+  - cataracts
+  - cancer
+recognitions:
+  - kennelClub: akc
+    group: terrier-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-2-terriers
+    status: recognized
+  - kennelClub: ckc
+    group: terriers
+    status: recognized
+  - kennelClub: fci
+    group: section-3-bull-type-terriers
+    status: recognized
+    standardNumber: "286"
+  - kennelClub: jkc
+    group: group-3-terriers
+    status: recognized
+  - kennelClub: nzkc
+    group: terriers
+    status: recognized
+updatedAt: "2026-12-22"

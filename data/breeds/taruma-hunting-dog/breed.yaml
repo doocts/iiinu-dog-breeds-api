@@ -1,0 +1,27 @@
+slug: taruma-hunting-dog
+heightCm: { min: 45, max: 60 }
+weightKg: { min: 15, max: 30 }
+size: medium
+breedType: landrace
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: brazil
+roles:
+  - hunt
+colors:
+  - black
+  - white
+patterns:
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - whip
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

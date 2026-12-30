@@ -1,0 +1,29 @@
+slug: circassian-orloff-wolfhound
+heightCm: { min: 70, max: 85 }
+weightKg: { min: 35, max: 50 }
+size: large
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: russia
+roles:
+  - sight
+colors:
+  - unknown
+patterns:
+  - unknown
+eyeColors:
+  - brown
+earTypes:
+  - semi-prick
+tailTypes:
+  - whip
+diseases:
+  - hip-dysplasia
+  - dilated-cardiomyopathy
+  - gastric-dilatation-volvulus
+recognitions: []
+updatedAt: "2026-12-22"

@@ -1,0 +1,68 @@
+slug: lowchen
+heightCm: { min: 28, max: 35 }
+weightKg: { min: 4.5, max: 8.1 }
+lifeExpectancyYears: 15
+size: small
+kennelClubSize: small
+breedType: purebred
+status: rare
+coatType: long
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: france
+roles:
+  - companion
+colors:
+  - black
+  - blue
+  - brown
+  - cream
+  - fawn
+  - gold
+  - red
+  - silver
+  - tan
+  - white
+patterns:
+  - solid
+  - bicolor
+  - parti
+  - brindle
+eyeColors:
+  - brown
+  - black
+earTypes:
+  - drop
+tailTypes:
+  - sickle
+  - plume
+diseases:
+  - patellar-luxation
+recognitions:
+  - kennelClub: akc
+    group: non-sporting-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-1-toys
+    status: recognized
+  - kennelClub: ckc
+    group: non-sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-bichons-and-related-breeds
+    status: recognized
+    standardNumber: "233"
+  - kennelClub: jkc
+    group: group-9-companion-and-toy-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: toys
+    status: recognized
+  - kennelClub: kc
+    group: toy
+    status: recognized
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-20"

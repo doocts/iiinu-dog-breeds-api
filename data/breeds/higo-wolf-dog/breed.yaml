@@ -1,0 +1,26 @@
+slug: higo-wolf-dog
+weightKg: { min: 44, max: 51 }
+size: giant
+breedType: landrace
+status: endangered
+coatType: short
+bodyShape: other
+headShape: other
+legLength: other
+country: japan
+roles:
+  - hunt
+colors:
+  - yellow
+  - silver
+patterns:
+  - solid
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

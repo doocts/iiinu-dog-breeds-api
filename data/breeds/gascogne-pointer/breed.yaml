@@ -1,0 +1,43 @@
+slug: gascogne-pointer
+heightCm: { min: 58, max: 69 }
+weightKg: { min: 25, max: 32 }
+lifeExpectancyYears: 14
+size: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: france
+roles:
+  - pointer
+colors:
+  - white
+  - brown
+  - tan
+patterns:
+  - roan
+  - parti
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - dock
+diseases:
+  - hip-dysplasia
+  - otitis-externa
+recognitions:
+  - kennelClub: ckc
+    group: sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-continental-pointing-dogs
+    status: recognized
+    standardNumber: "133"
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-20"

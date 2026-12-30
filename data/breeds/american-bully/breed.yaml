@@ -1,0 +1,47 @@
+slug: american-bully
+heightCm: { min: 41, max: 51 }
+weightKg: { min: 18, max: 38.6 }
+size: large
+breedType: purebred
+status: existent
+coatType: smooth
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: usa
+roles:
+  - companion
+colors:
+  - black
+  - blue
+  - brown
+  - fawn
+  - red
+  - white
+  - brindle
+patterns:
+  - solid
+  - brindle
+  - piebald
+  - tricolor
+  - tan
+eyeColors:
+  - brown
+  - amber
+  - hazel
+earTypes:
+  - rose
+  - semi-prick
+  - cropped
+tailTypes:
+  - straight
+  - crank
+  - pump
+diseases:
+  - hip-dysplasia
+  - ichthyosis
+recognitions:
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-22"

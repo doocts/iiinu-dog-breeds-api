@@ -1,0 +1,50 @@
+slug: karelian-bear-dog
+heightCm: { min: 49, max: 60 }
+weightKg: { min: 17, max: 28 }
+lifeExpectancyYears: 11
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: finland
+roles:
+  - hunt
+colors:
+  - black
+  - white
+patterns:
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases:
+  - chondrodysplasia
+  - pituitary-dwarfism
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: ankc
+    group: group-7-non-sporting
+    status: recognized
+  - kennelClub: ckc
+    group: working-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-2-nordic-hunting-dogs
+    status: recognized
+    standardNumber: "048"
+  - kennelClub: nzkc
+    group: non-sporting
+    status: recognized
+  - kennelClub: ukc
+    group: northern-breed
+    status: recognized
+updatedAt: "2026-12-19"

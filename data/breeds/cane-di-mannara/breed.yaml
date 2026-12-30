@@ -1,0 +1,33 @@
+slug: cane-di-mannara
+heightCm: { min: 59 }
+size: large
+breedType: purebred
+status: endangered
+coatType: wavy
+bodyShape: unknown
+headShape: mesocephalic
+legLength: unknown
+country: italy
+roles:
+  - livestock
+colors:
+  - fawn
+  - cream
+  - black
+  - black-and-tan
+  - silver
+  - liver
+  - white
+patterns:
+  - solid
+  - brindle
+  - piebald
+eyeColors:
+  - unknown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases: []
+recognitions: []
+updatedAt: "2026-12-17"

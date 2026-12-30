@@ -1,0 +1,34 @@
+slug: huslia-husky
+heightCm: { min: 58, max: 66 }
+weightKg: { min: 20, max: 32 }
+lifeExpectancyYears: 12
+size: large
+breedType: landrace
+status: rare
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: usa
+roles:
+  - sled
+colors:
+  - black
+  - white
+  - silver
+  - other
+patterns:
+  - other
+eyeColors:
+  - blue
+  - brown
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - squirrel
+diseases:
+  - hip-dysplasia
+  - eye-disease
+recognitions: []
+updatedAt: "2026-12-22"

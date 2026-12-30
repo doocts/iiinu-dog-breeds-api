@@ -1,0 +1,28 @@
+slug: sioux-dog
+heightCm: { min: 56, max: 71 }
+weightKg: { min: 27, max: 41 }
+lifeExpectancyYears: 14
+size: large
+breedType: landrace
+status: rare
+coatType: short
+bodyShape: other
+headShape: other
+legLength: moderate
+country: usa
+roles:
+  - hunt
+colors:
+  - white
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - whip
+diseases:
+  - hip-dysplasia
+recognitions: []
+updatedAt: "2026-10-02"

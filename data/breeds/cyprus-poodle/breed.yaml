@@ -1,0 +1,30 @@
+slug: cyprus-poodle
+heightCm: { min: 45, max: 60 }
+weightKg: { min: 15, max: 30 }
+size: medium
+breedType: landrace
+status: endangered
+coatType: curly
+bodyShape: other
+headShape: other
+legLength: moderate
+country: cyprus
+roles:
+  - terrier
+colors:
+  - black
+  - brown
+  - white
+patterns:
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - drop
+diseases:
+  - otitis-externa
+  - cataracts
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,35 @@
+slug: stumpy-tail-smithfield-cattle-dog
+heightCm: { min: 43, max: 51 }
+weightKg: { min: 16, max: 23 }
+lifeExpectancyYears: 14
+size: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: australia
+roles:
+  - cattle
+colors:
+  - blue
+  - red
+patterns:
+  - ticked
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - bob
+diseases:
+  - hip-dysplasia
+recognitions:
+  - kennelClub: ankc
+    group: group-5-working-dogs
+    status: recognized
+  - kennelClub: ukc
+    group: herding-dog
+    status: recognized
+updatedAt: "2026-12-20"

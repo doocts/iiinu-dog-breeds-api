@@ -1,0 +1,12 @@
+unknown:
+  name: 不明
+giant:
+  name: 超大型犬
+large:
+  name: 大型犬
+medium:
+  name: 中型犬
+small:
+  name: 小型犬
+toy:
+  name: 超小型犬

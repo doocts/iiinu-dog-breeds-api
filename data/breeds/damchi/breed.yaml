@@ -1,0 +1,37 @@
+slug: damchi
+heightCm: { min: 33, max: 43 }
+weightKg: { min: 4, max: 13 }
+size: small
+breedType: landrace
+status: rare
+coatType: silky
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: bhutan
+roles:
+  - other
+colors:
+  - black
+  - tan
+  - fawn
+  - white
+  - other
+patterns:
+  - solid
+  - bicolor
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - curl
+diseases:
+  - hip-dysplasia
+  - hypoglycemia
+  - brachycephalic-obstructive-airway-syndrome
+  - epilepsy
+  - dental-disease
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,69 @@
+slug: cane-corso
+heightCm: { min: 58, max: 70 }
+weightKg: { min: 40, max: 50 }
+lifeExpectancyYears: 9.3
+size: giant
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: brachycephalic
+legLength: moderate
+country: italy
+roles:
+  - mastiff
+colors:
+  - black
+  - silver
+  - fawn
+  - red
+  - dark-wheaten
+patterns:
+  - solid
+  - brindle
+  - mask
+eyeColors:
+  - brown
+earTypes:
+  - drop
+  - cropped
+tailTypes:
+  - dock
+  - straight
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - patellar-luxation
+  - retinal-dysplasia
+  - demodicosis
+  - ectropion
+  - entropion
+  - gastric-dilatation-volvulus
+  - hypothyroidism
+  - epilepsy
+  - cherry-eye
+recognitions:
+  - kennelClub: akc
+    group: working-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-6-utility
+    status: recognized
+  - kennelClub: ckc
+    group: miscellaneous-and-other-breeds
+    status: recognized
+  - kennelClub: fci
+    group: section-2-molossian-type
+    status: recognized
+    standardNumber: "343"
+  - kennelClub: jkc
+    group: group-2-pinscher-and-schnauzer-molossoid-swiss-mountain-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: utility
+    status: recognized
+  - kennelClub: ukc
+    group: guardian-dog
+    status: recognized
+updatedAt: "2026-12-22"

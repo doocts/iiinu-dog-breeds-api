@@ -1,0 +1,448 @@
+unknown:
+  name: Unknown
+africa-continent:
+  name: Africa Continent
+asia-continent:
+  name: Asia Continent
+australia-continent:
+  name: Australia Continent
+europe-continent:
+  name: Europe Continent
+north-america-continent:
+  name: North America Continent
+south-america-continent:
+  name: South America Continent
+north-africa:
+  name: North Africa
+west-africa:
+  name: West Africa
+central-africa:
+  name: Central Africa
+east-africa:
+  name: East Africa
+southern-africa:
+  name: Southern Africa
+middle-east:
+  name: Middle East
+east-asia:
+  name: East Asia
+southeast-asia:
+  name: Southeast Asia
+south-asia:
+  name: South Asia
+central-asia:
+  name: Central Asia
+west-europe:
+  name: Western Europe
+central-europe:
+  name: Central Europe
+east-europe:
+  name: Eastern Europe
+north-europe:
+  name: Northern Europe
+south-europe:
+  name: Southern Europe
+north-america:
+  name: North America
+central-america:
+  name: Central America
+caribbean:
+  name: Caribbean region
+andean:
+  name: Andean region
+brazil-plata:
+  name: Brazil-Plata region
+amazon:
+  name: Amazon basin region
+afghanistan:
+  name: Afghanistan
+albania:
+  name: Albania
+algeria:
+  name: Algeria
+andorra:
+  name: Andorra
+angola:
+  name: Angola
+antigua-barbuda:
+  name: Antigua and Barbuda
+argentina:
+  name: Argentina
+armenia:
+  name: Armenia
+australia:
+  name: Australia
+austria:
+  name: Austria
+azerbaijan:
+  name: Azerbaijan
+bahamas:
+  name: Bahamas
+bahrain:
+  name: Bahrain
+bangladesh:
+  name: Bangladesh
+barbados:
+  name: Barbados
+belarus:
+  name: Belarus
+belgium:
+  name: Belgium
+belize:
+  name: Belize
+benin:
+  name: Benin
+bhutan:
+  name: Bhutan
+bolivia:
+  name: Bolivia (Plurinational State of)
+bosnia-herzegovina:
+  name: Bosnia and Herzegovina
+botswana:
+  name: Botswana
+brazil:
+  name: Brazil
+brunei:
+  name: Brunei Darussalam
+bulgaria:
+  name: Bulgaria
+burkina:
+  name: Burkina Faso
+burundi:
+  name: Burundi
+cabo-verde:
+  name: Cabo Verde
+cambodia:
+  name: Cambodia
+cameroon:
+  name: Cameroon
+canada:
+  name: Canada
+central-african-republic:
+  name: Central African Republic
+chad:
+  name: Chad
+chile:
+  name: Chile
+china:
+  name: China
+colombia:
+  name: Colombia
+comoros:
+  name: Comoros
+congo:
+  name: Congo
+costa-rica:
+  name: Costa Rica
+cote-divoire:
+  name: Cote D'Ivoire
+croatia:
+  name: Croatia
+cuba:
+  name: Cuba
+cyprus:
+  name: Cyprus
+czechia:
+  name: Czech Republic
+north-korea:
+  name: Democratic People's Republic of Korea
+dr-congo:
+  name: Democratic Republic of the Congo
+denmark:
+  name: Denmark
+djibouti:
+  name: Djibouti
+dominica:
+  name: Dominica
+dominican-republic:
+  name: Dominican Republic
+ecuador:
+  name: Ecuador
+egypt:
+  name: Egypt
+el-salvador:
+  name: El Salvador
+equatorial-guinea:
+  name: Equatorial Guinea
+eritrea:
+  name: Eritrea
+estonia:
+  name: Estonia
+eswatini:
+  name: Eswatini
+ethiopia:
+  name: Ethiopia
+fiji:
+  name: Fiji
+finland:
+  name: Finland
+france:
+  name: France
+gabon:
+  name: Gabon
+gambia:
+  name: Gambia (Republic of the)
+georgia:
+  name: Georgia
+germany:
+  name: Germany
+ghana:
+  name: Ghana
+greece:
+  name: Greece
+grenada:
+  name: Grenada
+guatemala:
+  name: Guatemala
+guinea:
+  name: Guinea
+guinea-bissau:
+  name: Guinea Bissau
+guyana:
+  name: Guyana
+haiti:
+  name: Haiti
+honduras:
+  name: Honduras
+hungary:
+  name: Hungary
+iceland:
+  name: Iceland
+india:
+  name: India
+indonesia:
+  name: Indonesia
+iran:
+  name: Iran(Islamic Republic of)
+iraq:
+  name: Iraq
+ireland:
+  name: Ireland
+israel:
+  name: Israel
+italy:
+  name: Italy
+jamaica:
+  name: Jamaica
+japan:
+  name: Japan
+jordan:
+  name: Jordan
+kazakhstan:
+  name: Kazakhstan
+kenya:
+  name: Kenya
+kiribati:
+  name: Kiribati
+kuwait:
+  name: Kuwait
+kyrgyzstan:
+  name: Kyrgyzstan
+laos:
+  name: Lao People's Democratic Republic
+latvia:
+  name: Latvia
+lebanon:
+  name: Lebanon
+lesotho:
+  name: Lesotho
+liberia:
+  name: Liberia
+libya:
+  name: Libya
+liechtenstein:
+  name: Liechtenstein
+lithuania:
+  name: Lithuania
+luxembourg:
+  name: Luxembourg
+madagascar:
+  name: Madagascar
+malawi:
+  name: Malawi
+malaysia:
+  name: Malaysia
+maldives:
+  name: Maldives
+mali:
+  name: Mali
+malta:
+  name: Malta
+marshall-islands:
+  name: Marshall Islands
+mauritania:
+  name: Mauritania
+mauritius:
+  name: Mauritius
+mexico:
+  name: Mexico
+micronesia:
+  name: Micronesia(Federated States of)
+monaco:
+  name: Monaco
+mongolia:
+  name: Mongolia
+montenegro:
+  name: Montenegro
+morocco:
+  name: Morocco
+mozambique:
+  name: Mozambique
+myanmar:
+  name: Myanmar
+namibia:
+  name: Namibia
+nauru:
+  name: Nauru
+nepal:
+  name: Nepal
+netherlands:
+  name: Netherlands
+new-zealand:
+  name: New Zealand
+nicaragua:
+  name: Nicaragua
+niger:
+  name: Niger
+nigeria:
+  name: Nigeria
+north-macedonia:
+  name: North Macedonia
+norway:
+  name: Norway
+oman:
+  name: Oman
+pakistan:
+  name: Pakistan
+palau:
+  name: Palau
+panama:
+  name: Panama
+papua-new-guinea:
+  name: Papua New Guinea
+paraguay:
+  name: Paraguay
+peru:
+  name: Peru
+philippines:
+  name: Philippines
+poland:
+  name: Poland
+portugal:
+  name: Portugal
+qatar:
+  name: Qatar
+korea:
+  name: Republic of Korea
+moldova:
+  name: Republic of Moldova
+romania:
+  name: Romania
+russia:
+  name: Russian Federation
+rwanda:
+  name: Rwanda
+saint-kitts:
+  name: Saint Kitts and Nevis
+saint-lucia:
+  name: Saint Lucia
+saint-vincent:
+  name: Saint Vincent and the Grenadines
+samoa:
+  name: Samoa
+san-marino:
+  name: San Marino
+saotome-principe:
+  name: Sao Tome and Principe
+saudi-arabia:
+  name: Saudi Arabia
+senegal:
+  name: Senegal
+serbia:
+  name: Serbia
+seychelles:
+  name: Seychelles
+sierra-leone:
+  name: Sierra Leone
+singapore:
+  name: Singapore
+slovakia:
+  name: Slovakia
+slovenia:
+  name: Slovenia
+solomon-islands:
+  name: Solomon Islands
+somalia:
+  name: Somalia
+south-africa:
+  name: South Africa
+south-sudan:
+  name: South Sudan
+spain:
+  name: Spain
+sri-lanka:
+  name: Sri Lanka
+sudan:
+  name: Sudan
+suriname:
+  name: Suriname
+sweden:
+  name: Sweden
+switzerland:
+  name: Switzerland
+syria:
+  name: Syrian Arab Republic
+tajikistan:
+  name: Tajikistan
+thailand:
+  name: Thailand
+timor:
+  name: Timor-Leste
+togo:
+  name: Togo
+tonga:
+  name: Tonga
+trinidad-tobago:
+  name: Trinidad and Tobago
+tunisia:
+  name: Tunisia
+turkey:
+  name: Turkey
+turkmenistan:
+  name: Turkmenistan
+tuvalu:
+  name: Tuvalu
+uganda:
+  name: Uganda
+ukraine:
+  name: Ukraine
+uae:
+  name: United Arab Emirates
+united-kingdom:
+  name: United Kingdom
+tanzania:
+  name: United Republic of Tanzania
+usa:
+  name: United States of America
+uruguay:
+  name: Uruguay
+uzbekistan:
+  name: Uzbekistan
+vanuatu:
+  name: Vanuatu
+venezuela:
+  name: Venezuela (Bolivarian Republic of)
+vietnam:
+  name: Viet Nam
+yemen:
+  name: Yemen
+zambia:
+  name: Zambia
+zimbabwe:
+  name: Zimbabwe
+greenland:
+  name: Greenland
+tibet:
+  name: Tibet
+taiwan:
+  name: Taiwan

@@ -1,0 +1,33 @@
+slug: american-alsatian
+heightCm: { min: 61, max: 71 }
+weightKg: { min: 34, max: 55 }
+lifeExpectancyYears: 13
+size: large
+breedType: purebred
+status: existent
+coatType: medium
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: other
+country: usa
+roles:
+  - other
+colors:
+  - gold
+  - silver
+  - cream
+  - black
+patterns:
+  - sable
+  - solid
+eyeColors:
+  - brown
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - other
+diseases:
+  - hip-dysplasia
+recognitions: []
+updatedAt: "2026-10-02"

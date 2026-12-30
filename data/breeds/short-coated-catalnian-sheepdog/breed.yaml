@@ -1,0 +1,48 @@
+slug: short-coated-catalnian-sheepdog
+heightCm: { min: 46, max: 51 }
+weightKg: { min: 16, max: 27 }
+lifeExpectancyYears: 12
+size: medium
+breedType: purebred
+status: endangered
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: spain
+roles:
+  - herding
+colors:
+  - fawn
+  - silver
+  - black
+  - brown
+  - black-and-tan
+patterns:
+  - solid
+  - sable
+  - tan
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - drop
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - cataracts
+  - progressive-retinal-atrophy
+recognitions:
+  - kennelClub: fci
+    group: group-1-sheepdogs-and-cattledogs-except-swiss-cattledogs
+    status: recognized
+    standardNumber: "087"
+  - kennelClub: kc
+    group: pastoral
+    status: recognized
+  - kennelClub: ukc
+    group: herding-dog
+    status: recognized
+updatedAt: "2026-12-20"

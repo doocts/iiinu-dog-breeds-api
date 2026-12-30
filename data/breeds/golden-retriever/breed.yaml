@@ -1,0 +1,63 @@
+slug: golden-retriever
+heightCm: { min: 51, max: 61 }
+weightKg: { min: 24, max: 34 }
+lifeExpectancyYears: 12
+size: large
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: united-kingdom
+roles:
+  - retriever
+colors:
+  - gold
+  - cream
+  - red-gold
+patterns:
+  - other
+  - solid
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - brush
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - cancer
+  - progressive-retinal-atrophy
+  - epilepsy
+  - hypothyroidism
+  - von-willebrand-disease
+recognitions:
+  - kennelClub: akc
+    group: sporting-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-3-gundogs
+    status: recognized
+  - kennelClub: ckc
+    group: sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-retrievers
+    status: recognized
+    standardNumber: "111"
+  - kennelClub: jkc
+    group: group-8-retrievers-flushing-dogs-water-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: gundogs
+    status: recognized
+  - kennelClub: kc
+    group: gundog
+    status: recognized
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-19"

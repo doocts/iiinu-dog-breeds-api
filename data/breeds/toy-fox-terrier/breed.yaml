@@ -1,0 +1,46 @@
+slug: toy-fox-terrier
+heightCm: { min: 21.5, max: 29.2 }
+weightKg: { min: 1.6, max: 3.2 }
+lifeExpectancyYears: 14
+size: toy
+kennelClubSize: toy
+breedType: purebred
+status: existent
+coatType: smooth
+bodyShape: square
+headShape: mesocephalic
+legLength: long
+country: usa
+roles:
+  - terrier
+colors:
+  - black
+  - tan
+  - white
+  - brown
+patterns:
+  - tan
+  - tricolor
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - dock
+diseases:
+  - patellar-luxation
+  - legg-calve-perthes-disease
+  - von-willebrand-disease
+  - lens-luxation
+recognitions:
+  - kennelClub: akc
+    group: toy-group
+    status: recognized
+  - kennelClub: ckc
+    group: toy-dogs
+    status: recognized
+  - kennelClub: ukc
+    group: terrier
+    status: recognized
+updatedAt: "2026-10-02"

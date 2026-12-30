@@ -1,0 +1,63 @@
+slug: west-highland-white-terrier
+heightCm: { min: 25, max: 28 }
+weightKg: { min: 6.8, max: 9.1 }
+lifeExpectancyYears: 13.4
+size: small
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: wire
+bodyShape: cobby
+headShape: mesocephalic
+legLength: short
+country: united-kingdom
+roles:
+  - terrier
+colors:
+  - white
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - straight
+diseases:
+  - craniomandibular-osteopathy
+  - patellar-luxation
+  - globoid-cell-leukodystrophy
+  - atopic-dermatitis
+  - copper-associated-hepatopathy
+  - hyperplastic-dermatosis
+  - abdominal-hernia
+  - white-dog-shaker-syndrome
+  - l-2-hydroxyglutaric-aciduria
+  - legg-calve-perthes-disease
+recognitions:
+  - kennelClub: akc
+    group: terrier-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-2-terriers
+    status: recognized
+  - kennelClub: ckc
+    group: terriers
+    status: recognized
+  - kennelClub: fci
+    group: section-2-small-sized-terriers
+    status: recognized
+    standardNumber: "085"
+  - kennelClub: jkc
+    group: group-3-terriers
+    status: recognized
+  - kennelClub: nzkc
+    group: terriers
+    status: recognized
+  - kennelClub: kc
+    group: terrier
+    status: recognized
+  - kennelClub: ukc
+    group: terrier
+    status: recognized
+updatedAt: "2026-12-17"

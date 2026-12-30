@@ -1,0 +1,26 @@
+slug: kong-kyi
+heightCm: { min: 63, max: 71 }
+weightKg: { min: 32, max: 41 }
+size: large
+breedType: landrace
+status: rare
+coatType: double
+bodyShape: barrel
+headShape: mesocephalic
+legLength: long
+country: china
+roles:
+  - mastiff
+colors:
+  - black
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,31 @@
+slug: afghan-spaniel
+heightCm: { min: 48, max: 58 }
+weightKg: { min: 14, max: 20.5 }
+size: medium
+breedType: designer-cross
+status: existent
+coatType: silky
+bodyShape: other
+headShape: unknown
+legLength: unknown
+country: unknown
+roles:
+  - other
+colors:
+  - cream
+  - white
+  - gold
+  - black
+  - brown
+patterns:
+  - other
+eyeColors:
+  - unknown
+earTypes:
+  - drop
+tailTypes:
+  - unknown
+diseases:
+  - hip-dysplasia
+recognitions: []
+updatedAt: "2026-10-02"

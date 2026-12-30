@@ -1,0 +1,64 @@
+slug: ibizan-hound
+heightCm: { min: 56, max: 72 }
+weightKg: { min: 20, max: 25 }
+lifeExpectancyYears: 13
+size: medium
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: spain
+roles:
+  - hound
+colors:
+  - cream
+  - fawn
+  - red
+  - white
+patterns:
+  - solid
+  - bicolor
+eyeColors:
+  - brown
+  - amber
+earTypes:
+  - prick
+tailTypes:
+  - sickle
+diseases:
+  - epilepsy
+  - allergies
+  - neuroaxonal-dystrophy
+  - cataracts
+  - retinal-dysplasia
+  - deafness
+recognitions:
+  - kennelClub: akc
+    group: hound-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-4-hounds
+    status: recognized
+  - kennelClub: ckc
+    group: hounds
+    status: recognized
+  - kennelClub: fci
+    group: section-7-primitive-type-hunting-dogs
+    status: recognized
+    standardNumber: "089"
+  - kennelClub: jkc
+    group: group-5-spitz-and-primitive-types
+    status: recognized
+  - kennelClub: nzkc
+    group: hounds
+    status: recognized
+  - kennelClub: kc
+    group: hound
+    status: recognized
+  - kennelClub: ukc
+    group: sighthound-and-pariah
+    status: recognized
+updatedAt: "2026-12-22"

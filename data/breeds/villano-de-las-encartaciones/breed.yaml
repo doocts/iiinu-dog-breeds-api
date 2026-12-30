@@ -1,0 +1,31 @@
+slug: villano-de-las-encartaciones
+heightCm: { min: 55, max: 60 }
+weightKg: { min: 36, max: 36 }
+size: large
+breedType: purebred
+status: endangered
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: spain
+roles:
+  - cattle
+colors:
+  - black
+  - fawn
+  - tan
+  - brown
+patterns:
+  - solid
+  - brindle
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - sickle
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

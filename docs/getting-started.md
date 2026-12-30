@@ -1,6 +1,6 @@
 # Getting started
 
-This guide sets up the API on your machine. You run it on Node.js with a local SQLite database, directly or in Docker, and you can also run the Cloudflare Worker with a local D1 database.
+This guide sets up the API on your machine. You run it on Node.js, directly or in Docker, and you can also run the Cloudflare Worker locally. Neither needs a database: both answer from the data in `data/`.
 
 ## Prerequisites
 
@@ -26,37 +26,19 @@ cd iiinu-dog-breeds-api
 pnpm install
 ```
 
-## Set the environment variables
-
-```bash
-cp .env.example .env
-```
-
-The defaults work as they are. `DATABASE_URL` points at `prisma/dev.db`, and `PORT` is `3000`.
-
-## Set up the database
-
-```bash
-pnpm prisma:generate   # Generate the Prisma client
-pnpm prisma:push       # Create the tables from the schema
-pnpm prisma:seed       # Load the seed data
-```
-
-The seed loads every breed in `prisma/seeds/breeds/` and takes about half a minute.
-
 ## Start the server
 
 ```bash
 pnpm start:dev
 ```
 
-The server listens on `http://localhost:3000` and restarts when you change a file. Open `http://localhost:3000/graphql` in a browser for the playground, and run this query to check it:
+The server reads and checks `data/` when it starts, which takes a few seconds, and stops with every problem listed if the data has any. It listens on `http://localhost:3000` (set `PORT` to change it; see `.env.example`) and restarts when you change a code file. It doesn't watch `data/`: restart it after you edit the data. Open `http://localhost:3000/graphql` in a browser for the playground, and run this query to check it:
 
 ```graphql
 query {
-  breeds(locale: "en", filter: "Shiba") {
-    name
-    description
+  locales {
+    code
+    tag
   }
 }
 ```
@@ -69,61 +51,50 @@ If you'd rather not install Node.js and pnpm, run the server in a container. You
 docker compose up
 ```
 
-The first run builds the image. Each start creates the tables and seeds the database, which takes about a minute, and then the server listens on `http://localhost:3000`, reachable from your machine only. It restarts when you change a file.
+The first run builds the image. Then the server reads `data/` from your checkout and listens on `http://localhost:3000`, reachable from your machine only. It restarts when you change a code file; restart the container after you edit the data.
 
-The container gets its settings from `docker-compose.yml`, so you don't need a `.env` file, and it can't read one you have. Its database lives inside the container and is seeded from your checkout, so a change to the schema or the seed data takes effect on the next `docker compose up`. To start from an empty database, remove the container first:
-
-```bash
-docker compose down
-```
-
-After you change the dependencies, rebuild the image with `docker compose build`.
+The container gets its settings from `docker-compose.yml`, so you don't need a `.env` file, and it can't read one you have. After you change the dependencies, rebuild the image with `docker compose build`.
 
 This setup is for local development. Production runs on Cloudflare Workers.
 
 ## Run the Worker locally
 
-Production runs on Cloudflare Workers with D1. To try the same code locally, load the committed SQL into a local D1 database, then start Wrangler:
+Production runs on Cloudflare Workers, with the data bundled into the Worker. To try the same code locally:
 
 ```bash
-pnpm exec tsx worker/scripts/sync-d1.ts   # Load worker/migrations into a local D1
-pnpm worker:dev                           # http://localhost:8787/graphql
+pnpm worker:dev   # http://localhost:8787/graphql
 ```
 
-The local D1 database lives in `worker/.wrangler/`, which Git ignores. You don't need a Cloudflare account for these steps. After you change the seed data, run `pnpm worker:generate` to rewrite the SQL in `worker/migrations/`, then sync again.
+`pnpm worker:dev` first builds the data into `worker/generated/dataset.txt` (as `pnpm data:build` does; Git ignores the file), then starts Wrangler. You don't need a Cloudflare account. After you change the data, stop it and run it again. See [worker/README.md](../worker/README.md#the-bundled-data) for how the data reaches the Worker.
 
 ## Project structure
 
 ```
 .
-├── prisma/
-│   ├── schema.prisma        # Database schema
-│   ├── dev.db               # Local SQLite database (ignored by Git)
-│   └── seeds/
-│       ├── seed.ts          # Seed entry point
-│       └── breeds/          # One folder per breed
+├── data/                    # The data as YAML (data/README.md)
 ├── shared/                  # Code both runtimes use
+│   ├── collation.ts         # The order of names in each language
+│   ├── data/                # Reads and checks the YAML data
+│   ├── dataset/             # Builds the dataset's rows from it (docs/dataset.md)
 │   ├── http/                # GraphQL server, query limits, cache rules
-│   ├── schema/
-│   │   ├── typeDefs.ts      # GraphQL type definitions
-│   │   └── resolvers/       # GraphQL resolvers
-│   ├── types/               # Domain types and the master table registry
-│   └── utils/               # Locale and field selection helpers
+│   ├── registry/            # Languages, attribute kinds and breed fields
+│   └── schema/              # GraphQL types and resolvers, one module per part
 ├── src/                     # Node.js runtime (local development)
 │   ├── main.ts              # Server entry point
 │   ├── app.ts               # Hono app
 │   ├── config/              # Environment variables
 │   ├── middleware/          # Response cache
-│   └── services/            # Prisma client
 ├── worker/                  # Cloudflare Workers runtime (production)
-│   ├── src/                 # Worker entry point, D1 client, monitoring
-│   ├── scripts/             # SQL generation, D1 sync, deploy
-│   └── migrations/          # Generated schema and seed SQL
-└── script/                  # Seed validation and documentation helpers
+│   ├── src/                 # Worker entry point, the bundled dataset, monitoring
+│   ├── scripts/             # Data build, local run, deploy
+│   └── generated/           # The built dataset (ignored by Git)
+└── script/                  # Data checks and JSON Schema generation
 ```
 
 ## Next steps
 
-- [API reference](./api.md): every type and query, with examples
-- [Database](./database.md): reset the local database and add seed data
+- [API guide](./api.md): how the API behaves, with examples
+- [Migrating to v2](./migrating-to-v2.md): the previous contract mapped to this one
+- [Dataset](./dataset.md): the tables the data is built into
+- [Data guide](../data/README.md): add or correct a breed
 - [Contributing](../CONTRIBUTING.md): workflow and checks

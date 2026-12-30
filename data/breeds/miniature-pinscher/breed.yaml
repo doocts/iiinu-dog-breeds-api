@@ -1,0 +1,69 @@
+slug: miniature-pinscher
+heightCm: { min: 25, max: 30 }
+weightKg: { min: 4, max: 6 }
+lifeExpectancyYears: 12.4
+size: small
+kennelClubSize: toy
+breedType: purebred
+status: existent
+coatType: smooth
+bodyShape: square
+headShape: dolichocephalic
+legLength: moderate
+country: germany
+roles:
+  - terrier
+colors:
+  - red
+  - black
+  - brown
+  - tan
+  - black-and-tan
+  - chocolate-and-tan
+  - stag-red
+  - blue-and-tan
+  - fawn-and-tan
+patterns:
+  - solid
+  - tan
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - prick
+  - button
+  - cropped
+tailTypes:
+  - dock
+  - saber
+  - sickle
+diseases:
+  - patellar-luxation
+  - legg-calve-perthes-disease
+recognitions:
+  - kennelClub: akc
+    group: toy-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-1-toys
+    status: recognized
+  - kennelClub: ckc
+    group: toy-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-pinscher-and-schnauzer-type
+    status: recognized
+    standardNumber: "185"
+  - kennelClub: jkc
+    group: group-2-pinscher-and-schnauzer-molossoid-swiss-mountain-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: toys
+    status: recognized
+  - kennelClub: kc
+    group: toy
+    status: recognized
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-19"

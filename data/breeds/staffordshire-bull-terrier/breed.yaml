@@ -1,0 +1,70 @@
+slug: staffordshire-bull-terrier
+heightCm: { min: 36, max: 41 }
+weightKg: { min: 11, max: 17 }
+lifeExpectancyYears: 13
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: smooth
+bodyShape: square
+headShape: brachycephalic
+legLength: moderate
+country: united-kingdom
+roles:
+  - terrier
+colors:
+  - red
+  - fawn
+  - white
+  - black
+  - blue
+  - black-and-tan
+  - liver
+patterns:
+  - solid
+  - brindle
+  - piebald
+eyeColors:
+  - brown
+  - gold
+earTypes:
+  - rose
+  - semi-prick
+tailTypes:
+  - pump
+diseases:
+  - hip-dysplasia
+  - cataracts
+  - l-2-hydroxyglutaric-aciduria
+  - elbow-dysplasia
+  - patellar-luxation
+  - glaucoma
+  - cleft-palate
+recognitions:
+  - kennelClub: akc
+    group: terrier-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-2-terriers
+    status: recognized
+  - kennelClub: ckc
+    group: terriers
+    status: recognized
+  - kennelClub: fci
+    group: section-3-bull-type-terriers
+    status: recognized
+    standardNumber: "076"
+  - kennelClub: jkc
+    group: group-3-terriers
+    status: recognized
+  - kennelClub: nzkc
+    group: terriers
+    status: recognized
+  - kennelClub: kc
+    group: terrier
+    status: recognized
+  - kennelClub: ukc
+    group: terrier
+    status: recognized
+updatedAt: "2026-12-20"

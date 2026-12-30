@@ -1,0 +1,62 @@
+slug: kerry-blue-terrier
+heightCm: { min: 44, max: 48 }
+weightKg: { min: 10, max: 15 }
+lifeExpectancyYears: 12
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: endangered
+coatType: wavy
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: ireland
+roles:
+  - terrier
+colors:
+  - blue
+  - silver
+patterns:
+  - solid
+  - other
+eyeColors:
+  - other
+  - amber
+earTypes:
+  - button
+tailTypes:
+  - dock
+diseases:
+  - hip-dysplasia
+  - progressive-retinal-atrophy
+  - spiculosis
+  - hyperkeratosis
+  - hair-follicle-tumors
+  - cancer
+recognitions:
+  - kennelClub: akc
+    group: terrier-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-2-terriers
+    status: recognized
+  - kennelClub: ckc
+    group: terriers
+    status: recognized
+  - kennelClub: fci
+    group: section-1-large-and-medium-sized-terriers
+    status: recognized
+    standardNumber: "003"
+  - kennelClub: jkc
+    group: group-3-terriers
+    status: recognized
+  - kennelClub: nzkc
+    group: terriers
+    status: recognized
+  - kennelClub: kc
+    group: terrier
+    status: recognized
+  - kennelClub: ukc
+    group: terrier
+    status: recognized
+updatedAt: "2026-12-19"

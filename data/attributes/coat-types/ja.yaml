@@ -1,0 +1,57 @@
+unknown:
+  name: 不明
+  reading: フメイ
+curly:
+  name: カーリーコート
+  reading: カーリーコート
+  description: |-
+    カーリーやウェービーな被毛を持つ犬。定期的なグルーミングが必要な場合がある。
+double:
+  name: ダブルコート
+  reading: ダブルコート
+  description: |-
+    密な下毛と長い外毛を持つ犬。季節によっては大量に抜け毛が出ることがある。
+hairless:
+  name: ヘアレス
+  reading: ヘアレス
+  description: |-
+    ほとんど毛がない犬。アレルギーを持つ人に理想的な犬種が多い。
+long:
+  name: ロングコート
+  reading: ロングコート
+  description: |-
+    長く、しばしば流れるような被毛を持つ犬。定期的なグルーミングが必要。
+medium:
+  name: ミディアムコート
+  reading: ミディアムコート
+  description: |-
+    中程度の長さの被毛を持つ犬。グルーミングの必要性はさまざま。
+short:
+  name: ショートコート
+  reading: ショートコート
+  description: |-
+    短く、スリークな被毛を持つ犬。一般的に手入れが少なくて済む。
+silky:
+  name: シルキーコート
+  reading: シルキーコート
+  description: |-
+    滑らかで光沢のある被毛を持つ犬。定期的なグルーミングが必要な場合がある。
+smooth:
+  name: スムースコート
+  reading: スムースコート
+  description: |-
+    短く、皮膚に密着した毛を持つ犬。手入れが少なくて済む。
+wire:
+  name: ワイヤーコート（ラフコート）
+  reading: ワイヤーコート
+  description: |-
+    硬く、ざらついた被毛を持つ犬。独特な見た目を提供。
+other:
+  name: その他
+  reading: ソノタ
+corded:
+  name: コーデッド
+  reading: コーデッド
+wavy:
+  name: ウェーブ
+  reading: ウェーブ

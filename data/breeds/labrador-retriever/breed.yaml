@@ -1,0 +1,59 @@
+slug: labrador-retriever
+heightCm: { min: 54, max: 62 }
+weightKg: { min: 25, max: 36 }
+lifeExpectancyYears: 12
+size: large
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: united-kingdom
+roles:
+  - retriever
+colors:
+  - black
+  - yellow
+  - brown
+patterns:
+  - solid
+eyeColors:
+  - brown
+  - hazel
+earTypes:
+  - drop
+tailTypes:
+  - otter
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - progressive-retinal-atrophy
+recognitions:
+  - kennelClub: akc
+    group: sporting-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-3-gundogs
+    status: recognized
+  - kennelClub: ckc
+    group: sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-retrievers
+    status: recognized
+    standardNumber: "122"
+  - kennelClub: jkc
+    group: group-8-retrievers-flushing-dogs-water-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: gundogs
+    status: recognized
+  - kennelClub: kc
+    group: gundog
+    status: recognized
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-20"

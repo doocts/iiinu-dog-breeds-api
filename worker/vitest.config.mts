@@ -10,12 +10,12 @@ export default defineConfig({
   test: {
     // Tests under src/ and scripts/ do not need workerd and run in the root suite.
     include: ["test/**/*.test.ts"],
-    setupFiles: ["./test/setup.ts"],
+    globalSetup: ["./test/global-setup.ts"],
     deps: {
       optimizer: {
         ssr: {
           enabled: true,
-          include: ["@prisma/client", "@prisma/adapter-d1", "graphql-depth-limit"],
+          include: ["graphql-depth-limit"],
           esbuildOptions: {
             conditions: ["workerd", "worker", "import", "default"],
           },

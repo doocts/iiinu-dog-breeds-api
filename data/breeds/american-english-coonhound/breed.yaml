@@ -1,0 +1,52 @@
+slug: american-english-coonhound
+heightCm: { min: 53, max: 69 }
+weightKg: { min: 20, max: 29 }
+lifeExpectancyYears: 11
+size: medium
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: usa
+roles:
+  - scent
+colors:
+  - black
+  - blue
+  - brown
+  - red
+  - white
+  - tan
+  - redtick
+  - bluetick
+  - tricolor-with-ticking
+  - red-and-white
+  - black-and-white
+patterns:
+  - solid
+  - tan
+  - tuxedo
+  - ticked
+  - tricolor
+  - bicolor
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - dock
+diseases:
+  - gastric-dilatation-volvulus
+  - elbow-dysplasia
+  - eye-disease
+recognitions:
+  - kennelClub: akc
+    group: hound-group
+    status: recognized
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-22"

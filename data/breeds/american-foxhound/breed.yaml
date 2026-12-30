@@ -1,0 +1,54 @@
+slug: american-foxhound
+heightCm: { min: 53, max: 64 }
+weightKg: { min: 25, max: 32 }
+lifeExpectancyYears: 11
+size: large
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: usa
+roles:
+  - scent
+colors:
+  - black
+  - red
+  - tan
+  - blue
+  - white
+  - tan-and-white
+patterns:
+  - solid
+  - tricolor
+  - tan
+eyeColors:
+  - brown
+  - hazel
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - thrombopathia
+  - hip-dysplasia
+recognitions:
+  - kennelClub: akc
+    group: hound-group
+    status: recognized
+  - kennelClub: ckc
+    group: hounds
+    status: recognized
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "303"
+  - kennelClub: jkc
+    group: group-6-scenthounds-and-related-breeds
+    status: recognized
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-20"

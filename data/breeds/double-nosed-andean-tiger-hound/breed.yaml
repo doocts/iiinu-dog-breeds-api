@@ -1,0 +1,33 @@
+slug: double-nosed-andean-tiger-hound
+heightCm: { min: 48, max: 60 }
+weightKg: { min: 11, max: 20 }
+size: medium
+breedType: landrace
+status: rare
+coatType: short
+bodyShape: other
+headShape: other
+legLength: moderate
+country: bolivia
+roles:
+  - hound
+colors:
+  - white
+  - black
+  - brown
+  - other
+patterns:
+  - solid
+  - bicolor
+  - tricolor
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - other
+tailTypes:
+  - other
+diseases:
+  - cleft-palate
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,66 @@
+slug: australian-kelpie
+heightCm: { min: 41, max: 51 }
+weightKg: { min: 14, max: 20 }
+lifeExpectancyYears: 12
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: australia
+roles:
+  - herding
+colors:
+  - black
+  - blue
+  - brown
+  - fawn
+  - red
+  - tan
+  - black-and-tan
+  - red-and-tan
+  - blue-and-tan
+  - fawn-and-tan
+  - cream
+  - black-and-blue
+  - white-and-gold
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases:
+  - hip-dysplasia
+  - progressive-retinal-atrophy
+  - epilepsy
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: ankc
+    group: group-5-working-dogs
+    status: recognized
+  - kennelClub: ckc
+    group: herding-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-sheepdogs
+    status: recognized
+    standardNumber: "293"
+  - kennelClub: jkc
+    group: group-1-sheepdogs-and-cattle-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: working
+    status: recognized
+  - kennelClub: ukc
+    group: herding-dog
+    status: recognized
+updatedAt: "2026-12-19"

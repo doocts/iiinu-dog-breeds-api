@@ -1,0 +1,44 @@
+slug: aidi
+heightCm: { min: 52, max: 62 }
+weightKg: { min: 23, max: 25 }
+lifeExpectancyYears: 11
+size: medium
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: morocco
+roles:
+  - guard
+colors:
+  - black
+  - white
+  - brown
+  - red
+  - fawn
+  - cream
+  - black-and-white
+patterns:
+  - bicolor
+  - brindle
+  - sable
+  - mask
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - brush
+diseases:
+  - hip-dysplasia
+recognitions:
+  - kennelClub: fci
+    group: section-2-molossian-type
+    status: recognized
+    standardNumber: "247"
+  - kennelClub: ukc
+    group: guardian-dog
+    status: recognized
+updatedAt: "2026-12-20"

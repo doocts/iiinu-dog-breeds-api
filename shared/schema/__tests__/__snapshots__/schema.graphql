@@ -1,0 +1,2617 @@
+"""
+A date string, such as 2007-12-03, compliant with the `full-date` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar.
+"""
+scalar Date
+
+"""
+A date-time string at UTC, such as 2007-12-03T10:15:30Z, compliant with the `date-time` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar.
+"""
+scalar DateTime
+
+"""
+A field whose value conforms to the standard URL format as specified in RFC3986: https://www.ietf.org/rfc/rfc3986.txt.
+"""
+scalar URL
+
+"""
+A field whose value is a hex color code: https://en.wikipedia.org/wiki/Web_colors.
+"""
+scalar HexColorCode @specifiedBy(url: "https://en.wikipedia.org/wiki/Web_colors")
+
+"""A language the data is written in."""
+enum Locale {
+  """The language with the BCP 47 tag "en"."""
+  EN
+
+  """The language with the BCP 47 tag "ja"."""
+  JA
+}
+
+"""A language the data is written in, as `locales` lists it."""
+type LocaleInfo {
+  """The value to pass as a `locale` argument."""
+  code: Locale!
+
+  """The BCP 47 language tag, such as "en" or "zh-Hans"."""
+  tag: String!
+
+  """
+  The language's name in itself, such as "日本語", to show in a language switcher.
+  """
+  endonym: String!
+}
+
+"""About the data release the API serves."""
+type Meta {
+  """
+  A hash of the data the API answers from. It changes whenever any value does, so a client can tell when cached answers are stale.
+  """
+  dataVersion: String!
+
+  """
+  When the data the API answers from was built from its source files: on the public API, by the release that deployed it.
+  """
+  releasedAt: DateTime!
+}
+
+"""An object with a global id, which `node` finds again."""
+interface Node {
+  """
+  An opaque id, unique across every type. It stays the same across data releases unless the slug it is made from changes.
+  """
+  id: ID!
+}
+
+"""
+The entry points of the API. Each field that answers in a language takes its own `locale`.
+"""
+type Query {
+  """
+  The object with this id, or null when the id is not one this API made or names nothing.
+  """
+  node(
+    """An id from the `id` field of any type."""
+    id: ID!
+
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+  ): Node
+
+  """Every language the data is written in, in a stable order."""
+  locales: [LocaleInfo!]!
+
+  """About the data release the API serves."""
+  meta: Meta!
+
+  """Every Size value, in the order of the data file."""
+  sizes(
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+  ): [Size!]!
+
+  """The Size value with this slug, or null when there is none."""
+  size(
+    """The slug of the value."""
+    slug: String!
+
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+  ): Size
+
+  """Every BreedType value, in the order of the data file."""
+  breedTypes(
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+  ): [BreedType!]!
+
+  """The BreedType value with this slug, or null when there is none."""
+  breedType(
+    """The slug of the value."""
+    slug: String!
+
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+  ): BreedType
+
+  """Every Status value, in the order of the data file."""
+  statuses(
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+  ): [Status!]!
+
+  """The Status value with this slug, or null when there is none."""
+  status(
+    """The slug of the value."""
+    slug: String!
+
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+  ): Status
+
+  """
+  Every Role value, in the order of the data file unless asked for another.
+  """
+  roles(
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+
+    """The order of the values. By default, the order of the data file."""
+    orderBy: AttributeOrder
+  ): [Role!]!
+
+  """The Role value with this slug, or null when there is none."""
+  role(
+    """The slug of the value."""
+    slug: String!
+
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+  ): Role
+
+  """
+  Every CoatType value, in the order of the data file unless asked for another.
+  """
+  coatTypes(
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+
+    """The order of the values. By default, the order of the data file."""
+    orderBy: AttributeOrder
+  ): [CoatType!]!
+
+  """The CoatType value with this slug, or null when there is none."""
+  coatType(
+    """The slug of the value."""
+    slug: String!
+
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+  ): CoatType
+
+  """Every BodyShape value, in the order of the data file."""
+  bodyShapes(
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+  ): [BodyShape!]!
+
+  """The BodyShape value with this slug, or null when there is none."""
+  bodyShape(
+    """The slug of the value."""
+    slug: String!
+
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+  ): BodyShape
+
+  """Every HeadShape value, in the order of the data file."""
+  headShapes(
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+  ): [HeadShape!]!
+
+  """The HeadShape value with this slug, or null when there is none."""
+  headShape(
+    """The slug of the value."""
+    slug: String!
+
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+  ): HeadShape
+
+  """Every LegLength value, in the order of the data file."""
+  legLengths(
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+  ): [LegLength!]!
+
+  """The LegLength value with this slug, or null when there is none."""
+  legLength(
+    """The slug of the value."""
+    slug: String!
+
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+  ): LegLength
+
+  """
+  Every Country value, in the order of the data file unless asked for another.
+  """
+  countries(
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+
+    """The order of the values. By default, the order of the data file."""
+    orderBy: AttributeOrder
+  ): [Country!]!
+
+  """The Country value with this slug, or null when there is none."""
+  country(
+    """The slug of the value."""
+    slug: String!
+
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+  ): Country
+
+  """
+  Every Color value, in the order of the data file unless asked for another.
+  """
+  colors(
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+
+    """The order of the values. By default, the order of the data file."""
+    orderBy: AttributeOrder
+  ): [Color!]!
+
+  """The Color value with this slug, or null when there is none."""
+  color(
+    """The slug of the value."""
+    slug: String!
+
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+  ): Color
+
+  """
+  Every Pattern value, in the order of the data file unless asked for another.
+  """
+  patterns(
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+
+    """The order of the values. By default, the order of the data file."""
+    orderBy: AttributeOrder
+  ): [Pattern!]!
+
+  """The Pattern value with this slug, or null when there is none."""
+  pattern(
+    """The slug of the value."""
+    slug: String!
+
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+  ): Pattern
+
+  """Every EyeColor value, in the order of the data file."""
+  eyeColors(
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+  ): [EyeColor!]!
+
+  """The EyeColor value with this slug, or null when there is none."""
+  eyeColor(
+    """The slug of the value."""
+    slug: String!
+
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+  ): EyeColor
+
+  """Every EarType value, in the order of the data file."""
+  earTypes(
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+  ): [EarType!]!
+
+  """The EarType value with this slug, or null when there is none."""
+  earType(
+    """The slug of the value."""
+    slug: String!
+
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+  ): EarType
+
+  """Every TailType value, in the order of the data file."""
+  tailTypes(
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+  ): [TailType!]!
+
+  """The TailType value with this slug, or null when there is none."""
+  tailType(
+    """The slug of the value."""
+    slug: String!
+
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+  ): TailType
+
+  """Every disease, in the order of the data file unless asked for another."""
+  diseases(
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+
+    """The order of the values. By default, the order of the data file."""
+    orderBy: AttributeOrder
+  ): [Disease!]!
+
+  """The disease with this slug, or null when there is none."""
+  disease(
+    """The slug of the disease."""
+    slug: String!
+
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+  ): Disease
+
+  """
+  The breed with this slug, or with this slug before it changed, or null when there is none.
+  """
+  breed(
+    """The breed's slug, current or former."""
+    slug: String!
+
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+  ): Breed
+
+  """Breeds a page at a time, searched, filtered and ordered."""
+  breeds(
+    """
+    Breeds whose name, reading or other names in the language asked for, or English name, contain this text. Both sides are compared folded: full-width and half-width forms alike, hiragana as katakana, Latin letters without accents and in any case (kana keep their voicing marks), with every run of spaces, punctuation and symbols as one space. The text matches as written that way, or without the spaces and marks from the start of a word, so ジャーマンシェパード finds ジャーマン・シェパード but españ does not find the end of Aqualate and the start of Spaniel. A mark at either end of the text stands for the end or start of a word, and marks alone for a break between words. Blank: no search.
+    """
+    search: String
+
+    """Which breeds to return."""
+    filter: BreedFilter
+
+    """
+    Return at most this many breeds from the start of the range (0 to 2,000). Defaults to 100 when neither first nor last is given; not together with last.
+    """
+    first: Int
+
+    """Return the breeds after the breed of this cursor."""
+    after: String
+
+    """
+    Return at most this many breeds from the end of the range (0 to 2,000); not together with first.
+    """
+    last: Int
+
+    """Return the breeds before the breed of this cursor."""
+    before: String
+
+    """
+    The order of the breeds. By default, by name in the language asked for, A to Z. A cursor works only with the order and language it was made with.
+    """
+    orderBy: BreedOrder
+
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+  ): BreedConnection!
+
+  """Every kennel club, in the order of the data file."""
+  kennelClubs(
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+  ): [KennelClub!]!
+
+  """The kennel club with this slug, or null when there is none."""
+  kennelClub(
+    """The slug of the club."""
+    slug: String!
+
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+  ): KennelClub
+
+  """
+  The group, section or class of this club with this slug, at any depth, or null when the club has none.
+  """
+  kennelClubGroup(
+    """The slug of the club."""
+    kennelClub: String!
+
+    """The slug of the group within the club."""
+    slug: String!
+
+    """The language to answer in. Every field below this one answers in it."""
+    locale: Locale = EN
+  ): KennelClubGroup
+}
+
+"""
+A value of an attribute kind, such as one size or one color. A kind can have an `unknown`
+value: a breed with it was looked into and the value is not known. A breed with no value
+at all has not been recorded yet.
+"""
+interface Attribute implements Node {
+  """
+  An opaque global id, which `node` takes, made from the type and the slug: it stays the same across data releases unless the slug changes.
+  """
+  id: ID!
+
+  """
+  The key of the value in the data and in URLs. It stays the same across data releases.
+  """
+  slug: String!
+
+  """
+  The name in the language asked for, or the English one where the value has none (see `isFallback`).
+  """
+  name: String!
+
+  """What the value means, or null when the data does not describe it."""
+  description: String
+
+  """
+  The place of the value in its data file, from 0. Lists of values come in this order.
+  """
+  position: Int!
+
+  """How many breeds have this value."""
+  breedCount: Int!
+
+  """The ids of the breeds that have this value, in slug order."""
+  breedIds: [ID!]!
+
+  """
+  The breeds that have this value, a page at a time, in the language asked for.
+  """
+  breeds(
+    """
+    Return at most this many breeds from the start of the range (0 to 2,000). Defaults to 100 when neither first nor last is given; not together with last.
+    """
+    first: Int
+
+    """Return the breeds after the breed of this cursor."""
+    after: String
+
+    """
+    Return at most this many breeds from the end of the range (0 to 2,000); not together with first.
+    """
+    last: Int
+
+    """Return the breeds before the breed of this cursor."""
+    before: String
+
+    """
+    The order of the breeds. By default, by name in the language asked for, A to Z. A cursor works only with the order and language it was made with.
+    """
+    orderBy: BreedOrder
+  ): BreedConnection!
+
+  """
+  The languages the value has its own texts in. In any other language it returns the English texts.
+  """
+  translatedLocales: [Locale!]!
+
+  """
+  True when the texts returned are the English ones, because the value has none in the language asked for.
+  """
+  isFallback: Boolean!
+
+  """
+  The texts of the value in each language named, in that order, or in every language when none is named.
+  """
+  translations(
+    """The languages to return, in the order to return them."""
+    locales: [Locale!]
+  ): [AttributeTranslation!]!
+}
+
+"""The texts of an attribute value or a disease in one language."""
+type AttributeTranslation {
+  """The language of these texts."""
+  locale: Locale!
+
+  """
+  True when the value has no texts in this language and these are the English ones.
+  """
+  isFallback: Boolean!
+
+  """The name in this language."""
+  name: String!
+
+  """
+  What the value means, in this language, or null when the data does not describe it.
+  """
+  description: String
+
+  """
+  What the name is read as in this language. Null in languages without readings and in kinds that are not indexed.
+  """
+  reading: String
+
+  """
+  The heading an alphabetical index lists the value under in this language. Null in kinds that are not indexed, which keep the order of their data file.
+  """
+  indexHeading: String
+}
+
+"""What kind of place a country value is."""
+enum CountryKind {
+  """A continent, such as Asia."""
+  CONTINENT
+
+  """A region that spans or lies within countries, such as Siberia."""
+  REGION
+
+  """A country, or a territory listed like one."""
+  COUNTRY
+
+  """A part of a country, such as a prefecture or a state."""
+  SUBDIVISION
+}
+
+"""What a list of values is ordered by."""
+enum AttributeOrderField {
+  """The order of the data file (`position`)."""
+  POSITION
+
+  """
+  The name, in the alphabetical order of the language asked for, as the breed list orders breeds (in Japanese, the order of the reading).
+  """
+  NAME
+}
+
+"""The order of a list of values."""
+input AttributeOrder {
+  """What to order the values by."""
+  field: AttributeOrderField!
+
+  """From first to last (ASC, the default) or the reverse."""
+  direction: OrderDirection! = ASC
+}
+
+"""A size class of dogs, from toy to giant."""
+type Size implements Node & Attribute {
+  """
+  An opaque global id, which `node` takes, made from the type and the slug: it stays the same across data releases unless the slug changes.
+  """
+  id: ID!
+
+  """
+  The key of the value in the data and in URLs. It stays the same across data releases.
+  """
+  slug: String!
+
+  """
+  The name in the language asked for, or the English one where the value has none (see `isFallback`).
+  """
+  name: String!
+
+  """What the value means, or null when the data does not describe it."""
+  description: String
+
+  """
+  The place of the value in its data file, from 0. Lists of values come in this order.
+  """
+  position: Int!
+
+  """How many breeds have this value in `size`."""
+  breedCount: Int!
+
+  """The ids of the breeds that have this value in `size`, in slug order."""
+  breedIds: [ID!]!
+
+  """
+  The breeds that have this value in `size`, a page at a time, in the language asked for.
+  """
+  breeds(
+    """
+    Return at most this many breeds from the start of the range (0 to 2,000). Defaults to 100 when neither first nor last is given; not together with last.
+    """
+    first: Int
+
+    """Return the breeds after the breed of this cursor."""
+    after: String
+
+    """
+    Return at most this many breeds from the end of the range (0 to 2,000); not together with first.
+    """
+    last: Int
+
+    """Return the breeds before the breed of this cursor."""
+    before: String
+
+    """
+    The order of the breeds. By default, by name in the language asked for, A to Z. A cursor works only with the order and language it was made with.
+    """
+    orderBy: BreedOrder
+  ): BreedConnection!
+
+  """
+  The languages the value has its own texts in. In any other language it returns the English texts.
+  """
+  translatedLocales: [Locale!]!
+
+  """
+  True when the texts returned are the English ones, because the value has none in the language asked for.
+  """
+  isFallback: Boolean!
+
+  """
+  The texts of the value in each language named, in that order, or in every language when none is named.
+  """
+  translations(
+    """The languages to return, in the order to return them."""
+    locales: [Locale!]
+  ): [AttributeTranslation!]!
+}
+
+"""
+What kind of dog a breed is: a purebred, a landrace or a designer cross.
+"""
+type BreedType implements Node & Attribute {
+  """
+  An opaque global id, which `node` takes, made from the type and the slug: it stays the same across data releases unless the slug changes.
+  """
+  id: ID!
+
+  """
+  The key of the value in the data and in URLs. It stays the same across data releases.
+  """
+  slug: String!
+
+  """
+  The name in the language asked for, or the English one where the value has none (see `isFallback`).
+  """
+  name: String!
+
+  """What the value means, or null when the data does not describe it."""
+  description: String
+
+  """
+  The place of the value in its data file, from 0. Lists of values come in this order.
+  """
+  position: Int!
+
+  """How many breeds have this value in `breedType`."""
+  breedCount: Int!
+
+  """
+  The ids of the breeds that have this value in `breedType`, in slug order.
+  """
+  breedIds: [ID!]!
+
+  """
+  The breeds that have this value in `breedType`, a page at a time, in the language asked for.
+  """
+  breeds(
+    """
+    Return at most this many breeds from the start of the range (0 to 2,000). Defaults to 100 when neither first nor last is given; not together with last.
+    """
+    first: Int
+
+    """Return the breeds after the breed of this cursor."""
+    after: String
+
+    """
+    Return at most this many breeds from the end of the range (0 to 2,000); not together with first.
+    """
+    last: Int
+
+    """Return the breeds before the breed of this cursor."""
+    before: String
+
+    """
+    The order of the breeds. By default, by name in the language asked for, A to Z. A cursor works only with the order and language it was made with.
+    """
+    orderBy: BreedOrder
+  ): BreedConnection!
+
+  """
+  The languages the value has its own texts in. In any other language it returns the English texts.
+  """
+  translatedLocales: [Locale!]!
+
+  """
+  True when the texts returned are the English ones, because the value has none in the language asked for.
+  """
+  isFallback: Boolean!
+
+  """
+  The texts of the value in each language named, in that order, or in every language when none is named.
+  """
+  translations(
+    """The languages to return, in the order to return them."""
+    locales: [Locale!]
+  ): [AttributeTranslation!]!
+}
+
+"""
+How a breed stands today, such as existent, rare, endangered or extinct.
+"""
+type Status implements Node & Attribute {
+  """
+  An opaque global id, which `node` takes, made from the type and the slug: it stays the same across data releases unless the slug changes.
+  """
+  id: ID!
+
+  """
+  The key of the value in the data and in URLs. It stays the same across data releases.
+  """
+  slug: String!
+
+  """
+  The name in the language asked for, or the English one where the value has none (see `isFallback`).
+  """
+  name: String!
+
+  """What the value means, or null when the data does not describe it."""
+  description: String
+
+  """
+  The place of the value in its data file, from 0. Lists of values come in this order.
+  """
+  position: Int!
+
+  """How many breeds have this value in `status`."""
+  breedCount: Int!
+
+  """The ids of the breeds that have this value in `status`, in slug order."""
+  breedIds: [ID!]!
+
+  """
+  The breeds that have this value in `status`, a page at a time, in the language asked for.
+  """
+  breeds(
+    """
+    Return at most this many breeds from the start of the range (0 to 2,000). Defaults to 100 when neither first nor last is given; not together with last.
+    """
+    first: Int
+
+    """Return the breeds after the breed of this cursor."""
+    after: String
+
+    """
+    Return at most this many breeds from the end of the range (0 to 2,000); not together with first.
+    """
+    last: Int
+
+    """Return the breeds before the breed of this cursor."""
+    before: String
+
+    """
+    The order of the breeds. By default, by name in the language asked for, A to Z. A cursor works only with the order and language it was made with.
+    """
+    orderBy: BreedOrder
+  ): BreedConnection!
+
+  """
+  The languages the value has its own texts in. In any other language it returns the English texts.
+  """
+  translatedLocales: [Locale!]!
+
+  """
+  True when the texts returned are the English ones, because the value has none in the language asked for.
+  """
+  isFallback: Boolean!
+
+  """
+  The texts of the value in each language named, in that order, or in every language when none is named.
+  """
+  translations(
+    """The languages to return, in the order to return them."""
+    locales: [Locale!]
+  ): [AttributeTranslation!]!
+}
+
+"""
+A kind of work dogs were bred for, such as herding or hunting. Roles form a tree.
+"""
+type Role implements Node & Attribute {
+  """
+  An opaque global id, which `node` takes, made from the type and the slug: it stays the same across data releases unless the slug changes.
+  """
+  id: ID!
+
+  """
+  The key of the value in the data and in URLs. It stays the same across data releases.
+  """
+  slug: String!
+
+  """
+  The name in the language asked for, or the English one where the value has none (see `isFallback`).
+  """
+  name: String!
+
+  """What the value means, or null when the data does not describe it."""
+  description: String
+
+  """
+  The place of the value in its data file, from 0. Lists of values come in this order.
+  """
+  position: Int!
+
+  """
+  How many breeds have this value in `roles`. By default, the breeds of every value below this one count too.
+  """
+  breedCount(
+    """Include the breeds of every value below this one."""
+    includeDescendants: Boolean = true
+  ): Int!
+
+  """
+  The ids of the breeds that have this value in `roles`, in slug order. By default, the breeds of every value below this one count too.
+  """
+  breedIds(
+    """Include the breeds of every value below this one."""
+    includeDescendants: Boolean = true
+  ): [ID!]!
+
+  """
+  The breeds that have this value in `roles`, a page at a time, in the language asked for. By default, the breeds of every value below this one count too.
+  """
+  breeds(
+    """Include the breeds of every value below this one."""
+    includeDescendants: Boolean = true
+
+    """
+    Return at most this many breeds from the start of the range (0 to 2,000). Defaults to 100 when neither first nor last is given; not together with last.
+    """
+    first: Int
+
+    """Return the breeds after the breed of this cursor."""
+    after: String
+
+    """
+    Return at most this many breeds from the end of the range (0 to 2,000); not together with first.
+    """
+    last: Int
+
+    """Return the breeds before the breed of this cursor."""
+    before: String
+
+    """
+    The order of the breeds. By default, by name in the language asked for, A to Z. A cursor works only with the order and language it was made with.
+    """
+    orderBy: BreedOrder
+  ): BreedConnection!
+
+  """
+  The languages the value has its own texts in. In any other language it returns the English texts.
+  """
+  translatedLocales: [Locale!]!
+
+  """
+  True when the texts returned are the English ones, because the value has none in the language asked for.
+  """
+  isFallback: Boolean!
+
+  """
+  The texts of the value in each language named, in that order, or in every language when none is named.
+  """
+  translations(
+    """The languages to return, in the order to return them."""
+    locales: [Locale!]
+  ): [AttributeTranslation!]!
+
+  """
+  What the name is read as in the language asked for, such as its kana in Japanese. Null in languages without readings.
+  """
+  reading: String
+
+  """
+  The heading an alphabetical index lists the value under in the language asked for, such as カ or K.
+  """
+  indexHeading: String!
+
+  """The value one level up, or null at the top of the tree."""
+  parent: Role
+
+  """The values one level down, in the order of the data file."""
+  children: [Role!]!
+
+  """
+  Every value above this one, from the top of the tree down to its parent.
+  """
+  ancestors: [Role!]!
+}
+
+"""A kind of coat, such as double, curly or hairless."""
+type CoatType implements Node & Attribute {
+  """
+  An opaque global id, which `node` takes, made from the type and the slug: it stays the same across data releases unless the slug changes.
+  """
+  id: ID!
+
+  """
+  The key of the value in the data and in URLs. It stays the same across data releases.
+  """
+  slug: String!
+
+  """
+  The name in the language asked for, or the English one where the value has none (see `isFallback`).
+  """
+  name: String!
+
+  """What the value means, or null when the data does not describe it."""
+  description: String
+
+  """
+  The place of the value in its data file, from 0. Lists of values come in this order.
+  """
+  position: Int!
+
+  """How many breeds have this value in `coatType`."""
+  breedCount: Int!
+
+  """
+  The ids of the breeds that have this value in `coatType`, in slug order.
+  """
+  breedIds: [ID!]!
+
+  """
+  The breeds that have this value in `coatType`, a page at a time, in the language asked for.
+  """
+  breeds(
+    """
+    Return at most this many breeds from the start of the range (0 to 2,000). Defaults to 100 when neither first nor last is given; not together with last.
+    """
+    first: Int
+
+    """Return the breeds after the breed of this cursor."""
+    after: String
+
+    """
+    Return at most this many breeds from the end of the range (0 to 2,000); not together with first.
+    """
+    last: Int
+
+    """Return the breeds before the breed of this cursor."""
+    before: String
+
+    """
+    The order of the breeds. By default, by name in the language asked for, A to Z. A cursor works only with the order and language it was made with.
+    """
+    orderBy: BreedOrder
+  ): BreedConnection!
+
+  """
+  The languages the value has its own texts in. In any other language it returns the English texts.
+  """
+  translatedLocales: [Locale!]!
+
+  """
+  True when the texts returned are the English ones, because the value has none in the language asked for.
+  """
+  isFallback: Boolean!
+
+  """
+  The texts of the value in each language named, in that order, or in every language when none is named.
+  """
+  translations(
+    """The languages to return, in the order to return them."""
+    locales: [Locale!]
+  ): [AttributeTranslation!]!
+
+  """
+  What the name is read as in the language asked for, such as its kana in Japanese. Null in languages without readings.
+  """
+  reading: String
+
+  """
+  The heading an alphabetical index lists the value under in the language asked for, such as カ or K.
+  """
+  indexHeading: String!
+}
+
+"""A shape of body, such as square or rectangular."""
+type BodyShape implements Node & Attribute {
+  """
+  An opaque global id, which `node` takes, made from the type and the slug: it stays the same across data releases unless the slug changes.
+  """
+  id: ID!
+
+  """
+  The key of the value in the data and in URLs. It stays the same across data releases.
+  """
+  slug: String!
+
+  """
+  The name in the language asked for, or the English one where the value has none (see `isFallback`).
+  """
+  name: String!
+
+  """What the value means, or null when the data does not describe it."""
+  description: String
+
+  """
+  The place of the value in its data file, from 0. Lists of values come in this order.
+  """
+  position: Int!
+
+  """How many breeds have this value in `bodyShape`."""
+  breedCount: Int!
+
+  """
+  The ids of the breeds that have this value in `bodyShape`, in slug order.
+  """
+  breedIds: [ID!]!
+
+  """
+  The breeds that have this value in `bodyShape`, a page at a time, in the language asked for.
+  """
+  breeds(
+    """
+    Return at most this many breeds from the start of the range (0 to 2,000). Defaults to 100 when neither first nor last is given; not together with last.
+    """
+    first: Int
+
+    """Return the breeds after the breed of this cursor."""
+    after: String
+
+    """
+    Return at most this many breeds from the end of the range (0 to 2,000); not together with first.
+    """
+    last: Int
+
+    """Return the breeds before the breed of this cursor."""
+    before: String
+
+    """
+    The order of the breeds. By default, by name in the language asked for, A to Z. A cursor works only with the order and language it was made with.
+    """
+    orderBy: BreedOrder
+  ): BreedConnection!
+
+  """
+  The languages the value has its own texts in. In any other language it returns the English texts.
+  """
+  translatedLocales: [Locale!]!
+
+  """
+  True when the texts returned are the English ones, because the value has none in the language asked for.
+  """
+  isFallback: Boolean!
+
+  """
+  The texts of the value in each language named, in that order, or in every language when none is named.
+  """
+  translations(
+    """The languages to return, in the order to return them."""
+    locales: [Locale!]
+  ): [AttributeTranslation!]!
+}
+
+"""
+A shape of skull, such as brachycephalic (short) or dolichocephalic (long).
+"""
+type HeadShape implements Node & Attribute {
+  """
+  An opaque global id, which `node` takes, made from the type and the slug: it stays the same across data releases unless the slug changes.
+  """
+  id: ID!
+
+  """
+  The key of the value in the data and in URLs. It stays the same across data releases.
+  """
+  slug: String!
+
+  """
+  The name in the language asked for, or the English one where the value has none (see `isFallback`).
+  """
+  name: String!
+
+  """What the value means, or null when the data does not describe it."""
+  description: String
+
+  """
+  The place of the value in its data file, from 0. Lists of values come in this order.
+  """
+  position: Int!
+
+  """How many breeds have this value in `headShape`."""
+  breedCount: Int!
+
+  """
+  The ids of the breeds that have this value in `headShape`, in slug order.
+  """
+  breedIds: [ID!]!
+
+  """
+  The breeds that have this value in `headShape`, a page at a time, in the language asked for.
+  """
+  breeds(
+    """
+    Return at most this many breeds from the start of the range (0 to 2,000). Defaults to 100 when neither first nor last is given; not together with last.
+    """
+    first: Int
+
+    """Return the breeds after the breed of this cursor."""
+    after: String
+
+    """
+    Return at most this many breeds from the end of the range (0 to 2,000); not together with first.
+    """
+    last: Int
+
+    """Return the breeds before the breed of this cursor."""
+    before: String
+
+    """
+    The order of the breeds. By default, by name in the language asked for, A to Z. A cursor works only with the order and language it was made with.
+    """
+    orderBy: BreedOrder
+  ): BreedConnection!
+
+  """
+  The languages the value has its own texts in. In any other language it returns the English texts.
+  """
+  translatedLocales: [Locale!]!
+
+  """
+  True when the texts returned are the English ones, because the value has none in the language asked for.
+  """
+  isFallback: Boolean!
+
+  """
+  The texts of the value in each language named, in that order, or in every language when none is named.
+  """
+  translations(
+    """The languages to return, in the order to return them."""
+    locales: [Locale!]
+  ): [AttributeTranslation!]!
+}
+
+"""A length of leg relative to the body."""
+type LegLength implements Node & Attribute {
+  """
+  An opaque global id, which `node` takes, made from the type and the slug: it stays the same across data releases unless the slug changes.
+  """
+  id: ID!
+
+  """
+  The key of the value in the data and in URLs. It stays the same across data releases.
+  """
+  slug: String!
+
+  """
+  The name in the language asked for, or the English one where the value has none (see `isFallback`).
+  """
+  name: String!
+
+  """What the value means, or null when the data does not describe it."""
+  description: String
+
+  """
+  The place of the value in its data file, from 0. Lists of values come in this order.
+  """
+  position: Int!
+
+  """How many breeds have this value in `legLength`."""
+  breedCount: Int!
+
+  """
+  The ids of the breeds that have this value in `legLength`, in slug order.
+  """
+  breedIds: [ID!]!
+
+  """
+  The breeds that have this value in `legLength`, a page at a time, in the language asked for.
+  """
+  breeds(
+    """
+    Return at most this many breeds from the start of the range (0 to 2,000). Defaults to 100 when neither first nor last is given; not together with last.
+    """
+    first: Int
+
+    """Return the breeds after the breed of this cursor."""
+    after: String
+
+    """
+    Return at most this many breeds from the end of the range (0 to 2,000); not together with first.
+    """
+    last: Int
+
+    """Return the breeds before the breed of this cursor."""
+    before: String
+
+    """
+    The order of the breeds. By default, by name in the language asked for, A to Z. A cursor works only with the order and language it was made with.
+    """
+    orderBy: BreedOrder
+  ): BreedConnection!
+
+  """
+  The languages the value has its own texts in. In any other language it returns the English texts.
+  """
+  translatedLocales: [Locale!]!
+
+  """
+  True when the texts returned are the English ones, because the value has none in the language asked for.
+  """
+  isFallback: Boolean!
+
+  """
+  The texts of the value in each language named, in that order, or in every language when none is named.
+  """
+  translations(
+    """The languages to return, in the order to return them."""
+    locales: [Locale!]
+  ): [AttributeTranslation!]!
+}
+
+"""
+A place a breed comes from: a continent, region, country or subdivision. Countries form a tree.
+"""
+type Country implements Node & Attribute {
+  """
+  An opaque global id, which `node` takes, made from the type and the slug: it stays the same across data releases unless the slug changes.
+  """
+  id: ID!
+
+  """
+  The key of the value in the data and in URLs. It stays the same across data releases.
+  """
+  slug: String!
+
+  """
+  The name in the language asked for, or the English one where the value has none (see `isFallback`).
+  """
+  name: String!
+
+  """What the value means, or null when the data does not describe it."""
+  description: String
+
+  """
+  The place of the value in its data file, from 0. Lists of values come in this order.
+  """
+  position: Int!
+
+  """
+  How many breeds have this value in `country`. By default, the breeds of every value below this one count too.
+  """
+  breedCount(
+    """Include the breeds of every value below this one."""
+    includeDescendants: Boolean = true
+  ): Int!
+
+  """
+  The ids of the breeds that have this value in `country`, in slug order. By default, the breeds of every value below this one count too.
+  """
+  breedIds(
+    """Include the breeds of every value below this one."""
+    includeDescendants: Boolean = true
+  ): [ID!]!
+
+  """
+  The breeds that have this value in `country`, a page at a time, in the language asked for. By default, the breeds of every value below this one count too.
+  """
+  breeds(
+    """Include the breeds of every value below this one."""
+    includeDescendants: Boolean = true
+
+    """
+    Return at most this many breeds from the start of the range (0 to 2,000). Defaults to 100 when neither first nor last is given; not together with last.
+    """
+    first: Int
+
+    """Return the breeds after the breed of this cursor."""
+    after: String
+
+    """
+    Return at most this many breeds from the end of the range (0 to 2,000); not together with first.
+    """
+    last: Int
+
+    """Return the breeds before the breed of this cursor."""
+    before: String
+
+    """
+    The order of the breeds. By default, by name in the language asked for, A to Z. A cursor works only with the order and language it was made with.
+    """
+    orderBy: BreedOrder
+  ): BreedConnection!
+
+  """
+  The languages the value has its own texts in. In any other language it returns the English texts.
+  """
+  translatedLocales: [Locale!]!
+
+  """
+  True when the texts returned are the English ones, because the value has none in the language asked for.
+  """
+  isFallback: Boolean!
+
+  """
+  The texts of the value in each language named, in that order, or in every language when none is named.
+  """
+  translations(
+    """The languages to return, in the order to return them."""
+    locales: [Locale!]
+  ): [AttributeTranslation!]!
+
+  """
+  What the name is read as in the language asked for, such as its kana in Japanese. Null in languages without readings.
+  """
+  reading: String
+
+  """
+  The heading an alphabetical index lists the value under in the language asked for, such as カ or K.
+  """
+  indexHeading: String!
+
+  """
+  The ISO 3166 code: a country code such as JP. It can hold a subdivision code such as JP-13, though the data has no subdivisions yet. Null for continents, regions and `unknown`.
+  """
+  isoCode: String
+
+  """
+  Whether the place is a continent, a region, a country or a subdivision. Null for `unknown`, which is no place.
+  """
+  kind: CountryKind
+
+  """The value one level up, or null at the top of the tree."""
+  parent: Country
+
+  """The values one level down, in the order of the data file."""
+  children: [Country!]!
+
+  """
+  Every value above this one, from the top of the tree down to its parent.
+  """
+  ancestors: [Country!]!
+}
+
+"""A coat color."""
+type Color implements Node & Attribute {
+  """
+  An opaque global id, which `node` takes, made from the type and the slug: it stays the same across data releases unless the slug changes.
+  """
+  id: ID!
+
+  """
+  The key of the value in the data and in URLs. It stays the same across data releases.
+  """
+  slug: String!
+
+  """
+  The name in the language asked for, or the English one where the value has none (see `isFallback`).
+  """
+  name: String!
+
+  """What the value means, or null when the data does not describe it."""
+  description: String
+
+  """
+  The place of the value in its data file, from 0. Lists of values come in this order.
+  """
+  position: Int!
+
+  """How many breeds have this value in `colors`."""
+  breedCount: Int!
+
+  """The ids of the breeds that have this value in `colors`, in slug order."""
+  breedIds: [ID!]!
+
+  """
+  The breeds that have this value in `colors`, a page at a time, in the language asked for.
+  """
+  breeds(
+    """
+    Return at most this many breeds from the start of the range (0 to 2,000). Defaults to 100 when neither first nor last is given; not together with last.
+    """
+    first: Int
+
+    """Return the breeds after the breed of this cursor."""
+    after: String
+
+    """
+    Return at most this many breeds from the end of the range (0 to 2,000); not together with first.
+    """
+    last: Int
+
+    """Return the breeds before the breed of this cursor."""
+    before: String
+
+    """
+    The order of the breeds. By default, by name in the language asked for, A to Z. A cursor works only with the order and language it was made with.
+    """
+    orderBy: BreedOrder
+  ): BreedConnection!
+
+  """
+  The languages the value has its own texts in. In any other language it returns the English texts.
+  """
+  translatedLocales: [Locale!]!
+
+  """
+  True when the texts returned are the English ones, because the value has none in the language asked for.
+  """
+  isFallback: Boolean!
+
+  """
+  The texts of the value in each language named, in that order, or in every language when none is named.
+  """
+  translations(
+    """The languages to return, in the order to return them."""
+    locales: [Locale!]
+  ): [AttributeTranslation!]!
+
+  """
+  What the name is read as in the language asked for, such as its kana in Japanese. Null in languages without readings.
+  """
+  reading: String
+
+  """
+  The heading an alphabetical index lists the value under in the language asked for, such as カ or K.
+  """
+  indexHeading: String!
+
+  """
+  The colors the value stands for, as hex codes. Empty when it stands for no single color, as `unknown` does.
+  """
+  hexCodes: [HexColorCode!]!
+}
+
+"""A coat pattern, such as brindle or harlequin."""
+type Pattern implements Node & Attribute {
+  """
+  An opaque global id, which `node` takes, made from the type and the slug: it stays the same across data releases unless the slug changes.
+  """
+  id: ID!
+
+  """
+  The key of the value in the data and in URLs. It stays the same across data releases.
+  """
+  slug: String!
+
+  """
+  The name in the language asked for, or the English one where the value has none (see `isFallback`).
+  """
+  name: String!
+
+  """What the value means, or null when the data does not describe it."""
+  description: String
+
+  """
+  The place of the value in its data file, from 0. Lists of values come in this order.
+  """
+  position: Int!
+
+  """How many breeds have this value in `patterns`."""
+  breedCount: Int!
+
+  """
+  The ids of the breeds that have this value in `patterns`, in slug order.
+  """
+  breedIds: [ID!]!
+
+  """
+  The breeds that have this value in `patterns`, a page at a time, in the language asked for.
+  """
+  breeds(
+    """
+    Return at most this many breeds from the start of the range (0 to 2,000). Defaults to 100 when neither first nor last is given; not together with last.
+    """
+    first: Int
+
+    """Return the breeds after the breed of this cursor."""
+    after: String
+
+    """
+    Return at most this many breeds from the end of the range (0 to 2,000); not together with first.
+    """
+    last: Int
+
+    """Return the breeds before the breed of this cursor."""
+    before: String
+
+    """
+    The order of the breeds. By default, by name in the language asked for, A to Z. A cursor works only with the order and language it was made with.
+    """
+    orderBy: BreedOrder
+  ): BreedConnection!
+
+  """
+  The languages the value has its own texts in. In any other language it returns the English texts.
+  """
+  translatedLocales: [Locale!]!
+
+  """
+  True when the texts returned are the English ones, because the value has none in the language asked for.
+  """
+  isFallback: Boolean!
+
+  """
+  The texts of the value in each language named, in that order, or in every language when none is named.
+  """
+  translations(
+    """The languages to return, in the order to return them."""
+    locales: [Locale!]
+  ): [AttributeTranslation!]!
+
+  """
+  What the name is read as in the language asked for, such as its kana in Japanese. Null in languages without readings.
+  """
+  reading: String
+
+  """
+  The heading an alphabetical index lists the value under in the language asked for, such as カ or K.
+  """
+  indexHeading: String!
+}
+
+"""An eye color."""
+type EyeColor implements Node & Attribute {
+  """
+  An opaque global id, which `node` takes, made from the type and the slug: it stays the same across data releases unless the slug changes.
+  """
+  id: ID!
+
+  """
+  The key of the value in the data and in URLs. It stays the same across data releases.
+  """
+  slug: String!
+
+  """
+  The name in the language asked for, or the English one where the value has none (see `isFallback`).
+  """
+  name: String!
+
+  """What the value means, or null when the data does not describe it."""
+  description: String
+
+  """
+  The place of the value in its data file, from 0. Lists of values come in this order.
+  """
+  position: Int!
+
+  """How many breeds have this value in `eyeColors`."""
+  breedCount: Int!
+
+  """
+  The ids of the breeds that have this value in `eyeColors`, in slug order.
+  """
+  breedIds: [ID!]!
+
+  """
+  The breeds that have this value in `eyeColors`, a page at a time, in the language asked for.
+  """
+  breeds(
+    """
+    Return at most this many breeds from the start of the range (0 to 2,000). Defaults to 100 when neither first nor last is given; not together with last.
+    """
+    first: Int
+
+    """Return the breeds after the breed of this cursor."""
+    after: String
+
+    """
+    Return at most this many breeds from the end of the range (0 to 2,000); not together with first.
+    """
+    last: Int
+
+    """Return the breeds before the breed of this cursor."""
+    before: String
+
+    """
+    The order of the breeds. By default, by name in the language asked for, A to Z. A cursor works only with the order and language it was made with.
+    """
+    orderBy: BreedOrder
+  ): BreedConnection!
+
+  """
+  The languages the value has its own texts in. In any other language it returns the English texts.
+  """
+  translatedLocales: [Locale!]!
+
+  """
+  True when the texts returned are the English ones, because the value has none in the language asked for.
+  """
+  isFallback: Boolean!
+
+  """
+  The texts of the value in each language named, in that order, or in every language when none is named.
+  """
+  translations(
+    """The languages to return, in the order to return them."""
+    locales: [Locale!]
+  ): [AttributeTranslation!]!
+
+  """
+  The colors the value stands for, as hex codes. Empty when it stands for no single color, as `unknown` does.
+  """
+  hexCodes: [HexColorCode!]!
+}
+
+"""A shape or carriage of ear, such as button or bat."""
+type EarType implements Node & Attribute {
+  """
+  An opaque global id, which `node` takes, made from the type and the slug: it stays the same across data releases unless the slug changes.
+  """
+  id: ID!
+
+  """
+  The key of the value in the data and in URLs. It stays the same across data releases.
+  """
+  slug: String!
+
+  """
+  The name in the language asked for, or the English one where the value has none (see `isFallback`).
+  """
+  name: String!
+
+  """What the value means, or null when the data does not describe it."""
+  description: String
+
+  """
+  The place of the value in its data file, from 0. Lists of values come in this order.
+  """
+  position: Int!
+
+  """How many breeds have this value in `earTypes`."""
+  breedCount: Int!
+
+  """
+  The ids of the breeds that have this value in `earTypes`, in slug order.
+  """
+  breedIds: [ID!]!
+
+  """
+  The breeds that have this value in `earTypes`, a page at a time, in the language asked for.
+  """
+  breeds(
+    """
+    Return at most this many breeds from the start of the range (0 to 2,000). Defaults to 100 when neither first nor last is given; not together with last.
+    """
+    first: Int
+
+    """Return the breeds after the breed of this cursor."""
+    after: String
+
+    """
+    Return at most this many breeds from the end of the range (0 to 2,000); not together with first.
+    """
+    last: Int
+
+    """Return the breeds before the breed of this cursor."""
+    before: String
+
+    """
+    The order of the breeds. By default, by name in the language asked for, A to Z. A cursor works only with the order and language it was made with.
+    """
+    orderBy: BreedOrder
+  ): BreedConnection!
+
+  """
+  The languages the value has its own texts in. In any other language it returns the English texts.
+  """
+  translatedLocales: [Locale!]!
+
+  """
+  True when the texts returned are the English ones, because the value has none in the language asked for.
+  """
+  isFallback: Boolean!
+
+  """
+  The texts of the value in each language named, in that order, or in every language when none is named.
+  """
+  translations(
+    """The languages to return, in the order to return them."""
+    locales: [Locale!]
+  ): [AttributeTranslation!]!
+}
+
+"""A shape or carriage of tail, such as curl or bob."""
+type TailType implements Node & Attribute {
+  """
+  An opaque global id, which `node` takes, made from the type and the slug: it stays the same across data releases unless the slug changes.
+  """
+  id: ID!
+
+  """
+  The key of the value in the data and in URLs. It stays the same across data releases.
+  """
+  slug: String!
+
+  """
+  The name in the language asked for, or the English one where the value has none (see `isFallback`).
+  """
+  name: String!
+
+  """What the value means, or null when the data does not describe it."""
+  description: String
+
+  """
+  The place of the value in its data file, from 0. Lists of values come in this order.
+  """
+  position: Int!
+
+  """How many breeds have this value in `tailTypes`."""
+  breedCount: Int!
+
+  """
+  The ids of the breeds that have this value in `tailTypes`, in slug order.
+  """
+  breedIds: [ID!]!
+
+  """
+  The breeds that have this value in `tailTypes`, a page at a time, in the language asked for.
+  """
+  breeds(
+    """
+    Return at most this many breeds from the start of the range (0 to 2,000). Defaults to 100 when neither first nor last is given; not together with last.
+    """
+    first: Int
+
+    """Return the breeds after the breed of this cursor."""
+    after: String
+
+    """
+    Return at most this many breeds from the end of the range (0 to 2,000); not together with first.
+    """
+    last: Int
+
+    """Return the breeds before the breed of this cursor."""
+    before: String
+
+    """
+    The order of the breeds. By default, by name in the language asked for, A to Z. A cursor works only with the order and language it was made with.
+    """
+    orderBy: BreedOrder
+  ): BreedConnection!
+
+  """
+  The languages the value has its own texts in. In any other language it returns the English texts.
+  """
+  translatedLocales: [Locale!]!
+
+  """
+  True when the texts returned are the English ones, because the value has none in the language asked for.
+  """
+  isFallback: Boolean!
+
+  """
+  The texts of the value in each language named, in that order, or in every language when none is named.
+  """
+  translations(
+    """The languages to return, in the order to return them."""
+    locales: [Locale!]
+  ): [AttributeTranslation!]!
+}
+
+"""A health condition a breed is prone to."""
+type Disease implements Node & Attribute {
+  """
+  An opaque global id, which `node` takes, made from the type and the slug: it stays the same across data releases unless the slug changes.
+  """
+  id: ID!
+
+  """
+  The key of the value in the data and in URLs. It stays the same across data releases.
+  """
+  slug: String!
+
+  """
+  The name in the language asked for, or the English one where the value has none (see `isFallback`).
+  """
+  name: String!
+
+  """What the value means, or null when the data does not describe it."""
+  description: String
+
+  """
+  The place of the value in its data file, from 0. Lists of values come in this order.
+  """
+  position: Int!
+
+  """How many breeds are prone to this disease."""
+  breedCount: Int!
+
+  """The ids of the breeds that are prone to this disease, in slug order."""
+  breedIds: [ID!]!
+
+  """
+  The breeds that are prone to this disease, a page at a time, in the language asked for.
+  """
+  breeds(
+    """
+    Return at most this many breeds from the start of the range (0 to 2,000). Defaults to 100 when neither first nor last is given; not together with last.
+    """
+    first: Int
+
+    """Return the breeds after the breed of this cursor."""
+    after: String
+
+    """
+    Return at most this many breeds from the end of the range (0 to 2,000); not together with first.
+    """
+    last: Int
+
+    """Return the breeds before the breed of this cursor."""
+    before: String
+
+    """
+    The order of the breeds. By default, by name in the language asked for, A to Z. A cursor works only with the order and language it was made with.
+    """
+    orderBy: BreedOrder
+  ): BreedConnection!
+
+  """
+  The languages the value has its own texts in. In any other language it returns the English texts.
+  """
+  translatedLocales: [Locale!]!
+
+  """
+  True when the texts returned are the English ones, because the value has none in the language asked for.
+  """
+  isFallback: Boolean!
+
+  """
+  The texts of the value in each language named, in that order, or in every language when none is named.
+  """
+  translations(
+    """The languages to return, in the order to return them."""
+    locales: [Locale!]
+  ): [AttributeTranslation!]!
+
+  """
+  What the name is read as in the language asked for, such as its kana in Japanese. Null in languages without readings.
+  """
+  reading: String
+
+  """
+  The heading an alphabetical index lists the value under in the language asked for, such as カ or K.
+  """
+  indexHeading: String!
+
+  """
+  Where the description comes from, in the language asked for. Only that language's own sources: empty when it cites none, and never the English ones in their place.
+  """
+  sources: [Source!]!
+}
+
+"""A published work a text is based on."""
+type Source {
+  """Where the work can be read."""
+  url: URL!
+
+  """The title of the work."""
+  title: String!
+
+  """Who published the work."""
+  publisher: String!
+}
+
+"""A dog breed."""
+type Breed implements Node {
+  """
+  An opaque global id, which `node` takes, made from the type and the slug. It changes when the slug changes; an id made from a former slug still finds the breed.
+  """
+  id: ID!
+
+  """
+  The key of the breed in the data and in URLs. A breed whose slug changed is still found by its former slug, and returns this one.
+  """
+  slug: String!
+
+  """
+  The breed's name in the language asked for, or the English one where the breed has no texts in it (see `isFallback`).
+  """
+  name: String!
+
+  """
+  What the name is read as in the language asked for, such as its kana in Japanese. Null in languages without readings.
+  """
+  reading: String
+
+  """
+  The heading an alphabetical index lists the breed under in the language asked for, such as カ or K.
+  """
+  indexHeading: String!
+
+  """
+  Other names of the breed, in the data's order. Each language has its own: a language without names of its own has none, never the English ones.
+  """
+  alternativeNames(
+    """
+    The languages to return the names of, in that order. By default, the language asked for.
+    """
+    locales: [Locale!]
+  ): [AlternativeName!]!
+
+  """
+  An overview of the breed, in the language asked for. Null when the breed has none, never an empty text.
+  """
+  description: String
+
+  """
+  Where the breed comes from and how it developed, in the language asked for. Null when the breed has none, never an empty text.
+  """
+  history: String
+
+  """
+  What the breed looks like, in the language asked for. Null when the breed has none, never an empty text.
+  """
+  features: String
+
+  """
+  The breed's temperament and how it behaves, in the language asked for. Null when the breed has none, never an empty text.
+  """
+  traits: String
+
+  """
+  The breed's health and the care it needs, in the language asked for. Null when the breed has none, never an empty text.
+  """
+  health: String
+
+  """
+  Anything else worth knowing about the breed, in the language asked for. Null when the breed has none, never an empty text.
+  """
+  notes: String
+
+  """
+  Where the breed's name comes from, in the language asked for. Null when the breed has none, never an empty text.
+  """
+  origin: String
+
+  """
+  The breed's size class, from its weight. Null when it has not been recorded; the value `unknown` means it was looked into and is not known.
+  """
+  size: Size
+
+  """
+  The size class the kennel clubs give the breed, which can differ from `size`. Null when it has not been recorded; the value `unknown` means it was looked into and is not known.
+  """
+  kennelClubSize: Size
+
+  """
+  What kind of dog the breed is: a purebred, a landrace or a designer cross. Null when it has not been recorded; the value `unknown` means it was looked into and is not known.
+  """
+  breedType: BreedType
+
+  """
+  How the breed stands today, such as existent or extinct. Null when it has not been recorded; the value `unknown` means it was looked into and is not known.
+  """
+  status: Status
+
+  """
+  The breed's kind of coat. Null when it has not been recorded; the value `unknown` means it was looked into and is not known.
+  """
+  coatType: CoatType
+
+  """
+  The shape of the breed's body. Null when it has not been recorded; the value `unknown` means it was looked into and is not known.
+  """
+  bodyShape: BodyShape
+
+  """
+  The shape of the breed's skull. Null when it has not been recorded; the value `unknown` means it was looked into and is not known.
+  """
+  headShape: HeadShape
+
+  """
+  The length of the breed's legs relative to its body. Null when it has not been recorded; the value `unknown` means it was looked into and is not known.
+  """
+  legLength: LegLength
+
+  """
+  Where the breed comes from. Null when it has not been recorded; the value `unknown` means it was looked into and is not known.
+  """
+  country: Country
+
+  """
+  The kinds of work the breed was bred for. In the data's order; empty when none has been recorded.
+  """
+  roles: [Role!]!
+
+  """
+  The breed's coat colors. In the data's order; empty when none has been recorded.
+  """
+  colors: [Color!]!
+
+  """
+  The breed's coat patterns. In the data's order; empty when none has been recorded.
+  """
+  patterns: [Pattern!]!
+
+  """
+  The breed's eye colors. In the data's order; empty when none has been recorded.
+  """
+  eyeColors: [EyeColor!]!
+
+  """
+  The breed's ear shapes and carriages. In the data's order; empty when none has been recorded.
+  """
+  earTypes: [EarType!]!
+
+  """
+  The breed's tail shapes and carriages. In the data's order; empty when none has been recorded.
+  """
+  tailTypes: [TailType!]!
+
+  """The health conditions the breed is prone to, in the data's order."""
+  diseases: [Disease!]!
+
+  """The breed's pictures, side view first. Empty when it has none."""
+  images: [BreedImage!]!
+
+  """The breed's picture from one view, or null when it has none from it."""
+  image(
+    """The view of the picture."""
+    view: ImageView! = SIDE
+  ): BreedImage
+
+  """
+  The height at the withers, in centimeters. Null when neither end is known; either end alone can be null.
+  """
+  heightCm: FloatRange
+
+  """
+  The weight, in kilograms. Null when neither end is known; either end alone can be null.
+  """
+  weightKg: FloatRange
+
+  """A typical life expectancy, in years, or null when it is not known."""
+  lifeExpectancyYears: Float
+
+  """
+  True when a person has read the breed's texts in the language asked for. A fallback carries the mark of the English texts.
+  """
+  isHumanReviewed: Boolean!
+
+  """
+  The day the breed last changed in the language asked for: the later of the day its values that do not depend on the language changed and the day its texts in the language changed (a fallback's texts are the English ones). `BreedTranslation.updatedAt` has the texts' own day.
+  """
+  updatedAt: Date!
+
+  """
+  The languages the breed has its own texts in. In any other language it returns the English texts.
+  """
+  translatedLocales: [Locale!]!
+
+  """
+  True when the texts returned are the English ones, because the breed has none in the language asked for.
+  """
+  isFallback: Boolean!
+
+  """
+  The breed's texts in each language named, in that order, or in every language when none is named.
+  """
+  translations(
+    """The languages to return, in the order to return them."""
+    locales: [Locale!]
+  ): [BreedTranslation!]!
+
+  """
+  The breed's recognitions, one per club, in the order of the clubs' data file.
+  """
+  recognitions(
+    """
+    The slugs of the clubs to return the recognitions of. By default, every club.
+    """
+    kennelClubs: [String!]
+  ): [BreedRecognition!]!
+}
+
+"""A name a breed is also known by, in one language."""
+type AlternativeName {
+  """The name."""
+  name: String!
+
+  """The language of the name."""
+  locale: Locale!
+}
+
+"""A range of measurements. Either end is null when it is not known."""
+type FloatRange {
+  """The low end of the range, or null when it is not known."""
+  min: Float
+
+  """The high end of the range, or null when it is not known."""
+  max: Float
+}
+
+"""The view a picture of a breed shows."""
+enum ImageView {
+  """The breed seen from the side."""
+  SIDE
+
+  """The breed seen from the front."""
+  FRONT
+}
+
+"""A picture of a breed."""
+type BreedImage {
+  """The view the picture shows."""
+  view: ImageView!
+
+  """Where the picture can be downloaded."""
+  url: URL!
+
+  """The width of the picture, in pixels."""
+  width: Int!
+
+  """The height of the picture, in pixels."""
+  height: Int!
+
+  """The media type of the picture, such as image/png."""
+  contentType: String!
+
+  """
+  A text alternative for the picture in the language asked for: the breed's name and the view.
+  """
+  alt: String!
+}
+
+"""A breed's texts in one language."""
+type BreedTranslation {
+  """The language of these texts."""
+  locale: Locale!
+
+  """
+  True when the breed has no texts in this language and these are the English ones.
+  """
+  isFallback: Boolean!
+
+  """The breed's name in this language."""
+  name: String!
+
+  """
+  What the name is read as in this language. Null in languages without readings.
+  """
+  reading: String
+
+  """
+  The heading an alphabetical index lists the breed under in this language.
+  """
+  indexHeading: String!
+
+  """
+  An overview of the breed, in this language. Null when the breed has none, never an empty text.
+  """
+  description: String
+
+  """
+  Where the breed comes from and how it developed, in this language. Null when the breed has none, never an empty text.
+  """
+  history: String
+
+  """
+  What the breed looks like, in this language. Null when the breed has none, never an empty text.
+  """
+  features: String
+
+  """
+  The breed's temperament and how it behaves, in this language. Null when the breed has none, never an empty text.
+  """
+  traits: String
+
+  """
+  The breed's health and the care it needs, in this language. Null when the breed has none, never an empty text.
+  """
+  health: String
+
+  """
+  Anything else worth knowing about the breed, in this language. Null when the breed has none, never an empty text.
+  """
+  notes: String
+
+  """
+  Where the breed's name comes from, in this language. Null when the breed has none, never an empty text.
+  """
+  origin: String
+
+  """
+  True when a person has read these texts. A fallback carries the mark of the English texts.
+  """
+  isHumanReviewed: Boolean!
+
+  """
+  The day these texts last changed. A fallback carries the date of the English texts.
+  """
+  updatedAt: Date!
+}
+
+"""Breeds a page at a time, as a Relay connection."""
+type BreedConnection {
+  """The breeds of the page with their cursors, in order."""
+  edges: [BreedEdge!]!
+
+  """The breeds of the page, in the same order as `edges`."""
+  nodes: [Breed!]!
+
+  """
+  Whether there are breeds before and after the page, and the cursors at its ends.
+  """
+  pageInfo: PageInfo!
+
+  """How many breeds match the search and filter in all, on every page."""
+  totalCount: Int!
+}
+
+"""A breed of a page and its cursor."""
+type BreedEdge {
+  """The breed."""
+  node: Breed!
+
+  """
+  An opaque cursor to pass as `after` or `before`, with the same orderBy and locale. It points to the same place after a data release.
+  """
+  cursor: String!
+}
+
+"""Where a page stands among all the breeds that match."""
+type PageInfo {
+  """True when breeds that match come after the page."""
+  hasNextPage: Boolean!
+
+  """True when breeds that match come before the page."""
+  hasPreviousPage: Boolean!
+
+  """
+  The cursor of the first breed of the page, or null when the page is empty.
+  """
+  startCursor: String
+
+  """
+  The cursor of the last breed of the page, or null when the page is empty.
+  """
+  endCursor: String
+}
+
+"""What to order breeds by."""
+enum BreedOrderField {
+  """
+  The breed's name, in the alphabetical order of the language asked for (in Japanese, the order of the reading).
+  """
+  NAME
+
+  """
+  The date `Breed.updatedAt` returns in the language asked for; breeds of the same date by slug.
+  """
+  UPDATED_AT
+}
+
+"""Which way to order."""
+enum OrderDirection {
+  """From the first to the last: A to Z, oldest first."""
+  ASC
+
+  """
+  From the last to the first: Z to A, newest first. The exact reverse of ASC, ties included.
+  """
+  DESC
+}
+
+"""An order of breeds."""
+input BreedOrder {
+  """What to order by."""
+  field: BreedOrderField!
+
+  """Which way to order."""
+  direction: OrderDirection! = ASC
+}
+
+"""
+Which breeds to return. A breed must match every key given, and any of the slugs a key
+lists. A key that is left out, null or an empty list does not narrow the breeds. A slug that
+is not a value matches no breed; `unknown` is a value like any other.
+"""
+input BreedFilter {
+  """Breeds whose `size` is one of these Size values, by slug."""
+  sizes: [String!]
+
+  """Breeds whose `breedType` is one of these BreedType values, by slug."""
+  breedTypes: [String!]
+
+  """Breeds whose `status` is one of these Status values, by slug."""
+  statuses: [String!]
+
+  """Breeds whose `coatType` is one of these CoatType values, by slug."""
+  coatTypes: [String!]
+
+  """Breeds whose `bodyShape` is one of these BodyShape values, by slug."""
+  bodyShapes: [String!]
+
+  """Breeds whose `headShape` is one of these HeadShape values, by slug."""
+  headShapes: [String!]
+
+  """Breeds whose `legLength` is one of these LegLength values, by slug."""
+  legLengths: [String!]
+
+  """
+  Breeds whose `country` is one of these Country values, by slug. With `includeDescendantCountries`, the values below each one count too.
+  """
+  countries: [String!]
+
+  """
+  Whether a breed of a value below a listed Country matches `countries` too.
+  """
+  includeDescendantCountries: Boolean = true
+
+  """
+  Breeds whose `roles` includes one of these Role values, by slug. The values below each one count too.
+  """
+  roles: [String!]
+
+  """Breeds whose `colors` includes one of these Color values, by slug."""
+  colors: [String!]
+
+  """Breeds whose `patterns` includes one of these Pattern values, by slug."""
+  patterns: [String!]
+
+  """
+  Breeds whose `eyeColors` includes one of these EyeColor values, by slug.
+  """
+  eyeColors: [String!]
+
+  """Breeds whose `earTypes` includes one of these EarType values, by slug."""
+  earTypes: [String!]
+
+  """
+  Breeds whose `tailTypes` includes one of these TailType values, by slug.
+  """
+  tailTypes: [String!]
+
+  """Breeds prone to any of these diseases, by slug."""
+  diseases: [String!]
+
+  """Breeds that any of these kennel clubs recognizes, by club slug."""
+  recognizedBy: [String!]
+
+  """
+  Breeds that a kennel club files in this group or in any group below it.
+  """
+  kennelClubGroup: KennelClubGroupKey
+
+  """
+  Breeds whose texts in the language asked for a person has (true) or has not (false) read.
+  """
+  isHumanReviewed: Boolean
+}
+
+"""
+A kennel club group, by its club and its slug (two clubs can have groups of the same slug).
+"""
+input KennelClubGroupKey {
+  """The slug of the club."""
+  kennelClub: String!
+
+  """The slug of the group within the club."""
+  slug: String!
+}
+
+"""A kennel club, which recognizes breeds and files them in its groups."""
+type KennelClub implements Node {
+  """
+  An opaque global id, which `node` takes, made from the type and the slug: it stays the same across data releases unless the slug changes.
+  """
+  id: ID!
+
+  """The key of the club in the data and in URLs."""
+  slug: String!
+
+  """The club's abbreviation, such as FCI or AKC."""
+  abbreviation: String!
+
+  """
+  The club's name in the language asked for, or the English one where it has none (see `isFallback`).
+  """
+  name: String!
+
+  """
+  The languages the club has its own name in. In any other language it returns the English name.
+  """
+  translatedLocales: [Locale!]!
+
+  """
+  True when the name returned is the English one, because the club has none in the language asked for.
+  """
+  isFallback: Boolean!
+
+  """
+  The club's name in each language named, in that order, or in every language when none is named.
+  """
+  translations(
+    """The languages to return, in the order to return them."""
+    locales: [Locale!]
+  ): [KennelClubTranslation!]!
+
+  """
+  The country the club belongs to, or null for an international club such as FCI.
+  """
+  country: Country
+
+  """The club's website, or null when the data does not have it."""
+  websiteUrl: URL
+
+  """
+  The club's top-level groups, in the order of its data file. Each lists the groups below it in `children`.
+  """
+  groups: [KennelClubGroup!]!
+
+  """
+  How many breeds the club recognizes, at any status and filed in a group or not.
+  """
+  breedCount: Int!
+
+  """
+  The ids of the breeds the club recognizes, at any status and filed in a group or not, in slug order.
+  """
+  breedIds: [ID!]!
+
+  """
+  The breeds the club recognizes, at any status and filed in a group or not, a page at a time, in the language asked for.
+  """
+  breeds(
+    """
+    Return at most this many breeds from the start of the range (0 to 2,000). Defaults to 100 when neither first nor last is given; not together with last.
+    """
+    first: Int
+
+    """Return the breeds after the breed of this cursor."""
+    after: String
+
+    """
+    Return at most this many breeds from the end of the range (0 to 2,000); not together with first.
+    """
+    last: Int
+
+    """Return the breeds before the breed of this cursor."""
+    before: String
+
+    """
+    The order of the breeds. By default, by name in the language asked for, A to Z. A cursor works only with the order and language it was made with.
+    """
+    orderBy: BreedOrder
+  ): BreedConnection!
+}
+
+"""The name of a kennel club in one language."""
+type KennelClubTranslation {
+  """The language of the name."""
+  locale: Locale!
+
+  """
+  True when the club has no name in this language and this is the English one.
+  """
+  isFallback: Boolean!
+
+  """The club's name in this language."""
+  name: String!
+}
+
+"""
+A group, section or class a kennel club files breeds in. Groups can hold groups.
+"""
+type KennelClubGroup implements Node {
+  """
+  An opaque global id, which `node` takes, made from the type, the club and the group's slug: it stays the same across data releases unless a slug changes.
+  """
+  id: ID!
+
+  """
+  The key of the group within its club. Another club can have a group of the same slug.
+  """
+  slug: String!
+
+  """
+  The group's name in the language asked for, or the English one where it has none (see `isFallback`).
+  """
+  name: String!
+
+  """What the group holds, or null when the data does not describe it."""
+  description: String
+
+  """
+  The place of the group in its club's data file, from 0. Lists of groups come in this order.
+  """
+  position: Int!
+
+  """The club the group belongs to."""
+  kennelClub: KennelClub!
+
+  """The group one level up, or null for a top-level group."""
+  parent: KennelClubGroup
+
+  """The groups one level down, in the order of the club's data file."""
+  children: [KennelClubGroup!]!
+
+  """How many breeds the club files in this group or in any group below it."""
+  breedCount: Int!
+
+  """
+  The ids of the breeds the club files in this group or in any group below it, in slug order.
+  """
+  breedIds: [ID!]!
+
+  """
+  The breeds the club files in this group or in any group below it, a page at a time, in the language asked for.
+  """
+  breeds(
+    """
+    Return at most this many breeds from the start of the range (0 to 2,000). Defaults to 100 when neither first nor last is given; not together with last.
+    """
+    first: Int
+
+    """Return the breeds after the breed of this cursor."""
+    after: String
+
+    """
+    Return at most this many breeds from the end of the range (0 to 2,000); not together with first.
+    """
+    last: Int
+
+    """Return the breeds before the breed of this cursor."""
+    before: String
+
+    """
+    The order of the breeds. By default, by name in the language asked for, A to Z. A cursor works only with the order and language it was made with.
+    """
+    orderBy: BreedOrder
+  ): BreedConnection!
+
+  """
+  The languages the group has its own texts in. In any other language it returns the English texts.
+  """
+  translatedLocales: [Locale!]!
+
+  """
+  True when the texts returned are the English ones, because the group has none in the language asked for.
+  """
+  isFallback: Boolean!
+
+  """
+  The group's texts in each language named, in that order, or in every language when none is named.
+  """
+  translations(
+    """The languages to return, in the order to return them."""
+    locales: [Locale!]
+  ): [KennelClubGroupTranslation!]!
+}
+
+"""The texts of a kennel club group in one language."""
+type KennelClubGroupTranslation {
+  """The language of these texts."""
+  locale: Locale!
+
+  """
+  True when the group has no texts in this language and these are the English ones.
+  """
+  isFallback: Boolean!
+
+  """The group's name in this language."""
+  name: String!
+
+  """
+  What the group holds, in this language, or null when the data does not describe it.
+  """
+  description: String
+}
+
+"""How far a kennel club has recognized a breed."""
+enum RecognitionStatus {
+  """The club fully recognizes the breed."""
+  RECOGNIZED
+
+  """
+  The club recognizes the breed provisionally, on the way to full recognition.
+  """
+  PROVISIONAL
+
+  """
+  The club records the breed in its foundation stock (AKC's Foundation Stock Service), before any recognition.
+  """
+  FOUNDATION_STOCK
+
+  """
+  The club admits the breed to its miscellaneous class, the last step before full recognition.
+  """
+  MISCELLANEOUS
+}
+
+"""A breed's place in one kennel club."""
+type BreedRecognition {
+  """The club."""
+  kennelClub: KennelClub!
+
+  """
+  The group the club files the breed in, or null when it files the breed in none.
+  """
+  group: KennelClubGroup
+
+  """How far the club has recognized the breed."""
+  status: RecognitionStatus!
+
+  """
+  The number of the club's breed standard, such as FCI's "257" or "097a". Breeds can share one. Null when the club numbers none.
+  """
+  standardNumber: String
+}

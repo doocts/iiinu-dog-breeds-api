@@ -1,0 +1,62 @@
+slug: yorkshire-terrier
+heightCm: { min: 18, max: 23 }
+weightKg: { min: 1.5, max: 3.2 }
+lifeExpectancyYears: 14
+size: toy
+kennelClubSize: toy
+breedType: purebred
+status: existent
+coatType: silky
+bodyShape: cobby
+headShape: dolichocephalic
+legLength: short
+country: united-kingdom
+roles:
+  - terrier
+colors:
+  - blue
+  - tan
+patterns:
+  - bicolor
+  - tan
+eyeColors:
+  - black
+earTypes:
+  - prick
+tailTypes:
+  - dock
+diseases:
+  - tracheal-collapse
+  - portosystemic-shunt
+  - patellar-luxation
+  - cataracts
+  - hydrocephalus
+  - diabetes-mellitus
+  - dental-disease
+recognitions:
+  - kennelClub: akc
+    group: toy-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-1-toys
+    status: recognized
+  - kennelClub: ckc
+    group: toy-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-4-toy-terriers
+    status: recognized
+    standardNumber: "086"
+  - kennelClub: jkc
+    group: group-3-terriers
+    status: recognized
+  - kennelClub: nzkc
+    group: toys
+    status: recognized
+  - kennelClub: kc
+    group: toy
+    status: recognized
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-19"

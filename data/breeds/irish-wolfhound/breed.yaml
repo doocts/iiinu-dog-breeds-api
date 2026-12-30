@@ -1,0 +1,62 @@
+slug: irish-wolfhound
+heightCm: { min: 76, max: 86 }
+weightKg: { min: 48, max: 70 }
+lifeExpectancyYears: 7
+size: giant
+kennelClubSize: giant
+breedType: purebred
+status: existent
+coatType: wire
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: ireland
+roles:
+  - hound
+colors:
+  - black
+  - silver
+  - red
+  - white
+  - fawn
+patterns:
+  - solid
+  - brindle
+eyeColors:
+  - brown
+earTypes:
+  - rose
+tailTypes:
+  - straight
+diseases:
+  - hip-dysplasia
+  - heart-disease
+  - osteosarcoma
+  - gastric-dilatation-volvulus
+recognitions:
+  - kennelClub: akc
+    group: hound-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-4-hounds
+    status: recognized
+  - kennelClub: ckc
+    group: hounds
+    status: recognized
+  - kennelClub: fci
+    group: section-2-rough-haired-sighthounds
+    status: recognized
+    standardNumber: "160"
+  - kennelClub: jkc
+    group: group-10-sighthounds
+    status: recognized
+  - kennelClub: nzkc
+    group: hounds
+    status: recognized
+  - kennelClub: kc
+    group: hound
+    status: recognized
+  - kennelClub: ukc
+    group: sighthound-and-pariah
+    status: recognized
+updatedAt: "2026-12-17"

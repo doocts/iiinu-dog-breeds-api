@@ -1,0 +1,63 @@
+slug: shar-pei
+heightCm: { min: 44, max: 51 }
+weightKg: { min: 16, max: 29 }
+lifeExpectancyYears: 12
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: cobby
+headShape: brachycephalic
+legLength: moderate
+country: china
+roles:
+  - mastiff
+colors:
+  - black
+  - blue
+  - brown
+  - cream
+  - fawn
+  - red
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - curl
+diseases:
+  - entropion
+  - skin-fold-dermatitis
+  - familial-shar-pei-fever
+  - amyloidosis
+  - hip-dysplasia
+recognitions:
+  - kennelClub: akc
+    group: non-sporting-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-7-non-sporting
+    status: recognized
+  - kennelClub: ckc
+    group: non-sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-2-molossian-type
+    status: recognized
+    standardNumber: "309"
+  - kennelClub: jkc
+    group: group-2-pinscher-and-schnauzer-molossoid-swiss-mountain-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: non-sporting
+    status: recognized
+  - kennelClub: kc
+    group: utility
+    status: recognized
+  - kennelClub: ukc
+    group: northern-breed
+    status: recognized
+updatedAt: "2026-12-19"

@@ -1,0 +1,29 @@
+slug: sakhalin-husky
+heightCm: { min: 50, max: 65 }
+weightKg: { min: 30, max: 40 }
+size: large
+breedType: landrace
+status: endangered
+coatType: double
+bodyShape: other
+headShape: dolichocephalic
+legLength: moderate
+country: japan
+roles:
+  - sled
+colors:
+  - black
+  - red
+  - silver
+  - white
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

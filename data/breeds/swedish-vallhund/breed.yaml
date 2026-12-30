@@ -1,0 +1,61 @@
+slug: swedish-vallhund
+heightCm: { min: 31, max: 35 }
+weightKg: { min: 11, max: 16 }
+lifeExpectancyYears: 15
+size: medium
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: short
+country: sweden
+roles:
+  - herding
+colors:
+  - silver
+  - red
+  - brown
+  - greyish-brown
+  - greyish-yellow
+  - reddish-brown
+patterns:
+  - solid
+  - tan
+  - sable
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - bob
+  - curl
+  - dock
+diseases:
+  - progressive-retinal-atrophy
+  - intervertebral-disc-disease
+recognitions:
+  - kennelClub: akc
+    group: herding-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-5-working-dogs
+    status: recognized
+  - kennelClub: ckc
+    group: herding-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-3-nordic-watchdogs-and-herders
+    status: recognized
+    standardNumber: "014"
+  - kennelClub: nzkc
+    group: working
+    status: recognized
+  - kennelClub: kc
+    group: pastoral
+    status: recognized
+  - kennelClub: ukc
+    group: herding-dog
+    status: recognized
+updatedAt: "2026-12-22"

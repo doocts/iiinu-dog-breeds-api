@@ -1,0 +1,34 @@
+slug: eurohound
+heightCm: { min: 50, max: 65 }
+weightKg: { min: 16, max: 30 }
+lifeExpectancyYears: 12
+size: medium
+breedType: designer-cross
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: long
+country: sweden
+roles:
+  - sled
+colors:
+  - black
+  - white
+  - silver
+  - brown
+  - other
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - straight
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - eye-disease
+recognitions: []
+updatedAt: "2026-12-22"

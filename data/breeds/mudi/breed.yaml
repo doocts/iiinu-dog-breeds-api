@@ -1,0 +1,61 @@
+slug: mudi
+heightCm: { min: 38, max: 47 }
+weightKg: { min: 8, max: 13 }
+lifeExpectancyYears: 13
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: curly
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: hungary
+roles:
+  - sheep
+colors:
+  - black
+  - brown
+  - white
+  - silver
+patterns:
+  - solid
+  - tan
+  - other
+  - merle
+eyeColors:
+  - brown
+  - blue
+earTypes:
+  - prick
+tailTypes:
+  - sickle
+  - bob
+diseases:
+  - hip-dysplasia
+  - eye-disease
+  - epilepsy
+recognitions:
+  - kennelClub: akc
+    group: herding-group
+    status: recognized
+  - kennelClub: ckc
+    group: herding-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-sheepdogs
+    status: recognized
+    standardNumber: "238"
+  - kennelClub: jkc
+    group: group-1-sheepdogs-and-cattle-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: working
+    status: recognized
+  - kennelClub: kc
+    group: pastoral
+    status: recognized
+  - kennelClub: ukc
+    group: herding-dog
+    status: recognized
+updatedAt: "2026-12-19"

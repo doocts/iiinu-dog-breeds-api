@@ -1,0 +1,44 @@
+slug: american-eskimo-dog
+heightCm: { min: 23, max: 48 }
+weightKg: { min: 3, max: 16 }
+lifeExpectancyYears: 14
+size: small
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: usa
+roles:
+  - other
+colors:
+  - white
+  - white-and-biscuit
+patterns:
+  - solid
+  - bicolor
+eyeColors:
+  - black
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases:
+  - hip-dysplasia
+  - progressive-retinal-atrophy
+  - pyruvate-kinase-deficiency
+  - entropion
+recognitions:
+  - kennelClub: akc
+    group: non-sporting-group
+    status: recognized
+  - kennelClub: ckc
+    group: non-sporting-dogs
+    status: recognized
+  - kennelClub: ukc
+    group: northern-breed
+    status: recognized
+updatedAt: "2026-12-22"

@@ -1,0 +1,38 @@
+slug: austrian-black-and-tan-hound
+heightCm: { min: 48, max: 56 }
+weightKg: { min: 15, max: 22 }
+lifeExpectancyYears: 13
+size: medium
+breedType: purebred
+status: existent
+coatType: smooth
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: austria
+roles:
+  - scent
+colors:
+  - black
+  - tan
+  - fawn
+  - black-and-tan
+patterns:
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - otitis-externa
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "063"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-17"

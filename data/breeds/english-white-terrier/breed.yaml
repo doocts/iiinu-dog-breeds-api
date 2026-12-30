@@ -1,0 +1,25 @@
+slug: english-white-terrier
+weightKg: { min: 5, max: 9 }
+size: small
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: unknown
+headShape: unknown
+legLength: unknown
+country: united-kingdom
+roles:
+  - terrier
+colors:
+  - white
+patterns:
+  - solid
+eyeColors:
+  - unknown
+earTypes:
+  - prick
+tailTypes:
+  - unknown
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

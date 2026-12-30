@@ -1,0 +1,62 @@
+slug: xoloitzcuintle
+heightCm: { min: 23, max: 58 }
+weightKg: { min: 5, max: 23 }
+lifeExpectancyYears: 16
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: rare
+coatType: hairless
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: mexico
+roles:
+  - work
+colors:
+  - black
+  - blue
+  - other
+  - brown
+  - silver
+patterns:
+  - solid
+eyeColors:
+  - brown
+  - black
+earTypes:
+  - prick
+tailTypes:
+  - sickle
+diseases:
+  - dental-disease
+  - skin-disease
+  - hypothyroidism
+  - dental-abnormalities
+recognitions:
+  - kennelClub: akc
+    group: non-sporting-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-7-non-sporting
+    status: recognized
+  - kennelClub: ckc
+    group: non-sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-6-primitive-type
+    status: recognized
+    standardNumber: "234"
+  - kennelClub: jkc
+    group: group-5-spitz-and-primitive-types
+    status: recognized
+  - kennelClub: nzkc
+    group: non-sporting
+    status: recognized
+  - kennelClub: kc
+    group: utility
+    status: recognized
+  - kennelClub: ukc
+    group: sighthound-and-pariah
+    status: recognized
+updatedAt: "2026-12-22"

@@ -1,0 +1,46 @@
+slug: east-siberian-laika
+heightCm: { min: 51, max: 64 }
+weightKg: { min: 18, max: 23 }
+lifeExpectancyYears: 12
+size: medium
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: russia
+roles:
+  - hunt
+colors:
+  - black
+  - white
+  - silver
+  - red
+  - brown
+  - black-and-tan
+  - grizzle
+patterns:
+  - solid
+  - tan
+  - bicolor
+  - tricolor
+  - ticked
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases:
+  - joint-disease
+  - dermatitis
+recognitions:
+  - kennelClub: fci
+    group: section-2-nordic-hunting-dogs
+    status: recognized
+    standardNumber: "305"
+  - kennelClub: ukc
+    group: northern-breed
+    status: recognized
+updatedAt: "2026-12-22"

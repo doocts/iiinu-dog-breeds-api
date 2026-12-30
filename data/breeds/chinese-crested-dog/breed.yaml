@@ -1,0 +1,77 @@
+slug: chinese-crested-dog
+heightCm: { min: 28, max: 33 }
+weightKg: { min: 4, max: 5.5 }
+lifeExpectancyYears: 13.4
+size: small
+kennelClubSize: toy
+breedType: purebred
+status: existent
+coatType: hairless
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: china
+roles:
+  - companion
+colors:
+  - black
+  - blue
+  - brown
+  - cream
+  - fawn
+  - gold
+  - red
+  - silver
+  - tan
+  - white
+  - other
+patterns:
+  - solid
+  - bicolor
+  - tricolor
+  - spot
+  - tan
+  - other
+eyeColors:
+  - brown
+  - black
+earTypes:
+  - prick
+tailTypes:
+  - plume
+diseases:
+  - dental-disease
+  - skin-disease
+  - patellar-luxation
+  - lens-luxation
+  - eye-disease
+  - progressive-retinal-atrophy
+  - keratoconjunctivitis-sicca
+  - cerebellar-abiotrophy
+recognitions:
+  - kennelClub: akc
+    group: toy-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-1-toys
+    status: recognized
+  - kennelClub: ckc
+    group: toy-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-4-hairless-dogs
+    status: recognized
+    standardNumber: "288"
+  - kennelClub: jkc
+    group: group-9-companion-and-toy-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: toys
+    status: recognized
+  - kennelClub: kc
+    group: toy
+    status: recognized
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-22"

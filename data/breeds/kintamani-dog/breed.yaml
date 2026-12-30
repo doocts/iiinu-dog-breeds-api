@@ -1,0 +1,38 @@
+slug: kintamani-dog
+heightCm: { min: 44, max: 57 }
+weightKg: { min: 13, max: 18 }
+lifeExpectancyYears: 14
+size: medium
+breedType: purebred
+status: existent
+coatType: medium
+bodyShape: rectangular
+headShape: other
+legLength: moderate
+country: indonesia
+roles:
+  - companion
+colors:
+  - white
+  - black
+  - fawn
+  - brindle
+patterns:
+  - solid
+  - brindle
+  - mask
+eyeColors:
+  - black
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - sickle
+  - curl
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-5-asian-spitz-and-related-breeds
+    status: provisional
+    standardNumber: "362"
+updatedAt: "2026-12-23"

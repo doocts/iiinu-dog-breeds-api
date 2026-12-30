@@ -1,0 +1,36 @@
+slug: petit-bleu-de-gascogne
+heightCm: { min: 50, max: 58 }
+weightKg: { min: 18, max: 23 }
+lifeExpectancyYears: 12
+size: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: france
+roles:
+  - scent
+colors:
+  - black
+  - white
+  - tan
+patterns:
+  - other
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "031"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-17"

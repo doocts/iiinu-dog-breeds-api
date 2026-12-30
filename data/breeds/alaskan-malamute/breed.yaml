@@ -1,0 +1,72 @@
+slug: alaskan-malamute
+heightCm: { min: 58, max: 64 }
+weightKg: { min: 34, max: 38 }
+lifeExpectancyYears: 12
+size: large
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: usa
+roles:
+  - sled
+colors:
+  - black
+  - brown
+  - red
+  - white
+  - silver
+  - sable
+  - seal
+patterns:
+  - solid
+  - tan
+  - tricolor
+  - sable
+  - mask
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - plume
+  - curl
+diseases:
+  - hip-dysplasia
+  - cataracts
+  - elbow-dysplasia
+  - polyneuropathy
+  - progressive-retinal-atrophy
+  - diabetes-mellitus
+  - zinc-responsive-dermatosis
+  - hypothyroidism
+recognitions:
+  - kennelClub: akc
+    group: working-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-6-utility
+    status: recognized
+  - kennelClub: ckc
+    group: working-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-nordic-sledge-dogs
+    status: recognized
+    standardNumber: "243"
+  - kennelClub: jkc
+    group: group-5-spitz-and-primitive-types
+    status: recognized
+  - kennelClub: nzkc
+    group: utility
+    status: recognized
+  - kennelClub: kc
+    group: working
+    status: recognized
+  - kennelClub: ukc
+    group: northern-breed
+    status: recognized
+updatedAt: "2026-12-20"

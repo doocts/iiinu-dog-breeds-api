@@ -1,0 +1,30 @@
+slug: running-walker-coonhound
+heightCm: { min: 51, max: 69 }
+weightKg: { min: 20, max: 32 }
+lifeExpectancyYears: 13
+size: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: usa
+roles:
+  - scent
+colors:
+  - white
+  - black
+  - tan
+patterns:
+  - tricolor
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - brush
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

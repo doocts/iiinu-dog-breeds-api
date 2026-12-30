@@ -1,0 +1,40 @@
+slug: grand-gascon-saintongeois
+heightCm: { min: 62, max: 72 }
+weightKg: { min: 30, max: 32 }
+lifeExpectancyYears: 12
+size: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: france
+roles:
+  - scent
+colors:
+  - white
+  - black
+  - tan
+patterns:
+  - bicolor
+  - tricolor
+  - ticked
+eyeColors:
+  - brown
+  - chestnut
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - hip-dysplasia
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "021"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-17"

@@ -1,0 +1,25 @@
+slug: dogo-cubano
+size: large
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: unknown
+headShape: brachycephalic
+legLength: moderate
+country: cuba
+roles:
+  - fight
+colors:
+  - wolf
+  - black
+patterns:
+  - mask
+eyeColors:
+  - unknown
+earTypes:
+  - drop
+tailTypes:
+  - unknown
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

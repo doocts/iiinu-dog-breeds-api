@@ -1,0 +1,59 @@
+slug: slovakian-wirehaired-pointer
+heightCm: { min: 56, max: 68 }
+weightKg: { min: 25, max: 35 }
+lifeExpectancyYears: 12
+size: large
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: wire
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: slovakia
+roles:
+  - pointer
+colors:
+  - silver
+  - white
+  - tan
+  - black-and-silver
+patterns:
+  - solid
+  - bicolor
+  - tricolor
+eyeColors:
+  - brown
+  - blue
+  - amber
+earTypes:
+  - drop
+tailTypes:
+  - dock
+  - saber
+diseases:
+  - entropion
+  - ectropion
+  - hip-dysplasia
+  - arthritis
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: ankc
+    group: group-3-gundogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-continental-pointing-dogs
+    status: recognized
+    standardNumber: "320"
+  - kennelClub: nzkc
+    group: gundogs
+    status: recognized
+  - kennelClub: kc
+    group: gundog
+    status: recognized
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-19"

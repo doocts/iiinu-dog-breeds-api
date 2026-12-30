@@ -1,0 +1,34 @@
+slug: chinese-foo-dog
+heightCm: { min: 25, max: 50 }
+weightKg: { min: 9.5, max: 30 }
+lifeExpectancyYears: 12
+size: medium
+breedType: purebred
+status: rare
+coatType: double
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: china
+roles:
+  - work
+colors:
+  - black
+  - blue
+  - brown
+  - fawn
+  - silver
+  - red
+  - tan
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

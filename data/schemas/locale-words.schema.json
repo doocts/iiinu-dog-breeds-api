@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "endonym": {
+      "type": "string",
+      "pattern": "^\\S(?:[^\\n\\r]*\\S)?$"
+    },
+    "imageViews": {
+      "type": "object",
+      "properties": {
+        "side": {
+          "type": "string",
+          "pattern": "^\\S(?:[^\\n\\r]*\\S)?$"
+        },
+        "front": {
+          "type": "string",
+          "pattern": "^\\S(?:[^\\n\\r]*\\S)?$"
+        }
+      },
+      "required": [
+        "side",
+        "front"
+      ],
+      "additionalProperties": false
+    },
+    "imageAlt": {
+      "type": "string",
+      "pattern": "^\\S(?:[^\\n\\r]*\\S)?$"
+    }
+  },
+  "required": [
+    "endonym",
+    "imageViews",
+    "imageAlt"
+  ],
+  "additionalProperties": false
+}

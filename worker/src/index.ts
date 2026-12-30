@@ -3,6 +3,7 @@ import { makeExecutableSchema } from "@graphql-tools/schema";
 import { withSentry } from "@sentry/cloudflare";
 import { GraphQLError } from "graphql";
 import depthLimit from "graphql-depth-limit";
+import { DateResolver, DateTimeResolver, HexColorCodeResolver, URLResolver } from "graphql-scalars";
 import { createYoga } from "graphql-yoga";
 import { Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
@@ -10,7 +11,7 @@ import { cors } from "hono/cors";
 import { HTTPException } from "hono/http-exception";
 import { secureHeaders } from "hono/secure-headers";
 import { createGraphqlApp } from "../../shared/http/graphqlApp";
-import { createPrisma } from "./db";
+import { readBundledDataset } from "./dataset";
 import { responseCache } from "./middleware/responseCache";
 import { type MonitoringBindings, sentryOptions } from "./monitoring";
 
@@ -29,10 +30,11 @@ export const app = createGraphqlApp<Bindings>({
     useValidationRule,
     depthLimit,
     GraphQLError,
+    scalars: { DateResolver, DateTimeResolver, HexColorCodeResolver, URLResolver },
   },
   runtime: "cloudflare-workers",
   logTag: "worker",
-  createPrisma: ({ DB, CACHE_VERSION }) => createPrisma(DB, CACHE_VERSION),
+  loadDataset: readBundledDataset,
   responseCache: responseCache(),
 });
 

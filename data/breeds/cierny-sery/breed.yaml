@@ -1,0 +1,28 @@
+slug: cierny-sery
+heightCm: { min: 56, max: 67 }
+weightKg: { min: 20, max: 30 }
+lifeExpectancyYears: 13
+size: large
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: slovakia
+roles:
+  - work
+colors:
+  - black
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

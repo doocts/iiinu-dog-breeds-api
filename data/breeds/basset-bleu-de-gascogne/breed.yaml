@@ -1,0 +1,43 @@
+slug: basset-bleu-de-gascogne
+heightCm: { min: 34, max: 42 }
+weightKg: { min: 16, max: 18 }
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: short
+country: france
+roles:
+  - scent
+colors:
+  - blue
+  - white
+  - black
+  - tan
+patterns:
+  - ticked
+  - spot
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - gastric-dilatation-volvulus
+  - intervertebral-disc-disease
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "035"
+  - kennelClub: kc
+    group: hound
+    status: recognized
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-17"

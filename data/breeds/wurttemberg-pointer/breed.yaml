@@ -1,0 +1,25 @@
+slug: wurttemberg-pointer
+heightCm: { max: 69 }
+weightKg: { max: 34 }
+size: large
+breedType: purebred
+status: extinct
+coatType: short
+country: germany
+roles:
+  - pointer
+colors:
+  - brown
+  - tan
+patterns:
+  - tricolor
+  - brindle
+eyeColors:
+  - unknown
+earTypes:
+  - drop
+tailTypes:
+  - unknown
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

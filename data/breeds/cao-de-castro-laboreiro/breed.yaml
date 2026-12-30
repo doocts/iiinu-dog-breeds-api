@@ -1,0 +1,41 @@
+slug: cao-de-castro-laboreiro
+heightCm: { min: 52, max: 60 }
+weightKg: { min: 20, max: 40 }
+size: large
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: portugal
+roles:
+  - livestock
+colors:
+  - silver
+  - brown
+  - red
+  - tan
+  - black
+patterns:
+  - solid
+  - brindle
+eyeColors:
+  - brown
+  - amber
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - hip-dysplasia
+  - skin-disease
+recognitions:
+  - kennelClub: fci
+    group: section-2-molossian-type
+    status: recognized
+    standardNumber: "170"
+  - kennelClub: ukc
+    group: guardian-dog
+    status: recognized
+updatedAt: "2026-12-20"

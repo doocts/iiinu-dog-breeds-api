@@ -1,0 +1,53 @@
+slug: barbet
+heightCm: { min: 53, max: 65 }
+weightKg: { min: 20, max: 28 }
+lifeExpectancyYears: 14
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: rare
+coatType: curly
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: france
+roles:
+  - water
+colors:
+  - black
+  - brown
+  - silver
+  - fawn
+  - white
+patterns:
+  - solid
+  - bicolor
+  - parti
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - hook
+diseases:
+  - hip-dysplasia
+  - epilepsy
+  - otitis-externa
+recognitions:
+  - kennelClub: akc
+    group: sporting-group
+    status: recognized
+  - kennelClub: ckc
+    group: sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-3-water-dogs
+    status: recognized
+    standardNumber: "105"
+  - kennelClub: kc
+    group: gundog
+    status: recognized
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-19"

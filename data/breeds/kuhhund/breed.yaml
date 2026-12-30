@@ -1,0 +1,26 @@
+slug: kuhhund
+heightCm: { min: 45, max: 55 }
+weightKg: { min: 20, max: 55 }
+size: large
+breedType: landrace
+status: endangered
+coatType: short
+bodyShape: square
+headShape: other
+legLength: moderate
+country: germany
+roles:
+  - cattle
+colors:
+  - other
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - semi-prick
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

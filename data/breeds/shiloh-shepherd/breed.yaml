@@ -1,0 +1,36 @@
+slug: shiloh-shepherd
+heightCm: { min: 66, max: 76 }
+weightKg: { min: 36, max: 59 }
+lifeExpectancyYears: 12
+size: giant
+breedType: purebred
+status: rare
+coatType: double
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: usa
+roles:
+  - work
+colors:
+  - black
+  - brown
+  - cream
+  - fawn
+  - silver
+  - red
+patterns:
+  - tan
+  - sable
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+recognitions: []
+updatedAt: "2026-10-02"

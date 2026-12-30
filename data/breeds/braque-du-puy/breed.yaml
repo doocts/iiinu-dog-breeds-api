@@ -1,0 +1,31 @@
+slug: braque-du-puy
+heightCm: { min: 65, max: 69 }
+weightKg: { min: 22, max: 28 }
+lifeExpectancyYears: 12
+size: large
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: france
+roles:
+  - pointer
+colors:
+  - white
+  - brown
+  - tan
+patterns:
+  - solid
+  - tan
+  - parti
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - whip
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

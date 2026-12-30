@@ -1,0 +1,27 @@
+slug: shenkottah-dog
+heightCm: { min: 51, max: 66 }
+weightKg: { min: 28, max: 35 }
+size: large
+breedType: landrace
+status: endangered
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: india
+roles:
+  - hound
+colors:
+  - red
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - whip
+diseases:
+  - hip-dysplasia
+recognitions: []
+updatedAt: "2026-12-22"

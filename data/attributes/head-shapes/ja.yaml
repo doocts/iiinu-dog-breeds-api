@@ -1,0 +1,16 @@
+unknown:
+  name: 不明
+brachycephalic:
+  name: ブラキセファリック
+  description: |-
+    頭が幅広く、顔が短くて平らな形状を持つ犬種が該当する。フレンチ・ブルドッグやボストン・テリアなどが含まれる。
+dolichocephalic:
+  name: ドリコセファリック
+  description: |-
+    頭が長く、狭くて細長い形状を持つ犬種が該当する。グレイハウンドやボルゾイなどのシップ・ドッグの一部が含まれる。
+mesocephalic:
+  name: メソセファリック
+  description: |-
+    頭の形状が中間的で、幅と長さがバランス良く調和している犬種が該当する。一般的な多くの犬種で見られる形状である。
+other:
+  name: その他

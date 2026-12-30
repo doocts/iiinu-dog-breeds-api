@@ -1,0 +1,26 @@
+slug: toy-white-english-terrier
+heightCm: { min: 23, max: 29 }
+weightKg: { min: 2.3, max: 3.6 }
+size: toy
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: cobby
+headShape: other
+legLength: short
+country: united-kingdom
+roles:
+  - terrier
+colors:
+  - white
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - whip
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

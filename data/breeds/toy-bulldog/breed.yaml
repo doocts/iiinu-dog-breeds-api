@@ -1,0 +1,32 @@
+slug: toy-bulldog
+heightCm: { min: 25, max: 30 }
+weightKg: { min: 6, max: 9 }
+size: small
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: cobby
+headShape: brachycephalic
+legLength: short
+country: united-kingdom
+roles:
+  - other
+colors:
+  - white
+  - brown
+  - cream
+patterns:
+  - solid
+  - spot
+eyeColors:
+  - brown
+earTypes:
+  - button
+tailTypes:
+  - other
+diseases:
+  - brachycephalic-obstructive-airway-syndrome
+  - skin-fold-dermatitis
+  - obesity
+recognitions: []
+updatedAt: "2026-12-22"

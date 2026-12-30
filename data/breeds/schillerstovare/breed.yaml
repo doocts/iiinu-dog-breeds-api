@@ -1,0 +1,39 @@
+slug: schillerstovare
+heightCm: { min: 49, max: 61 }
+weightKg: { min: 18, max: 25 }
+lifeExpectancyYears: 12
+size: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: sweden
+roles:
+  - scent
+colors:
+  - black
+  - tan
+  - white
+patterns:
+  - tan
+  - saddle
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - straight
+diseases:
+  - joint-disease
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "131"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-22"

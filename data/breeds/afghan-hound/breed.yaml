@@ -1,0 +1,65 @@
+slug: afghan-hound
+heightCm: { min: 63, max: 74 }
+weightKg: { min: 20, max: 27 }
+lifeExpectancyYears: 13
+size: medium
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: silky
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: afghanistan
+roles:
+  - sight
+colors:
+  - other
+patterns:
+  - brindle
+  - mask
+  - other
+  - saddle
+  - piebald
+eyeColors:
+  - brown
+  - black
+earTypes:
+  - drop
+tailTypes:
+  - ring
+diseases:
+  - hip-dysplasia
+  - hypothyroidism
+  - otitis-externa
+  - gastric-dilatation-volvulus
+  - dilated-cardiomyopathy
+  - cataracts
+  - allergies
+recognitions:
+  - kennelClub: akc
+    group: hound-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-4-hounds
+    status: recognized
+  - kennelClub: ckc
+    group: hounds
+    status: recognized
+  - kennelClub: fci
+    group: section-1-long-haired-or-fringed-sighthounds
+    status: recognized
+    standardNumber: "228"
+  - kennelClub: jkc
+    group: group-10-sighthounds
+    status: recognized
+  - kennelClub: nzkc
+    group: hounds
+    status: recognized
+  - kennelClub: kc
+    group: hound
+    status: recognized
+  - kennelClub: ukc
+    group: sighthound-and-pariah
+    status: recognized
+updatedAt: "2026-12-22"

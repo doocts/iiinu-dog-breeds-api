@@ -1,0 +1,37 @@
+slug: utonagan
+heightCm: { min: 61, max: 84 }
+weightKg: { min: 25, max: 50 }
+lifeExpectancyYears: 12
+size: large
+breedType: purebred
+status: rare
+coatType: double
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: united-kingdom
+roles:
+  - other
+colors:
+  - silver
+  - black
+  - tan
+  - cream
+  - white
+  - red
+patterns:
+  - solid
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases:
+  - hip-dysplasia
+  - cataracts
+  - progressive-retinal-atrophy
+recognitions: []
+updatedAt: "2026-10-02"

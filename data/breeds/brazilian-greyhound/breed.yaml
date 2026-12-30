@@ -1,0 +1,31 @@
+slug: brazilian-greyhound
+heightCm: { min: 56, max: 65 }
+weightKg: { min: 21, max: 33 }
+size: large
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: brazil
+roles:
+  - sight
+colors:
+  - black
+  - blue
+  - brown
+  - white
+patterns:
+  - solid
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

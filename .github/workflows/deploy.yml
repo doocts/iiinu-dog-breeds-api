@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  # Releases queue instead of cancelling: one stopped halfway would leave D1 partly loaded.
+  # Releases queue instead of cancelling the one running, so a deploy is never cut off halfway.
   group: deploy-production
   cancel-in-progress: false
 
@@ -40,7 +40,7 @@ jobs:
           cache: pnpm
       # Install scripts never run in the job that holds the production secrets.
       - run: pnpm install --frozen-lockfile --ignore-scripts
-      # Syncs D1 when the committed SQL differs from it, then deploys the Worker (worker/README.md).
+      # Builds the data from data/, then deploys the Worker with it bundled (worker/README.md).
       - name: Release to Cloudflare Workers
         run: pnpm worker:release
         env:

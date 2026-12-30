@@ -1,0 +1,55 @@
+slug: american-bulldog
+heightCm: { min: 51, max: 69 }
+weightKg: { min: 27, max: 54 }
+lifeExpectancyYears: 12
+size: large
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: square
+headShape: brachycephalic
+legLength: moderate
+country: usa
+roles:
+  - mastiff
+colors:
+  - white
+  - fawn
+  - black
+  - brown
+  - red
+  - tan
+patterns:
+  - solid
+  - brindle
+  - tan
+  - bicolor
+  - piebald
+eyeColors:
+  - brown
+  - heterochromia
+earTypes:
+  - semi-prick
+tailTypes:
+  - bob
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - deafness
+  - cataracts
+  - progressive-retinal-atrophy
+  - neuronal-ceroid-lipofuscinosis
+  - allergies
+  - ichthyosis
+  - solar-dermatitis
+  - squamous-cell-carcinoma
+  - demodicosis
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: ukc
+    group: guardian-dog
+    status: recognized
+updatedAt: "2026-12-20"

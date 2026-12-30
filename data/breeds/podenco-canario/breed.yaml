@@ -1,0 +1,43 @@
+slug: podenco-canario
+heightCm: { min: 53, max: 64 }
+weightKg: { min: 20, max: 25 }
+lifeExpectancyYears: 12
+size: medium
+breedType: purebred
+status: rare
+coatType: smooth
+bodyShape: other
+headShape: dolichocephalic
+legLength: long
+country: spain
+roles:
+  - sight
+colors:
+  - black
+  - brown
+  - red
+  - white
+  - tan
+  - yellow
+patterns:
+  - solid
+  - tan
+  - bicolor
+eyeColors:
+  - brown
+  - amber
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases:
+  - disorders-of-sex-development
+recognitions:
+  - kennelClub: fci
+    group: group-5-spitz-and-primitive-types
+    status: recognized
+    standardNumber: "329"
+  - kennelClub: ukc
+    group: sighthound-and-pariah
+    status: recognized
+updatedAt: "2026-12-19"

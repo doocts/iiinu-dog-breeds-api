@@ -1,0 +1,33 @@
+slug: billy
+heightCm: { min: 60, max: 70 }
+weightKg: { min: 28, max: 32 }
+size: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: other
+headShape: dolichocephalic
+legLength: long
+country: france
+roles:
+  - scent
+colors:
+  - white
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - other
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "025"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-17"

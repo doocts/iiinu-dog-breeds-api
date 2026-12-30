@@ -1,0 +1,27 @@
+slug: georgian-shepherd-dog
+heightCm: { min: 60, max: 90 }
+weightKg: { min: 45, max: 90 }
+size: giant
+breedType: landrace
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: georgia
+roles:
+  - mastiff
+colors:
+  - white
+  - other
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - saber
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

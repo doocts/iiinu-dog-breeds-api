@@ -1,146 +1,47 @@
-import { createExecutionContext, env, SELF, waitOnExecutionContext } from "cloudflare:test";
-import { describe, expect, it } from "vitest";
+import { createExecutionContext, env, waitOnExecutionContext } from "cloudflare:test";
+import { describe, expect, inject, it } from "vitest";
+import { LOCALES } from "../../shared/registry/locales";
 import { app } from "../src/index";
 
-async function query(body: string): Promise<Response> {
-  return SELF.fetch("http://localhost/graphql", {
+const send = async (query: string) => {
+  const context = createExecutionContext();
+  const request = new Request("http://localhost/graphql", {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Origin: "https://iiinu.io",
-    },
-    body: JSON.stringify({ query: body }),
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ query }),
   });
-}
+  const res = await app.fetch(request, env, context);
+  const body = await res.text();
+  // The entry is stored after the response is sent; SELF would not wait for that.
+  await waitOnExecutionContext(context);
+  return { cacheStatus: res.headers.get("X-Cache"), body };
+};
+
+describe("the bundled dataset", () => {
+  it("is the one data:build wrote, and the API answers from it", async () => {
+    const { body } = await send(`{
+      meta { dataVersion releasedAt }
+      breed(slug: "shiba-inu", locale: JA) { name country { slug } }
+    }`);
+    expect(JSON.parse(body)).toEqual({
+      data: {
+        meta: { dataVersion: inject("dataset").version, releasedAt: inject("dataset").builtAt },
+        breed: { name: "柴犬", country: { slug: "japan" } },
+      },
+    });
+  });
+});
 
 describe("response cache", () => {
   it("answers a repeated identical query from the cache with the same body", async () => {
-    const send = async () => {
-      const context = createExecutionContext();
-      const request = new Request("http://localhost/graphql", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query: "{ breeds { slug nameEn } }" }),
-      });
-      const res = await app.fetch(request, env, context);
-      const body = await res.text();
-      // The entry is stored after the response is sent; SELF would not wait for that.
-      await waitOnExecutionContext(context);
-      return { cacheStatus: res.headers.get("X-Cache"), body };
-    };
-
-    const first = await send();
-    const second = await send();
+    const query = "{ locales { code } }";
+    const first = await send(query);
+    const second = await send(query);
 
     expect(first.cacheStatus).toBe("MISS");
-    expect(first.body).toContain("shiba-inu");
+    expect(JSON.parse(first.body)).toEqual({
+      data: { locales: LOCALES.map(({ enumName }) => ({ code: enumName })) },
+    });
     expect(second).toEqual({ cacheStatus: "HIT", body: first.body });
-  });
-});
-
-describe("an unknown locale", () => {
-  it("answers with the error itself, not the masked unexpected error", async () => {
-    const res = await query('{ breeds(locale: "fr") { slug } }');
-    const json = await res.json<{
-      errors: { message: string; extensions?: { code?: string } }[];
-    }>();
-    expect(
-      json.errors.map(({ message, extensions }) => ({ message, code: extensions?.code })),
-    ).toEqual([{ message: 'Unknown locale "fr". Use one of: ja, en.', code: "BAD_USER_INPUT" }]);
-  });
-});
-
-describe("breeds", () => {
-  it("resolves colors many-to-many on a breed", async () => {
-    const res = await query(
-      '{ breed(id: "1") { id colors { edges { node { slug } } totalCount } } }',
-    );
-    expect(res.status).toBe(200);
-    const json = await res.json<{
-      data: {
-        breed: {
-          colors: { edges: { node: { slug: string } }[]; totalCount: number };
-        };
-      };
-    }>();
-    const slugs = json.data.breed.colors.edges.map((e) => e.node.slug).sort();
-    expect(slugs).toEqual(["black", "white"]);
-    expect(json.data.breed.colors.totalCount).toBe(2);
-  });
-});
-
-describe("breedsDiscoveryIndex", () => {
-  it("returns every seeded breed with the breedIds of each attribute", async () => {
-    const res = await query(`{
-      breedsDiscoveryIndex(locale: "en") {
-        breeds { slug }
-        attributes {
-          colors { slug breedIds }
-          countries { slug breedIds }
-        }
-        kennelClubs { americanKennelClubs { nameEn breedIds } }
-      }
-    }`);
-    expect(res.status).toBe(200);
-    const json = await res.json<{
-      data: {
-        breedsDiscoveryIndex: {
-          breeds: { slug: string }[];
-          attributes: {
-            colors: { slug: string; breedIds: number[] }[];
-            countries: { slug: string; breedIds: number[] }[];
-          };
-          kennelClubs: {
-            americanKennelClubs: { nameEn: string; breedIds: number[] }[];
-          };
-        };
-      };
-    }>();
-    const index = json.data.breedsDiscoveryIndex;
-    const breedIdsBySlug = (rows: { slug: string; breedIds: number[] }[]) =>
-      Object.fromEntries(rows.map((r) => [r.slug, [...r.breedIds].sort((a, b) => a - b)]));
-
-    expect(index.breeds.map((b) => b.slug).sort()).toEqual([
-      "german-shepherd",
-      "poodle",
-      "shiba-inu",
-    ]);
-    expect(breedIdsBySlug(index.attributes.colors)).toEqual({
-      black: [1, 2],
-      white: [1],
-    });
-    expect(breedIdsBySlug(index.attributes.countries)).toEqual({
-      germany: [2],
-      japan: [1],
-    });
-    expect(index.kennelClubs.americanKennelClubs).toEqual([]);
-  });
-});
-
-describe("countries", () => {
-  it("resolves breedIds for a country", async () => {
-    const res = await query("{ countries { slug breedIds } }");
-    expect(res.status).toBe(200);
-    const json = await res.json<{
-      data: { countries: { slug: string; breedIds: number[] }[] };
-    }>();
-    const japan = json.data.countries.find((c) => c.slug === "japan");
-    expect(japan?.breedIds).toEqual([1]);
-    const germany = json.data.countries.find((c) => c.slug === "germany");
-    expect(germany?.breedIds).toEqual([2]);
-  });
-});
-
-describe("colors", () => {
-  it("resolves breedIds via many-to-many for a color", async () => {
-    const res = await query("{ colors { slug breedIds } }");
-    expect(res.status).toBe(200);
-    const json = await res.json<{
-      data: { colors: { slug: string; breedIds: number[] }[] };
-    }>();
-    const black = json.data.colors.find((c) => c.slug === "black");
-    expect(black?.breedIds?.sort()).toEqual([1, 2]);
-    const white = json.data.colors.find((c) => c.slug === "white");
-    expect(white?.breedIds).toEqual([1]);
   });
 });

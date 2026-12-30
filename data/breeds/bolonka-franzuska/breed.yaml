@@ -1,0 +1,28 @@
+slug: bolonka-franzuska
+heightCm: { min: 22, max: 26 }
+weightKg: { min: 3, max: 4 }
+lifeExpectancyYears: 14
+size: toy
+breedType: purebred
+status: existent
+coatType: long
+bodyShape: cobby
+headShape: brachycephalic
+legLength: short
+country: russia
+roles:
+  - other
+colors:
+  - white
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - curl
+diseases:
+  - patellar-luxation
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,38 @@
+slug: petit-gascon-saintongeois
+heightCm: { min: 54, max: 62 }
+weightKg: { min: 23, max: 30 }
+size: large
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: france
+roles:
+  - scent
+colors:
+  - black
+  - white
+  - tan
+patterns:
+  - tricolor
+  - ticked
+  - spot
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - hip-dysplasia
+recognitions:
+  - kennelClub: fci
+    group: group-6-scent-hounds-and-related-breeds
+    status: recognized
+    standardNumber: "021"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-22"

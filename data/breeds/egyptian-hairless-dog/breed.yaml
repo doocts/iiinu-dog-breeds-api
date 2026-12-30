@@ -1,0 +1,27 @@
+slug: egyptian-hairless-dog
+size: unknown
+breedType: purebred
+status: extinct
+coatType: hairless
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: egypt
+roles:
+  - other
+colors:
+  - black
+  - silver
+  - brown
+  - red
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

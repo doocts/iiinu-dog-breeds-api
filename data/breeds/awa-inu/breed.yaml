@@ -1,0 +1,29 @@
+slug: awa-inu
+heightCm: { min: 40, max: 55 }
+weightKg: { min: 15, max: 30 }
+size: medium
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: other
+headShape: dolichocephalic
+legLength: moderate
+country: japan
+roles:
+  - hunt
+colors:
+  - black
+  - red
+  - other
+patterns:
+  - brindle
+  - other
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

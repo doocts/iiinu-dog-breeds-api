@@ -1,0 +1,64 @@
+slug: azawakh
+heightCm: { min: 58, max: 74 }
+weightKg: { min: 15, max: 25 }
+lifeExpectancyYears: 14
+size: medium
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: mali
+roles:
+  - sight
+colors:
+  - fawn
+  - red
+  - other
+  - sandy
+  - brown
+  - blue-fawn
+  - grizzle
+  - blue
+  - black
+patterns:
+  - parti
+  - brindle
+  - other
+  - mask
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: hound-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-4-hounds
+    status: recognized
+  - kennelClub: ckc
+    group: hounds
+    status: recognized
+  - kennelClub: fci
+    group: section-3-short-haired-sighthounds
+    status: recognized
+    standardNumber: "307"
+  - kennelClub: jkc
+    group: group-10-sighthounds
+    status: recognized
+  - kennelClub: nzkc
+    group: hounds
+    status: recognized
+  - kennelClub: kc
+    group: hound
+    status: recognized
+  - kennelClub: ukc
+    group: sighthound-and-pariah
+    status: recognized
+updatedAt: "2026-12-22"

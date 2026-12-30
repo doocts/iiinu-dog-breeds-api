@@ -1,0 +1,57 @@
+slug: sloughi
+heightCm: { min: 62, max: 72 }
+weightKg: { min: 16, max: 29 }
+lifeExpectancyYears: 12
+size: medium
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: smooth
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: morocco
+roles:
+  - sight
+colors:
+  - fawn
+  - red
+  - sandy
+patterns:
+  - solid
+  - brindle
+  - mask
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - sickle
+diseases:
+  - progressive-retinal-atrophy
+  - addisons-disease
+  - inflammatory-bowel-disease
+recognitions:
+  - kennelClub: akc
+    group: hound-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-4-hounds
+    status: recognized
+  - kennelClub: fci
+    group: section-3-short-haired-sighthounds
+    status: recognized
+    standardNumber: "188"
+  - kennelClub: jkc
+    group: group-10-sighthounds
+    status: recognized
+  - kennelClub: nzkc
+    group: hounds
+    status: recognized
+  - kennelClub: kc
+    group: hound
+    status: recognized
+  - kennelClub: ukc
+    group: sighthound-and-pariah
+    status: recognized
+updatedAt: "2026-12-22"

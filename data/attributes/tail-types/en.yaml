@@ -1,0 +1,118 @@
+unknown:
+  name: Unknown
+bloom:
+  name: Bloom Tail
+  description: |-
+    Tail that has a shape resembling a blooming flower. Seen in dog breeds with a tail that spreads out and resembles a blooming flower.
+bob:
+  name: Bobtail
+  description: |-
+    Tail that is naturally short or tailless. Seen in dog breeds with naturally short or no tails.
+brush:
+  name: Brush Tail
+  description: |-
+    Tail that is thick and bushy with abundant hair. Seen in dog breeds with a tail that is full and fluffy.
+crank:
+  name: Crank Tail
+  description: |-
+    Tail that has a shape resembling a crank. Seen in dog breeds with a tail that forms a crank-like shape.
+curl:
+  name: Curled Tail
+  description: |-
+    Tail that has a curved shape. Seen in dog breeds with a tail that is curved.
+dock:
+  name: Docked Tail
+  description: |-
+    "Refers to the state of a tail that has been surgically shortened or removed. Part or all of the tail may be removed
+double:
+  name: Double Curled Tail
+  description: |-
+    Tail that has a double curved shape. Seen in dog breeds with a tail that is double curved.
+drop:
+  name: Drop Tail
+  description: |-
+    Tail that hangs down in a downward direction. Seen in dog breeds with a tail that hangs down.
+fan:
+  name: Fan Tail
+  description: |-
+    "Tail that has a shape resembling a fan
+flagpole:
+  name: Flagpole Tail
+  description: |-
+    Tail that has a shape resembling a flagpole. Seen in dog breeds with a tail that is straight and stands upright.
+gay:
+  name: Gay Tail
+  description: |-
+    Tail that stands upright naturally. Seen in dog breeds with a naturally erect tail.
+hook:
+  name: Hook Tail
+  description: |-
+    Tail that has a shape resembling a hook. Seen in dog breeds with a tail that is curved like a hook.
+key:
+  name: Key Tail
+  description: |-
+    Tail that has a shape resembling a key. Seen in dog breeds with a tail that has a key-like shape.
+kink:
+  name: Kink Tail
+  description: |-
+    Tail that has a bent or kinked shape. Seen in dog breeds with a tail that is bent or kinked.
+otter:
+  name: Otter Tail
+  description: |-
+    Tail that resembles the tail of an otter: thick at the base and tapering toward the tip. Seen in dog breeds with a thick, round tail.
+pot:
+  name: Pot Hook Tail
+  description: |-
+    Tail that has a shape resembling a pot hook. Seen in dog breeds with a tail that forms a pot hook-like shape.
+pump:
+  name: Pump Handle Tail
+  description: |-
+    Tail that has a shape resembling a pump handle. Seen in dog breeds with a tail that is curved like a pump handle.
+raised:
+  name: Raised Tail
+  description: |-
+    Tail that stands erect. Seen in dog breeds with a tail that stands upright.
+rat:
+  name: Rat Tail
+  description: |-
+    "Tail that resembles the tail of a rat
+ring:
+  name: Ring Tail
+  description: |-
+    Tail that has a shape resembling a ring. Seen in dog breeds with a tail that forms a ring-like shape.
+saber:
+  name: Saber Tail
+  description: |-
+    Tail with a thin and elongated shape resembling a saber. Seen in dog breeds with a slender and elongated tail shape.
+screw:
+  name: Screw Tail
+  description: |-
+    Tail that is tightly curled or coiled in a spiral shape. Seen in dog breeds with a tail that is tightly twisted or coiled.
+sickle:
+  name: Sickle Tail
+  description: |-
+    Tail with a sickle-shaped curve. Seen in dog breeds with a curved tail shape.
+squirrel:
+  name: Squirrel Tail
+  description: |-
+    Tail that resembles the tail of a squirrel. Seen in dog breeds with a tail that resembles the tail of a squirrel.
+stern:
+  name: Stern Tail
+  description: |-
+    Tail that curves backward. Seen in dog breeds with a tail that curves backward.
+straight:
+  name: Straight Tail
+  description: |-
+    Straight tail that extends naturally in a straight line. Seen in dog breeds with naturally straight tails.
+whip:
+  name: Whip Tail
+  description: |-
+    Tail that has a long and whip-like shape. Seen in dog breeds with a long and slender tail.
+other:
+  name: Other
+plume:
+  name: Plume Tail
+feathered:
+  name: Feathered Tail
+  description: |-
+    Tail with long feathering that hangs from it, mostly on the underside. Unlike a brush tail, it is not covered in thick, bushy hair. Common in spaniels.

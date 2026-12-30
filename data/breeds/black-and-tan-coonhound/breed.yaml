@@ -1,0 +1,60 @@
+slug: black-and-tan-coonhound
+heightCm: { min: 58, max: 68 }
+weightKg: { min: 18, max: 34 }
+lifeExpectancyYears: 11
+size: large
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: smooth
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: usa
+roles:
+  - scent
+colors:
+  - black
+  - tan
+patterns:
+  - tan
+eyeColors:
+  - brown
+  - hazel
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - otitis-externa
+  - cancer
+  - eye-disease
+recognitions:
+  - kennelClub: akc
+    group: hound-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-4-hounds
+    status: recognized
+  - kennelClub: ckc
+    group: hounds
+    status: recognized
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "300"
+  - kennelClub: jkc
+    group: group-6-scenthounds-and-related-breeds
+    status: recognized
+  - kennelClub: nzkc
+    group: hounds
+    status: recognized
+  - kennelClub: kc
+    group: hound
+    status: recognized
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-19"

@@ -1,0 +1,24 @@
+slug: kanawar-dog
+size: large
+breedType: landrace
+status: unknown
+coatType: double
+bodyShape: unknown
+headShape: unknown
+legLength: unknown
+country: india
+roles:
+  - guard
+colors:
+  - black
+patterns:
+  - unknown
+eyeColors:
+  - unknown
+earTypes:
+  - unknown
+tailTypes:
+  - unknown
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,30 @@
+slug: new-zealand-heading-dog
+heightCm: { min: 46, max: 52 }
+weightKg: { min: 20, max: 27 }
+lifeExpectancyYears: 13
+size: medium
+breedType: landrace
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: new-zealand
+roles:
+  - sheep
+colors:
+  - black
+  - white
+  - tan
+patterns:
+  - tricolor
+  - bicolor
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases: []
+recognitions: []
+updatedAt: "2026-12-17"

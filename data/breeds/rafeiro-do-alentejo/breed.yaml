@@ -1,0 +1,45 @@
+slug: rafeiro-do-alentejo
+heightCm: { min: 64, max: 74 }
+weightKg: { min: 35, max: 60 }
+lifeExpectancyYears: 13
+size: giant
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: portugal
+roles:
+  - mastiff
+colors:
+  - fawn
+  - yellow
+  - black
+  - wolf-grey
+patterns:
+  - other
+  - brindle
+  - bicolor
+eyeColors:
+  - other
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - brush
+diseases:
+  - hip-dysplasia
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: fci
+    group: section-2-molossian-type
+    status: recognized
+    standardNumber: "096"
+  - kennelClub: ukc
+    group: guardian-dog
+    status: recognized
+updatedAt: "2026-12-22"

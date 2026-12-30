@@ -1,0 +1,67 @@
+slug: boston-terrier
+heightCm: { min: 38, max: 43 }
+weightKg: { min: 4.5, max: 11.5 }
+lifeExpectancyYears: 11.8
+size: small
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: smooth
+bodyShape: square
+headShape: brachycephalic
+legLength: moderate
+country: usa
+roles:
+  - other
+colors:
+  - black
+  - other
+  - white
+  - brindle
+  - seal
+patterns:
+  - tuxedo
+  - brindle
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - screw
+diseases:
+  - brachycephalic-obstructive-airway-syndrome
+  - patellar-luxation
+  - deafness
+  - eye-disease
+  - allergies
+  - dystocia
+  - skin-fold-dermatitis
+  - heatstroke
+recognitions:
+  - kennelClub: akc
+    group: non-sporting-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-7-non-sporting
+    status: recognized
+  - kennelClub: ckc
+    group: non-sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-11-small-molossian-type-dogs
+    status: recognized
+    standardNumber: "140"
+  - kennelClub: jkc
+    group: group-9-companion-and-toy-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: non-sporting
+    status: recognized
+  - kennelClub: kc
+    group: utility
+    status: recognized
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-20"

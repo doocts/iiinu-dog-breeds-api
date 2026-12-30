@@ -1,0 +1,44 @@
+slug: maltese-little-lion-dog
+heightCm: { min: 28, max: 35 }
+weightKg: { min: 4.5, max: 8 }
+lifeExpectancyYears: 16
+size: small
+breedType: purebred
+status: extinct
+coatType: silky
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: malta
+roles:
+  - other
+colors:
+  - white
+  - black
+  - brown
+  - cream
+  - fawn
+  - gold
+  - red
+  - silver
+  - tan
+patterns:
+  - solid
+eyeColors:
+  - brown
+  - black
+  - amber
+earTypes:
+  - drop
+tailTypes:
+  - other
+diseases:
+  - dental-disease
+  - patellar-luxation
+  - cataracts
+  - progressive-retinal-atrophy
+recognitions:
+  - kennelClub: akc
+    group: non-sporting-group
+    status: recognized
+updatedAt: "2026-12-22"

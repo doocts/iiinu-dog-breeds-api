@@ -1,0 +1,40 @@
+slug: smalandsstovare
+heightCm: { min: 43, max: 53 }
+weightKg: { min: 15, max: 20 }
+lifeExpectancyYears: 13.5
+size: medium
+breedType: purebred
+status: rare
+coatType: double
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: sweden
+roles:
+  - scent
+colors:
+  - black
+  - brown
+  - tan
+  - black-and-tan
+patterns:
+  - tan
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - bob
+diseases:
+  - joint-disease
+  - heatstroke
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "129"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-10-02"

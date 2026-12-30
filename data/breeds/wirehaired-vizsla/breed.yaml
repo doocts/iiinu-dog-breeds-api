@@ -1,0 +1,54 @@
+slug: wirehaired-vizsla
+heightCm: { min: 54, max: 64 }
+weightKg: { min: 22, max: 30 }
+lifeExpectancyYears: 12.9
+size: large
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: wire
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: hungary
+roles:
+  - pointer
+colors:
+  - gold
+  - red
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - dock
+  - saber
+diseases:
+  - hip-dysplasia
+  - allergies
+recognitions:
+  - kennelClub: akc
+    group: sporting-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-3-gundogs
+    status: recognized
+  - kennelClub: ckc
+    group: sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-continental-pointing-dogs
+    status: recognized
+    standardNumber: "239"
+  - kennelClub: nzkc
+    group: gundogs
+    status: recognized
+  - kennelClub: kc
+    group: gundog
+    status: recognized
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-17"

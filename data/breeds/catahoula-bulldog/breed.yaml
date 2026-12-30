@@ -1,0 +1,36 @@
+slug: catahoula-bulldog
+heightCm: { min: 48, max: 66 }
+weightKg: { min: 34, max: 46 }
+size: large
+breedType: designer-cross
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: usa
+roles:
+  - hunt
+colors:
+  - black
+  - blue
+  - brown
+  - red
+  - silver
+  - white
+patterns:
+  - solid
+  - brindle
+  - merle
+eyeColors:
+  - brown
+  - blue
+  - green
+earTypes:
+  - drop
+tailTypes:
+  - sickle
+diseases:
+  - hip-dysplasia
+recognitions: []
+updatedAt: "2026-10-02"

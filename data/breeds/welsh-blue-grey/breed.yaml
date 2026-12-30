@@ -1,0 +1,28 @@
+slug: welsh-blue-grey
+heightCm: { min: 35, max: 46 }
+weightKg: { min: 20, max: 35 }
+lifeExpectancyYears: 13
+size: large
+breedType: landrace
+status: endangered
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: united-kingdom
+roles:
+  - sheep
+colors:
+  - blue
+  - silver
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - whip
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,58 @@
+unknown:
+  name: Unknown
+work:
+  name: Working dogs
+hunt:
+  name: Hunting dogs
+hound:
+  name: Hounds
+sight:
+  name: Sighthound
+grey:
+  name: Greyhound
+scent:
+  name: Scenthound
+lurcher:
+  name: Lurchers
+gun:
+  name: Gun dogs
+retriever:
+  name: Retrievers
+setter:
+  name: Setters
+spaniel:
+  name: Spaniels
+pointer:
+  name: Pointers
+water:
+  name: Water dogs
+tree:
+  name: Treeing dogs
+feist:
+  name: Feists
+terrier:
+  name: Terriers
+cur:
+  name: Curs
+dachshund:
+  name: Dachshund
+herding:
+  name: Herding dogs
+sheep:
+  name: Sheep dogs
+cattle:
+  name: Cattle dogs
+sled:
+  name: Sled dog
+fight:
+  name: Fighting dog
+mastiff:
+  name: Mastiff
+other:
+  name: Other
+companion:
+  name: Companion dogs
+guard:
+  name: Guard dogs
+livestock:
+  name: Livestock guardian dogs

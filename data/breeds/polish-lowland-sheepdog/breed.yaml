@@ -1,0 +1,63 @@
+slug: polish-lowland-sheepdog
+heightCm: { min: 42, max: 50 }
+weightKg: { min: 14, max: 23 }
+lifeExpectancyYears: 13.5
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: long
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: poland
+roles:
+  - herding
+colors:
+  - black
+  - silver
+  - white
+  - brown
+  - cream
+  - fawn
+patterns:
+  - solid
+  - tan
+  - tricolor
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - bob
+diseases:
+  - hip-dysplasia
+  - progressive-retinal-atrophy
+recognitions:
+  - kennelClub: akc
+    group: herding-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-5-working-dogs
+    status: recognized
+  - kennelClub: ckc
+    group: herding-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-sheepdogs
+    status: recognized
+    standardNumber: "251"
+  - kennelClub: jkc
+    group: group-1-sheepdogs-and-cattle-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: working
+    status: recognized
+  - kennelClub: kc
+    group: pastoral
+    status: recognized
+  - kennelClub: ukc
+    group: herding-dog
+    status: recognized
+updatedAt: "2026-12-20"

@@ -1,0 +1,74 @@
+slug: english-cocker-spaniel
+heightCm: { min: 38, max: 43 }
+weightKg: { min: 12, max: 14.5 }
+lifeExpectancyYears: 14
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: silky
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: united-kingdom
+roles:
+  - gun
+colors:
+  - black
+  - red
+  - gold
+  - liver
+  - black-and-tan
+  - liver-and-tan
+  - black-and-white
+  - white-and-orange
+  - liver-and-white
+  - white-and-lemon
+  - black-white-and-tan
+  - liver-white-and-tan
+  - blue-roan
+  - orange-roan
+  - liver-roan
+patterns:
+  - solid
+  - tan
+  - parti
+  - tricolor
+  - roan
+eyeColors:
+  - dark-brown
+  - brown
+  - hazel
+earTypes:
+  - drop
+tailTypes:
+  - dock
+  - feathered
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: sporting-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-3-gundogs
+    status: recognized
+  - kennelClub: ckc
+    group: sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-2-flushing-dogs
+    status: recognized
+    standardNumber: "005"
+  - kennelClub: jkc
+    group: group-8-retrievers-flushing-dogs-water-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: gundogs
+    status: recognized
+  - kennelClub: kc
+    group: gundog
+    status: recognized
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-22"

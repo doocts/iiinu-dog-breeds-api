@@ -1,0 +1,31 @@
+slug: trailhound
+heightCm: { min: 56, max: 71 }
+weightKg: { min: 23, max: 34 }
+lifeExpectancyYears: 11
+size: large
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: united-kingdom
+roles:
+  - scent
+colors:
+  - black
+  - tan
+  - white
+patterns:
+  - tricolor
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-12-17"

@@ -1,0 +1,30 @@
+slug: oriental-shar-pei
+heightCm: { min: 38, max: 46 }
+weightKg: { min: 9, max: 18 }
+lifeExpectancyYears: 12
+size: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: cobby
+headShape: brachycephalic
+legLength: short
+country: usa
+roles:
+  - other
+colors:
+  - black
+  - brown
+  - red
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases:
+  - glaucoma
+recognitions: []
+updatedAt: "2026-10-02"

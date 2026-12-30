@@ -9,7 +9,6 @@ const config = [
       "coverage/**",
       "worker/.wrangler/**",
       "worker/worker-configuration.d.ts",
-      "prisma/seeds/breeds_draft/**",
       ".standards/**",
       ".claude/**",
     ],

@@ -1,0 +1,26 @@
+slug: german-tiger-dog
+size: large
+breedType: landrace
+status: extinct
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: germany
+roles:
+  - sheep
+colors:
+  - other
+patterns:
+  - merle
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - whip
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+recognitions: []
+updatedAt: "2026-10-02"

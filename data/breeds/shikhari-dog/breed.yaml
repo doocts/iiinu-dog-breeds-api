@@ -1,0 +1,28 @@
+slug: shikhari-dog
+heightCm: { min: 71, max: 81 }
+weightKg: { min: 27, max: 45 }
+size: large
+breedType: landrace
+status: endangered
+coatType: short
+bodyShape: other
+headShape: other
+legLength: other
+country: india
+roles:
+  - hunt
+colors:
+  - other
+patterns:
+  - solid
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

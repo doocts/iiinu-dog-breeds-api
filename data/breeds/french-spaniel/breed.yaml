@@ -1,0 +1,53 @@
+slug: french-spaniel
+heightCm: { min: 54, max: 63 }
+weightKg: { min: 20, max: 27 }
+lifeExpectancyYears: 11
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: medium
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: france
+roles:
+  - spaniel
+colors:
+  - white
+  - brown
+patterns:
+  - tan
+  - bicolor
+eyeColors:
+  - brown
+  - amber
+earTypes:
+  - drop
+tailTypes:
+  - straight
+diseases:
+  - hip-dysplasia
+  - ectropion
+  - entropion
+  - von-willebrand-disease
+  - cataracts
+  - acral-mutilation-syndrome
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: ckc
+    group: sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-continental-pointing-dogs
+    status: recognized
+    standardNumber: "175"
+  - kennelClub: kc
+    group: gundog
+    status: recognized
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-22"

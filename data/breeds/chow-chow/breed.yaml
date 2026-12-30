@@ -1,0 +1,69 @@
+slug: chow-chow
+heightCm: { min: 43, max: 56 }
+weightKg: { min: 16, max: 30 }
+lifeExpectancyYears: 12
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: square
+headShape: brachycephalic
+legLength: moderate
+country: china
+roles:
+  - work
+colors:
+  - red
+  - black
+  - blue
+  - cream
+  - white
+  - fawn
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - entropion
+  - glaucoma
+  - stomach-cancer
+  - melanoma
+  - pyometra
+  - exocrine-pancreatic-insufficiency
+  - atopic-dermatitis
+  - pemphigus-foliaceus
+  - cranial-cruciate-ligament-rupture
+recognitions:
+  - kennelClub: akc
+    group: non-sporting-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-7-non-sporting
+    status: recognized
+  - kennelClub: ckc
+    group: non-sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-5-asian-spitz-and-related-breeds
+    status: recognized
+    standardNumber: "205"
+  - kennelClub: jkc
+    group: group-5-spitz-and-primitive-types
+    status: recognized
+  - kennelClub: nzkc
+    group: non-sporting
+    status: recognized
+  - kennelClub: kc
+    group: utility
+    status: recognized
+  - kennelClub: ukc
+    group: northern-breed
+    status: recognized
+updatedAt: "2026-12-22"

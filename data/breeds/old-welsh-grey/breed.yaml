@@ -1,0 +1,29 @@
+slug: old-welsh-grey
+heightCm: { min: 45, max: 55 }
+weightKg: { min: 18, max: 20 }
+lifeExpectancyYears: 11
+size: medium
+breedType: landrace
+status: extinct
+coatType: long
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: united-kingdom
+roles:
+  - sheep
+colors:
+  - silver
+  - black
+  - brown
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

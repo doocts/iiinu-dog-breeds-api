@@ -1,0 +1,41 @@
+slug: landseer
+heightCm: { min: 66, max: 71 }
+weightKg: { min: 45, max: 68 }
+lifeExpectancyYears: 10
+size: giant
+breedType: purebred
+status: existent
+coatType: long
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: canada
+roles:
+  - water
+colors:
+  - black
+  - white
+patterns:
+  - bicolor
+eyeColors:
+  - black
+earTypes:
+  - drop
+tailTypes:
+  - straight
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - progressive-retinal-atrophy
+recognitions:
+  - kennelClub: ankc
+    group: group-6-utility
+    status: recognized
+  - kennelClub: fci
+    group: section-2-molossian-type
+    status: recognized
+    standardNumber: "226"
+  - kennelClub: nzkc
+    group: utility
+    status: recognized
+updatedAt: "2026-12-19"

@@ -1,0 +1,24 @@
+slug: lap-dog
+size: toy
+breedType: unknown
+status: extinct
+coatType: medium
+bodyShape: unknown
+headShape: unknown
+legLength: unknown
+country: united-kingdom
+roles:
+  - companion
+colors:
+  - white
+patterns:
+  - solid
+eyeColors:
+  - unknown
+earTypes:
+  - unknown
+tailTypes:
+  - unknown
+diseases: []
+recognitions: []
+updatedAt: "2026-12-17"

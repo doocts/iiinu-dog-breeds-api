@@ -1,0 +1,57 @@
+slug: american-hairless-terrier
+heightCm: { min: 25, max: 46 }
+weightKg: { min: 3.2, max: 6.4 }
+lifeExpectancyYears: 15
+size: small
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: hairless
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: usa
+roles:
+  - terrier
+colors:
+  - black
+  - blue
+  - brown
+  - fawn
+  - red
+  - silver
+  - white
+patterns:
+  - solid
+  - parti
+  - spot
+  - brindle
+  - tan
+  - bicolor
+  - tricolor
+  - sable
+eyeColors:
+  - brown
+  - blue
+earTypes:
+  - prick
+tailTypes:
+  - other
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: terrier-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-2-terriers
+    status: recognized
+  - kennelClub: ckc
+    group: miscellaneous-and-other-breeds
+    status: recognized
+  - kennelClub: nzkc
+    group: terriers
+    status: recognized
+  - kennelClub: ukc
+    group: terrier
+    status: recognized
+updatedAt: "2026-12-19"

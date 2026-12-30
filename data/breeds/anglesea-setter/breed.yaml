@@ -1,0 +1,29 @@
+slug: anglesea-setter
+heightCm: { min: 45, max: 55 }
+weightKg: { min: 12, max: 18 }
+size: medium
+breedType: purebred
+status: extinct
+coatType: wire
+bodyShape: other
+headShape: other
+legLength: other
+country: united-kingdom
+roles:
+  - setter
+colors:
+  - white
+  - brown
+  - black
+patterns:
+  - ticked
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

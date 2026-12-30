@@ -15,6 +15,10 @@
 
 </div>
 
+## The API is being rebuilt
+
+This repository now holds the rebuilt API: a new GraphQL contract, answered from the YAML files in [`data/`](./data/README.md) with no database. The new contract breaks the previous one; [docs/migrating-to-v2.md](./docs/migrating-to-v2.md) maps one to the other. `https://api.iiinu.io/graphql` keeps serving the previous API, whose source is at the `legacy` tag, until the rebuilt one replaces it there. Until then the rebuilt API is deployed beside it, at a temporary address, for testing.
+
 ## Overview
 
 The Iiinu Dog Breeds API serves structured data on more than 1,000 dog breeds, with every text in both English and Japanese.
@@ -23,7 +27,7 @@ The Iiinu Dog Breeds API serves structured data on more than 1,000 dog breeds, w
 
 ## Use the API
 
-The endpoint is `https://api.iiinu.io/graphql`.
+The endpoint is `https://api.iiinu.io/graphql`. It serves the previous contract until the rebuilt API is released there; the examples in this README and in [docs/](./docs/api.md) use the new contract, so run them against a [local server](#run-it-locally) until then.
 
 - **No sign-up, no API key.** Send a query and get data back.
 - **Call it from any browser.** CORS allows every origin.
@@ -34,25 +38,64 @@ Open the endpoint in a browser for a playground where you can browse the schema 
 ```bash
 curl https://api.iiinu.io/graphql \
   -H 'content-type: application/json' \
-  -d '{"query":"{ breed(slug: \"shiba-inu\", locale: \"en\") { name country { name } } }"}'
+  -d '{"query":"{ locales { code tag } }"}'
 ```
 
-### Example query
+## Examples
+
+One breed, in Japanese:
 
 ```graphql
 query {
-  breed(slug: "shiba-inu", locale: "en") {
+  breed(slug: "shiba-inu", locale: JA) {
     name
-    translations(locales: ["ja"]) { name }
-    description
+    reading
+    size { name }
     country { name }
-    colors { edges { node { name } } }
-    isHumanReviewed
+    colors { name hexCodes }
+    heightCm { min max }
+    image { url alt }
   }
 }
 ```
 
-For every type, query and limit, see the [API reference](./docs/api.md).
+A page of breeds, searched and filtered, with a cursor for the next page:
+
+```graphql
+query {
+  breeds(search: "terrier", filter: { sizes: ["small"], countries: ["united-kingdom"] }, first: 10) {
+    totalCount
+    nodes { slug name country { name } }
+    pageInfo { hasNextPage endCursor }
+  }
+}
+```
+
+Every value of two attributes, with the breeds that have each, to filter on the client:
+
+```graphql
+query {
+  sizes(locale: JA) { slug name breedIds }
+  coatTypes(locale: JA) { slug name breedCount }
+}
+```
+
+A breed's place in each kennel club:
+
+```graphql
+query {
+  breed(slug: "akita") {
+    recognitions {
+      kennelClub { abbreviation }
+      group { name }
+      status
+      standardNumber
+    }
+  }
+}
+```
+
+The [API guide](./docs/api.md) explains ids, languages, paging, filters, kennel clubs, images, errors, limits and caching. The schema itself, with a description of every field, is in the playground.
 
 ## The data
 
@@ -64,7 +107,7 @@ Each breed has its names, description, history, features, temperament and health
 - Its group in eight kennel clubs, including the FCI, the AKC, The Kennel Club and the Japan Kennel Club
 - Pictures
 
-Part of the data was written with the help of AI. A person has checked the breeds whose `isHumanReviewed` is `true`; treat the rest with care. If you find a mistake, please [open an issue](https://github.com/doocts/iiinu-dog-breeds-api/issues/new) or send a pull request: the data lives in [`prisma/seeds/`](./prisma/seeds/).
+Part of the data was written with the help of AI. A person has checked the breeds whose `isHumanReviewed` is `true`; treat the rest with care. If you find a mistake, please [open an issue](https://github.com/doocts/iiinu-dog-breeds-api/issues/new) or send a pull request that edits [`data/`](./data/README.md).
 
 ## Run it locally
 
@@ -72,10 +115,6 @@ Part of the data was written with the help of AI. A person has checked the breed
 git clone https://github.com/doocts/iiinu-dog-breeds-api.git
 cd iiinu-dog-breeds-api
 pnpm install
-cp .env.example .env
-pnpm prisma:generate
-pnpm prisma:push
-pnpm prisma:seed
 pnpm start:dev
 ```
 
@@ -84,15 +123,13 @@ Then open the playground at `http://localhost:3000/graphql`. For the full setup,
 ### Commands
 
 ```bash
-pnpm start:dev          # Start the local server and restart it on changes
-pnpm prisma:generate    # Generate the Prisma client
-pnpm prisma:push        # Apply the schema to the local database
-pnpm prisma:seed        # Load the seed data
-pnpm prisma:reset       # Delete the local database, then push and seed again
-pnpm lint               # ESLint and biome check
+pnpm start:dev          # Start the local server, which reads data/, and restart it on code changes
+pnpm worker:dev         # Build the data and run the Worker locally
+pnpm data:build         # Build the data the Worker bundles
+pnpm lint               # ESLint, biome check and lint:data
 pnpm typecheck          # Type-check the Node side and the Worker
 pnpm test               # Vitest (Node)
-pnpm test:worker        # Vitest in workerd with a local D1
+pnpm test:worker        # Vitest in workerd, against the bundled data
 ```
 
 ## Stack
@@ -101,17 +138,19 @@ pnpm test:worker        # Vitest in workerd with a local D1
 |---|---|
 | Runtime | [Hono](https://hono.dev/) on Node.js (local) and Cloudflare Workers (production) |
 | GraphQL | [GraphQL Yoga](https://the-guild.dev/graphql/yoga-server) + [@graphql-tools/schema](https://the-guild.dev/graphql/tools) |
-| ORM | [Prisma](https://www.prisma.io/) |
-| Database | SQLite (local) and [Cloudflare D1](https://developers.cloudflare.com/d1/) (production) |
+| Data | YAML in `data/`, checked and built into one dataset that ships with the Worker; no database |
 
 ## Documentation
 
 | Document | Description |
 |---|---|
-| [API reference](./docs/api.md) | GraphQL types, queries and examples |
+| [API guide](./docs/api.md) | How the API behaves: ids, languages, the breed list, attributes, kennel clubs, errors, limits |
+| [Migrating to v2](./docs/migrating-to-v2.md) | The previous contract mapped to this one |
 | [Getting started](./docs/getting-started.md) | Run the API and the Worker on your machine |
-| [Database](./docs/database.md) | Reset and seed the local database |
-| [Contributing](./CONTRIBUTING.md) | Workflow, checks and code standards |
+| [Dataset](./docs/dataset.md) | The tables the data is built into |
+| [Data guide](./data/README.md) | Add or correct a breed in `data/` |
+| [Contributing](./CONTRIBUTING.md) | Workflow, checks, code standards and how to extend the data |
+| [Changelog](./CHANGELOG.md) | Changes to the contract |
 
 ## License
 

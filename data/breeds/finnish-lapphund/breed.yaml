@@ -1,0 +1,80 @@
+slug: finnish-lapphund
+heightCm: { min: 41, max: 53 }
+weightKg: { min: 15, max: 24 }
+lifeExpectancyYears: 15
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: finland
+roles:
+  - herding
+colors:
+  - black
+  - brown
+  - cream
+  - fawn
+  - gold
+  - tan
+  - white
+  - silver
+  - red
+  - sable
+  - wolf-sable
+patterns:
+  - solid
+  - tan
+  - tricolor
+  - bicolor
+  - sable
+  - saddle
+  - brindle
+eyeColors:
+  - brown
+earTypes:
+  - prick
+  - semi-prick
+tailTypes:
+  - curl
+  - brush
+diseases:
+  - progressive-retinal-atrophy
+  - hip-dysplasia
+  - elbow-dysplasia
+  - patellar-luxation
+  - hypothyroidism
+  - pompe-disease
+  - degenerative-myelopathy
+  - cataracts
+  - epilepsy
+recognitions:
+  - kennelClub: akc
+    group: herding-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-5-working-dogs
+    status: recognized
+  - kennelClub: ckc
+    group: herding-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-3-nordic-watchdogs-and-herders
+    status: recognized
+    standardNumber: "189"
+  - kennelClub: jkc
+    group: group-5-spitz-and-primitive-types
+    status: recognized
+  - kennelClub: nzkc
+    group: working
+    status: recognized
+  - kennelClub: kc
+    group: pastoral
+    status: recognized
+  - kennelClub: ukc
+    group: northern-breed
+    status: recognized
+updatedAt: "2026-12-20"

@@ -1,0 +1,38 @@
+unknown:
+  name: 不明
+black:
+  name: 黒
+blue:
+  name: 青
+brown:
+  name: 茶
+green:
+  name: 緑
+grey:
+  name: グレー
+other:
+  name: その他
+amber:
+  name: アンバー
+blue-grey:
+  name: ブルー・グレー
+chestnut:
+  name: チェスナット
+dark-brown:
+  name: ダーク・ブラウン
+gold:
+  name: ゴールド
+hazel:
+  name: ヘーゼル
+heterochromia:
+  name: オッドアイ
+liver:
+  name: レバー
+opal:
+  name: オパール
+orange:
+  name: オレンジ
+red-brown:
+  name: レッド・ブラウン
+yellow:
+  name: イエロー

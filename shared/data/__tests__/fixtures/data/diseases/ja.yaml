@@ -1,0 +1,12 @@
+patellar-luxation:
+  name: 膝蓋骨脱臼
+  reading: シツガイコツダッキュウ
+  description: |-
+    膝の皿が正しい位置から外れる病気。
+hip-dysplasia:
+  name: 股関節形成不全
+  reading: コカンセツケイセイフゼン
+  source:
+    url: https://example.jp/hip-dysplasia
+    title: 犬の股関節形成不全
+    publisher: 例の動物病院

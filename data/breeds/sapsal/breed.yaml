@@ -1,0 +1,33 @@
+slug: sapsal
+heightCm: { min: 48, max: 58 }
+weightKg: { min: 15, max: 28 }
+lifeExpectancyYears: 11
+size: medium
+breedType: purebred
+status: rare
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: korea
+roles:
+  - other
+colors:
+  - black
+  - gold
+  - fawn
+  - brown
+  - silver
+  - blue
+  - white
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - sickle
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

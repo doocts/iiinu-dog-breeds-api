@@ -1,0 +1,70 @@
+slug: borzoi
+heightCm: { min: 68, max: 85 }
+weightKg: { min: 27, max: 48 }
+lifeExpectancyYears: 12
+size: large
+kennelClubSize: giant
+breedType: purebred
+status: existent
+coatType: silky
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: russia
+roles:
+  - sight
+colors:
+  - black
+  - blue
+  - brown
+  - cream
+  - fawn
+  - gold
+  - silver
+  - red
+  - tan
+  - white
+patterns:
+  - solid
+  - tan
+  - tricolor
+  - tuxedo
+  - brindle
+eyeColors:
+  - brown
+earTypes:
+  - folded
+tailTypes:
+  - sickle
+diseases:
+  - hip-dysplasia
+  - dilated-cardiomyopathy
+  - gastric-dilatation-volvulus
+  - anesthesia-sensitivity
+recognitions:
+  - kennelClub: akc
+    group: hound-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-4-hounds
+    status: recognized
+  - kennelClub: ckc
+    group: hounds
+    status: recognized
+  - kennelClub: fci
+    group: section-1-long-haired-or-fringed-sighthounds
+    status: recognized
+    standardNumber: "193"
+  - kennelClub: jkc
+    group: group-10-sighthounds
+    status: recognized
+  - kennelClub: nzkc
+    group: hounds
+    status: recognized
+  - kennelClub: kc
+    group: hound
+    status: recognized
+  - kennelClub: ukc
+    group: sighthound-and-pariah
+    status: recognized
+updatedAt: "2026-12-20"

@@ -1,0 +1,33 @@
+slug: hare-indian-dog
+heightCm: { min: 35, max: 48 }
+weightKg: { min: 7, max: 9 }
+size: small
+breedType: landrace
+status: extinct
+coatType: double
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: canada
+roles:
+  - hunt
+colors:
+  - black
+  - brown
+  - fawn
+  - silver
+  - tan
+  - white
+patterns:
+  - solid
+  - tan
+  - parti
+eyeColors:
+  - black
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

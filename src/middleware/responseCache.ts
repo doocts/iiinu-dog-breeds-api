@@ -4,6 +4,7 @@ import {
   CACHE_STATUS,
   CACHE_STATUS_HEADER,
   isCacheableResponseBody,
+  isWithinCachedResponseSize,
   readCacheKey,
 } from "../../shared/http/cacheGuard";
 
@@ -13,9 +14,9 @@ const MAX_CACHED_QUERIES = 500;
 const CACHE_CONTROL_PREFIX = "public, max-age=";
 
 /**
- * Responses larger than this are served but never stored. Sized above the largest
- * legitimate response (the full breedsDiscoveryIndex, ~1.4 MB) so that it stays
- * cached; operation limits keep attacker-shaped responses far below it.
+ * Responses larger than this are served but never stored. Sized well above the largest
+ * legitimate response (every breed with its attributes in one language ran to ~1.4 MB) so
+ * that it stays cached; operation limits keep attacker-shaped responses far below it.
  */
 export const MAX_CACHED_RESPONSE_BYTES = 4 * 1024 * 1024;
 
@@ -115,7 +116,8 @@ export const responseCache = ({
     await next();
 
     const upstreamResponse = c.res;
-    if (upstreamResponse.status !== 200) return;
+    if (upstreamResponse.status !== 200 || !isWithinCachedResponseSize(upstreamResponse.headers))
+      return;
     // Copy headers before reading the body: on @hono/node-server, cloning the response
     // or setting a header drops headers that outer middleware (CORS) merged into it.
     const clientResponseHeaders = new Headers(upstreamResponse.headers);

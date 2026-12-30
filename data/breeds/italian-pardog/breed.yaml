@@ -1,0 +1,27 @@
+slug: italian-pardog
+heightCm: { min: 50, max: 60 }
+weightKg: { min: 16, max: 27 }
+size: medium
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: other
+legLength: moderate
+country: italy
+roles:
+  - mastiff
+colors:
+  - fawn
+  - tan
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - cropped
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

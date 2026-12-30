@@ -1,0 +1,30 @@
+slug: dangari-dog
+heightCm: { min: 50, max: 65 }
+weightKg: { min: 11, max: 25 }
+size: medium
+breedType: landrace
+status: endangered
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: india
+roles:
+  - sheep
+colors:
+  - black
+  - brown
+  - tan
+  - other
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

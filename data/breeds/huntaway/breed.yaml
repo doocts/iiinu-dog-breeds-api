@@ -1,0 +1,42 @@
+slug: huntaway
+heightCm: { min: 56, max: 66 }
+weightKg: { min: 25, max: 45 }
+lifeExpectancyYears: 13
+size: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: new-zealand
+roles:
+  - sheep
+colors:
+  - black
+  - tan
+  - white
+  - brindle
+  - black-and-tan
+patterns:
+  - bicolor
+  - tricolor
+  - brindle
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - brush
+diseases:
+  - hip-dysplasia
+  - dilated-cardiomyopathy
+  - mucopolysaccharidosis
+  - subaortic-stenosis
+  - black-hair-follicular-dysplasia
+  - fetal-anasarca
+recognitions:
+  - kennelClub: nzkc
+    group: working
+    status: recognized
+updatedAt: "2026-10-02"

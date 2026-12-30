@@ -1,0 +1,55 @@
+slug: australian-stumpy-tail-cattle-dog
+heightCm: { min: 43, max: 51 }
+weightKg: { min: 16, max: 23 }
+lifeExpectancyYears: 14
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: square
+headShape: mesocephalic
+legLength: long
+country: australia
+roles:
+  - herding
+colors:
+  - blue
+  - red
+patterns:
+  - ticked
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - bob
+diseases:
+  - hip-dysplasia
+  - deafness
+  - urolithiasis
+  - allergies
+  - epilepsy
+  - eye-disease
+  - joint-disease
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: ankc
+    group: group-5-working-dogs
+    status: recognized
+  - kennelClub: ckc
+    group: herding-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-2-cattledogs-except-swiss-cattledogs
+    status: provisional
+    standardNumber: "351"
+  - kennelClub: nzkc
+    group: working
+    status: recognized
+  - kennelClub: ukc
+    group: herding-dog
+    status: recognized
+updatedAt: "2026-12-20"

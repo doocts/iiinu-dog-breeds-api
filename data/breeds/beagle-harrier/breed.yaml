@@ -1,0 +1,39 @@
+slug: beagle-harrier
+heightCm: { min: 45, max: 50 }
+weightKg: { min: 20, max: 25 }
+lifeExpectancyYears: 12.5
+size: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: france
+roles:
+  - scent
+colors:
+  - fawn
+  - black
+  - white
+  - tan
+  - silver
+patterns:
+  - tricolor
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - hip-dysplasia
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "290"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-17"

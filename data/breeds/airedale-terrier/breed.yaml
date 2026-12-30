@@ -1,0 +1,60 @@
+slug: airedale-terrier
+heightCm: { min: 55, max: 63 }
+weightKg: { min: 20, max: 29 }
+lifeExpectancyYears: 12
+size: medium
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: wire
+bodyShape: square
+headShape: mesocephalic
+legLength: long
+country: united-kingdom
+roles:
+  - terrier
+colors:
+  - black
+  - tan
+  - grizzle
+patterns:
+  - saddle
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - button
+tailTypes:
+  - dock
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - atopic-dermatitis
+  - hypothyroidism
+recognitions:
+  - kennelClub: akc
+    group: terrier-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-2-terriers
+    status: recognized
+  - kennelClub: ckc
+    group: terriers
+    status: recognized
+  - kennelClub: fci
+    group: section-1-large-and-medium-sized-terriers
+    status: recognized
+    standardNumber: "007"
+  - kennelClub: jkc
+    group: group-3-terriers
+    status: recognized
+  - kennelClub: nzkc
+    group: terriers
+    status: recognized
+  - kennelClub: kc
+    group: terrier
+    status: recognized
+  - kennelClub: ukc
+    group: terrier
+    status: recognized
+updatedAt: "2026-12-22"

@@ -1,0 +1,34 @@
+slug: kyi-leo
+heightCm: { min: 20, max: 30 }
+weightKg: { min: 4, max: 6 }
+lifeExpectancyYears: 14
+size: small
+breedType: purebred
+status: existent
+coatType: silky
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: short
+country: usa
+roles:
+  - other
+colors:
+  - black
+  - white
+  - silver
+  - brown
+patterns:
+  - solid
+  - bicolor
+  - tricolor
+  - parti
+eyeColors:
+  - black
+  - brown
+earTypes:
+  - unknown
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

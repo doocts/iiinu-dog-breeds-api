@@ -1,0 +1,16 @@
+unknown:
+  name: Unknown
+brachycephalic:
+  name: Brachycephalic
+  description: |-
+    Refers to dog breeds with a wide head, short muzzle, and flat face. Includes breeds like French Bulldogs and Boston Terriers.
+dolichocephalic:
+  name: Dolichocephalic
+  description: |-
+    Refers to dog breeds with a long, narrow, and elongated head shape. Includes some sighthound breeds like Greyhounds and Borzois.
+mesocephalic:
+  name: Mesocephalic
+  description: |-
+    Refers to dog breeds with a medium head shape where width and length are balanced and harmonious. This shape is seen in many common breeds.
+other:
+  name: Other

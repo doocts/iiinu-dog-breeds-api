@@ -1,0 +1,31 @@
+slug: podenco-andaluz
+heightCm: { min: 32, max: 64 }
+weightKg: { min: 8, max: 27 }
+lifeExpectancyYears: 12
+size: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: other
+headShape: dolichocephalic
+legLength: moderate
+country: spain
+roles:
+  - hunt
+colors:
+  - white
+  - red
+  - other
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - saber
+diseases:
+  - skin-disease
+  - joint-disease
+recognitions: []
+updatedAt: "2026-12-20"

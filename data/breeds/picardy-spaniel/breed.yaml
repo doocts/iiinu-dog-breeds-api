@@ -1,0 +1,45 @@
+slug: picardy-spaniel
+heightCm: { min: 56, max: 61 }
+weightKg: { min: 20, max: 25 }
+lifeExpectancyYears: 14
+size: medium
+breedType: purebred
+status: rare
+coatType: wavy
+bodyShape: square
+headShape: mesocephalic
+legLength: long
+country: france
+roles:
+  - hunt
+colors:
+  - brown
+  - black
+  - silver
+  - white
+  - tan
+patterns:
+  - solid
+  - ticked
+  - spot
+eyeColors:
+  - brown
+  - amber
+earTypes:
+  - drop
+tailTypes:
+  - brush
+diseases:
+  - hip-dysplasia
+  - ectropion
+  - entropion
+  - otitis-externa
+recognitions:
+  - kennelClub: fci
+    group: section-1-continental-pointing-dogs
+    status: recognized
+    standardNumber: "108"
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-22"

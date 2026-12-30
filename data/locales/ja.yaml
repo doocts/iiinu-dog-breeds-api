@@ -1,0 +1,5 @@
+endonym: 日本語
+imageViews:
+  side: 横向き
+  front: 正面
+imageAlt: "{name}（{view}）"

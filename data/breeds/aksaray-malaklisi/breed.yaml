@@ -1,0 +1,30 @@
+slug: aksaray-malaklisi
+heightCm: { min: 70, max: 85 }
+weightKg: { min: 60, max: 90 }
+lifeExpectancyYears: 12
+size: giant
+breedType: landrace
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: turkey
+roles:
+  - mastiff
+colors:
+  - silver
+  - fawn
+patterns:
+  - mask
+  - brindle
+  - other
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - straight
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

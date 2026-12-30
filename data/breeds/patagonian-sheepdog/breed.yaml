@@ -1,0 +1,31 @@
+slug: patagonian-sheepdog
+heightCm: { min: 50, max: 55 }
+weightKg: { min: 20, max: 24 }
+size: medium
+breedType: landrace
+status: existent
+coatType: long
+bodyShape: unknown
+headShape: mesocephalic
+legLength: moderate
+country: chile
+roles:
+  - sheep
+colors:
+  - black
+  - silver
+  - blue-merle
+patterns:
+  - merle
+  - other
+eyeColors:
+  - unknown
+earTypes:
+  - drop
+  - semi-prick
+tailTypes:
+  - drop
+  - raised
+diseases: []
+recognitions: []
+updatedAt: "2026-12-17"

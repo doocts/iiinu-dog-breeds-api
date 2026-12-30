@@ -1,0 +1,36 @@
+slug: black-mouth-cur
+heightCm: { min: 41, max: 64 }
+weightKg: { min: 16, max: 45 }
+size: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: usa
+roles:
+  - cur
+colors:
+  - yellow
+  - fawn
+  - brown
+  - black
+  - red
+  - tan
+patterns:
+  - solid
+  - brindle
+  - mask
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - brush
+diseases: []
+recognitions:
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-20"

@@ -39,19 +39,16 @@ Thumbs.db
 .env
 .env*
 !.env.example
-*.db
 worker/node_modules/
 worker/.wrangler/
 worker/.dev.vars*
 
 # sample
-prisma/seeds/breeds/_pose/
-prisma/seeds/breeds_draft/
 script/*
 !script/README.md
-!script/validate_seed_literal.mjs
-!script/validate_seed_literal.d.mts
-!script/gen-country-readme-table.ts
+!script/lint-data.ts
+!script/generate-data-schemas.ts
+!script/__tests__/
 
 # admin-only (private)
 docs/internal/
@@ -66,3 +63,6 @@ worker/worker-configuration.d.ts
 
 # ESLint cache
 .eslintcache
+
+# Built from data/ by `pnpm data:build`; the Worker bundles it
+worker/generated/

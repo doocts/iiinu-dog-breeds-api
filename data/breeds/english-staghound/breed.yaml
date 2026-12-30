@@ -1,0 +1,27 @@
+slug: english-staghound
+heightCm: { min: 69, max: 69 }
+size: large
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: other
+headShape: dolichocephalic
+legLength: moderate
+country: united-kingdom
+roles:
+  - scent
+colors:
+  - yellow
+  - fawn
+  - white
+patterns:
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - other
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

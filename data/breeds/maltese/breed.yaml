@@ -1,0 +1,59 @@
+slug: maltese
+heightCm: { min: 20, max: 25 }
+weightKg: { min: 3, max: 4 }
+lifeExpectancyYears: 14
+size: toy
+kennelClubSize: toy
+breedType: purebred
+status: existent
+coatType: silky
+bodyShape: cobby
+headShape: mesocephalic
+legLength: moderate
+country: malta
+roles:
+  - other
+colors:
+  - white
+  - lemon
+  - tan
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - curl
+diseases:
+  - patellar-luxation
+  - heart-disease
+  - cataracts
+  - mitral-valve-disease
+recognitions:
+  - kennelClub: akc
+    group: toy-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-1-toys
+    status: recognized
+  - kennelClub: ckc
+    group: toy-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-bichons-and-related-breeds
+    status: recognized
+    standardNumber: "065"
+  - kennelClub: jkc
+    group: group-9-companion-and-toy-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: toys
+    status: recognized
+  - kennelClub: kc
+    group: toy
+    status: recognized
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-20"

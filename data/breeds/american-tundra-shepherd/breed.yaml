@@ -1,0 +1,36 @@
+slug: american-tundra-shepherd
+heightCm: { min: 61, max: 84 }
+weightKg: { min: 39, max: 64 }
+lifeExpectancyYears: 13
+size: giant
+breedType: purebred
+status: rare
+coatType: double
+bodyShape: other
+headShape: other
+legLength: other
+country: usa
+roles:
+  - work
+colors:
+  - black
+  - brown
+  - fawn
+  - silver
+  - red
+  - tan
+  - white
+patterns:
+  - solid
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - other
+diseases:
+  - hip-dysplasia
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,45 @@
+slug: german-spaniel
+heightCm: { min: 45, max: 54 }
+weightKg: { min: 18, max: 25 }
+lifeExpectancyYears: 13
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: long
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: germany
+roles:
+  - spaniel
+colors:
+  - brown
+  - red
+  - white
+  - red-and-white
+patterns:
+  - solid
+  - roan
+  - ticked
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - straight
+diseases:
+  - joint-disease
+  - dermatitis
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: fci
+    group: section-2-flushing-dogs
+    status: recognized
+    standardNumber: "104"
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-20"

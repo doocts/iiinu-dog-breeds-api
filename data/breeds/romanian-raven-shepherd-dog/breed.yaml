@@ -1,0 +1,31 @@
+slug: romanian-raven-shepherd-dog
+heightCm: { min: 65, max: 80 }
+weightKg: { min: 45, max: 59 }
+lifeExpectancyYears: 13
+size: giant
+breedType: purebred
+status: existent
+coatType: medium
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: romania
+roles:
+  - mastiff
+colors:
+  - black
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - brush
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-2-molossian-type
+    status: provisional
+    standardNumber: "373"
+updatedAt: "2026-12-22"

@@ -1,0 +1,37 @@
+slug: indian-husky
+heightCm: { min: 45, max: 60 }
+weightKg: { min: 18, max: 30 }
+size: medium
+breedType: designer-cross
+status: existent
+coatType: double
+bodyShape: other
+headShape: other
+legLength: other
+country: usa
+roles:
+  - sled
+colors:
+  - cream
+  - fawn
+  - silver
+  - red
+  - tan
+  - white
+  - yellow
+patterns:
+  - solid
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+  - blue
+earTypes:
+  - other
+tailTypes:
+  - other
+diseases:
+  - hip-dysplasia
+  - eye-disease
+recognitions: []
+updatedAt: "2026-12-17"

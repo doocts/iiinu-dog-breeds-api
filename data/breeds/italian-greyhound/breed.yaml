@@ -1,0 +1,69 @@
+slug: italian-greyhound
+heightCm: { min: 32, max: 38 }
+weightKg: { min: 3, max: 5 }
+lifeExpectancyYears: 14
+size: small
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: square
+headShape: dolichocephalic
+legLength: long
+country: italy
+roles:
+  - sight
+colors:
+  - black
+  - silver
+  - other
+  - blue
+  - fawn
+  - red
+  - cream
+  - white
+  - slate-grey
+  - isabella
+patterns:
+  - solid
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - rose
+tailTypes:
+  - straight
+diseases:
+  - patellar-luxation
+  - hip-dysplasia
+  - legg-calve-perthes-disease
+  - progressive-retinal-atrophy
+  - deafness
+  - intervertebral-disc-disease
+recognitions:
+  - kennelClub: akc
+    group: toy-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-1-toys
+    status: recognized
+  - kennelClub: ckc
+    group: toy-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-3-short-haired-sighthounds
+    status: recognized
+    standardNumber: "200"
+  - kennelClub: jkc
+    group: group-10-sighthounds
+    status: recognized
+  - kennelClub: nzkc
+    group: toys
+    status: recognized
+  - kennelClub: kc
+    group: toy
+    status: recognized
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-22"

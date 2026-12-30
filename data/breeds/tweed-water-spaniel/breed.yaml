@@ -1,0 +1,27 @@
+slug: tweed-water-spaniel
+heightCm: { min: 51, max: 61 }
+weightKg: { min: 25, max: 34 }
+lifeExpectancyYears: 10
+size: large
+breedType: purebred
+status: extinct
+coatType: curly
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: united-kingdom
+roles:
+  - spaniel
+colors:
+  - brown
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

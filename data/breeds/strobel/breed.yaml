@@ -1,0 +1,29 @@
+slug: strobel
+heightCm: { min: 46, max: 60 }
+size: medium
+breedType: landrace
+status: rare
+coatType: medium
+bodyShape: rectangular
+headShape: other
+legLength: moderate
+country: germany
+roles:
+  - sheep
+colors:
+  - black
+  - white
+  - other
+patterns:
+  - solid
+  - roan
+  - parti
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

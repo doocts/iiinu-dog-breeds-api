@@ -1,0 +1,29 @@
+slug: kaikadi
+heightCm: { min: 38, max: 46 }
+weightKg: { min: 10, max: 20 }
+lifeExpectancyYears: 14
+size: medium
+breedType: landrace
+status: endangered
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: india
+roles:
+  - sight
+colors:
+  - black
+  - tan
+  - white
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - whip
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

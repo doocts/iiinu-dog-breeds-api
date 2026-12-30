@@ -1,0 +1,32 @@
+slug: afghan-shepherd
+heightCm: { min: 69, max: 89 }
+weightKg: { min: 38, max: 80 }
+lifeExpectancyYears: 13
+size: giant
+breedType: landrace
+status: rare
+coatType: medium
+bodyShape: other
+headShape: mesocephalic
+legLength: moderate
+country: afghanistan
+roles:
+  - mastiff
+colors:
+  - black
+  - silver
+  - white
+  - other
+patterns:
+  - brindle
+  - other
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - brush
+diseases:
+  - hip-dysplasia
+recognitions: []
+updatedAt: "2026-10-02"

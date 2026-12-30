@@ -1,0 +1,8 @@
+unknown:
+  name: 不明
+small:
+  name: 小型
+  description: |-
+    体重が10kg未満の犬。
+large:
+  name: 大型

@@ -1,0 +1,68 @@
+slug: japanese-chin
+heightCm: { min: 20, max: 27 }
+weightKg: { min: 2, max: 7 }
+lifeExpectancyYears: 12.5
+size: small
+kennelClubSize: toy
+breedType: purebred
+status: existent
+coatType: silky
+bodyShape: cobby
+headShape: brachycephalic
+legLength: moderate
+country: japan
+roles:
+  - other
+colors:
+  - black
+  - red
+  - white
+  - tan
+  - black-and-white
+  - red-and-white
+  - sable
+  - lemon
+  - orange
+patterns:
+  - bicolor
+  - sable
+eyeColors:
+  - black
+earTypes:
+  - drop
+tailTypes:
+  - curl
+  - plume
+diseases:
+  - patellar-luxation
+  - progressive-retinal-atrophy
+  - mitral-valve-disease
+  - cataracts
+  - heart-disease
+recognitions:
+  - kennelClub: akc
+    group: toy-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-1-toys
+    status: recognized
+  - kennelClub: ckc
+    group: toy-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-8-japan-chin-and-pekingese
+    status: recognized
+    standardNumber: "206"
+  - kennelClub: jkc
+    group: group-9-companion-and-toy-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: toys
+    status: recognized
+  - kennelClub: kc
+    group: toy
+    status: recognized
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-22"

@@ -1,0 +1,29 @@
+slug: pandikona
+heightCm: { min: 48, max: 66 }
+weightKg: { min: 20, max: 32 }
+lifeExpectancyYears: 12
+size: large
+breedType: landrace
+status: endangered
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: long
+country: india
+roles:
+  - sight
+colors:
+  - fawn
+  - black
+  - tan
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - sickle
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

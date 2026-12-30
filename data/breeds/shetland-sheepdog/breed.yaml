@@ -1,0 +1,69 @@
+slug: shetland-sheepdog
+heightCm: { min: 33, max: 39.5 }
+weightKg: { min: 6.8, max: 11.3 }
+lifeExpectancyYears: 13
+size: small
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: long
+country: united-kingdom
+roles:
+  - sheep
+colors:
+  - black
+  - blue
+  - tan
+  - white
+  - gold
+  - mahogany
+  - silver
+patterns:
+  - sable
+  - tricolor
+  - merle
+  - bicolor
+  - tan
+eyeColors:
+  - brown
+  - blue
+earTypes:
+  - semi-prick
+tailTypes:
+  - brush
+diseases:
+  - collie-eye-anomaly
+  - hip-dysplasia
+  - hypothyroidism
+  - deafness
+  - blindness
+recognitions:
+  - kennelClub: akc
+    group: herding-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-5-working-dogs
+    status: recognized
+  - kennelClub: ckc
+    group: herding-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-sheepdogs
+    status: recognized
+    standardNumber: "088"
+  - kennelClub: jkc
+    group: group-1-sheepdogs-and-cattle-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: working
+    status: recognized
+  - kennelClub: kc
+    group: pastoral
+    status: recognized
+  - kennelClub: ukc
+    group: herding-dog
+    status: recognized
+updatedAt: "2026-12-22"

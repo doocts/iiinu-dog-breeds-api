@@ -1,0 +1,29 @@
+slug: himalayan-sheepdog
+heightCm: { min: 51, max: 75 }
+weightKg: { min: 23, max: 41 }
+size: large
+breedType: landrace
+status: existent
+coatType: double
+bodyShape: unknown
+headShape: unknown
+legLength: unknown
+country: nepal
+roles:
+  - livestock
+colors:
+  - black
+  - tan
+  - white
+patterns:
+  - tan
+  - solid
+eyeColors:
+  - unknown
+earTypes:
+  - drop
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

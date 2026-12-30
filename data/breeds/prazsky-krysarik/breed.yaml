@@ -1,0 +1,52 @@
+slug: prazsky-krysarik
+heightCm: { min: 20, max: 23 }
+weightKg: { min: 1.5, max: 3.5 }
+lifeExpectancyYears: 12
+size: toy
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: other
+headShape: brachycephalic
+legLength: long
+country: czechia
+roles:
+  - companion
+colors:
+  - black
+  - blue
+  - brown
+  - fawn
+  - red
+  - tan
+  - other
+  - lilac
+  - yellow
+  - pink
+patterns:
+  - solid
+  - tan
+  - merle
+  - bicolor
+eyeColors:
+  - brown
+  - black
+earTypes:
+  - prick
+tailTypes:
+  - straight
+diseases:
+  - patellar-luxation
+  - periodontal-disease
+recognitions:
+  - kennelClub: ankc
+    group: group-1-toys
+    status: recognized
+  - kennelClub: fci
+    group: group-9-companion-and-toy-dogs
+    status: provisional
+    standardNumber: "363"
+  - kennelClub: jkc
+    group: group-9-companion-and-toy-dogs
+    status: recognized
+updatedAt: "2026-12-19"

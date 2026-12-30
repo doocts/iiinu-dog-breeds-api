@@ -1,0 +1,35 @@
+slug: cretan-hound
+heightCm: { min: 50, max: 60 }
+weightKg: { min: 15, max: 22 }
+size: medium
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: greece
+roles:
+  - hound
+colors:
+  - white
+  - cream
+  - fawn
+  - silver
+  - black
+  - sandy
+  - red
+patterns:
+  - solid
+  - bicolor
+  - tricolor
+  - brindle
+eyeColors:
+  - black
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

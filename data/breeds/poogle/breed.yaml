@@ -1,0 +1,33 @@
+slug: poogle
+heightCm: { min: 23, max: 41 }
+weightKg: { min: 4.5, max: 11.3 }
+size: small
+breedType: designer-cross
+status: existent
+coatType: other
+bodyShape: other
+headShape: other
+legLength: moderate
+country: usa
+roles:
+  - companion
+colors:
+  - white
+  - black
+  - cream
+  - silver
+  - brown
+  - gold
+patterns:
+  - solid
+  - bicolor
+  - tricolor
+eyeColors:
+  - unknown
+earTypes:
+  - drop
+tailTypes:
+  - unknown
+diseases: []
+recognitions: []
+updatedAt: "2026-12-17"

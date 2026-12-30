@@ -1,0 +1,39 @@
+slug: miniature-fox-terrier
+heightCm: { min: 23, max: 25 }
+weightKg: { min: 3.5, max: 5.5 }
+lifeExpectancyYears: 14
+size: small
+breedType: purebred
+status: existent
+coatType: smooth
+bodyShape: square
+headShape: dolichocephalic
+legLength: short
+country: australia
+roles:
+  - terrier
+colors:
+  - white
+  - black
+  - tan
+  - black-and-white
+  - tan-and-white
+  - black-white-and-tan
+patterns:
+  - solid
+  - tan
+  - tricolor
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - dock
+diseases:
+  - patellar-luxation
+  - lens-luxation
+  - hip-dysplasia
+  - eye-disease
+recognitions: []
+updatedAt: "2026-12-19"

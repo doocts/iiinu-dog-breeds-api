@@ -1,0 +1,53 @@
+slug: kishu-ken
+heightCm: { min: 46, max: 55 }
+weightKg: { min: 15, max: 23 }
+lifeExpectancyYears: 13
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: endangered
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: japan
+roles:
+  - hunt
+colors:
+  - red
+  - other
+  - white
+  - sesame
+  - black-and-tan
+  - brindle
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+  - sickle
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - allergies
+  - autoimmune-disease
+  - addisons-disease
+  - hypothyroidism
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: fci
+    group: section-5-asian-spitz-and-related-breeds
+    status: recognized
+    standardNumber: "318"
+  - kennelClub: jkc
+    group: group-5-spitz-and-primitive-types
+    status: recognized
+  - kennelClub: ukc
+    group: northern-breed
+    status: recognized
+updatedAt: "2026-12-20"

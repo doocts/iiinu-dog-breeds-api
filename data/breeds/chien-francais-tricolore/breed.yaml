@@ -1,0 +1,39 @@
+slug: chien-francais-tricolore
+heightCm: { min: 62, max: 72 }
+weightKg: { min: 34.5, max: 35.5 }
+lifeExpectancyYears: 11
+size: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: france
+roles:
+  - scent
+colors:
+  - black
+  - tan
+  - white
+  - grizzle
+patterns:
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - straight
+diseases:
+  - hip-dysplasia
+  - skin-disease
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "219"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-10-02"

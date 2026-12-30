@@ -1,0 +1,28 @@
+slug: baffinland-husky
+heightCm: { min: 58, max: 66 }
+weightKg: { min: 25, max: 38 }
+size: large
+breedType: landrace
+status: rare
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: canada
+roles:
+  - sled
+colors:
+  - black
+  - white
+  - other
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,27 @@
+slug: rothbury-terrier
+size: small
+breedType: purebred
+status: extinct
+coatType: curly
+bodyShape: other
+headShape: other
+legLength: short
+country: united-kingdom
+roles:
+  - terrier
+colors:
+  - blue
+  - brown
+  - fawn
+  - tan
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - whip
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

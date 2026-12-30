@@ -1,0 +1,33 @@
+slug: ocherese
+heightCm: { min: 23, max: 30 }
+weightKg: { min: 2, max: 5 }
+lifeExpectancyYears: 15
+size: toy
+breedType: purebred
+status: existent
+coatType: silky
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: usa
+roles:
+  - other
+colors:
+  - gold
+  - white
+  - cream
+  - brown
+  - black
+patterns:
+  - solid
+  - parti
+eyeColors:
+  - black
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

@@ -1,0 +1,28 @@
+slug: july-hound
+heightCm: { min: 53, max: 64 }
+weightKg: { min: 20, max: 29 }
+size: medium
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: usa
+roles:
+  - hound
+colors:
+  - red
+  - tan
+  - white
+patterns:
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - whip
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

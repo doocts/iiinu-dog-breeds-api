@@ -1,0 +1,39 @@
+slug: treeing-tennessee-brindle
+heightCm: { min: 41, max: 61 }
+weightKg: { min: 14, max: 23 }
+lifeExpectancyYears: 12
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: long
+country: usa
+roles:
+  - tree
+colors:
+  - black
+  - white
+  - brindle
+  - black-with-brindle-trim
+patterns:
+  - brindle
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - unknown
+tailTypes:
+  - straight
+diseases:
+  - hip-dysplasia
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-10-02"

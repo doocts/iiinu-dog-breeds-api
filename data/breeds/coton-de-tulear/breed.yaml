@@ -1,0 +1,60 @@
+slug: coton-de-tulear
+heightCm: { min: 22, max: 30 }
+weightKg: { min: 3.5, max: 8.2 }
+lifeExpectancyYears: 15
+size: small
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: silky
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: short
+country: madagascar
+roles:
+  - other
+colors:
+  - white
+  - silver
+  - tan
+  - black
+  - black-and-white
+  - lemon
+patterns:
+  - solid
+  - bicolor
+eyeColors:
+  - black
+earTypes:
+  - drop
+tailTypes:
+  - curl
+  - brush
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: non-sporting-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-1-toys
+    status: recognized
+  - kennelClub: ckc
+    group: miscellaneous-and-other-breeds
+    status: recognized
+  - kennelClub: fci
+    group: section-1-bichons-and-related-breeds
+    status: recognized
+    standardNumber: "283"
+  - kennelClub: jkc
+    group: group-9-companion-and-toy-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: toys
+    status: recognized
+  - kennelClub: kc
+    group: toy
+    status: recognized
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-19"

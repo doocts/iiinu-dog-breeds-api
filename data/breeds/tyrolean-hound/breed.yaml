@@ -1,0 +1,43 @@
+slug: tyrolean-hound
+heightCm: { min: 42, max: 50 }
+weightKg: { min: 16, max: 25 }
+lifeExpectancyYears: 13
+size: medium
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: austria
+roles:
+  - scent
+colors:
+  - red
+  - black
+  - tan
+  - mahogany
+patterns:
+  - solid
+  - tan
+  - tricolor
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - brush
+diseases:
+  - hip-dysplasia
+  - otitis-externa
+  - skin-disease
+recognitions:
+  - kennelClub: fci
+    group: group-6-scent-hounds-and-related-breeds
+    status: recognized
+    standardNumber: "068"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-20"

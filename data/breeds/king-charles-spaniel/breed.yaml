@@ -1,0 +1,75 @@
+slug: king-charles-spaniel
+heightCm: { min: 23, max: 29 }
+weightKg: { min: 3.6, max: 6.4 }
+lifeExpectancyYears: 12
+size: small
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: silky
+bodyShape: cobby
+headShape: brachycephalic
+legLength: short
+country: united-kingdom
+roles:
+  - companion
+colors:
+  - black
+  - brown
+  - red
+  - tan
+  - white
+  - blenheim
+  - ruby
+  - black-and-tan
+  - tricolor
+patterns:
+  - solid
+  - bicolor
+  - tricolor
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - bob
+  - dock
+  - screw
+  - feathered
+diseases:
+  - mitral-valve-disease
+  - eye-disease
+  - otitis-externa
+  - hydrocephalus
+  - tracheal-collapse
+  - elongated-soft-palate
+  - cleft-palate
+  - heatstroke
+recognitions:
+  - kennelClub: akc
+    group: toy-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-1-toys
+    status: recognized
+  - kennelClub: ckc
+    group: toy-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-7-english-toy-spaniels
+    status: recognized
+    standardNumber: "128"
+  - kennelClub: jkc
+    group: group-9-companion-and-toy-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: toys
+    status: recognized
+  - kennelClub: kc
+    group: toy
+    status: recognized
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-22"

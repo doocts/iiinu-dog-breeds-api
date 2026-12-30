@@ -1,0 +1,26 @@
+slug: coton-de-la-reunion
+size: small
+breedType: purebred
+status: extinct
+coatType: curly
+bodyShape: other
+headShape: other
+legLength: long
+country: france
+roles:
+  - other
+colors:
+  - white
+  - cream
+  - black
+patterns:
+  - bicolor
+eyeColors:
+  - unknown
+earTypes:
+  - drop
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

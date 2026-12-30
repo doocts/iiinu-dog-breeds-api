@@ -1,0 +1,51 @@
+slug: portuguese-podengo-medio
+heightCm: { min: 40, max: 54 }
+weightKg: { min: 16, max: 20 }
+lifeExpectancyYears: 12
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: wire
+bodyShape: square
+headShape: dolichocephalic
+legLength: long
+country: portugal
+roles:
+  - hound
+colors:
+  - yellow
+  - fawn
+  - cream
+  - white
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - sickle
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: miscellaneous-class
+    status: miscellaneous
+  - kennelClub: ankc
+    group: group-4-hounds
+    status: recognized
+  - kennelClub: fci
+    group: section-7-primitive-type-hunting-dogs
+    status: recognized
+    standardNumber: "094b"
+  - kennelClub: nzkc
+    group: hounds
+    status: recognized
+  - kennelClub: kc
+    group: hound
+    status: recognized
+  - kennelClub: ukc
+    group: sighthound-and-pariah
+    status: recognized
+updatedAt: "2026-12-20"

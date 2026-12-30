@@ -1,0 +1,37 @@
+slug: fell-hound
+heightCm: { min: 55, max: 63 }
+weightKg: { min: 27, max: 32 }
+lifeExpectancyYears: 12
+size: large
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: long
+country: united-kingdom
+roles:
+  - hound
+colors:
+  - black
+  - brown
+  - cream
+  - fawn
+  - gold
+  - red
+  - tan
+  - white
+patterns:
+  - solid
+  - tricolor
+  - tan
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases: []
+recognitions: []
+updatedAt: "2026-12-19"

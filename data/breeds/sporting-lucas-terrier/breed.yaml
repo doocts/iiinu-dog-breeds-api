@@ -1,0 +1,35 @@
+slug: sporting-lucas-terrier
+heightCm: { min: 25, max: 33 }
+weightKg: { min: 5, max: 7 }
+lifeExpectancyYears: 15
+size: small
+breedType: purebred
+status: existent
+coatType: wire
+bodyShape: other
+headShape: mesocephalic
+legLength: short
+country: united-kingdom
+roles:
+  - terrier
+colors:
+  - black
+  - tan
+  - white
+  - brown
+  - silver
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - button
+tailTypes:
+  - brush
+diseases: []
+recognitions:
+  - kennelClub: ukc
+    group: terrier
+    status: recognized
+updatedAt: "2026-10-02"

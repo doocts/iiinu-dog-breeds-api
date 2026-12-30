@@ -1,0 +1,672 @@
+unknown:
+  name: 不明
+  reading: フメイ
+africa-continent:
+  name: アフリカ
+  reading: アフリカ
+asia-continent:
+  name: アジア
+  reading: アジア
+australia-continent:
+  name: オーストラリア大陸
+  reading: オーストラリアタイリク
+europe-continent:
+  name: ヨーロッパ
+  reading: ヨーロッパ
+north-america-continent:
+  name: 北アメリカ
+  reading: キタアメリカ
+south-america-continent:
+  name: 南アメリカ
+  reading: ミナミアメリカ
+north-africa:
+  name: 北アフリカ
+  reading: キタアフリカ
+west-africa:
+  name: 西アフリカ
+  reading: ニシアフリカ
+central-africa:
+  name: 中央アフリカ地域
+  reading: チュウオウアフリカチイキ
+east-africa:
+  name: 東アフリカ
+  reading: ヒガシアフリカ
+southern-africa:
+  name: 南部アフリカ
+  reading: ナンブアフリカ
+middle-east:
+  name: 中東
+  reading: チュウトウ
+east-asia:
+  name: 東アジア
+  reading: ヒガシアジア
+southeast-asia:
+  name: 東南アジア
+  reading: トウナンアジア
+south-asia:
+  name: 南アジア
+  reading: ミナミアジア
+central-asia:
+  name: 中央アジア
+  reading: チュウオウアジア
+west-europe:
+  name: 西ヨーロッパ
+  reading: ニシヨーロッパ
+central-europe:
+  name: 中央ヨーロッパ
+  reading: チュウオウヨーロッパ
+east-europe:
+  name: 東ヨーロッパ
+  reading: ヒガシヨーロッパ
+north-europe:
+  name: 北ヨーロッパ
+  reading: キタヨーロッパ
+south-europe:
+  name: 南ヨーロッパ
+  reading: ミナミヨーロッパ
+north-america:
+  name: 北アメリカ地域
+  reading: キタアメリカチイキ
+central-america:
+  name: 中央アメリカ
+  reading: チュウオウアメリカ
+caribbean:
+  name: カリブ海地域
+  reading: カリブカイチイキ
+andean:
+  name: アンデス地域
+  reading: アンデスチイキ
+brazil-plata:
+  name: ブラジル・プラタ地域
+  reading: ブラジル・プラタチイキ
+amazon:
+  name: アマゾン川流域
+  reading: アマゾンガワリュウイキ
+afghanistan:
+  name: アフガニスタン
+  reading: アフガニスタン
+albania:
+  name: アルバニア
+  reading: アルバニア
+algeria:
+  name: アルジェリア
+  reading: アルジェリア
+andorra:
+  name: アンドラ
+  reading: アンドラ
+angola:
+  name: アンゴラ
+  reading: アンゴラ
+antigua-barbuda:
+  name: アンティグア・バーブーダ
+  reading: アンティグア・バーブーダ
+argentina:
+  name: アルゼンチン
+  reading: アルゼンチン
+armenia:
+  name: アルメニア
+  reading: アルメニア
+australia:
+  name: オーストラリア
+  reading: オーストラリア
+austria:
+  name: オーストリア
+  reading: オーストリア
+azerbaijan:
+  name: アゼルバイジャン
+  reading: アゼルバイジャン
+bahamas:
+  name: バハマ
+  reading: バハマ
+bahrain:
+  name: バーレーン
+  reading: バーレーン
+bangladesh:
+  name: バングラデシュ
+  reading: バングラデシュ
+barbados:
+  name: バルバドス
+  reading: バルバドス
+belarus:
+  name: ベラルーシ
+  reading: ベラルーシ
+belgium:
+  name: ベルギー
+  reading: ベルギー
+belize:
+  name: ベリーズ
+  reading: ベリーズ
+benin:
+  name: ベナン
+  reading: ベナン
+bhutan:
+  name: ブータン
+  reading: ブータン
+bolivia:
+  name: ボリビア
+  reading: ボリビア
+bosnia-herzegovina:
+  name: ボスニア・ヘルツェゴビナ
+  reading: ボスニア・ヘルツェゴビナ
+botswana:
+  name: ボツワナ
+  reading: ボツワナ
+brazil:
+  name: ブラジル
+  reading: ブラジル
+brunei:
+  name: ブルネイ
+  reading: ブルネイ
+bulgaria:
+  name: ブルガリア
+  reading: ブルガリア
+burkina:
+  name: ブルキナファソ
+  reading: ブルキナファソ
+burundi:
+  name: ブルンジ
+  reading: ブルンジ
+cabo-verde:
+  name: カーボベルデ
+  reading: カーボベルデ
+cambodia:
+  name: カンボジア
+  reading: カンボジア
+cameroon:
+  name: カメルーン
+  reading: カメルーン
+canada:
+  name: カナダ
+  reading: カナダ
+central-african-republic:
+  name: 中央アフリカ共和国
+  reading: チュウオウアフリカキョウワコク
+chad:
+  name: チャド
+  reading: チャド
+chile:
+  name: チリ
+  reading: チリ
+china:
+  name: 中国
+  reading: チュウゴク
+colombia:
+  name: コロンビア
+  reading: コロンビア
+comoros:
+  name: コモロ
+  reading: コモロ
+congo:
+  name: コンゴ共和国(ブラザビル)
+  reading: コンゴキョウワコク
+costa-rica:
+  name: コスタリカ
+  reading: コスタリカ
+cote-divoire:
+  name: コートジボワール
+  reading: コートジボワール
+croatia:
+  name: クロアチア
+  reading: クロアチア
+cuba:
+  name: キューバ
+  reading: キューバ
+cyprus:
+  name: キプロス
+  reading: キプロス
+czechia:
+  name: チェコ
+  reading: チェコ
+north-korea:
+  name: 北朝鮮
+  reading: キタチョウセン
+dr-congo:
+  name: コンゴ民主共和国
+  reading: コンゴミンシュキョウワコク
+denmark:
+  name: デンマーク
+  reading: デンマーク
+djibouti:
+  name: ジブチ
+  reading: ジブチ
+dominica:
+  name: ドミニカ国
+  reading: ドミニカコク
+dominican-republic:
+  name: ドミニカ共和国
+  reading: ドミニカキョウワコク
+ecuador:
+  name: エクアドル
+  reading: エクアドル
+egypt:
+  name: エジプト
+  reading: エジプト
+el-salvador:
+  name: エルサルバドル
+  reading: エルサルバドル
+equatorial-guinea:
+  name: 赤道ギニア
+  reading: セキドウギニア
+eritrea:
+  name: エリトリア
+  reading: エリトリア
+estonia:
+  name: エストニア
+  reading: エストニア
+eswatini:
+  name: エスワティニ
+  reading: エスワティニ
+ethiopia:
+  name: エチオピア
+  reading: エチオピア
+fiji:
+  name: フィジー
+  reading: フィジー
+finland:
+  name: フィンランド
+  reading: フィンランド
+france:
+  name: フランス
+  reading: フランス
+gabon:
+  name: ガボン
+  reading: ガボン
+gambia:
+  name: ガンビア
+  reading: ガンビア
+georgia:
+  name: ジョージア
+  reading: ジョージア
+germany:
+  name: ドイツ
+  reading: ドイツ
+ghana:
+  name: ガーナ
+  reading: ガーナ
+greece:
+  name: ギリシャ
+  reading: ギリシャ
+grenada:
+  name: グレナダ
+  reading: グレナダ
+guatemala:
+  name: グアテマラ
+  reading: グアテマラ
+guinea:
+  name: ギニア
+  reading: ギニア
+guinea-bissau:
+  name: ギニアビサウ
+  reading: ギニアビサウ
+guyana:
+  name: ガイアナ
+  reading: ガイアナ
+haiti:
+  name: ハイチ
+  reading: ハイチ
+honduras:
+  name: ホンジュラス
+  reading: ホンジュラス
+hungary:
+  name: ハンガリー
+  reading: ハンガリー
+iceland:
+  name: アイスランド
+  reading: アイスランド
+india:
+  name: インド
+  reading: インド
+indonesia:
+  name: インドネシア
+  reading: インドネシア
+iran:
+  name: イラン
+  reading: イラン
+iraq:
+  name: イラク
+  reading: イラク
+ireland:
+  name: アイルランド
+  reading: アイルランド
+israel:
+  name: イスラエル
+  reading: イスラエル
+italy:
+  name: イタリア
+  reading: イタリア
+jamaica:
+  name: ジャマイカ
+  reading: ジャマイカ
+japan:
+  name: 日本
+  reading: ニホン
+jordan:
+  name: ヨルダン
+  reading: ヨルダン
+kazakhstan:
+  name: カザフスタン
+  reading: カザフスタン
+kenya:
+  name: ケニア
+  reading: ケニア
+kiribati:
+  name: キリバス
+  reading: キリバス
+kuwait:
+  name: クウェート
+  reading: クウェート
+kyrgyzstan:
+  name: キルギス
+  reading: キルギス
+laos:
+  name: ラオス
+  reading: ラオス
+latvia:
+  name: ラトビア
+  reading: ラトビア
+lebanon:
+  name: レバノン
+  reading: レバノン
+lesotho:
+  name: レソト
+  reading: レソト
+liberia:
+  name: リベリア
+  reading: リベリア
+libya:
+  name: リビア
+  reading: リビア
+liechtenstein:
+  name: リヒテンシュタイン
+  reading: リヒテンシュタイン
+lithuania:
+  name: リトアニア
+  reading: リトアニア
+luxembourg:
+  name: ルクセンブルク
+  reading: ルクセンブルク
+madagascar:
+  name: マダガスカル
+  reading: マダガスカル
+malawi:
+  name: マラウイ
+  reading: マラウイ
+malaysia:
+  name: マレーシア
+  reading: マレーシア
+maldives:
+  name: モルディブ
+  reading: モルディブ
+mali:
+  name: マリ
+  reading: マリ
+malta:
+  name: マルタ
+  reading: マルタ
+marshall-islands:
+  name: マーシャル諸島
+  reading: マーシャルショトウ
+mauritania:
+  name: モーリタニア
+  reading: モーリタニア
+mauritius:
+  name: モーリシャス
+  reading: モーリシャス
+mexico:
+  name: メキシコ
+  reading: メキシコ
+micronesia:
+  name: ミクロネシア連邦
+  reading: ミクロネシアレンポウ
+monaco:
+  name: モナコ
+  reading: モナコ
+mongolia:
+  name: モンゴル
+  reading: モンゴル
+montenegro:
+  name: モンテネグロ
+  reading: モンテネグロ
+morocco:
+  name: モロッコ
+  reading: モロッコ
+mozambique:
+  name: モザンビーク
+  reading: モザンビーク
+myanmar:
+  name: ミャンマー (ビルマ)
+  reading: ミャンマー
+namibia:
+  name: ナミビア
+  reading: ナミビア
+nauru:
+  name: ナウル
+  reading: ナウル
+nepal:
+  name: ネパール
+  reading: ネパール
+netherlands:
+  name: オランダ
+  reading: オランダ
+new-zealand:
+  name: ニュージーランド
+  reading: ニュージーランド
+nicaragua:
+  name: ニカラグア
+  reading: ニカラグア
+niger:
+  name: ニジェール
+  reading: ニジェール
+nigeria:
+  name: ナイジェリア
+  reading: ナイジェリア
+north-macedonia:
+  name: 北マケドニア
+  reading: キタマケドニア
+norway:
+  name: ノルウェー
+  reading: ノルウェー
+oman:
+  name: オマーン
+  reading: オマーン
+pakistan:
+  name: パキスタン
+  reading: パキスタン
+palau:
+  name: パラオ
+  reading: パラオ
+panama:
+  name: パナマ
+  reading: パナマ
+papua-new-guinea:
+  name: パプアニューギニア
+  reading: パプアニューギニア
+paraguay:
+  name: パラグアイ
+  reading: パラグアイ
+peru:
+  name: ペルー
+  reading: ペルー
+philippines:
+  name: フィリピン
+  reading: フィリピン
+poland:
+  name: ポーランド
+  reading: ポーランド
+portugal:
+  name: ポルトガル
+  reading: ポルトガル
+qatar:
+  name: カタール
+  reading: カタール
+korea:
+  name: 韓国
+  reading: カンコク
+moldova:
+  name: モルドバ
+  reading: モルドバ
+romania:
+  name: ルーマニア
+  reading: ルーマニア
+russia:
+  name: ロシア
+  reading: ロシア
+rwanda:
+  name: ルワンダ
+  reading: ルワンダ
+saint-kitts:
+  name: セントクリストファー・ネーヴィス
+  reading: セントクリストファー・ネーヴィス
+saint-lucia:
+  name: セントルシア
+  reading: セントルシア
+saint-vincent:
+  name: セントビンセント及びグレナディーン諸島
+  reading: セントビンセントオヨビグレナディーンショトウ
+samoa:
+  name: サモア
+  reading: サモア
+san-marino:
+  name: サンマリノ
+  reading: サンマリノ
+saotome-principe:
+  name: サントメ・プリンシペ
+  reading: サントメ・プリンシペ
+saudi-arabia:
+  name: サウジアラビア
+  reading: サウジアラビア
+senegal:
+  name: セネガル
+  reading: セネガル
+serbia:
+  name: セルビア
+  reading: セルビア
+seychelles:
+  name: セーシェル
+  reading: セーシェル
+sierra-leone:
+  name: シエラレオネ
+  reading: シエラレオネ
+singapore:
+  name: シンガポール
+  reading: シンガポール
+slovakia:
+  name: スロバキア
+  reading: スロバキア
+slovenia:
+  name: スロベニア
+  reading: スロベニア
+solomon-islands:
+  name: ソロモン諸島
+  reading: ソロモンショトウ
+somalia:
+  name: ソマリア
+  reading: ソマリア
+south-africa:
+  name: 南アフリカ
+  reading: ミナミアフリカ
+south-sudan:
+  name: 南スーダン
+  reading: ミナミスーダン
+spain:
+  name: スペイン
+  reading: スペイン
+sri-lanka:
+  name: スリランカ
+  reading: スリランカ
+sudan:
+  name: スーダン
+  reading: スーダン
+suriname:
+  name: スリナム
+  reading: スリナム
+sweden:
+  name: スウェーデン
+  reading: スウェーデン
+switzerland:
+  name: スイス
+  reading: スイス
+syria:
+  name: シリア
+  reading: シリア
+tajikistan:
+  name: タジキスタン
+  reading: タジキスタン
+thailand:
+  name: タイ
+  reading: タイ
+timor:
+  name: 東ティモール
+  reading: ヒガシティモール
+togo:
+  name: トーゴ
+  reading: トーゴ
+tonga:
+  name: トンガ
+  reading: トンガ
+trinidad-tobago:
+  name: トリニダード・トバゴ
+  reading: トリニダード・トバゴ
+tunisia:
+  name: チュニジア
+  reading: チュニジア
+turkey:
+  name: トルコ
+  reading: トルコ
+turkmenistan:
+  name: トルクメニスタン
+  reading: トルクメニスタン
+tuvalu:
+  name: ツバル
+  reading: ツバル
+uganda:
+  name: ウガンダ
+  reading: ウガンダ
+ukraine:
+  name: ウクライナ
+  reading: ウクライナ
+uae:
+  name: アラブ首長国連邦
+  reading: アラブシュチョウコクレンポウ
+united-kingdom:
+  name: イギリス
+  reading: イギリス
+tanzania:
+  name: タンザニア
+  reading: タンザニア
+usa:
+  name: アメリカ合衆国
+  reading: アメリカガッシュウコク
+uruguay:
+  name: ウルグアイ
+  reading: ウルグアイ
+uzbekistan:
+  name: ウズベキスタン
+  reading: ウズベキスタン
+vanuatu:
+  name: バヌアツ
+  reading: バヌアツ
+venezuela:
+  name: ベネズエラ
+  reading: ベネズエラ
+vietnam:
+  name: ベトナム
+  reading: ベトナム
+yemen:
+  name: イエメン
+  reading: イエメン
+zambia:
+  name: ザンビア
+  reading: ザンビア
+zimbabwe:
+  name: ジンバブエ
+  reading: ジンバブエ
+greenland:
+  name: グリーンランド
+  reading: グリーンランド
+tibet:
+  name: チベット
+  reading: チベット
+taiwan:
+  name: 台湾
+  reading: タイワン

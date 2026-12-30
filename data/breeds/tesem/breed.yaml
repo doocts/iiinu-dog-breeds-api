@@ -1,0 +1,28 @@
+slug: tesem
+heightCm: { min: 65, max: 80 }
+weightKg: { min: 20, max: 35 }
+size: large
+breedType: landrace
+status: extinct
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: egypt
+roles:
+  - sight
+colors:
+  - tan
+  - other
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-12-17"

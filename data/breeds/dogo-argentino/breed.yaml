@@ -1,0 +1,46 @@
+slug: dogo-argentino
+heightCm: { min: 60, max: 68 }
+weightKg: { min: 36, max: 45 }
+lifeExpectancyYears: 11
+size: large
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: argentina
+roles:
+  - mastiff
+colors:
+  - white
+patterns:
+  - solid
+  - spot
+eyeColors:
+  - brown
+earTypes:
+  - drop
+  - cropped
+tailTypes:
+  - saber
+diseases:
+  - deafness
+  - hip-dysplasia
+  - laryngeal-paralysis
+recognitions:
+  - kennelClub: akc
+    group: working-group
+    status: recognized
+  - kennelClub: fci
+    group: section-2-molossian-type
+    status: recognized
+    standardNumber: "292"
+  - kennelClub: jkc
+    group: group-2-pinscher-and-schnauzer-molossoid-swiss-mountain-dogs
+    status: recognized
+  - kennelClub: ukc
+    group: guardian-dog
+    status: recognized
+updatedAt: "2026-12-19"

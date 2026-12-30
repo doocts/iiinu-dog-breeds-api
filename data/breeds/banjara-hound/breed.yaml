@@ -1,0 +1,30 @@
+slug: banjara-hound
+heightCm: { min: 65, max: 71 }
+weightKg: { min: 23, max: 31 }
+lifeExpectancyYears: 13
+size: large
+breedType: landrace
+status: rare
+coatType: wire
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: long
+country: india
+roles:
+  - sight
+colors:
+  - black
+  - brown
+  - cream
+patterns:
+  - brindle
+  - solid
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - whip
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

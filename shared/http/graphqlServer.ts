@@ -42,7 +42,7 @@ export const GRAPHQL_YOGA_OPTIONS = {
 } as const;
 
 /**
- * Uptime checks poll this path. It answers without reading the database or the cache, so it
+ * Uptime checks poll this path. It answers without reading the data or the cache, so it
  * stays fast and only says the runtime is serving requests.
  */
 export const HEALTH_PATH = "/health";

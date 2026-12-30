@@ -1,0 +1,30 @@
+slug: africanis
+heightCm: { min: 50, max: 62 }
+weightKg: { min: 25, max: 45 }
+size: large
+breedType: landrace
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: south-africa
+roles:
+  - work
+colors:
+  - brown
+  - black
+  - white
+  - other
+patterns:
+  - brindle
+  - other
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - sickle
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

@@ -1,0 +1,35 @@
+slug: brazilian-dogo
+heightCm: { min: 50, max: 60 }
+weightKg: { min: 23, max: 43 }
+lifeExpectancyYears: 13
+size: large
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: other
+headShape: mesocephalic
+legLength: short
+country: brazil
+roles:
+  - mastiff
+colors:
+  - black
+  - brown
+  - cream
+  - fawn
+  - red
+  - tan
+  - white
+patterns:
+  - solid
+  - brindle
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

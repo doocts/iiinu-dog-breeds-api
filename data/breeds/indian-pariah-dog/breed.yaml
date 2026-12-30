@@ -1,0 +1,30 @@
+slug: indian-pariah-dog
+heightCm: { min: 46, max: 64 }
+weightKg: { min: 15, max: 30 }
+lifeExpectancyYears: 14
+size: medium
+breedType: landrace
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: india
+roles:
+  - other
+colors:
+  - fawn
+  - black
+  - white
+patterns:
+  - solid
+  - piebald
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - sickle
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

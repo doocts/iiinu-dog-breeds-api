@@ -1,0 +1,70 @@
+slug: german-spitz-klein
+heightCm: { min: 23, max: 29 }
+weightKg: { min: 3, max: 5 }
+lifeExpectancyYears: 14
+size: small
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: square
+headShape: dolichocephalic
+legLength: moderate
+country: germany
+roles:
+  - other
+colors:
+  - black
+  - white
+  - brown
+  - cream
+  - blue
+  - tan
+  - other
+  - orange
+  - grey-shaded
+  - red
+  - sable
+  - black-and-tan
+patterns:
+  - solid
+  - tan
+  - tricolor
+  - sable
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+  - brush
+diseases:
+  - patellar-luxation
+  - entropion
+  - tracheal-collapse
+  - alopecia-x
+  - cryptorchidism
+recognitions:
+  - kennelClub: akc
+    group: miscellaneous-class
+    status: miscellaneous
+  - kennelClub: ankc
+    group: group-7-non-sporting
+    status: recognized
+  - kennelClub: fci
+    group: section-4-european-spitz
+    status: recognized
+    standardNumber: "097d"
+  - kennelClub: jkc
+    group: group-5-spitz-and-primitive-types
+    status: recognized
+  - kennelClub: nzkc
+    group: non-sporting
+    status: recognized
+  - kennelClub: kc
+    group: utility
+    status: recognized
+  - kennelClub: ukc
+    group: northern-breed
+    status: recognized
+updatedAt: "2026-12-19"

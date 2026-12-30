@@ -1,0 +1,40 @@
+slug: austrian-pinscher
+heightCm: { min: 42, max: 50 }
+weightKg: { min: 12, max: 18 }
+lifeExpectancyYears: 13
+size: medium
+breedType: purebred
+status: endangered
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: austria
+roles:
+  - terrier
+colors:
+  - black
+  - yellow
+  - red
+  - tan
+  - black-and-tan
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - button
+tailTypes:
+  - straight
+diseases:
+  - hip-dysplasia
+recognitions:
+  - kennelClub: fci
+    group: section-1-pinscher-and-schnauzer-type
+    status: recognized
+    standardNumber: "064"
+  - kennelClub: ukc
+    group: terrier
+    status: recognized
+updatedAt: "2026-12-19"

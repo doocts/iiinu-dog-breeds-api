@@ -1,0 +1,30 @@
+slug: chippiparai-hound
+heightCm: { min: 56, max: 63 }
+weightKg: { min: 15, max: 20 }
+lifeExpectancyYears: 12
+size: medium
+breedType: landrace
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: india
+roles:
+  - sight
+colors:
+  - fawn
+  - silver
+  - black
+  - white
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - rose
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

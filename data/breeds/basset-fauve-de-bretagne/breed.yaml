@@ -1,0 +1,51 @@
+slug: basset-fauve-de-bretagne
+heightCm: { min: 32, max: 38 }
+weightKg: { min: 14, max: 18 }
+lifeExpectancyYears: 13
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: wire
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: short
+country: france
+roles:
+  - scent
+colors:
+  - fawn
+  - red
+  - gold
+patterns:
+  - solid
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - sickle
+diseases:
+  - intervertebral-disc-disease
+  - eye-disease
+recognitions:
+  - kennelClub: akc
+    group: hound-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-4-hounds
+    status: recognized
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "036"
+  - kennelClub: nzkc
+    group: hounds
+    status: recognized
+  - kennelClub: kc
+    group: hound
+    status: recognized
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-19"

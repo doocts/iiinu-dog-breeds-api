@@ -1,0 +1,66 @@
+slug: bearded-collie
+heightCm: { min: 51, max: 56 }
+weightKg: { min: 18, max: 27 }
+lifeExpectancyYears: 13.9
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: rare
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: united-kingdom
+roles:
+  - herding
+colors:
+  - black
+  - blue
+  - brown
+  - fawn
+  - white
+  - tan
+patterns:
+  - other
+  - bicolor
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - brush
+diseases:
+  - cancer
+  - cerebrovascular-disease
+  - kidney-disease
+  - pemphigus-foliaceus
+  - progressive-retinal-atrophy
+  - cataracts
+  - corneal-dystrophy
+recognitions:
+  - kennelClub: akc
+    group: herding-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-5-working-dogs
+    status: recognized
+  - kennelClub: ckc
+    group: herding-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-sheepdogs
+    status: recognized
+    standardNumber: "271"
+  - kennelClub: jkc
+    group: group-1-sheepdogs-and-cattle-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: working
+    status: recognized
+  - kennelClub: kc
+    group: pastoral
+    status: recognized
+  - kennelClub: ukc
+    group: herding-dog
+    status: recognized
+updatedAt: "2026-12-19"

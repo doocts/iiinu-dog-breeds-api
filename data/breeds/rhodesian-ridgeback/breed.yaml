@@ -1,0 +1,63 @@
+slug: rhodesian-ridgeback
+heightCm: { min: 61, max: 69 }
+weightKg: { min: 32, max: 36.5 }
+lifeExpectancyYears: 11
+size: large
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: south-africa
+roles:
+  - hound
+colors:
+  - fawn
+  - red
+  - tan
+  - wheaten
+patterns:
+  - solid
+  - mask
+eyeColors:
+  - brown
+  - amber
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - hypothyroidism
+  - dermoid-sinus
+  - gastric-dilatation-volvulus
+recognitions:
+  - kennelClub: akc
+    group: hound-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-4-hounds
+    status: recognized
+  - kennelClub: ckc
+    group: hounds
+    status: recognized
+  - kennelClub: fci
+    group: section-3-related-breeds
+    status: recognized
+    standardNumber: "146"
+  - kennelClub: jkc
+    group: group-6-scenthounds-and-related-breeds
+    status: recognized
+  - kennelClub: nzkc
+    group: hounds
+    status: recognized
+  - kennelClub: kc
+    group: hound
+    status: recognized
+  - kennelClub: ukc
+    group: sighthound-and-pariah
+    status: recognized
+updatedAt: "2026-12-20"

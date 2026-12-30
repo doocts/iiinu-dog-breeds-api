@@ -1,0 +1,29 @@
+slug: gelbbacke
+heightCm: { min: 46, max: 60 }
+weightKg: { min: 15, max: 25 }
+size: medium
+breedType: landrace
+status: endangered
+coatType: medium
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: germany
+roles:
+  - sheep
+colors:
+  - black
+  - tan
+  - red
+  - other
+patterns:
+  - bicolor
+eyeColors:
+  - other
+earTypes:
+  - semi-prick
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

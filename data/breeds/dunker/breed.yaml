@@ -1,0 +1,44 @@
+slug: dunker
+heightCm: { min: 47, max: 55 }
+weightKg: { min: 16, max: 18 }
+lifeExpectancyYears: 11
+size: medium
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: norway
+roles:
+  - scent
+colors:
+  - black
+  - blue
+  - brown
+  - white
+  - tan
+  - fawn
+  - black-and-tan
+  - black-and-white
+patterns:
+  - merle
+  - tricolor
+  - tan
+  - saddle
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "203"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-20"

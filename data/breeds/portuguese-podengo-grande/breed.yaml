@@ -1,0 +1,58 @@
+slug: portuguese-podengo-grande
+heightCm: { min: 55, max: 70 }
+weightKg: { min: 20, max: 30 }
+lifeExpectancyYears: 12
+size: large
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: square
+headShape: dolichocephalic
+legLength: long
+country: portugal
+roles:
+  - hound
+colors:
+  - black
+  - blue
+  - brown
+  - cream
+  - fawn
+  - gold
+  - silver
+  - red
+  - tan
+  - white
+patterns:
+  - solid
+  - tan
+  - tricolor
+  - tuxedo
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - sickle
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: miscellaneous-class
+    status: miscellaneous
+  - kennelClub: ankc
+    group: group-4-hounds
+    status: recognized
+  - kennelClub: fci
+    group: section-7-primitive-type-hunting-dogs
+    status: recognized
+    standardNumber: "094c"
+  - kennelClub: nzkc
+    group: hounds
+    status: recognized
+  - kennelClub: kc
+    group: hound
+    status: recognized
+  - kennelClub: ukc
+    group: sighthound-and-pariah
+    status: recognized
+updatedAt: "2026-12-20"

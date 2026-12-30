@@ -1,0 +1,37 @@
+slug: russo-european-laika
+heightCm: { min: 48, max: 60 }
+weightKg: { min: 18, max: 25 }
+lifeExpectancyYears: 12
+size: medium
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: russia
+roles:
+  - hunt
+colors:
+  - black
+  - silver
+  - white
+patterns:
+  - bicolor
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - sickle
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-2-nordic-hunting-dogs
+    status: recognized
+    standardNumber: "304"
+  - kennelClub: ukc
+    group: northern-breed
+    status: recognized
+updatedAt: "2026-12-20"

@@ -1,0 +1,32 @@
+slug: bernese-hound
+heightCm: { min: 47, max: 60 }
+weightKg: { min: 15, max: 20 }
+size: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: switzerland
+roles:
+  - scent
+colors:
+  - black
+  - white
+  - tan
+patterns:
+  - tricolor
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - brush
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "059a"
+updatedAt: "2026-12-17"

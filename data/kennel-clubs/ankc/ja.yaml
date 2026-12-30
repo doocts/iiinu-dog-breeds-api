@@ -1,0 +1,16 @@
+name: オーストラリアン・ナショナル・ケネル・カウンシル
+groups:
+  group-1-toys:
+    name: Group 1 - Toys
+  group-2-terriers:
+    name: Group 2 - Terriers
+  group-3-gundogs:
+    name: Group 3 - Gundogs
+  group-4-hounds:
+    name: Group 4 - Hounds
+  group-5-working-dogs:
+    name: Group 5 - Working Dogs
+  group-6-utility:
+    name: Group 6 - Utility
+  group-7-non-sporting:
+    name: Group 7 - Non Sporting

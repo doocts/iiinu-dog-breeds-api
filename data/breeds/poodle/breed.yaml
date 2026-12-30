@@ -1,0 +1,79 @@
+slug: poodle
+heightCm: { min: 24, max: 62 }
+weightKg: { min: 2, max: 32 }
+lifeExpectancyYears: 14
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: curly
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: france
+roles:
+  - water
+colors:
+  - black
+  - blue
+  - silver
+  - brown
+  - other
+  - fawn
+  - cream
+  - white
+  - red
+  - apricot
+  - cafe-au-lait
+patterns:
+  - solid
+  - bicolor
+  - tan
+  - tricolor
+  - brindle
+eyeColors:
+  - brown
+  - black
+earTypes:
+  - drop
+tailTypes:
+  - dock
+  - straight
+diseases:
+  - hip-dysplasia
+  - progressive-retinal-atrophy
+  - von-willebrand-disease
+  - epilepsy
+  - addisons-disease
+  - patellar-luxation
+  - legg-calve-perthes-disease
+  - otitis-externa
+  - epiphora
+  - chondrodysplasia
+recognitions:
+  - kennelClub: akc
+    group: non-sporting-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-7-non-sporting
+    status: recognized
+  - kennelClub: ckc
+    group: non-sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-2-poodle
+    status: recognized
+    standardNumber: "172"
+  - kennelClub: jkc
+    group: group-9-companion-and-toy-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: non-sporting
+    status: recognized
+  - kennelClub: kc
+    group: utility
+    status: recognized
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-22"

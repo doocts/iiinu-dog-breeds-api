@@ -1,0 +1,71 @@
+slug: miniature-poodle
+heightCm: { min: 28, max: 38 }
+weightKg: { min: 4, max: 8 }
+lifeExpectancyYears: 12
+size: small
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: curly
+bodyShape: square
+headShape: dolichocephalic
+legLength: moderate
+country: france
+roles:
+  - other
+colors:
+  - black
+  - white
+  - brown
+  - fawn
+  - silver
+  - cream
+  - red
+  - apricot
+patterns:
+  - solid
+  - parti
+  - tan
+  - tricolor
+  - brindle
+eyeColors:
+  - black
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - dock
+  - straight
+diseases:
+  - progressive-retinal-atrophy
+  - patellar-luxation
+  - legg-calve-perthes-disease
+  - otitis-externa
+  - epilepsy
+recognitions:
+  - kennelClub: akc
+    group: non-sporting-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-7-non-sporting
+    status: recognized
+  - kennelClub: ckc
+    group: non-sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-2-poodle
+    status: recognized
+    standardNumber: "172c"
+  - kennelClub: jkc
+    group: group-9-companion-and-toy-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: non-sporting
+    status: recognized
+  - kennelClub: kc
+    group: utility
+    status: recognized
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-19"

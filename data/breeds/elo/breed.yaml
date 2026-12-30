@@ -1,0 +1,34 @@
+slug: elo
+heightCm: { min: 46, max: 60 }
+weightKg: { min: 22, max: 35 }
+size: large
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: germany
+roles:
+  - other
+colors:
+  - black
+  - brown
+  - cream
+  - silver
+  - red
+  - white
+patterns:
+  - solid
+  - other
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases:
+  - hip-dysplasia
+  - eye-disease
+recognitions: []
+updatedAt: "2026-12-22"

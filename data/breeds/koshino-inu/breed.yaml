@@ -1,0 +1,27 @@
+slug: koshino-inu
+heightCm: { min: 45, max: 55 }
+weightKg: { min: 12, max: 18 }
+size: medium
+breedType: landrace
+status: extinct
+coatType: double
+bodyShape: other
+headShape: mesocephalic
+legLength: moderate
+country: japan
+roles:
+  - hunt
+colors:
+  - red
+  - other
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

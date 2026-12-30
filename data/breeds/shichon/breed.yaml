@@ -1,0 +1,29 @@
+slug: shichon
+heightCm: { min: 23, max: 30 }
+weightKg: { min: 4, max: 8 }
+size: small
+breedType: designer-cross
+status: existent
+coatType: other
+bodyShape: other
+headShape: other
+legLength: short
+country: usa
+roles:
+  - companion
+colors:
+  - brown
+  - white
+  - black
+patterns:
+  - bicolor
+  - spot
+eyeColors:
+  - unknown
+earTypes:
+  - drop
+tailTypes:
+  - unknown
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

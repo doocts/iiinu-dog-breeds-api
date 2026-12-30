@@ -1,0 +1,22 @@
+slug: cameroon-dog
+size: medium
+breedType: landrace
+status: unknown
+coatType: short
+legLength: long
+country: cameroon
+roles:
+  - hunt
+colors:
+  - unknown
+patterns:
+  - piebald
+eyeColors:
+  - unknown
+earTypes:
+  - prick
+tailTypes:
+  - unknown
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

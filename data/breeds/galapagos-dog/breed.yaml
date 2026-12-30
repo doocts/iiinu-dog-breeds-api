@@ -1,0 +1,25 @@
+slug: galapagos-dog
+size: medium
+breedType: landrace
+status: endangered
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: ecuador
+roles:
+  - other
+colors:
+  - black
+  - brown
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - whip
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

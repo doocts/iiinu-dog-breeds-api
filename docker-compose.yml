@@ -9,11 +9,10 @@ services:
       # node_modules (built for another platform) stay outside the container.
       - ./src:/app/src:ro
       - ./shared:/app/shared:ro
-      - ./prisma:/app/prisma:ro
+      # The data the server reads when it starts: restart it after editing data/.
+      - ./data:/app/data:ro
     ports:
       - "127.0.0.1:3000:3000"
     environment:
-      # Outside the bind mount, so the container's database never touches the checkout's.
-      DATABASE_URL: "file:/data/dev.db"
       NODE_ENV: development
       PORT: "3000"

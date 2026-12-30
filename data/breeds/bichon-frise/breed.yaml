@@ -1,0 +1,56 @@
+slug: bichon-frise
+heightCm: { min: 23, max: 30 }
+weightKg: { min: 5, max: 10 }
+lifeExpectancyYears: 14
+size: small
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: curly
+bodyShape: cobby
+headShape: mesocephalic
+legLength: moderate
+country: france
+roles:
+  - other
+colors:
+  - white
+patterns:
+  - solid
+eyeColors:
+  - black
+earTypes:
+  - drop
+tailTypes:
+  - curl
+diseases:
+  - immune-mediated-hemolytic-anemia
+  - gallbladder-mucocele
+  - otitis-externa
+recognitions:
+  - kennelClub: akc
+    group: non-sporting-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-1-toys
+    status: recognized
+  - kennelClub: ckc
+    group: non-sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-bichons-and-related-breeds
+    status: recognized
+    standardNumber: "215"
+  - kennelClub: jkc
+    group: group-9-companion-and-toy-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: toys
+    status: recognized
+  - kennelClub: kc
+    group: toy
+    status: recognized
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-20"

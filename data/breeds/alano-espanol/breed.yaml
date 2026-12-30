@@ -1,0 +1,33 @@
+slug: alano-espanol
+heightCm: { min: 55, max: 63 }
+weightKg: { min: 25, max: 40 }
+lifeExpectancyYears: 12
+size: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: brachycephalic
+legLength: moderate
+country: spain
+roles:
+  - work
+colors:
+  - black
+  - fawn
+  - red
+  - yellow
+  - silver
+  - blue
+patterns:
+  - solid
+  - brindle
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - unknown
+diseases: []
+recognitions: []
+updatedAt: "2026-12-17"

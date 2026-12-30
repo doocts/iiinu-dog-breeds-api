@@ -1,0 +1,65 @@
+slug: grand-basset-griffon-vendeen
+heightCm: { min: 39, max: 44 }
+weightKg: { min: 18, max: 20 }
+lifeExpectancyYears: 12.1
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: wire
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: short
+country: france
+roles:
+  - scent
+colors:
+  - white
+  - fawn
+  - black
+  - tan
+  - lemon
+  - brown
+patterns:
+  - tricolor
+  - grizzle
+  - bicolor
+  - tan
+eyeColors:
+  - black
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - cancer
+  - heart-disease
+  - dermatitis
+  - otitis-externa
+recognitions:
+  - kennelClub: akc
+    group: hound-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-4-hounds
+    status: recognized
+  - kennelClub: ckc
+    group: miscellaneous-and-other-breeds
+    status: recognized
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "033"
+  - kennelClub: jkc
+    group: group-6-scenthounds-and-related-breeds
+    status: recognized
+  - kennelClub: nzkc
+    group: hounds
+    status: recognized
+  - kennelClub: kc
+    group: hound
+    status: recognized
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-19"

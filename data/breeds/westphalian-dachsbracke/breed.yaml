@@ -1,0 +1,42 @@
+slug: westphalian-dachsbracke
+heightCm: { min: 30, max: 38 }
+weightKg: { min: 15, max: 18 }
+lifeExpectancyYears: 13
+size: medium
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: short
+country: germany
+roles:
+  - scent
+colors:
+  - red
+  - yellow
+  - black
+  - white
+  - tan-and-white
+patterns:
+  - tricolor
+  - tan
+  - saddle
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - dock
+diseases:
+  - intervertebral-disc-disease
+  - joint-disease
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "100"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-22"

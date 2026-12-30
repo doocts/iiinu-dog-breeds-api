@@ -1,0 +1,66 @@
+slug: german-shorthaired-pointer
+heightCm: { min: 58, max: 66 }
+weightKg: { min: 20, max: 32 }
+lifeExpectancyYears: 13.4
+size: large
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: germany
+roles:
+  - pointer
+colors:
+  - brown
+  - black
+  - white
+patterns:
+  - solid
+  - roan
+  - parti
+  - ticked
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - dock
+diseases:
+  - hip-dysplasia
+  - hypothyroidism
+  - von-willebrand-disease
+  - cataracts
+  - progressive-retinal-atrophy
+  - acral-mutilation-syndrome
+  - heart-disease
+  - cancer
+recognitions:
+  - kennelClub: akc
+    group: sporting-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-3-gundogs
+    status: recognized
+  - kennelClub: ckc
+    group: sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-continental-pointing-dogs
+    status: recognized
+    standardNumber: "119"
+  - kennelClub: jkc
+    group: group-7-pointing-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: gundogs
+    status: recognized
+  - kennelClub: kc
+    group: gundog
+    status: recognized
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-19"

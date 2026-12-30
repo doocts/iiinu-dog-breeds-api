@@ -1,0 +1,48 @@
+slug: croatian-sheepdog
+heightCm: { min: 40, max: 51 }
+weightKg: { min: 13, max: 20 }
+lifeExpectancyYears: 14
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: rare
+coatType: curly
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: croatia
+roles:
+  - herding
+colors:
+  - black
+  - white
+patterns:
+  - solid
+eyeColors:
+  - other
+  - amber
+earTypes:
+  - prick
+  - semi-prick
+tailTypes:
+  - bob
+  - saber
+  - sickle
+  - hook
+  - ring
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: fci
+    group: section-1-sheepdogs
+    status: recognized
+    standardNumber: "277"
+  - kennelClub: jkc
+    group: group-1-sheepdogs-and-cattle-dogs
+    status: recognized
+  - kennelClub: ukc
+    group: herding-dog
+    status: recognized
+updatedAt: "2026-12-19"

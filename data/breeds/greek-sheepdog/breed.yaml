@@ -1,0 +1,31 @@
+slug: greek-sheepdog
+heightCm: { min: 64, max: 81 }
+weightKg: { min: 35, max: 84 }
+lifeExpectancyYears: 12
+size: giant
+breedType: landrace
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: long
+country: greece
+roles:
+  - sheep
+colors:
+  - black
+  - brown
+  - white
+  - other
+patterns:
+  - other
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - whip
+diseases:
+  - hip-dysplasia
+recognitions: []
+updatedAt: "2026-10-02"

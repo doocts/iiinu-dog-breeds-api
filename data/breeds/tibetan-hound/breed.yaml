@@ -1,0 +1,27 @@
+slug: tibetan-hound
+heightCm: { min: 61, max: 76 }
+weightKg: { min: 32, max: 77 }
+size: giant
+breedType: landrace
+status: rare
+coatType: unknown
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: china
+roles:
+  - hound
+colors:
+  - other
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - unknown
+tailTypes:
+  - unknown
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

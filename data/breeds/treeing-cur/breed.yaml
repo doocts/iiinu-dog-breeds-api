@@ -1,0 +1,32 @@
+slug: treeing-cur
+heightCm: { min: 46, max: 61 }
+weightKg: { min: 14, max: 27 }
+lifeExpectancyYears: 12
+size: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: long
+country: usa
+roles:
+  - tree
+colors:
+  - other
+patterns:
+  - solid
+  - brindle
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases: []
+recognitions:
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-10-02"

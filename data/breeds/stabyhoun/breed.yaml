@@ -1,0 +1,44 @@
+slug: stabyhoun
+heightCm: { min: 50, max: 55 }
+weightKg: { min: 18, max: 25 }
+lifeExpectancyYears: 15
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: rare
+coatType: silky
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: netherlands
+roles:
+  - pointer
+colors:
+  - black
+  - brown
+  - white
+  - orange
+patterns:
+  - bicolor
+  - tricolor
+  - ticked
+eyeColors:
+  - brown
+  - dark-brown
+earTypes:
+  - drop
+tailTypes:
+  - brush
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: fci
+    group: section-1-continental-pointing-dogs
+    status: recognized
+    standardNumber: "222"
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-17"

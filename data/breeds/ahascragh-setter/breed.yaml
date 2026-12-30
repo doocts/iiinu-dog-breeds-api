@@ -1,0 +1,24 @@
+slug: ahascragh-setter
+size: large
+breedType: purebred
+status: extinct
+coatType: silky
+bodyShape: other
+headShape: other
+legLength: other
+country: ireland
+roles:
+  - setter
+colors:
+  - red
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

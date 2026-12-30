@@ -1,0 +1,28 @@
+slug: dinka-greyhound
+heightCm: { min: 60, max: 76 }
+weightKg: { min: 20, max: 32 }
+lifeExpectancyYears: 11
+size: large
+breedType: landrace
+status: rare
+coatType: short
+bodyShape: other
+headShape: dolichocephalic
+legLength: long
+country: sudan
+roles:
+  - sight
+colors:
+  - fawn
+  - other
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

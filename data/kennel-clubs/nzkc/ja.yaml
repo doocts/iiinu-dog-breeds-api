@@ -1,0 +1,16 @@
+name: ニュージーランド・ケネル・クラブ
+groups:
+  toys:
+    name: Toys
+  terriers:
+    name: Terriers
+  gundogs:
+    name: Gundogs
+  hounds:
+    name: Hounds
+  working:
+    name: Working
+  utility:
+    name: Utility
+  non-sporting:
+    name: Non Sporting

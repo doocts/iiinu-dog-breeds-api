@@ -1,0 +1,27 @@
+slug: nureongi
+heightCm: { min: 46, max: 61 }
+weightKg: { min: 15, max: 25 }
+size: medium
+breedType: landrace
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: korea
+roles:
+  - other
+colors:
+  - yellow
+  - gold
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

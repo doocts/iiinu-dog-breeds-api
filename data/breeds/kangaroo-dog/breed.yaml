@@ -1,0 +1,28 @@
+slug: kangaroo-dog
+heightCm: { min: 70, max: 80 }
+lifeExpectancyYears: 7
+size: large
+breedType: landrace
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: australia
+roles:
+  - sight
+colors:
+  - black
+patterns:
+  - solid
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - whip
+diseases:
+  - joint-disease
+recognitions: []
+updatedAt: "2026-12-17"

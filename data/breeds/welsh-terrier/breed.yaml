@@ -1,0 +1,59 @@
+slug: welsh-terrier
+heightCm: { min: 35, max: 39 }
+weightKg: { min: 9, max: 10 }
+lifeExpectancyYears: 14
+size: small
+kennelClubSize: small
+breedType: purebred
+status: endangered
+coatType: wire
+bodyShape: square
+headShape: dolichocephalic
+legLength: moderate
+country: united-kingdom
+roles:
+  - terrier
+colors:
+  - black
+  - tan
+  - black-and-tan
+  - grizzle-and-tan
+patterns:
+  - tan
+  - saddle
+eyeColors:
+  - brown
+earTypes:
+  - button
+tailTypes:
+  - dock
+diseases:
+  - lens-luxation
+  - onychodystrophy
+recognitions:
+  - kennelClub: akc
+    group: terrier-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-2-terriers
+    status: recognized
+  - kennelClub: ckc
+    group: terriers
+    status: recognized
+  - kennelClub: fci
+    group: section-1-large-and-medium-sized-terriers
+    status: recognized
+    standardNumber: "078"
+  - kennelClub: jkc
+    group: group-3-terriers
+    status: recognized
+  - kennelClub: nzkc
+    group: terriers
+    status: recognized
+  - kennelClub: kc
+    group: terrier
+    status: recognized
+  - kennelClub: ukc
+    group: terrier
+    status: recognized
+updatedAt: "2026-12-22"

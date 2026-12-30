@@ -1,0 +1,26 @@
+slug: chambray
+heightCm: { min: 58, max: 69 }
+size: large
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: unknown
+headShape: unknown
+legLength: unknown
+country: france
+roles:
+  - scent
+colors:
+  - white
+  - yellow
+patterns:
+  - bicolor
+eyeColors:
+  - unknown
+earTypes:
+  - drop
+tailTypes:
+  - unknown
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

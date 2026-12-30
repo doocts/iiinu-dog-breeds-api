@@ -1,0 +1,30 @@
+slug: vikhan
+heightCm: { min: 64, max: 68 }
+weightKg: { min: 40, max: 46 }
+size: large
+breedType: landrace
+status: rare
+coatType: long
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: pakistan
+roles:
+  - sheep
+colors:
+  - black
+  - red
+  - fawn
+patterns:
+  - solid
+  - other
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - other
+diseases:
+  - hip-dysplasia
+recognitions: []
+updatedAt: "2026-10-02"

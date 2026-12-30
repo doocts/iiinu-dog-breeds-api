@@ -1,0 +1,26 @@
+slug: longdog
+heightCm: { min: 61, max: 76 }
+weightKg: { min: 16, max: 45 }
+size: large
+breedType: designer-cross
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: united-kingdom
+roles:
+  - sight
+colors:
+  - other
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - whip
+diseases: []
+recognitions: []
+updatedAt: "2026-12-17"

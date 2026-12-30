@@ -1,0 +1,37 @@
+slug: east-european-shepherd
+heightCm: { min: 62, max: 72 }
+weightKg: { min: 30, max: 50 }
+lifeExpectancyYears: 12
+size: large
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: russia
+roles:
+  - work
+colors:
+  - black
+  - tan
+  - red
+  - brown
+  - silver
+patterns:
+  - solid
+  - tan
+  - tricolor
+  - brindle
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - gastric-dilatation-volvulus
+recognitions: []
+updatedAt: "2026-10-02"

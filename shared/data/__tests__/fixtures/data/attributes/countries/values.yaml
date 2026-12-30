@@ -1,0 +1,17 @@
+- slug: unknown
+- slug: asia-continent
+  countryKind: continent
+- slug: europe-continent
+  countryKind: continent
+- slug: japan
+  parent: asia-continent
+  isoCode: JP
+  countryKind: country
+- slug: norway
+  parent: europe-continent
+  isoCode: "NO"
+  countryKind: country
+- slug: akita-prefecture
+  parent: japan
+  isoCode: JP-05
+  countryKind: subdivision

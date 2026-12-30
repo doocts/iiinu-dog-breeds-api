@@ -1,0 +1,22 @@
+name: ジャパンケネルクラブ
+groups:
+  group-1-sheepdogs-and-cattle-dogs:
+    name: グループ1：牧羊犬・牧畜犬
+  group-2-pinscher-and-schnauzer-molossoid-swiss-mountain-dogs:
+    name: グループ2：ピンシャー・シュナウザー類、モロシャン類、スイス山岳犬・牧畜犬
+  group-3-terriers:
+    name: グループ3：テリア
+  group-4-dachshunds:
+    name: グループ4：ダックスフント
+  group-5-spitz-and-primitive-types:
+    name: グループ5：スピッツ・プリミティブタイプ
+  group-6-scenthounds-and-related-breeds:
+    name: グループ6：嗅覚ハウンド及び関連犬種
+  group-7-pointing-dogs:
+    name: グループ7：ポインター・セター
+  group-8-retrievers-flushing-dogs-water-dogs:
+    name: グループ8：鳥猟犬
+  group-9-companion-and-toy-dogs:
+    name: グループ9：コンパニオン・トイドッグ
+  group-10-sighthounds:
+    name: グループ10：視覚ハウンド

@@ -1,0 +1,33 @@
+slug: belgian-mastiff
+heightCm: { min: 69, max: 78 }
+weightKg: { min: 45, max: 50 }
+lifeExpectancyYears: 10
+size: giant
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: other
+headShape: mesocephalic
+legLength: moderate
+country: belgium
+roles:
+  - work
+colors:
+  - fawn
+  - black
+  - red
+patterns:
+  - solid
+  - brindle
+  - mask
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - dock
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+recognitions: []
+updatedAt: "2026-10-02"

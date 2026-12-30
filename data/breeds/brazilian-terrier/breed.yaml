@@ -1,0 +1,40 @@
+slug: brazilian-terrier
+heightCm: { min: 33, max: 40 }
+weightKg: { min: 7, max: 10 }
+lifeExpectancyYears: 12
+size: small
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: square
+headShape: dolichocephalic
+legLength: moderate
+country: brazil
+roles:
+  - terrier
+colors:
+  - black
+  - blue
+  - brown
+  - tan
+  - white
+patterns:
+  - tricolor
+  - tan
+eyeColors:
+  - black
+  - brown
+earTypes:
+  - semi-prick
+tailTypes:
+  - dock
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: fci
+    group: section-1-large-and-medium-sized-terriers
+    status: recognized
+    standardNumber: "341"
+updatedAt: "2026-12-19"

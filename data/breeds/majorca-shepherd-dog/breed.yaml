@@ -1,0 +1,39 @@
+slug: majorca-shepherd-dog
+heightCm: { min: 62, max: 73 }
+weightKg: { min: 40, max: 40 }
+lifeExpectancyYears: 12
+size: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: spain
+roles:
+  - herding
+colors:
+  - black
+  - silver
+  - black-brindle
+patterns:
+  - solid
+  - brindle
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - dock
+diseases:
+  - hip-dysplasia
+recognitions:
+  - kennelClub: fci
+    group: section-1-sheepdogs
+    status: recognized
+    standardNumber: "321"
+  - kennelClub: ukc
+    group: herding-dog
+    status: recognized
+updatedAt: "2026-12-17"

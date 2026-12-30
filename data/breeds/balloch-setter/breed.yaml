@@ -1,0 +1,25 @@
+slug: balloch-setter
+size: medium
+breedType: purebred
+status: extinct
+coatType: wire
+bodyShape: other
+headShape: other
+legLength: short
+country: united-kingdom
+roles:
+  - setter
+colors:
+  - red
+  - blue
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - other
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

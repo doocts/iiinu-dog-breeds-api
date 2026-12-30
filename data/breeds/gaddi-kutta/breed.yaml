@@ -1,0 +1,34 @@
+slug: gaddi-kutta
+heightCm: { min: 63, max: 79 }
+weightKg: { min: 30, max: 45 }
+lifeExpectancyYears: 11
+size: large
+breedType: landrace
+status: endangered
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: long
+country: india
+roles:
+  - mastiff
+colors:
+  - cream
+  - fawn
+  - yellow
+  - brown
+  - white
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - gastric-dilatation-volvulus
+recognitions: []
+updatedAt: "2026-12-22"

@@ -1,0 +1,23 @@
+slug: akita
+formerSlugs:
+  - akita-inu
+heightCm: { min: 64 }
+size: large
+country: akita-prefecture
+roles:
+  - hunting
+colors: []
+patterns: []
+eyeColors:
+  - black
+earTypes: []
+tailTypes: []
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: fci
+    status: recognized
+    standardNumber: "255"
+updatedAt: "2026-12-20"

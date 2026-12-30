@@ -1,0 +1,32 @@
+slug: st-hubert-hound
+heightCm: { min: 58, max: 69 }
+weightKg: { min: 36, max: 54 }
+size: giant
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: belgium
+roles:
+  - hound
+colors:
+  - black
+  - tan
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - gastric-dilatation-volvulus
+  - hypothyroidism
+recognitions: []
+updatedAt: "2026-12-22"

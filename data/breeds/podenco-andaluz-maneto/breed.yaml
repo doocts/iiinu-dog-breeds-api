@@ -1,0 +1,28 @@
+slug: podenco-andaluz-maneto
+heightCm: { min: 30, max: 35 }
+weightKg: { min: 8.5, max: 11.5 }
+size: medium
+breedType: purebred
+status: rare
+coatType: smooth
+bodyShape: other
+headShape: dolichocephalic
+legLength: short
+country: spain
+roles:
+  - hunt
+colors:
+  - red
+  - white
+patterns:
+  - solid
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

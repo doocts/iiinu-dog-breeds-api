@@ -1,0 +1,35 @@
+slug: toy-american-eskimo-dog
+heightCm: { min: 23, max: 30 }
+weightKg: { min: 2.7, max: 4.5 }
+lifeExpectancyYears: 13
+size: toy
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: usa
+roles:
+  - other
+colors:
+  - white
+  - white-and-biscuit
+patterns:
+  - solid
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: non-sporting-group
+    status: recognized
+  - kennelClub: ckc
+    group: toy-dogs
+    status: recognized
+updatedAt: "2026-12-19"

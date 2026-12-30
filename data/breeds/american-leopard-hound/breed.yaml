@@ -1,0 +1,43 @@
+slug: american-leopard-hound
+heightCm: { min: 53, max: 68 }
+weightKg: { min: 15, max: 35 }
+lifeExpectancyYears: 12
+size: large
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: long
+country: usa
+roles:
+  - tree
+colors:
+  - black
+  - red
+  - blue
+  - brown
+  - white
+patterns:
+  - spot
+  - merle
+  - brindle
+eyeColors:
+  - brown
+  - blue
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - other
+diseases:
+  - hip-dysplasia
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-10-02"

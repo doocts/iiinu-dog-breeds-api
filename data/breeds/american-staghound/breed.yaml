@@ -1,0 +1,34 @@
+slug: american-staghound
+heightCm: { min: 64, max: 84 }
+weightKg: { min: 29, max: 45 }
+lifeExpectancyYears: 12
+size: large
+breedType: landrace
+status: existent
+coatType: wire
+bodyShape: other
+headShape: dolichocephalic
+legLength: long
+country: usa
+roles:
+  - sight
+colors:
+  - black
+  - blue
+  - brown
+  - white
+  - yellow
+patterns:
+  - solid
+  - brindle
+eyeColors:
+  - brown
+earTypes:
+  - other
+tailTypes:
+  - other
+diseases:
+  - gastric-dilatation-volvulus
+  - osteosarcoma
+recognitions: []
+updatedAt: "2026-12-17"

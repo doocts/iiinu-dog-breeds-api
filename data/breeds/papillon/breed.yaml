@@ -1,0 +1,64 @@
+slug: papillon
+heightCm: { min: 20, max: 28 }
+weightKg: { min: 1.5, max: 5 }
+lifeExpectancyYears: 14
+size: toy
+kennelClubSize: toy
+breedType: purebred
+status: existent
+coatType: silky
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: france
+roles:
+  - companion
+colors:
+  - white
+  - black
+  - red
+  - tan
+  - sable
+patterns:
+  - parti
+  - bicolor
+  - tricolor
+eyeColors:
+  - black
+earTypes:
+  - butterfly
+  - drop
+tailTypes:
+  - squirrel
+  - plume
+diseases:
+  - patellar-luxation
+  - progressive-retinal-atrophy
+  - persistent-fontanelle
+recognitions:
+  - kennelClub: akc
+    group: toy-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-1-toys
+    status: recognized
+  - kennelClub: ckc
+    group: toy-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-9-continental-toy-spaniel-and-russian-toy
+    status: recognized
+    standardNumber: "077a"
+  - kennelClub: jkc
+    group: group-9-companion-and-toy-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: toys
+    status: recognized
+  - kennelClub: kc
+    group: toy
+    status: recognized
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-23"

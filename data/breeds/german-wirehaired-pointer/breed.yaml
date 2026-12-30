@@ -1,0 +1,63 @@
+slug: german-wirehaired-pointer
+heightCm: { min: 57, max: 68 }
+weightKg: { min: 25, max: 32 }
+lifeExpectancyYears: 13
+size: large
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: wire
+bodyShape: square
+headShape: dolichocephalic
+legLength: moderate
+country: germany
+roles:
+  - pointer
+colors:
+  - brown
+  - white
+  - liver
+  - liver-and-white
+patterns:
+  - solid
+  - roan
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - dock
+diseases:
+  - hip-dysplasia
+  - entropion
+  - ectropion
+  - joint-disease
+  - eye-disease
+recognitions:
+  - kennelClub: akc
+    group: sporting-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-3-gundogs
+    status: recognized
+  - kennelClub: ckc
+    group: sporting-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-continental-pointing-dogs
+    status: recognized
+    standardNumber: "098"
+  - kennelClub: jkc
+    group: group-7-pointing-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: gundogs
+    status: recognized
+  - kennelClub: kc
+    group: gundog
+    status: recognized
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2026-12-19"

@@ -1,0 +1,27 @@
+slug: sunekosuri
+size: small
+status: legendary
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: short
+country: japan
+roles:
+  - other
+colors:
+  - white
+  - fawn
+  - black
+  - other
+patterns:
+  - solid
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - drop
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

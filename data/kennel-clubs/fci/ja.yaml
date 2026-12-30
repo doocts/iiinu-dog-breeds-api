@@ -1,0 +1,98 @@
+name: 国際畜犬連盟
+groups:
+  group-1-sheepdogs-and-cattledogs-except-swiss-cattledogs:
+    name: グループ1：牧羊犬・牧畜犬（スイス・キャトル・ドッグを除く）
+  group-2-pinscher-and-schnauzer-molossoid-and-swiss-mountain-and-cattledogs:
+    name: グループ2：ピンシャー・シュナウザー類、モロシャン類、スイス山岳犬・牧畜犬
+  group-3-terriers:
+    name: グループ3：テリア
+  group-4-dachshunds:
+    name: グループ4：ダックスフント
+  group-5-spitz-and-primitive-types:
+    name: グループ5：スピッツ・プリミティブタイプ
+  group-6-scent-hounds-and-related-breeds:
+    name: グループ6：嗅覚ハウンド及び関連犬種
+  group-7-pointing-dogs:
+    name: グループ7：ポインティング・ドッグ
+  group-8-retrievers-flushing-dogs-water-dogs:
+    name: グループ8：レトリーバー・フラッシング・ドッグ・ウォーター・ドッグ
+  group-9-companion-and-toy-dogs:
+    name: グループ9：愛玩犬
+  group-10-sighthounds:
+    name: グループ10：視覚ハウンド
+  section-1-sheepdogs:
+    name: セクション1：牧羊犬
+  section-2-cattledogs-except-swiss-cattledogs:
+    name: セクション2：牧畜犬（スイス・キャトル・ドッグを除く）
+  section-1-pinscher-and-schnauzer-type:
+    name: セクション1：ピンシャー・シュナウザータイプ
+  section-2-molossian-type:
+    name: セクション2：モロシャンタイプ
+  section-3-swiss-mountain-and-cattledogs:
+    name: セクション3：スイス山岳犬・牧畜犬
+  section-1-large-and-medium-sized-terriers:
+    name: セクション1：大型・中型テリア
+  section-2-small-sized-terriers:
+    name: セクション2：小型テリア
+  section-3-bull-type-terriers:
+    name: セクション3：ブルタイプ・テリア
+  section-4-toy-terriers:
+    name: セクション4：トイ・テリア
+  section-1-nordic-sledge-dogs:
+    name: セクション1：北方のそり犬
+  section-2-nordic-hunting-dogs:
+    name: セクション2：北方の猟犬
+  section-3-nordic-watchdogs-and-herders:
+    name: セクション3：北方の番犬・牧畜犬
+  section-4-european-spitz:
+    name: セクション4：ヨーロピアン・スピッツ
+  section-5-asian-spitz-and-related-breeds:
+    name: セクション5：アジアン・スピッツ及び関連犬種
+  section-6-primitive-type:
+    name: セクション6：プリミティブタイプ
+  section-7-primitive-type-hunting-dogs:
+    name: セクション7：プリミティブタイプの猟犬
+  section-1-scent-hounds:
+    name: セクション1：嗅覚ハウンド
+  section-2-leash-scent-hounds:
+    name: セクション2：リーシュ・ハウンド（血痕追跡犬）
+  section-3-related-breeds:
+    name: セクション3：関連犬種
+  section-1-continental-pointing-dogs:
+    name: セクション1：大陸系ポインティング・ドッグ
+  section-2-british-and-irish-pointers-and-setters:
+    name: セクション2：イギリス・アイルランド系ポインター・セター
+  section-1-retrievers:
+    name: セクション1：レトリーバー
+  section-2-flushing-dogs:
+    name: セクション2：フラッシング・ドッグ
+  section-3-water-dogs:
+    name: セクション3：ウォーター・ドッグ
+  section-1-bichons-and-related-breeds:
+    name: セクション1：ビション及び関連犬種
+  section-2-poodle:
+    name: セクション2：プードル
+  section-3-small-belgian-dogs:
+    name: セクション3：ベルギーの小型犬
+  section-4-hairless-dogs:
+    name: セクション4：ヘアレス・ドッグ
+  section-5-tibetan-breeds:
+    name: セクション5：チベットの犬種
+  section-6-chihuahueno:
+    name: セクション6：チワワ
+  section-7-english-toy-spaniels:
+    name: セクション7：イングリッシュ・トイ・スパニエル
+  section-8-japan-chin-and-pekingese:
+    name: セクション8：狆・ペキニーズ
+  section-9-continental-toy-spaniel-and-russian-toy:
+    name: セクション9：コンチネンタル・トイ・スパニエル、ロシアン・トイ
+  section-10-kromfohrlander:
+    name: セクション10：クロムフォルレンダー
+  section-11-small-molossian-type-dogs:
+    name: セクション11：小型モロシャンタイプ
+  section-1-long-haired-or-fringed-sighthounds:
+    name: セクション1：長毛・飾り毛のある視覚ハウンド
+  section-2-rough-haired-sighthounds:
+    name: セクション2：ラフヘアーの視覚ハウンド
+  section-3-short-haired-sighthounds:
+    name: セクション3：短毛の視覚ハウンド

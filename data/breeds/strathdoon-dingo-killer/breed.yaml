@@ -1,0 +1,28 @@
+slug: strathdoon-dingo-killer
+heightCm: { min: 50, max: 65 }
+weightKg: { min: 20, max: 35 }
+size: large
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: australia
+roles:
+  - sight
+colors:
+  - other
+patterns:
+  - solid
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - whip
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

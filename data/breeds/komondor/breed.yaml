@@ -1,0 +1,57 @@
+slug: komondor
+heightCm: { min: 65, max: 80 }
+weightKg: { min: 36, max: 60 }
+lifeExpectancyYears: 11
+size: giant
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: corded
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: long
+country: hungary
+roles:
+  - livestock
+colors:
+  - white
+  - ivory
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - straight
+diseases:
+  - hip-dysplasia
+  - progressive-retinal-atrophy
+  - allergies
+recognitions:
+  - kennelClub: akc
+    group: working-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-5-working-dogs
+    status: recognized
+  - kennelClub: ckc
+    group: working-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-1-sheepdogs
+    status: recognized
+    standardNumber: "053"
+  - kennelClub: jkc
+    group: group-1-sheepdogs-and-cattle-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: working
+    status: recognized
+  - kennelClub: kc
+    group: pastoral
+    status: recognized
+  - kennelClub: ukc
+    group: guardian-dog
+    status: recognized
+updatedAt: "2026-12-22"

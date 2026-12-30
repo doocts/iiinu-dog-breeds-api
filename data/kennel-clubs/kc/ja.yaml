@@ -1,0 +1,16 @@
+name: ザ・ケネルクラブ
+groups:
+  gundog:
+    name: Gundog
+  hound:
+    name: Hound
+  pastoral:
+    name: Pastoral
+  terrier:
+    name: Terrier
+  toy:
+    name: Toy
+  utility:
+    name: Utility
+  working:
+    name: Working

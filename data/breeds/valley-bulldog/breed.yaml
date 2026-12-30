@@ -1,0 +1,32 @@
+slug: valley-bulldog
+heightCm: { min: 30, max: 64 }
+weightKg: { min: 23, max: 57 }
+lifeExpectancyYears: 12
+size: large
+breedType: designer-cross
+status: existent
+coatType: short
+bodyShape: cobby
+headShape: brachycephalic
+legLength: short
+country: canada
+roles:
+  - mastiff
+colors:
+  - fawn
+  - red
+  - white
+  - tan
+patterns:
+  - solid
+  - brindle
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - rose
+tailTypes:
+  - screw
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

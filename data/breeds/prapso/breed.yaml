@@ -1,0 +1,32 @@
+slug: prapso
+heightCm: { min: 20, max: 28 }
+weightKg: { min: 4, max: 7 }
+lifeExpectancyYears: 14
+size: small
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: cobby
+headShape: brachycephalic
+legLength: short
+country: china
+roles:
+  - other
+colors:
+  - black
+  - brown
+  - cream
+  - white
+patterns:
+  - solid
+  - bicolor
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

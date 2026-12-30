@@ -1,0 +1,23 @@
+slug: black-dog
+size: large
+status: legendary
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: united-kingdom
+roles:
+  - hound
+colors:
+  - black
+patterns:
+  - solid
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - straight
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

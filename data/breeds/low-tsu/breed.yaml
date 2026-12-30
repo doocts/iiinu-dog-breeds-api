@@ -1,0 +1,31 @@
+slug: low-tsu
+heightCm: { min: 20, max: 28 }
+weightKg: { min: 4, max: 7.5 }
+lifeExpectancyYears: 13
+size: small
+breedType: purebred
+status: endangered
+coatType: short
+bodyShape: cobby
+headShape: brachycephalic
+legLength: short
+country: china
+roles:
+  - other
+colors:
+  - gold
+  - brown
+  - black
+  - silver
+patterns:
+  - other
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - curl
+diseases:
+  - brachycephalic-obstructive-airway-syndrome
+recognitions: []
+updatedAt: "2026-12-20"

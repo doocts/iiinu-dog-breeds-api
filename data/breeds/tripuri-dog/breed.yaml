@@ -1,0 +1,26 @@
+slug: tripuri-dog
+heightCm: { min: 30, max: 40 }
+size: small
+breedType: landrace
+status: endangered
+coatType: short
+bodyShape: other
+headShape: other
+legLength: moderate
+country: india
+roles:
+  - hunt
+colors:
+  - fawn
+  - brown
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - whip
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

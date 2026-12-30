@@ -1,0 +1,29 @@
+slug: kouyasu
+heightCm: { min: 45, max: 55 }
+weightKg: { min: 15, max: 25 }
+size: medium
+breedType: landrace
+status: extinct
+coatType: short
+bodyShape: cobby
+headShape: mesocephalic
+legLength: moderate
+country: japan
+roles:
+  - hunt
+colors:
+  - black
+  - brown
+  - fawn
+  - tan
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

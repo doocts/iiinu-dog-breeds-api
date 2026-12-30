@@ -1,0 +1,34 @@
+slug: hertha-pointer
+heightCm: { min: 55, max: 65 }
+weightKg: { min: 20, max: 32 }
+lifeExpectancyYears: 13
+size: large
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: denmark
+roles:
+  - pointer
+colors:
+  - red
+  - white
+  - brown
+  - black
+patterns:
+  - solid
+  - parti
+  - ticked
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - whip
+diseases:
+  - hip-dysplasia
+  - eye-disease
+recognitions: []
+updatedAt: "2026-12-17"

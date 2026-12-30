@@ -1,0 +1,49 @@
+slug: tornjak
+heightCm: { min: 60, max: 70 }
+weightKg: { min: 30, max: 45 }
+lifeExpectancyYears: 12
+size: large
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: long
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: bosnia-herzegovina
+roles:
+  - mastiff
+colors:
+  - white
+  - black
+  - other
+  - red
+patterns:
+  - parti
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - brush
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: ankc
+    group: group-6-utility
+    status: recognized
+  - kennelClub: fci
+    group: section-2-molossian-type
+    status: recognized
+    standardNumber: "355"
+  - kennelClub: nzkc
+    group: utility
+    status: recognized
+  - kennelClub: ukc
+    group: guardian-dog
+    status: recognized
+updatedAt: "2026-12-19"

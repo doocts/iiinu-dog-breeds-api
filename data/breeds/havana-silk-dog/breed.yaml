@@ -1,0 +1,26 @@
+slug: havana-silk-dog
+heightCm: { min: 20, max: 33 }
+weightKg: { min: 3.6, max: 5.9 }
+size: small
+breedType: purebred
+status: rare
+coatType: silky
+bodyShape: other
+headShape: mesocephalic
+legLength: moderate
+country: cuba
+roles:
+  - other
+colors:
+  - other
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - button
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

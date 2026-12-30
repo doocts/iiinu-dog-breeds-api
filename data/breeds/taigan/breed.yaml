@@ -1,0 +1,30 @@
+slug: taigan
+heightCm: { min: 60, max: 72 }
+weightKg: { min: 25, max: 35 }
+lifeExpectancyYears: 12
+size: large
+breedType: purebred
+status: endangered
+coatType: double
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: kyrgyzstan
+roles:
+  - sight
+colors:
+  - white
+  - fawn
+  - silver
+  - black
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"

@@ -1,0 +1,28 @@
+slug: matin
+heightCm: { min: 69, max: 78 }
+weightKg: { min: 45, max: 50 }
+size: giant
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: other
+headShape: mesocephalic
+legLength: moderate
+country: france
+roles:
+  - sight
+colors:
+  - fawn
+  - white
+patterns:
+  - solid
+  - mask
+eyeColors:
+  - brown
+earTypes:
+  - other
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

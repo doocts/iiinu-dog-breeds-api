@@ -1,0 +1,27 @@
+slug: guatemalan-dogo
+heightCm: { min: 52, max: 60 }
+weightKg: { min: 35, max: 45 }
+size: large
+breedType: purebred
+status: existent
+coatType: smooth
+bodyShape: other
+headShape: mesocephalic
+legLength: moderate
+country: guatemala
+roles:
+  - mastiff
+colors:
+  - white
+patterns:
+  - solid
+  - mask
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - bob
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

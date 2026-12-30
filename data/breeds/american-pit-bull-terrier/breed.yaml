@@ -1,0 +1,42 @@
+slug: american-pit-bull-terrier
+heightCm: { min: 43, max: 53 }
+weightKg: { min: 13.6, max: 27.2 }
+lifeExpectancyYears: 12
+size: medium
+breedType: purebred
+status: existent
+coatType: smooth
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: usa
+roles:
+  - fight
+colors:
+  - black
+  - brown
+  - fawn
+  - silver
+  - red
+  - tan
+  - white
+patterns:
+  - solid
+  - tan
+  - tricolor
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - semi-prick
+tailTypes:
+  - straight
+diseases:
+  - hip-dysplasia
+  - allergies
+  - heart-disease
+recognitions:
+  - kennelClub: ukc
+    group: terrier
+    status: recognized
+updatedAt: "2026-12-20"

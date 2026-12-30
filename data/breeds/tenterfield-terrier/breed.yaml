@@ -1,0 +1,43 @@
+slug: tenterfield-terrier
+heightCm: { min: 25, max: 30 }
+weightKg: { min: 3, max: 10 }
+lifeExpectancyYears: 13.5
+size: small
+breedType: purebred
+status: existent
+coatType: smooth
+bodyShape: square
+headShape: brachycephalic
+legLength: short
+country: australia
+roles:
+  - terrier
+colors:
+  - black
+  - tan
+  - white
+  - brown
+patterns:
+  - tricolor
+  - bicolor
+  - brindle
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - bob
+diseases:
+  - patellar-luxation
+  - retinal-dysplasia
+  - distichiasis
+  - skin-disease
+  - hypothyroidism
+recognitions:
+  - kennelClub: ankc
+    group: group-2-terriers
+    status: recognized
+  - kennelClub: nzkc
+    group: terriers
+    status: recognized
+updatedAt: "2026-10-02"

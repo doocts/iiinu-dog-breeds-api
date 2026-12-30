@@ -1,0 +1,32 @@
+slug: majorca-ratter
+heightCm: { min: 29, max: 36 }
+weightKg: { min: 3, max: 5 }
+lifeExpectancyYears: 14
+size: small
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: square
+headShape: dolichocephalic
+legLength: short
+country: spain
+roles:
+  - terrier
+colors:
+  - black
+  - brown
+  - tan
+  - white
+patterns:
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - dock
+diseases:
+  - patellar-luxation
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,31 @@
+slug: kuri
+heightCm: { min: 30, max: 40 }
+weightKg: { min: 5, max: 10 }
+size: small
+breedType: landrace
+status: extinct
+coatType: short
+bodyShape: other
+headShape: dolichocephalic
+legLength: short
+country: new-zealand
+roles:
+  - hunt
+colors:
+  - black
+  - white
+  - brown
+  - other
+patterns:
+  - solid
+  - brindle
+  - other
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

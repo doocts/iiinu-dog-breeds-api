@@ -1,0 +1,37 @@
+slug: halden-hound
+heightCm: { min: 50, max: 60 }
+weightKg: { min: 18, max: 24 }
+lifeExpectancyYears: 12
+size: medium
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: norway
+roles:
+  - scent
+colors:
+  - white
+  - black
+  - tan
+patterns:
+  - bicolor
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - brush
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "267"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-10-02"

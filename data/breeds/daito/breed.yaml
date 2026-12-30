@@ -1,0 +1,32 @@
+slug: daito
+heightCm: { min: 40, max: 50 }
+weightKg: { min: 10, max: 18 }
+lifeExpectancyYears: 12
+size: medium
+breedType: landrace
+status: endangered
+coatType: short
+bodyShape: other
+headShape: mesocephalic
+legLength: short
+country: japan
+roles:
+  - hunt
+colors:
+  - black
+  - brown
+  - fawn
+  - tan
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - other
+diseases:
+  - hip-dysplasia
+  - skin-disease
+recognitions: []
+updatedAt: "2026-12-22"

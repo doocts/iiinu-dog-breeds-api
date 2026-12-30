@@ -1,0 +1,28 @@
+slug: tamaskan-husky
+heightCm: { min: 61, max: 84 }
+weightKg: { min: 25, max: 43 }
+size: large
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: finland
+roles:
+  - sled
+colors:
+  - other
+patterns:
+  - solid
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

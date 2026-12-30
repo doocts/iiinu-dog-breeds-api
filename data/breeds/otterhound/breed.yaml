@@ -1,0 +1,69 @@
+slug: otterhound
+heightCm: { min: 61, max: 69 }
+weightKg: { min: 36, max: 52 }
+lifeExpectancyYears: 10.2
+size: large
+kennelClubSize: large
+breedType: purebred
+status: endangered
+coatType: wire
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: united-kingdom
+roles:
+  - scent
+colors:
+  - black
+  - blue
+  - brown
+  - red
+  - fawn
+  - cream
+  - tan
+  - white
+  - grizzle
+  - sandy
+  - wheaten
+  - lemon
+patterns:
+  - solid
+  - tan
+  - grizzle
+  - piebald
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - otter
+diseases:
+  - hip-dysplasia
+  - gastric-dilatation-volvulus
+  - eye-disease
+  - skin-disease
+recognitions:
+  - kennelClub: akc
+    group: hound-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-4-hounds
+    status: recognized
+  - kennelClub: ckc
+    group: hounds
+    status: recognized
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "294"
+  - kennelClub: nzkc
+    group: hounds
+    status: recognized
+  - kennelClub: kc
+    group: hound
+    status: recognized
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-10-02"

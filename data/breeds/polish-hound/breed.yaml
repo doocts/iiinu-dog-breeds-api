@@ -1,0 +1,41 @@
+slug: polish-hound
+heightCm: { min: 55, max: 65 }
+weightKg: { min: 20, max: 32 }
+lifeExpectancyYears: 13.5
+size: large
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: poland
+roles:
+  - scent
+colors:
+  - black
+  - brown
+  - silver
+  - black-and-tan
+patterns:
+  - solid
+  - tan
+  - saddle
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - joint-disease
+  - heatstroke
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "052"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-17"

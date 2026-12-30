@@ -1,0 +1,27 @@
+slug: cur-dog
+size: unknown
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: unknown
+headShape: unknown
+legLength: long
+country: united-kingdom
+roles:
+  - cattle
+colors:
+  - black
+  - white
+patterns:
+  - brindle
+  - grizzle
+  - bicolor
+eyeColors:
+  - unknown
+earTypes:
+  - semi-prick
+tailTypes:
+  - bob
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

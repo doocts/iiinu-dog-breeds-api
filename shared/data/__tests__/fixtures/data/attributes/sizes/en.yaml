@@ -1,0 +1,8 @@
+unknown:
+  name: Unknown
+small:
+  name: Small
+  description: |-
+    Dogs that weigh less than 10 kg.
+large:
+  name: Large

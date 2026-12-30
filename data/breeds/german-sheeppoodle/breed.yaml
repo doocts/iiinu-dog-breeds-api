@@ -1,0 +1,29 @@
+slug: german-sheeppoodle
+heightCm: { min: 55, max: 70 }
+weightKg: { min: 25, max: 45 }
+lifeExpectancyYears: 12
+size: large
+breedType: designer-cross
+status: existent
+coatType: curly
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: germany
+roles:
+  - sheep
+colors:
+  - black
+  - brown
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - whip
+diseases:
+  - hip-dysplasia
+recognitions: []
+updatedAt: "2026-12-20"

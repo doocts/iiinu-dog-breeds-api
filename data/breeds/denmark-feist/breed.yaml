@@ -1,0 +1,29 @@
+slug: denmark-feist
+heightCm: { min: 38, max: 46 }
+weightKg: { min: 11, max: 16 }
+lifeExpectancyYears: 13
+size: medium
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: usa
+roles:
+  - feist
+colors:
+  - red
+  - yellow
+patterns:
+  - solid
+  - spot
+eyeColors:
+  - brown
+earTypes:
+  - semi-prick
+tailTypes:
+  - bob
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

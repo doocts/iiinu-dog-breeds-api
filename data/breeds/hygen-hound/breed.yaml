@@ -1,0 +1,39 @@
+slug: hygen-hound
+heightCm: { min: 48, max: 61 }
+weightKg: { min: 20, max: 25 }
+lifeExpectancyYears: 11
+size: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: norway
+roles:
+  - hound
+colors:
+  - white
+  - tan
+  - black
+patterns:
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - otitis-externa
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "266"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-10-02"

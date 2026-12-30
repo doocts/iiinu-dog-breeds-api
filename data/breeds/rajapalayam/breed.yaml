@@ -1,0 +1,29 @@
+slug: rajapalayam
+heightCm: { min: 65, max: 75 }
+weightKg: { min: 30, max: 45 }
+lifeExpectancyYears: 11
+size: large
+breedType: landrace
+status: rare
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: india
+roles:
+  - sight
+colors:
+  - white
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+diseases:
+  - deafness
+  - skin-disease
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,31 @@
+slug: kerry-beagle
+heightCm: { min: 56, max: 61 }
+weightKg: { min: 18, max: 27 }
+lifeExpectancyYears: 12
+size: medium
+breedType: purebred
+status: rare
+coatType: short
+bodyShape: square
+headShape: dolichocephalic
+legLength: moderate
+country: ireland
+roles:
+  - scent
+colors:
+  - black
+  - tan
+  - white
+  - red
+patterns:
+  - tricolor
+  - bicolor
+eyeColors:
+  - other
+earTypes:
+  - drop
+tailTypes:
+  - brush
+diseases: []
+recognitions: []
+updatedAt: "2026-12-22"

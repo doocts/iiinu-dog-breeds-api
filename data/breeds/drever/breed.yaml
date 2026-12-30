@@ -1,0 +1,48 @@
+slug: drever
+heightCm: { min: 30, max: 38 }
+weightKg: { min: 14, max: 16 }
+lifeExpectancyYears: 14
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: short
+country: sweden
+roles:
+  - scent
+colors:
+  - black
+  - fawn
+  - white
+  - tan
+  - black-and-tan
+  - tan-and-white
+patterns:
+  - tricolor
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - straight
+diseases:
+  - intervertebral-disc-disease
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: ckc
+    group: hounds
+    status: recognized
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "130"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2026-12-20"

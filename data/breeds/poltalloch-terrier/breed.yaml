@@ -1,0 +1,26 @@
+slug: poltalloch-terrier
+heightCm: { min: 25, max: 28 }
+weightKg: { min: 6.8, max: 9.1 }
+size: small
+breedType: purebred
+status: extinct
+coatType: double
+bodyShape: cobby
+headShape: mesocephalic
+legLength: short
+country: united-kingdom
+roles:
+  - terrier
+colors:
+  - white
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

@@ -1,0 +1,24 @@
+slug: moscow-retriever
+size: giant
+breedType: purebred
+status: extinct
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: russia
+roles:
+  - water
+colors:
+  - brown
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - whip
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

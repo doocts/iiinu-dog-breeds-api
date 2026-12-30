@@ -1,0 +1,50 @@
+slug: catahoula-leopard-dog
+heightCm: { min: 51, max: 66 }
+weightKg: { min: 18, max: 43 }
+lifeExpectancyYears: 12
+size: large
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: medium
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: usa
+roles:
+  - cattle
+colors:
+  - black
+  - brown
+  - silver
+  - red
+  - tan
+  - white
+  - blue-merle
+  - red-merle
+patterns:
+  - merle
+  - spot
+  - brindle
+  - solid
+eyeColors:
+  - blue
+  - brown
+  - green
+  - amber
+earTypes:
+  - drop
+tailTypes:
+  - straight
+diseases:
+  - hip-dysplasia
+  - deafness
+  - blindness
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+  - kennelClub: ukc
+    group: herding-dog
+    status: recognized
+updatedAt: "2026-12-20"

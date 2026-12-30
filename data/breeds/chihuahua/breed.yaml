@@ -1,0 +1,63 @@
+slug: chihuahua
+heightCm: { min: 15, max: 23 }
+weightKg: { min: 1, max: 3 }
+lifeExpectancyYears: 16.5
+size: toy
+kennelClubSize: toy
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: cobby
+headShape: brachycephalic
+legLength: moderate
+country: mexico
+roles:
+  - companion
+colors:
+  - other
+patterns:
+  - solid
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+  - black
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases:
+  - patellar-luxation
+  - hydrocephalus
+  - hypoglycemia
+  - epilepsy
+  - eye-disease
+  - persistent-fontanelle
+  - joint-disease
+recognitions:
+  - kennelClub: akc
+    group: toy-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-1-toys
+    status: recognized
+  - kennelClub: ckc
+    group: toy-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-6-chihuahueno
+    status: recognized
+    standardNumber: "218"
+  - kennelClub: jkc
+    group: group-9-companion-and-toy-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: toys
+    status: recognized
+  - kennelClub: kc
+    group: toy
+    status: recognized
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-20"

@@ -1,0 +1,43 @@
+slug: toy-mi-ki
+heightCm: { min: 20, max: 25 }
+weightKg: { min: 1.4, max: 4.5 }
+lifeExpectancyYears: 16
+size: toy
+breedType: purebred
+status: existent
+coatType: long
+bodyShape: cobby
+headShape: mesocephalic
+legLength: short
+country: usa
+roles:
+  - other
+colors:
+  - black
+  - blue
+  - brown
+  - cream
+  - red
+  - silver
+  - tan
+  - white
+  - other
+patterns:
+  - solid
+  - parti
+  - sable
+  - brindle
+eyeColors:
+  - brown
+earTypes:
+  - button
+tailTypes:
+  - curl
+diseases:
+  - dental-disease
+  - patellar-luxation
+recognitions:
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-10-02"

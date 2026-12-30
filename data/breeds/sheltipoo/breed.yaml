@@ -1,0 +1,29 @@
+slug: sheltipoo
+size: small
+breedType: designer-cross
+status: existent
+coatType: other
+bodyShape: other
+headShape: mesocephalic
+legLength: moderate
+country: usa
+roles:
+  - companion
+colors:
+  - black
+  - white
+  - brown
+  - other
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - drop
+  - semi-prick
+tailTypes:
+  - other
+diseases:
+  - patellar-luxation
+recognitions: []
+updatedAt: "2026-10-02"

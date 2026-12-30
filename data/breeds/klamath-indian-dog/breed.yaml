@@ -1,0 +1,29 @@
+slug: klamath-indian-dog
+heightCm: { min: 51, max: 61 }
+weightKg: { min: 18, max: 27 }
+size: medium
+breedType: landrace
+status: extinct
+coatType: long
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: usa
+roles:
+  - sled
+colors:
+  - brown
+  - white
+  - other
+patterns:
+  - bicolor
+  - other
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - bob
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

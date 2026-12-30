@@ -1,0 +1,30 @@
+slug: swedish-white-elkhound
+heightCm: { min: 52, max: 65 }
+weightKg: { min: 25, max: 35 }
+lifeExpectancyYears: 10
+size: large
+breedType: purebred
+status: rare
+coatType: double
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: moderate
+country: sweden
+roles:
+  - hunt
+colors:
+  - white
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - degenerative-myelopathy
+recognitions: []
+updatedAt: "2026-10-02"

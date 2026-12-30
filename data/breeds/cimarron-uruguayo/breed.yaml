@@ -1,0 +1,43 @@
+slug: cimarron-uruguayo
+heightCm: { min: 55, max: 61 }
+weightKg: { min: 33, max: 45 }
+lifeExpectancyYears: 12
+size: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: long
+country: uruguay
+roles:
+  - hunt
+colors:
+  - fawn
+  - black
+  - brown
+  - tan
+  - pale-yellow
+patterns:
+  - solid
+  - brindle
+  - bicolor
+eyeColors:
+  - brown
+  - amber
+earTypes:
+  - drop
+tailTypes:
+  - dock
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+recognitions:
+  - kennelClub: fci
+    group: section-2-molossian-type
+    status: recognized
+    standardNumber: "353"
+  - kennelClub: ukc
+    group: guardian-dog
+    status: recognized
+updatedAt: "2026-12-20"

@@ -1,0 +1,26 @@
+slug: dalmaner
+heightCm: { min: 55, max: 65 }
+weightKg: { min: 25, max: 35 }
+size: large
+breedType: designer-cross
+status: existent
+coatType: short
+bodyShape: unknown
+headShape: unknown
+legLength: unknown
+country: usa
+roles:
+  - other
+colors:
+  - unknown
+patterns:
+  - unknown
+eyeColors:
+  - unknown
+earTypes:
+  - drop
+tailTypes:
+  - unknown
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

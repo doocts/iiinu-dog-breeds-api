@@ -1,0 +1,59 @@
+slug: bergamasco-shepherd
+heightCm: { min: 54, max: 62 }
+weightKg: { min: 26, max: 38 }
+lifeExpectancyYears: 14
+size: large
+kennelClubSize: large
+breedType: purebred
+status: existent
+coatType: corded
+bodyShape: square
+headShape: mesocephalic
+legLength: moderate
+country: italy
+roles:
+  - herding
+colors:
+  - silver
+  - black
+  - brown
+  - fawn
+patterns:
+  - solid
+  - bicolor
+eyeColors:
+  - brown
+earTypes:
+  - semi-prick
+tailTypes:
+  - saber
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - hypothyroidism
+  - skin-disease
+  - eye-disease
+recognitions:
+  - kennelClub: akc
+    group: herding-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-5-working-dogs
+    status: recognized
+  - kennelClub: ckc
+    group: miscellaneous-and-other-breeds
+    status: recognized
+  - kennelClub: fci
+    group: section-1-sheepdogs
+    status: recognized
+    standardNumber: "194"
+  - kennelClub: nzkc
+    group: working
+    status: recognized
+  - kennelClub: kc
+    group: pastoral
+    status: recognized
+  - kennelClub: ukc
+    group: herding-dog
+    status: recognized
+updatedAt: "2026-12-22"

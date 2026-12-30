@@ -1,0 +1,33 @@
+slug: indian-spitz
+heightCm: { min: 25, max: 45 }
+weightKg: { min: 5, max: 20 }
+lifeExpectancyYears: 16
+size: medium
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: india
+roles:
+  - other
+colors:
+  - white
+  - brown
+  - black
+  - cream
+patterns:
+  - solid
+eyeColors:
+  - brown
+  - blue
+  - green
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases:
+  - corneal-ulcer
+recognitions: []
+updatedAt: "2026-12-22"

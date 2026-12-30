@@ -1,0 +1,26 @@
+slug: yakki-dog
+heightCm: { min: 53, max: 63 }
+weightKg: { min: 9, max: 29 }
+size: medium
+breedType: landrace
+status: extinct
+coatType: double
+bodyShape: other
+headShape: unknown
+legLength: moderate
+country: united-kingdom
+roles:
+  - sheep
+colors:
+  - other
+patterns:
+  - other
+eyeColors:
+  - other
+earTypes:
+  - prick
+tailTypes:
+  - curl
+diseases: []
+recognitions: []
+updatedAt: "2026-10-02"

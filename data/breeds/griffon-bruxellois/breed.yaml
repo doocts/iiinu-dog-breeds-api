@@ -1,0 +1,61 @@
+slug: griffon-bruxellois
+heightCm: { min: 18, max: 28 }
+weightKg: { min: 3, max: 6 }
+lifeExpectancyYears: 14
+size: small
+kennelClubSize: toy
+breedType: purebred
+status: existent
+coatType: wire
+bodyShape: cobby
+headShape: brachycephalic
+legLength: moderate
+country: belgium
+roles:
+  - other
+colors:
+  - black
+  - red
+  - tan
+patterns:
+  - solid
+eyeColors:
+  - brown
+earTypes:
+  - cropped
+  - semi-prick
+tailTypes:
+  - dock
+  - saber
+diseases:
+  - patellar-luxation
+  - cataracts
+  - progressive-retinal-atrophy
+  - brachycephalic-obstructive-airway-syndrome
+recognitions:
+  - kennelClub: akc
+    group: toy-group
+    status: recognized
+  - kennelClub: ankc
+    group: group-1-toys
+    status: recognized
+  - kennelClub: ckc
+    group: toy-dogs
+    status: recognized
+  - kennelClub: fci
+    group: section-3-small-belgian-dogs
+    status: recognized
+    standardNumber: "080"
+  - kennelClub: jkc
+    group: group-9-companion-and-toy-dogs
+    status: recognized
+  - kennelClub: nzkc
+    group: toys
+    status: recognized
+  - kennelClub: kc
+    group: toy
+    status: recognized
+  - kennelClub: ukc
+    group: companion-dog
+    status: recognized
+updatedAt: "2026-12-19"

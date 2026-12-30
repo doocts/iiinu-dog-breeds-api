@@ -1,0 +1,44 @@
+slug: galgo-espanol
+heightCm: { min: 60, max: 70 }
+weightKg: { min: 23, max: 29 }
+lifeExpectancyYears: 14
+size: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: spain
+roles:
+  - sight
+colors:
+  - black
+  - fawn
+  - white
+  - red
+  - yellow
+  - other
+patterns:
+  - solid
+  - brindle
+  - parti
+eyeColors:
+  - brown
+earTypes:
+  - rose
+tailTypes:
+  - whip
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-3-short-haired-sighthounds
+    status: recognized
+    standardNumber: "285"
+  - kennelClub: jkc
+    group: group-10-sighthounds
+    status: recognized
+  - kennelClub: ukc
+    group: sighthound-and-pariah
+    status: recognized
+updatedAt: "2026-12-20"

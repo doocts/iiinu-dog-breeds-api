@@ -1,0 +1,32 @@
+slug: king-shepherd
+heightCm: { min: 66, max: 74 }
+weightKg: { min: 34, max: 66 }
+lifeExpectancyYears: 11
+size: giant
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: usa
+roles:
+  - work
+colors:
+  - red
+  - black
+  - brown
+  - fawn
+patterns:
+  - sable
+  - tan
+eyeColors:
+  - brown
+earTypes:
+  - prick
+tailTypes:
+  - saber
+diseases:
+  - hip-dysplasia
+recognitions: []
+updatedAt: "2026-10-02"

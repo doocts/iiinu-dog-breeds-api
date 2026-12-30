@@ -1,0 +1,1500 @@
+hip-dysplasia:
+  name: Hip Dysplasia
+  description: |-
+    A developmental condition where the hip joint fails to form properly, leading to joint laxity, pain, and progressive osteoarthritis. Common in large and giant breeds.
+  source:
+    url: https://www.acvs.org/small-animal/hip-dysplasia/
+    title: Hip Dysplasia in Dogs
+    publisher: American College of Veterinary Surgeons
+elbow-dysplasia:
+  name: Elbow Dysplasia
+  description: |-
+    A group of developmental conditions affecting the elbow joint, including fragmented coronoid process and osteochondrosis, causing lameness and arthritis. Affects large breeds.
+  source:
+    url: https://www.acvs.org/small-animal/canine-elbow-dysplasia/
+    title: Canine Elbow Dysplasia
+    publisher: American College of Veterinary Surgeons
+patellar-luxation:
+  name: Patellar Luxation
+  description: |-
+    A condition in which the kneecap repeatedly slips out of its normal position, causing intermittent lameness and potential long-term joint damage. More prevalent in small breeds.
+  source:
+    url: https://www.acvs.org/small-animal/patellar-luxations/
+    title: Patellar Luxation (Dislocating Kneecap) in Dogs
+    publisher: American College of Veterinary Surgeons
+osteochondrosis:
+  name: Osteochondrosis
+  description: |-
+    A disturbance in normal endochondral ossification causing abnormal cartilage development in joints, leading to pain and lameness. Commonly affects shoulders, elbows, and hocks.
+  source:
+    url: https://www.merckvetmanual.com/musculoskeletal-system/arthropathies-and-related-disorders-in-small-animals/osteochondrosis-in-dogs
+    title: Osteochondrosis in Dogs
+    publisher: Merck Veterinary Manual
+legg-calve-perthes-disease:
+  name: Legg-Calvé-Perthes Disease
+  description: |-
+    A condition in which the blood supply to the femoral head is disrupted, causing the bone to degenerate and collapse, leading to hip pain and lameness. Most common in young small and toy breeds.
+  source:
+    url: https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/avascular-necrosis-femoral-head-legg-calve-perthes-disease-dogs
+    title: Avascular necrosis of the femoral head (Legg-Calvé-Perthes Disease) in dogs
+    publisher: Cornell University College of Veterinary Medicine
+arthritis:
+  name: Arthritis
+  description: |-
+    Inflammation of one or more joints, most often degenerative osteoarthritis, causing pain, stiffness, and reduced mobility. Common in older dogs and those with prior joint disease or excess weight.
+  source:
+    url: https://www.acvs.org/small-animal/osteoarthritis-in-dogs/
+    title: Osteoarthritis in Dogs
+    publisher: American College of Veterinary Surgeons
+joint-disease:
+  name: Joint Disease
+  description: |-
+    A general term for disorders affecting the joints, including developmental malformations, ligament injuries, luxations, and arthritis, which typically cause pain, lameness, and reduced range of motion.
+  source:
+    url: https://www.merckvetmanual.com/dog-owners/bone-joint-and-muscle-disorders-of-dogs/overview-of-musculoskeletal-disorders-and-diseases-in-dogs
+    title: Overview of Musculoskeletal Disorders and Diseases in Dogs
+    publisher: Merck Veterinary Manual
+cranial-cruciate-ligament-rupture:
+  name: Cranial Cruciate Ligament Rupture
+  description: |-
+    A partial or complete tear of the cranial cruciate ligament in the knee, making the joint unstable and causing hind-limb lameness and secondary arthritis. Often seen in medium and large breeds.
+  source:
+    url: https://www.acvs.org/small-animal/cranial-cruciate-ligament-disease/
+    title: Cranial Cruciate Ligament Disease (CCL)
+    publisher: American College of Veterinary Surgeons
+shoulder-luxation:
+  name: Shoulder Luxation
+  description: |-
+    Displacement of the humeral head from the shoulder joint, either congenital or caused by trauma, resulting in forelimb lameness and pain. Congenital cases mainly occur in toy and small breeds.
+  source:
+    url: https://www.merckvetmanual.com/musculoskeletal-system/congenital-and-inherited-anomalies-of-the-musculoskeletal-system/congenital-and-inherited-anomalies-of-the-musculoskeletal-system-in-dogs-and-cats
+    title: Congenital and Inherited Anomalies of the Musculoskeletal System in Dogs and Cats
+    publisher: Merck Veterinary Manual
+craniomandibular-osteopathy:
+  name: Craniomandibular Osteopathy
+  description: |-
+    A non-cancerous proliferation of bone affecting the lower jaw and skull in growing puppies, causing jaw pain and difficulty opening the mouth or eating. Most often seen in West Highland White and other terriers.
+  source:
+    url: https://www.merckvetmanual.com/musculoskeletal-system/osteopathies-in-small-animals/developmental-osteopathies-in-dogs-and-cats
+    title: Developmental Osteopathies in Dogs and Cats
+    publisher: Merck Veterinary Manual
+chondrodysplasia:
+  name: Chondrodysplasia
+  description: |-
+    An inherited disorder of cartilage and bone development that disrupts normal growth of the long bones, resulting in disproportionately short limbs. It is a defining trait in some short-legged breeds.
+  source:
+    url: https://www.merckvetmanual.com/musculoskeletal-system/congenital-and-inherited-anomalies-of-the-musculoskeletal-system/congenital-and-inherited-anomalies-of-the-musculoskeletal-system-in-dogs-and-cats
+    title: Congenital and Inherited Anomalies of the Musculoskeletal System in Dogs and Cats
+    publisher: Merck Veterinary Manual
+panosteitis:
+  name: Panosteitis
+  description: |-
+    A self-limiting inflammatory condition of the long bones in young, growing dogs, causing intermittent lameness that may shift from leg to leg. Most common in large and giant breeds.
+  source:
+    url: https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/panosteitis-dogs
+    title: Panosteitis in dogs
+    publisher: Cornell University College of Veterinary Medicine
+hypertrophic-osteodystrophy:
+  name: Hypertrophic Osteodystrophy
+  description: |-
+    A developmental bone disease of rapidly growing puppies that causes painful swelling near the growth plates of the long bones, often with fever and lethargy. Affects large and giant breeds.
+  source:
+    url: https://www.merckvetmanual.com/musculoskeletal-system/osteopathies-in-small-animals/developmental-osteopathies-in-dogs-and-cats
+    title: Developmental Osteopathies in Dogs and Cats
+    publisher: Merck Veterinary Manual
+bone-fractures:
+  name: Bone Fractures
+  description: |-
+    A break or crack in a bone, usually caused by trauma such as falls or road accidents, resulting in pain, swelling, and loss of function of the affected limb. Toy breeds with fine limb bones are prone to fractures.
+  source:
+    url: https://www.acvs.org/small-animal/fractured-limbs/
+    title: Fractured Limbs
+    publisher: American College of Veterinary Surgeons
+pituitary-dwarfism:
+  name: Pituitary Dwarfism
+  description: |-
+    An inherited deficiency of growth hormone from the pituitary gland, causing stunted but proportionate growth, retained puppy coat, hair loss, and other hormonal problems. Best known in German Shepherd Dogs.
+  source:
+    url: https://www.merckvetmanual.com/endocrine-system/the-pituitary-gland/juvenile-onset-panhypopituitarism-in-dogs
+    title: Juvenile-Onset Panhypopituitarism in Dogs
+    publisher: Merck Veterinary Manual
+masticatory-muscle-myositis:
+  name: Masticatory Muscle Myositis
+  description: |-
+    An immune-mediated inflammation of the chewing muscles, causing jaw pain, difficulty opening the mouth, and eventual muscle wasting over the head. Tends to affect medium and large breeds.
+  source:
+    url: https://www.merckvetmanual.com/musculoskeletal-system/myopathies-in-dogs-and-cats/masticatory-myositis-in-dogs-and-cats
+    title: Masticatory Myositis in Dogs and Cats
+    publisher: Merck Veterinary Manual
+persistent-fontanelle:
+  name: Persistent Fontanelle
+  description: |-
+    A condition in which the soft spot between the skull bones fails to close after puppyhood, leaving the brain less protected. Common in toy breeds and sometimes associated with hydrocephalus.
+dermoid-sinus:
+  name: Dermoid Sinus
+  description: |-
+    A congenital tube-like defect connecting the skin along the back to deeper tissues, sometimes reaching the spinal cord, which can become infected and cause neurological signs. Best known in Rhodesian Ridgebacks.
+  source:
+    url: https://www.acvs.org/small-animal/dermoid-sinus/
+    title: Dermoid Sinus
+    publisher: American College of Veterinary Surgeons
+intervertebral-disc-disease:
+  name: Intervertebral Disc Disease
+  description: |-
+    Degeneration and herniation of spinal discs compressing the spinal cord or nerves, causing pain, weakness, and potentially paralysis. Common in chondrodystrophic breeds.
+  source:
+    url: https://www.acvs.org/small-animal/intervertebral-disc-disease/
+    title: Intervertebral Disc Disease
+    publisher: American College of Veterinary Surgeons
+epilepsy:
+  name: Epilepsy
+  description: |-
+    A brain disorder characterized by recurrent seizures, which may be idiopathic (often inherited) or caused by underlying brain disease. Idiopathic epilepsy typically begins in young adult dogs and is predisposed in many breeds.
+  source:
+    url: https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/idiopathic-epilepsy-dogs
+    title: Idiopathic epilepsy in dogs
+    publisher: Cornell University College of Veterinary Medicine
+degenerative-myelopathy:
+  name: Degenerative Myelopathy
+  description: |-
+    A progressive, inherited degeneration of the spinal cord in older dogs, causing painless hind-limb weakness and incoordination that advances to paralysis. Notable in German Shepherd Dogs and Pembroke Welsh Corgis.
+  source:
+    url: https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/degenerative-myelopathy
+    title: Degenerative myelopathy
+    publisher: Cornell University College of Veterinary Medicine
+hydrocephalus:
+  name: Hydrocephalus
+  description: |-
+    An abnormal accumulation of cerebrospinal fluid within the brain, raising pressure and causing a domed head, behavioral changes, visual problems, or seizures. Most common in toy and brachycephalic breeds.
+  source:
+    url: https://www.merckvetmanual.com/nervous-system/congenital-and-inherited-anomalies-of-the-nervous-system-in-small-animals/congenital-and-inherited-cerebral-disorders-in-small-animals
+    title: Congenital and Inherited Cerebral Disorders in Small Animals
+    publisher: Merck Veterinary Manual
+syringomyelia:
+  name: Syringomyelia
+  description: |-
+    A condition in which fluid-filled cavities form within the spinal cord, often secondary to a skull malformation, causing neck pain, phantom scratching, and weakness. Best known in Cavalier King Charles Spaniels.
+  source:
+    url: https://www.merckvetmanual.com/nervous-system/congenital-and-inherited-anomalies-of-the-nervous-system-in-small-animals/congenital-and-inherited-spinal-cord-disorders-in-dogs-and-cats
+    title: Congenital and Inherited Spinal Cord Disorders in Dogs and Cats
+    publisher: Merck Veterinary Manual
+cerebellar-abiotrophy:
+  name: Cerebellar Abiotrophy
+  description: |-
+    An inherited, progressive degeneration of the neurons in the cerebellum after birth, causing worsening incoordination, wide-based stance, and head tremors. Reported in a number of breeds.
+  source:
+    url: https://www.merckvetmanual.com/nervous-system/congenital-and-inherited-anomalies-of-the-nervous-system-in-small-animals/congenital-and-inherited-cerebellar-disorders-in-dogs-and-cats
+    title: Congenital and Inherited Cerebellar Disorders in Dogs and Cats
+    publisher: Merck Veterinary Manual
+cerebellar-hypoplasia:
+  name: Cerebellar Hypoplasia
+  description: |-
+    Incomplete development of the cerebellum present from birth, causing non-progressive incoordination and tremors that become apparent when puppies begin to walk.
+  source:
+    url: https://www.merckvetmanual.com/nervous-system/congenital-and-inherited-anomalies-of-the-nervous-system-in-small-animals/congenital-and-inherited-cerebellar-disorders-in-dogs-and-cats
+    title: Congenital and Inherited Cerebellar Disorders in Dogs and Cats
+    publisher: Merck Veterinary Manual
+neuronal-ceroid-lipofuscinosis:
+  name: Neuronal Ceroid Lipofuscinosis
+  description: |-
+    A group of inherited storage diseases in which fatty pigment accumulates in nerve cells, causing progressive vision loss, behavioral changes, incoordination, and seizures. Reported in several breeds.
+  source:
+    url: https://ofa.org/neuronal-ceroid-lipofuscinosis/
+    title: Neuronal Ceroid Lipofuscinosis
+    publisher: Orthopedic Foundation for Animals
+polyneuropathy:
+  name: Polyneuropathy
+  description: |-
+    A general term for disorders affecting multiple peripheral nerves at once, from inherited, metabolic, immune, or other causes, leading to weakness, reduced reflexes, and muscle wasting.
+  source:
+    url: https://www.merckvetmanual.com/nervous-system/congenital-and-inherited-anomalies-of-the-nervous-system-in-small-animals/congenital-and-inherited-neuromuscular-disorders-in-dogs-and-cats
+    title: Congenital and Inherited Neuromuscular Disorders in Dogs and Cats
+    publisher: Merck Veterinary Manual
+acral-mutilation-syndrome:
+  name: Acral Mutilation Syndrome
+  description: |-
+    An inherited sensory neuropathy in which puppies lose pain sensation in the paws and lick or chew their own toes, causing severe self-inflicted injury. Reported mainly in pointers and some spaniels.
+  source:
+    url: https://www.merckvetmanual.com/nervous-system/congenital-and-inherited-anomalies-of-the-nervous-system-in-small-animals/congenital-and-inherited-neuromuscular-disorders-in-dogs-and-cats
+    title: Congenital and Inherited Neuromuscular Disorders in Dogs and Cats
+    publisher: Merck Veterinary Manual
+laryngeal-paralysis:
+  name: Laryngeal Paralysis
+  description: |-
+    Failure of the laryngeal cartilages to open properly during breathing, causing noisy breathing, voice change, exercise intolerance, and breathing distress. Common in older large breeds such as Labrador Retrievers.
+  source:
+    url: https://www.acvs.org/small-animal/laryngeal-paralysis/
+    title: Laryngeal Paralysis
+    publisher: American College of Veterinary Surgeons
+exercise-induced-collapse:
+  name: Exercise-Induced Collapse
+  description: |-
+    An inherited neuromuscular disorder in which otherwise healthy dogs develop hind-limb weakness and collapse after a few minutes of intense exercise, usually recovering with rest. Best known in Labrador Retrievers.
+  source:
+    url: https://ofa.org/exercise-induced-collapse/
+    title: Exercise Induced Collapse (EIC)
+    publisher: Orthopedic Foundation for Animals
+wobbler-syndrome:
+  name: Wobbler Syndrome
+  description: |-
+    Compression of the spinal cord in the neck due to vertebral malformation or disc disease, causing a wobbly gait, neck pain, and weakness in all four limbs. Common in Doberman Pinschers and Great Danes.
+  source:
+    url: https://www.merckvetmanual.com/nervous-system/diseases-of-the-spinal-column-and-cord/degenerative-diseases-of-the-spinal-column-and-cord-in-animals
+    title: Degenerative Diseases of the Spinal Column and Cord in Animals
+    publisher: Merck Veterinary Manual
+vestibular-disease:
+  name: Vestibular Disease
+  description: |-
+    A disorder of the vestibular system that controls balance, causing head tilt, loss of balance, circling, and abnormal eye movements. The idiopathic form is common in older dogs and often improves on its own.
+  source:
+    url: https://vcahospitals.com/know-your-pet/vestibular-disease-in-dogs
+    title: "Vestibular Disease in Dogs: Symptoms & Treatment"
+    publisher: VCA Animal Hospitals
+necrotizing-meningoencephalitis:
+  name: Necrotizing Meningoencephalitis
+  description: |-
+    A severe, progressive inflammatory disease that destroys brain tissue, causing seizures, behavioral changes, circling, and blindness. Best known in Pugs and also seen in other small breeds.
+  source:
+    url: https://www.merckvetmanual.com/nervous-system/meningitis-encephalitis-and-encephalomyelitis/meningitis-encephalitis-and-encephalomyelitis-in-animals
+    title: Meningitis, Encephalitis, and Encephalomyelitis in Animals
+    publisher: Merck Veterinary Manual
+myasthenia-gravis:
+  name: Myasthenia Gravis
+  description: |-
+    A disorder of nerve-to-muscle transmission, usually immune-mediated, causing muscle weakness that worsens with exercise and often an enlarged esophagus with regurgitation.
+  source:
+    url: https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/myasthenia-gravis
+    title: Myasthenia gravis
+    publisher: Cornell University College of Veterinary Medicine
+neuroaxonal-dystrophy:
+  name: Neuroaxonal Dystrophy
+  description: |-
+    An inherited degenerative disorder in which swellings form along nerve fibers in the brain and spinal cord, causing progressive incoordination and other neurological signs. Reported in a few breeds, including Rottweilers and Papillons.
+  source:
+    url: https://ofa.org/neuroaxonal-dystrophy-nad1/
+    title: Neuroaxonal Dystrophy (NAD1)
+    publisher: Orthopedic Foundation for Animals
+globoid-cell-leukodystrophy:
+  name: Globoid Cell Leukodystrophy
+  description: |-
+    An inherited enzyme deficiency that destroys the myelin of the nervous system, causing progressive weakness, incoordination, and tremors in young dogs. Reported mainly in West Highland White and Cairn Terriers.
+  source:
+    url: https://www.merckvetmanual.com/nervous-system/congenital-and-inherited-anomalies-of-the-nervous-system-in-small-animals/congenital-and-inherited-generalized-disorders-that-affect-the-nervous-system-in-dogs-and-cats
+    title: Congenital and Inherited Generalized Disorders That Affect the Nervous System in Dogs and Cats
+    publisher: Merck Veterinary Manual
+l-2-hydroxyglutaric-aciduria:
+  name: L-2-Hydroxyglutaric Aciduria
+  description: |-
+    An inherited metabolic disorder in which L-2-hydroxyglutaric acid builds up and damages the brain, causing seizures, tremors, incoordination, and behavioral changes. Best known in Staffordshire Bull Terriers.
+  source:
+    url: https://www.merckvetmanual.com/nervous-system/congenital-and-inherited-anomalies-of-the-nervous-system-in-small-animals/congenital-and-inherited-generalized-disorders-that-affect-the-nervous-system-in-dogs-and-cats
+    title: Congenital and Inherited Generalized Disorders That Affect the Nervous System in Dogs and Cats
+    publisher: Merck Veterinary Manual
+hypomyelination:
+  name: Hypomyelination
+  description: |-
+    A congenital condition in which the protective myelin sheath around nerve fibers is insufficiently formed, causing generalized body tremors in young puppies that may improve with age in some breeds.
+  source:
+    url: https://www.merckvetmanual.com/nervous-system/myelin-disorders/myelin-disorders-in-animals
+    title: Myelin Disorders in Animals
+    publisher: Merck Veterinary Manual
+spinal-dysraphism:
+  name: Spinal Dysraphism
+  description: |-
+    A congenital malformation of the spinal cord caused by incomplete closure of the neural tube, causing a hopping hind-limb gait and abnormal posture from an early age. Best known in Weimaraners.
+  source:
+    url: https://www.merckvetmanual.com/nervous-system/congenital-and-inherited-anomalies-of-the-nervous-system-in-small-animals/congenital-and-inherited-spinal-cord-disorders-in-dogs-and-cats
+    title: Congenital and Inherited Spinal Cord Disorders in Dogs and Cats
+    publisher: Merck Veterinary Manual
+dandy-walker-like-malformation:
+  name: Dandy-Walker-Like Malformation
+  description: |-
+    A congenital brain malformation in which part of the cerebellum is underdeveloped and the fourth ventricle is enlarged, causing non-progressive incoordination from puppyhood.
+  source:
+    url: https://www.merckvetmanual.com/nervous-system/congenital-and-inherited-anomalies-of-the-nervous-system-in-small-animals/congenital-and-inherited-cerebellar-disorders-in-dogs-and-cats
+    title: Congenital and Inherited Cerebellar Disorders in Dogs and Cats
+    publisher: Merck Veterinary Manual
+canine-epileptoid-cramping-syndrome:
+  name: Canine Epileptoid Cramping Syndrome
+  description: |-
+    A paroxysmal movement disorder causing episodes of cramping, tremors, and difficulty walking while the dog remains conscious, often linked to gluten sensitivity. Best known in Border Terriers.
+  source:
+    url: https://scienceforanimalwelfare.org/species/dog/border-terrier/canine-epileptoid-cramping-syndrome/
+    title: Canine Epileptoid Cramping Syndrome
+    publisher: Science for Animal Welfare
+scottie-cramp:
+  name: Scottie Cramp
+  description: |-
+    An inherited disorder of movement control in which excitement or exercise triggers episodes of muscle stiffness, arched back, and a stiff, goose-stepping gait without loss of consciousness. Occurs in Scottish Terriers.
+  source:
+    url: https://www.merckvetmanual.com/dog-owners/brain-spinal-cord-and-nerve-disorders-of-dogs/congenital-and-inherited-disorders-of-the-nervous-system-in-dogs
+    title: Congenital and Inherited Disorders of the Nervous System in Dogs
+    publisher: Merck Veterinary Manual
+white-dog-shaker-syndrome:
+  name: White Dog Shaker Syndrome
+  description: |-
+    An immune-related inflammatory condition of the nervous system causing generalized whole-body tremors that worsen with excitement. First described in small white breeds but can affect dogs of any color.
+  source:
+    url: https://vcahospitals.com/know-your-pet/shaker-syndrome-in-dogs
+    title: Shaker Syndrome in Dogs
+    publisher: VCA Animal Hospitals
+cognitive-dysfunction:
+  name: Canine Cognitive Dysfunction
+  description: |-
+    An age-related decline in brain function, similar to dementia in humans, causing disorientation, altered sleep cycles, house-soiling, and changes in social behavior. Affects senior dogs.
+  source:
+    url: https://vetmed.illinois.edu/pet-health-columns/canine-cognitive-dysfunction/
+    title: Canine Cognitive Dysfunction
+    publisher: University of Illinois College of Veterinary Medicine
+cerebrovascular-disease:
+  name: Cerebrovascular Disease
+  description: |-
+    A general term for disorders of the blood vessels supplying the brain, including blocked vessels and bleeding, which cause sudden neurological signs such as head tilt, circling, or weakness.
+  source:
+    url: https://vetmed.tamu.edu/news/pet-talk/strokes-in-dogs/
+    title: Strokes in Dogs
+    publisher: Texas A&M University School of Veterinary Medicine & Biomedical Sciences
+gm1-gangliosidosis:
+  name: GM1 Gangliosidosis
+  description: |-
+    An inherited lysosomal storage disease in which a lipid called GM1 ganglioside accumulates in nerve cells, causing progressive incoordination, tremors, and other neurological decline in young dogs. Reported in Shiba Inu and Portuguese Water Dogs.
+  source:
+    url: https://www.merckvetmanual.com/nervous-system/congenital-and-inherited-anomalies-of-the-nervous-system-in-small-animals/congenital-and-inherited-generalized-disorders-that-affect-the-nervous-system-in-dogs-and-cats
+    title: Congenital and Inherited Generalized Disorders That Affect the Nervous System in Dogs and Cats
+    publisher: Merck Veterinary Manual
+mucopolysaccharidosis:
+  name: Mucopolysaccharidosis
+  description: |-
+    A group of inherited enzyme deficiencies in which complex sugars accumulate in tissues, causing skeletal deformities, joint problems, corneal clouding, and sometimes neurological signs.
+  source:
+    url: https://www.merckvetmanual.com/nervous-system/congenital-and-inherited-anomalies-of-the-nervous-system-in-small-animals/congenital-and-inherited-generalized-disorders-that-affect-the-nervous-system-in-dogs-and-cats
+    title: Congenital and Inherited Generalized Disorders That Affect the Nervous System in Dogs and Cats
+    publisher: Merck Veterinary Manual
+pompe-disease:
+  name: Pompe Disease
+  description: |-
+    An inherited glycogen storage disease caused by a lysosomal enzyme deficiency, leading to glycogen accumulation in muscles and progressive weakness, regurgitation, and heart problems. Reported in Finnish and Swedish Lapphunds.
+  source:
+    url: https://omia.org/OMIA000419/9615/
+    title: Glycogen storage disease II in Canis lupus familiaris (dog)
+    publisher: Online Mendelian Inheritance in Animals
+progressive-retinal-atrophy:
+  name: Progressive Retinal Atrophy
+  description: |-
+    A group of inherited diseases in which the retinal photoreceptors gradually degenerate, starting with night blindness and progressing to complete blindness. Occurs in many breeds.
+  source:
+    url: https://www.acvo.org/common-conditions-1/2018/2/2/pra
+    title: PRA (Progressive Retinal Atrophy)
+    publisher: American College of Veterinary Ophthalmologists
+cataracts:
+  name: Cataracts
+  description: |-
+    Clouding of the eye's lens that blocks light from reaching the retina, causing impaired vision that can progress to blindness. May be inherited, age-related, or secondary to diabetes.
+  source:
+    url: https://www.acvo.org/common-conditions-1/2018/3/1/cataracts
+    title: Cataracts
+    publisher: American College of Veterinary Ophthalmologists
+glaucoma:
+  name: Glaucoma
+  description: |-
+    A condition in which increased pressure inside the eye damages the retina and optic nerve, causing pain and progressive vision loss. Primary inherited forms occur in breeds such as Cocker Spaniels, Basset Hounds and Shiba Inu.
+  source:
+    url: https://www.acvo.org/common-conditions-1/2018/2/2/glaucoma
+    title: Glaucoma
+    publisher: American College of Veterinary Ophthalmologists
+entropion:
+  name: Entropion
+  description: |-
+    An eyelid abnormality in which the eyelid margin rolls inward, so that hair and lashes rub against the cornea and cause irritation, tearing and ulceration. Common in breeds with heavy facial folds, such as the Shar-Pei and Chow Chow.
+  source:
+    url: https://www.acvo.org/common-conditions-1/2018/2/2/entropion
+    title: Entropion
+    publisher: American College of Veterinary Ophthalmologists
+ectropion:
+  name: Ectropion
+  description: |-
+    An eyelid abnormality in which the lower eyelid droops or turns outward, exposing the conjunctiva and leading to dryness and chronic conjunctivitis. Common in breeds with loose facial skin, such as Bloodhounds and Saint Bernards.
+  source:
+    url: https://www.merckvetmanual.com/dog-owners/eye-disorders-of-dogs/disorders-of-the-eyelids-in-dogs
+    title: Disorders of the Eyelids in Dogs
+    publisher: Merck Veterinary Manual
+lens-luxation:
+  name: Lens Luxation
+  description: |-
+    Displacement of the lens from its normal position due to weakened supporting fibres, which can cause inflammation, painful secondary glaucoma and vision loss. The primary inherited form is common in terrier breeds.
+  source:
+    url: https://www.merckvetmanual.com/emergency-medicine-and-critical-care/ophthalmic-emergencies-in-small-animals/dislocation-of-the-lens-in-small-animals
+    title: Dislocation of the Lens in Small Animals
+    publisher: Merck Veterinary Manual
+collie-eye-anomaly:
+  name: Collie Eye Anomaly
+  description: |-
+    An inherited developmental disorder of the back of the eye, mainly underdevelopment of the choroid, sometimes with coloboma or retinal detachment. Severity ranges from no visible effect to blindness. Occurs in collie-type herding breeds.
+  source:
+    url: https://ofa.org/collie-eye-anomaly/
+    title: Collie Eye Anomaly (CEA)
+    publisher: Orthopedic Foundation for Animals
+retinal-dysplasia:
+  name: Retinal Dysplasia
+  description: |-
+    Abnormal development of the retina, ranging from small retinal folds with little effect on vision to retinal detachment and blindness. Inherited forms occur in several breeds, including Labrador Retrievers and English Springer Spaniels.
+  source:
+    url: https://www.merckvetmanual.com/dog-owners/eye-disorders-of-dogs/disorders-of-the-retina-choroid-and-optic-disk-ocular-fundus-in-dogs
+    title: Disorders of the Retina, Choroid, and Optic Disk (Ocular Fundus) in Dogs
+    publisher: Merck Veterinary Manual
+retinal-detachment:
+  name: Retinal Detachment
+  description: |-
+    Separation of the retina from the underlying layers of the eye, causing partial or complete vision loss. It may result from congenital defects, inflammation, high blood pressure or trauma.
+  source:
+    url: https://www.acvo.org/common-conditions-1/2018/2/2/retinal-detachment
+    title: Retinal Detachment
+    publisher: American College of Veterinary Ophthalmologists
+congenital-stationary-night-blindness:
+  name: Congenital Stationary Night Blindness
+  description: |-
+    An inherited retinal disorder present from birth that causes poor vision in dim light, often with reduced daytime vision as well, and usually does not progress. Best known in the Briard.
+  source:
+    url: https://omia.org/OMIA001486/9615/
+    title: Night blindness, congenital stationary, LRIT3-related in Canis lupus familiaris (dog)
+    publisher: Online Mendelian Inheritance in Animals
+corneal-dystrophy:
+  name: Corneal Dystrophy
+  description: |-
+    An inherited, non-inflammatory condition in which lipid or mineral deposits form in the cornea, usually in both eyes, producing grey-white opacities. Vision is often only mildly affected.
+  source:
+    url: https://www.merckvetmanual.com/eye-diseases-and-disorders/ophthalmology/the-cornea-in-animals
+    title: The Cornea in Animals
+    publisher: Merck Veterinary Manual
+corneal-ulcer:
+  name: Corneal Ulcer
+  description: |-
+    A wound in which the outer layers of the cornea are lost, causing pain, squinting and tearing; deep ulcers can threaten the eye. Breeds with prominent eyes, such as brachycephalic breeds, are predisposed.
+  source:
+    url: https://www.acvo.org/common-conditions-1/2018/2/2/corneal-ulcer
+    title: Corneal Ulcer
+    publisher: American College of Veterinary Ophthalmologists
+pannus:
+  name: Pannus
+  description: |-
+    A chronic, immune-mediated inflammation of the cornea in which blood vessels and pigment spread across its surface, which can impair vision if it progresses. Aggravated by ultraviolet light and common in German Shepherd Dogs.
+  source:
+    url: https://www.acvo.org/common-conditions-1/2018/2/2/pannus
+    title: Pannus
+    publisher: American College of Veterinary Ophthalmologists
+keratoconjunctivitis-sicca:
+  name: Keratoconjunctivitis Sicca
+  description: |-
+    Inflammation of the cornea and conjunctiva caused by insufficient tear production, often immune-mediated, leading to sticky discharge, redness and corneal damage. Common in breeds such as Cocker Spaniels and West Highland White Terriers.
+  source:
+    url: https://www.acvo.org/common-conditions-1/2018/2/2/dry-eye-keratoconjunctivitis-sicca
+    title: Dry Eye (Keratoconjunctivitis sicca)
+    publisher: American College of Veterinary Ophthalmologists
+distichiasis:
+  name: Distichiasis
+  description: |-
+    A condition in which extra eyelashes grow from the eyelid margin, sometimes rubbing against the cornea and causing irritation, tearing or ulcers. Seen in many breeds, including Cocker Spaniels and Shih Tzus.
+  source:
+    url: https://www.acvo.org/common-conditions-1/2018/2/2/distichiasis
+    title: Distichia
+    publisher: American College of Veterinary Ophthalmologists
+cherry-eye:
+  name: Cherry Eye
+  description: |-
+    Prolapse of the gland of the third eyelid, which appears as a red, rounded swelling in the inner corner of the eye. Usually seen in young dogs, especially brachycephalic breeds, Beagles and Cocker Spaniels.
+  source:
+    url: https://www.acvo.org/common-conditions-1/2018/2/2/cherry-eye
+    title: Cherry Eye
+    publisher: American College of Veterinary Ophthalmologists
+epiphora:
+  name: Epiphora
+  description: |-
+    Excessive overflow of tears onto the face, caused by increased tear production or poor drainage through the tear ducts, often leading to tear staining. Common in small and brachycephalic breeds.
+  source:
+    url: https://vcahospitals.com/know-your-pet/epiphora-in-dogs
+    title: Eye Discharge (Epiphora) in Dogs
+    publisher: VCA Animal Hospitals
+iris-coloboma:
+  name: Iris Coloboma
+  description: |-
+    A congenital defect in which part of the iris fails to develop, leaving a notch or hole that can make the eye sensitive to bright light. Associated with the merle coat pattern.
+  source:
+    url: https://www.merckvetmanual.com/dog-owners/eye-disorders-of-dogs/disorders-of-the-anterior-uvea-in-dogs
+    title: Disorders of the Anterior Uvea in Dogs
+    publisher: Merck Veterinary Manual
+microphthalmia:
+  name: Microphthalmia
+  description: |-
+    A congenital condition in which one or both eyes are abnormally small, often with other eye defects and reduced vision. Associated with the merle gene, particularly in dogs that inherit two copies.
+  source:
+    url: https://omia.org/OMIA000649/9615/
+    title: Microphthalmia in Canis lupus familiaris (dog)
+    publisher: Online Mendelian Inheritance in Animals
+persistent-pupillary-membranes:
+  name: Persistent Pupillary Membranes
+  description: |-
+    Remnants of a fetal membrane that normally disappears after birth, seen as strands across the pupil. Most cause no problems, but strands attached to the cornea or lens can cause opacities. Well known in the Basenji.
+  source:
+    url: https://www.merckvetmanual.com/eye-diseases-and-disorders/ophthalmology/the-anterior-uvea-in-animals
+    title: The Anterior Uvea in Animals
+    publisher: Merck Veterinary Manual
+ocular-melanosis:
+  name: Ocular Melanosis
+  description: |-
+    An inherited condition in which pigment-laden cells accumulate in the eye, especially the iris and surrounding tissues, which can block fluid drainage and lead to secondary glaucoma. Best known in the Cairn Terrier.
+  source:
+    url: https://omia.org/OMIA001804/9615/
+    title: Ocular melanosis in Canis lupus familiaris (dog)
+    publisher: Online Mendelian Inheritance in Animals
+blindness:
+  name: Blindness
+  description: |-
+    Partial or complete loss of vision, resulting from a wide range of causes such as cataracts, retinal degeneration, glaucoma or optic nerve disease. Many dogs adapt well to familiar surroundings.
+  source:
+    url: https://www.merckvetmanual.com/emergency-medicine-and-critical-care/ophthalmic-emergencies-in-small-animals/acute-vision-loss-in-small-animals
+    title: Acute Vision Loss in Small Animals
+    publisher: Merck Veterinary Manual
+eye-disease:
+  name: Eye Disease
+  description: |-
+    A general term for disorders affecting the eyes and surrounding structures, including the eyelids, cornea, lens and retina. Effects range from irritation and discomfort to pain and vision loss.
+  source:
+    url: https://ofa.org/diseases/eye-disease/
+    title: Eye Certification
+    publisher: Orthopedic Foundation for Animals
+otitis-externa:
+  name: Otitis Externa
+  description: |-
+    Inflammation of the external ear canal, often linked to allergies, moisture or infection, causing itching, head shaking, odour and discharge. Common in dogs with floppy or hairy ears.
+  source:
+    url: https://www.acvs.org/small-animal/otitis-externa/
+    title: Otitis Externa
+    publisher: American College of Veterinary Surgeons
+deafness:
+  name: Deafness
+  description: |-
+    Partial or complete loss of hearing, which may be congenital or acquired with age, infection or injury. Congenital deafness is associated with white coat and merle genes and is well known in Dalmatians.
+  source:
+    url: https://www.merckvetmanual.com/dog-owners/ear-disorders-of-dogs/deafness-in-dogs
+    title: Deafness in Dogs
+    publisher: Merck Veterinary Manual
+mitral-valve-disease:
+  name: Mitral Valve Disease
+  description: |-
+    Degenerative thickening and leakage of the mitral valve leading to progressive heart failure. The most common cardiac disease in dogs, particularly in small breeds.
+  source:
+    url: https://www.merckvetmanual.com/circulatory-system/various-heart-diseases-in-dogs-and-cats/myxomatous-atrioventricular-valve-degeneration-in-dogs-and-cats
+    title: Myxomatous Atrioventricular Valve Degeneration in Dogs and Cats
+    publisher: Merck Veterinary Manual
+dilated-cardiomyopathy:
+  name: Dilated Cardiomyopathy
+  description: |-
+    A disease of the heart muscle causing the heart chambers to enlarge and pump inefficiently, leading to congestive heart failure and arrhythmias. Common in large breeds.
+  source:
+    url: https://www.merckvetmanual.com/circulatory-system/cardiomyopathy-in-dogs-and-cats/dilated-cardiomyopathy-in-dogs-and-cats
+    title: Dilated Cardiomyopathy in Dogs and Cats
+    publisher: Merck Veterinary Manual
+patent-ductus-arteriosus:
+  name: Patent Ductus Arteriosus
+  description: |-
+    A congenital defect in which the fetal blood vessel connecting the aorta and pulmonary artery fails to close after birth, causing left heart volume overload.
+  source:
+    url: https://www.acvs.org/small-animal/patent-ductus-arteriosus-pda-in-small-animals/
+    title: Patent Ductus Arteriosus (PDA) in Small Animals
+    publisher: American College of Veterinary Surgeons
+subaortic-stenosis:
+  name: Subaortic Stenosis
+  description: |-
+    A congenital narrowing just below the aortic valve that obstructs blood flow out of the left ventricle, causing a heart murmur and, in severe cases, fainting, heart failure or sudden death. Affects large breeds such as Newfoundlands and Boxers.
+  source:
+    url: https://www.merckvetmanual.com/circulatory-system/congenital-and-inherited-anomalies-of-the-cardiovascular-system/stenosis-of-the-semilunar-valves-in-animals#Aortic-Stenosis_v101099877
+    title: Stenosis of the Semilunar Valves in Animals
+    publisher: Merck Veterinary Manual
+pulmonic-stenosis:
+  name: Pulmonic Stenosis
+  description: |-
+    A congenital narrowing at or near the pulmonic valve that obstructs blood flow from the right ventricle to the lungs, causing a heart murmur and, in severe cases, exercise intolerance or heart failure. Common in breeds such as Bulldogs and Boxers.
+  source:
+    url: https://www.merckvetmanual.com/circulatory-system/congenital-and-inherited-anomalies-of-the-cardiovascular-system/stenosis-of-the-semilunar-valves-in-animals#Pulmonic-Stenosis_v101099921
+    title: Stenosis of the Semilunar Valves in Animals
+    publisher: Merck Veterinary Manual
+tetralogy-of-fallot:
+  name: Tetralogy of Fallot
+  description: |-
+    A congenital heart malformation combining four defects: pulmonic stenosis, a ventricular septal defect, an overriding aorta and right ventricular thickening, causing poorly oxygenated blood, bluish gums and exercise intolerance. Reported in the Keeshond.
+  source:
+    url: https://www.merckvetmanual.com/circulatory-system/congenital-and-inherited-anomalies-of-the-cardiovascular-system/uncommon-congenital-defects-of-the-cardiovascular-system-in-animals#Tetralogy-of-Fallot_v101100270
+    title: Uncommon Congenital Defects of the Cardiovascular System in Animals
+    publisher: Merck Veterinary Manual
+congenital-heart-disease:
+  name: Congenital Heart Disease
+  description: |-
+    A general term for structural heart defects present from birth, such as patent ductus arteriosus, valve stenosis and septal defects. Effects range from a harmless murmur to heart failure.
+  source:
+    url: https://www.merckvetmanual.com/dog-owners/heart-and-blood-vessel-disorders-of-dogs/congenital-and-inherited-disorders-of-the-cardiovascular-system-in-dogs
+    title: Congenital and Inherited Disorders of the Cardiovascular System in Dogs
+    publisher: Merck Veterinary Manual
+heart-disease:
+  name: Heart Disease
+  description: |-
+    A general term for disorders of the heart, including congenital defects, valve disease, heart muscle disease and rhythm disturbances. Advanced disease can lead to coughing, exercise intolerance and heart failure.
+  source:
+    url: https://www.merckvetmanual.com/dog-owners/heart-and-blood-vessel-disorders-of-dogs/heart-disease-in-dogs
+    title: Heart Disease in Dogs
+    publisher: Merck Veterinary Manual
+von-willebrand-disease:
+  name: Von Willebrand Disease
+  description: |-
+    The most common inherited bleeding disorder in dogs, caused by a deficiency or defect of von Willebrand factor, which helps platelets form clots, leading to prolonged bleeding after injury or surgery. Well known in Dobermann Pinschers.
+  source:
+    url: https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/von-willebrand-disease
+    title: Von Willebrand Disease
+    publisher: Cornell University College of Veterinary Medicine
+hemophilia:
+  name: Hemophilia
+  description: |-
+    An inherited bleeding disorder caused by a deficiency of clotting factor VIII (hemophilia A) or IX (hemophilia B), leading to prolonged or spontaneous bleeding into joints, muscles and tissues. Because it is X-linked, mostly males are affected.
+  source:
+    url: https://www.merckvetmanual.com/circulatory-system/hemostatic-disorders/coagulation-protein-disorders-in-animals#Congenital-Coagulation-Protein-Disorders_v96592688
+    title: Coagulation Protein Disorders in Animals
+    publisher: Merck Veterinary Manual
+factor-vii-deficiency:
+  name: Factor VII Deficiency
+  description: |-
+    An inherited deficiency of clotting factor VII that usually causes only a mild bleeding tendency and often goes unnoticed until surgery or injury. Best known in Beagles.
+  source:
+    url: https://www.merckvetmanual.com/circulatory-system/hemostatic-disorders/coagulation-protein-disorders-in-animals#Congenital-Coagulation-Protein-Disorders_v96592688
+    title: Coagulation Protein Disorders in Animals
+    publisher: Merck Veterinary Manual
+thrombopathia:
+  name: Thrombopathia
+  description: |-
+    An inherited disorder in which platelets are present in normal numbers but do not function properly, causing bleeding from the gums and nose, bruising, and prolonged bleeding after injury. Reported in breeds such as the Basset Hound.
+  source:
+    url: https://www.merckvetmanual.com/circulatory-system/hemostatic-disorders/platelet-disorders-in-animals#Congenital-Platelet-Function-Disorders_v96592560
+    title: Platelet Disorders in Animals
+    publisher: Merck Veterinary Manual
+cyclic-neutropenia:
+  name: Cyclic Neutropenia
+  description: |-
+    An inherited disorder in which neutrophil counts drop at regular intervals, leaving affected puppies prone to recurrent fever and severe infections. Occurs in grey-coated Collies and is also called grey collie syndrome.
+  source:
+    url: https://www.merckvetmanual.com/dog-owners/blood-disorders-of-dogs/white-blood-cell-disorders-of-dogs#v3201135
+    title: White Blood Cell Disorders of Dogs
+    publisher: Merck Veterinary Manual
+canine-leukocyte-adhesion-deficiency:
+  name: Canine Leukocyte Adhesion Deficiency
+  description: |-
+    An inherited immune disorder in which white blood cells cannot leave the bloodstream to reach sites of infection, leading to severe recurrent infections in puppies. Occurs in Irish Setters and Irish Red and White Setters.
+  source:
+    url: https://www.merckvetmanual.com/immune-system/immunologic-diseases/primary-immunodeficiencies-in-animals#Leukocyte-Adhesion-Deficiency_v48829369
+    title: Primary Immunodeficiencies in Animals
+    publisher: Merck Veterinary Manual
+anemia:
+  name: Anemia
+  description: |-
+    A reduction in red blood cells or hemoglobin that lowers the blood's ability to carry oxygen, causing pale gums, weakness and fatigue. It results from blood loss, red cell destruction or reduced production.
+  source:
+    url: https://www.merckvetmanual.com/dog-owners/blood-disorders-of-dogs/anemia-in-dogs
+    title: Anemia in Dogs
+    publisher: Merck Veterinary Manual
+immune-mediated-hemolytic-anemia:
+  name: Immune-Mediated Hemolytic Anemia
+  description: |-
+    A condition in which the immune system attacks and destroys the dog's own red blood cells, causing anemia that can be sudden and life-threatening. Cocker Spaniels are among the breeds frequently affected.
+  source:
+    url: https://www.merckvetmanual.com/dog-owners/blood-disorders-of-dogs/anemia-in-dogs#v3200868
+    title: Anemia in Dogs
+    publisher: Merck Veterinary Manual
+pyruvate-kinase-deficiency:
+  name: Pyruvate Kinase Deficiency
+  description: |-
+    An inherited enzyme deficiency that shortens the lifespan of red blood cells, causing chronic hemolytic anemia and, over time, abnormal bone hardening. Reported in breeds such as Basenjis, Beagles and West Highland White Terriers.
+  source:
+    url: https://www.merckvetmanual.com/dog-owners/blood-disorders-of-dogs/anemia-in-dogs#v3200892
+    title: Anemia in Dogs
+    publisher: Merck Veterinary Manual
+hereditary-stomatocytosis:
+  name: Hereditary Stomatocytosis
+  description: |-
+    An inherited red blood cell disorder in which cells take on a cup-like shape with a slit-shaped central pallor and break down more easily, usually causing mild anemia. Reported in Alaskan Malamutes and Miniature Schnauzers.
+  source:
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3596261
+    title: Cation-leak stomatocytosis in Standard Schnauzers does not cosegregate with coding mutations in the RhAG, SLC4A1, or GLUT1 genes associated with human disease
+    publisher: PubMed Central
+autoimmune-disease:
+  name: Autoimmune Disease
+  description: |-
+    A general term for disorders in which the immune system mistakenly attacks the body's own tissues, such as red blood cells, skin, joints or glands. Signs depend on which organs are targeted.
+  source:
+    url: https://www.merckvetmanual.com/dog-owners/immune-disorders-of-dogs/disorders-involving-cytotoxic-antibodies-type-ii-reactions-in-dogs
+    title: Disorders Involving Cytotoxic Antibodies (Type II Reactions) in Dogs
+    publisher: Merck Veterinary Manual
+histiocytosis:
+  name: Histiocytosis
+  description: |-
+    A group of disorders involving abnormal proliferation of histiocytes, a type of immune cell, ranging from reactive inflammatory forms to malignant histiocytic sarcoma. Bernese Mountain Dogs and Flat-Coated Retrievers are notably predisposed.
+  source:
+    url: https://www.merckvetmanual.com/integumentary-system/tumors-of-the-skin-and-soft-tissues/lymphocytic-histiocytic-and-related-cutaneous-tumors-in-animals#Tumors-with-Histiocytic-Differentiation_v3281475
+    title: Lymphocytic, Histiocytic, and Related Cutaneous Tumors in Animals
+    publisher: Merck Veterinary Manual
+familial-shar-pei-fever:
+  name: Familial Shar-Pei Fever
+  description: |-
+    An inherited autoinflammatory disorder of the Shar-Pei that causes recurrent episodes of fever, often with swelling of the hocks or muzzle. Affected dogs are at risk of developing amyloidosis, particularly in the kidneys.
+  source:
+    url: https://www.merckvetmanual.com/immune-system/immunologic-diseases/shar-pei-fever
+    title: Shar-Pei Fever
+    publisher: Merck Veterinary Manual
+amyloidosis:
+  name: Amyloidosis
+  description: |-
+    A condition in which abnormal insoluble proteins called amyloid are deposited in organs, most often the kidneys or liver, gradually impairing their function. Familial forms occur in the Shar-Pei.
+  source:
+    url: https://www.merckvetmanual.com/dog-owners/disorders-affecting-multiple-body-systems-of-dogs/amyloidosis-in-dogs
+    title: Amyloidosis in Dogs
+    publisher: Merck Veterinary Manual
+uveodermatologic-syndrome:
+  name: Uveodermatologic Syndrome
+  description: |-
+    An immune-mediated disease in which the body attacks pigment-producing cells, causing severe inflammation inside the eyes and loss of pigment on the nose, lips and eyelids. Without prompt care it can lead to blindness. Common in Akitas and Siberian Huskies.
+  source:
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12327478/
+    title: "Uveodermatological syndrome in dogs: A review of diagnosis, management, and ophthalmic patient needs"
+    publisher: PubMed Central
+pemphigus-foliaceus:
+  name: Pemphigus Foliaceus
+  description: |-
+    An autoimmune skin disease in which the immune system attacks connections between skin cells, causing pustules, crusts and hair loss, typically on the face, ears and footpads. Akitas and Chow Chows are predisposed.
+  source:
+    url: https://www.merckvetmanual.com/dog-owners/immune-disorders-of-dogs/disorders-involving-cytotoxic-antibodies-type-ii-reactions-in-dogs#v3204853
+    title: Disorders Involving Cytotoxic Antibodies (Type II Reactions) in Dogs
+    publisher: Merck Veterinary Manual
+hypothyroidism:
+  name: Hypothyroidism
+  description: |-
+    A hormonal disorder in which the thyroid gland produces too little hormone, slowing metabolism and causing lethargy, weight gain, hair loss and skin problems. Most common in medium to large breeds such as Golden Retrievers and Dobermann Pinschers.
+  source:
+    url: https://www.merckvetmanual.com/endocrine-system/the-thyroid-gland/hypothyroidism-in-animals
+    title: Hypothyroidism in Animals
+    publisher: Merck Veterinary Manual
+diabetes-mellitus:
+  name: Diabetes Mellitus
+  description: |-
+    A metabolic disorder in which the body cannot produce or respond to insulin properly, causing persistently high blood sugar, increased thirst and urination, and weight loss. Most often seen in middle-aged to older dogs.
+  source:
+    url: https://www.merckvetmanual.com/endocrine-system/the-pancreas/diabetes-mellitus-in-dogs-and-cats
+    title: Diabetes Mellitus in Dogs and Cats
+    publisher: Merck Veterinary Manual
+addisons-disease:
+  name: Addison's Disease
+  description: |-
+    An endocrine disorder in which the adrenal glands produce too little cortisol and often aldosterone, causing lethargy, vomiting, weakness, and in severe cases a life-threatening crisis. Most common in young to middle-aged dogs.
+  source:
+    url: https://www.merckvetmanual.com/endocrine-system/the-adrenal-glands/addison-disease-hypoadrenocorticism-in-animals
+    title: Addison Disease (Hypoadrenocorticism) in Animals
+    publisher: Merck Veterinary Manual
+hypoglycemia:
+  name: Hypoglycemia
+  description: |-
+    A condition in which blood sugar falls abnormally low, causing weakness, trembling, disorientation, and in severe cases seizures. Puppies of toy breeds are particularly prone.
+endocrine-disease:
+  name: Endocrine Disease
+  description: |-
+    A general term for disorders of the hormone-producing glands, such as the thyroid, adrenal glands, and pancreas, in which hormone excess or deficiency disrupts metabolism and many body systems.
+  source:
+    url: https://www.merckvetmanual.com/dog-owners/hormonal-disorders-of-dogs/introduction-to-hormonal-disorders-of-dogs
+    title: Introduction to Hormonal Disorders of Dogs
+    publisher: Merck Veterinary Manual
+gastric-dilatation-volvulus:
+  name: Gastric Dilatation-Volvulus
+  description: |-
+    A life-threatening emergency in which the stomach fills with gas and twists on itself, cutting off blood supply and causing shock. Large and giant breeds with deep chests are most at risk.
+  source:
+    url: https://www.acvs.org/small-animal/gastric-dilatation-volvulus/
+    title: Gastric Dilatation-Volvulus
+    publisher: American College of Veterinary Surgeons
+exocrine-pancreatic-insufficiency:
+  name: Exocrine Pancreatic Insufficiency
+  description: |-
+    A condition in which the pancreas produces too few digestive enzymes, leading to poor digestion, weight loss despite a good appetite, and large, fatty stools. German Shepherd Dogs are notably predisposed.
+  source:
+    url: https://www.merckvetmanual.com/digestive-system/the-exocrine-pancreas/exocrine-pancreatic-insufficiency-in-dogs-and-cats
+    title: Exocrine Pancreatic Insufficiency in Dogs and Cats
+    publisher: Merck Veterinary Manual
+pancreatitis:
+  name: Pancreatitis
+  description: |-
+    Inflammation of the pancreas that can be acute or chronic, causing vomiting, abdominal pain, and loss of appetite. Miniature Schnauzers and other small breeds are commonly affected.
+  source:
+    url: https://www.merckvetmanual.com/digestive-system/the-exocrine-pancreas/pancreatitis-in-dogs-and-cats
+    title: Pancreatitis in Dogs and Cats
+    publisher: Merck Veterinary Manual
+inflammatory-bowel-disease:
+  name: Inflammatory Bowel Disease
+  description: |-
+    A group of chronic disorders in which inflammatory cells infiltrate the lining of the gastrointestinal tract, causing persistent vomiting, diarrhea, and weight loss.
+  source:
+    url: https://www.merckvetmanual.com/dog-owners/digestive-disorders-of-dogs/disorders-of-the-stomach-and-intestines-in-dogs#v3202599
+    title: Disorders of the Stomach and Intestines in Dogs
+    publisher: Merck Veterinary Manual
+protein-losing-enteropathy:
+  name: Protein-Losing Enteropathy
+  description: |-
+    A syndrome in which excessive protein leaks from the blood into the intestine, lowering blood protein levels and causing diarrhea, weight loss, and fluid buildup in the abdomen or limbs.
+  source:
+    url: https://www.merckvetmanual.com/dog-owners/digestive-disorders-of-dogs/disorders-of-the-stomach-and-intestines-in-dogs#v3202599
+    title: Disorders of the Stomach and Intestines in Dogs
+    publisher: Merck Veterinary Manual
+chronic-atrophic-gastritis:
+  name: Chronic Atrophic Gastritis
+  description: |-
+    A long-standing inflammation of the stomach in which the gastric lining thins and its glands are lost, causing intermittent vomiting and poor appetite.
+  source:
+    url: https://www.merckvetmanual.com/digestive-system/diseases-of-the-stomach-in-small-animals/gastritis-in-small-animals#Chronic-Gastritis_v3266486
+    title: Gastritis in Small Animals
+    publisher: Merck Veterinary Manual
+lundehund-syndrome:
+  name: Lundehund Syndrome
+  description: |-
+    A complex of gastrointestinal disorders, including protein-losing enteropathy and lymphangiectasia, that causes diarrhea, weight loss, and fluid accumulation. It is characteristic of the Norwegian Lundehund.
+  source:
+    url: https://www.merckvetmanual.com/digestive-system/diseases-of-the-stomach-in-small-animals/gastritis-in-small-animals#Chronic-Gastritis_v3266486
+    title: Gastritis in Small Animals
+    publisher: Merck Veterinary Manual
+portosystemic-shunt:
+  name: Portosystemic Shunt
+  description: |-
+    An abnormal blood vessel that lets blood from the intestines bypass the liver, so toxins are not filtered, causing poor growth and neurological signs. Congenital shunts are common in small breeds such as Yorkshire Terriers.
+  source:
+    url: https://www.acvs.org/small-animal/portosystemic-shunts/
+    title: Portosystemic Shunts
+    publisher: American College of Veterinary Surgeons
+liver-disease:
+  name: Liver Disease
+  description: |-
+    A general term for disorders affecting the liver, including inflammation, vascular anomalies, and storage disorders, which impair detoxification and metabolism and may cause jaundice, vomiting, and lethargy.
+  source:
+    url: https://www.merckvetmanual.com/dog-owners/digestive-disorders-of-dogs/disorders-of-the-liver-and-gallbladder-in-dogs
+    title: Disorders of the Liver and Gallbladder in Dogs
+    publisher: Merck Veterinary Manual
+chronic-hepatitis:
+  name: Chronic Hepatitis
+  description: |-
+    Long-term inflammation of the liver that gradually damages liver cells and can progress to fibrosis and cirrhosis, often with vague signs until advanced. Several breeds, including Dobermanns and Labrador Retrievers, are predisposed.
+  source:
+    url: https://www.merckvetmanual.com/digestive-system/hepatic-diseases-of-small-animals/canine-chronic-hepatitis
+    title: Canine Chronic Hepatitis
+    publisher: Merck Veterinary Manual
+copper-associated-hepatopathy:
+  name: Copper-Associated Hepatopathy
+  description: |-
+    A liver disorder in which copper accumulates abnormally in liver cells, causing inflammation and progressive liver damage. It is well known as an inherited condition in Bedlington Terriers.
+  source:
+    url: https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/copper-hepatopathy-and-dietary-management
+    title: Copper hepatopathy and dietary management
+    publisher: Cornell University College of Veterinary Medicine
+gallbladder-mucocele:
+  name: Gallbladder Mucocele
+  description: |-
+    A condition in which thick mucus builds up in the gallbladder, obstructing bile flow and risking gallbladder rupture. Shetland Sheepdogs and Miniature Schnauzers are commonly affected.
+  source:
+    url: https://www.acvs.org/small-animal/gallbladder-mucocele/
+    title: Gallbladder Mucocele
+    publisher: American College of Veterinary Surgeons
+cholangitis:
+  name: Cholangitis
+  description: |-
+    Inflammation of the bile ducts, often due to bacterial infection, which can cause fever, vomiting, abdominal pain, and jaundice.
+  source:
+    url: https://www.merckvetmanual.com/digestive-system/hepatic-diseases-of-small-animals/canine-cholangiohepatitis
+    title: Canine Cholangiohepatitis
+    publisher: Merck Veterinary Manual
+anal-sac-disease:
+  name: Anal Sac Disease
+  description: |-
+    Disorders of the scent glands beside the anus, including impaction, infection, and abscess, causing scooting, licking, and discomfort. Small breeds are commonly affected.
+  source:
+    url: https://www.merckvetmanual.com/digestive-system/diseases-of-the-rectum-and-anus/anal-sac-disease-in-dogs-and-cats
+    title: Anal Sac Disease in Dogs and Cats
+    publisher: Merck Veterinary Manual
+cleft-palate:
+  name: Cleft Palate
+  description: |-
+    A congenital defect in which the roof of the mouth fails to close, leaving an opening into the nasal cavity that causes nursing difficulty and aspiration pneumonia. Brachycephalic breeds are more often affected.
+  source:
+    url: https://www.acvs.org/small-animal/cleft-palate/
+    title: Cleft Palate
+    publisher: American College of Veterinary Surgeons
+bronchoesophageal-fistula:
+  name: Bronchoesophageal Fistula
+  description: |-
+    An abnormal connection between the esophagus and a bronchus, either congenital or caused by a foreign body, allowing food and liquid into the airways and causing coughing after eating and pneumonia.
+  source:
+    url: https://www.merckvetmanual.com/digestive-system/diseases-of-the-esophagus-in-small-animals/bronchoesophageal-fistula-in-small-animals
+    title: Bronchoesophageal Fistula in Small Animals
+    publisher: Merck Veterinary Manual
+umbilical-hernia:
+  name: Umbilical Hernia
+  description: |-
+    A congenital opening in the abdominal wall at the navel through which fat or abdominal contents protrude as a soft swelling. Small hernias are often harmless, but larger ones can trap intestine.
+  source:
+    url: https://www.merckvetmanual.com/digestive-system/congenital-and-inherited-anomalies-involving-the-digestive-system/hernias-in-animals
+    title: Hernias in Animals
+    publisher: Merck Veterinary Manual
+abdominal-hernia:
+  name: Abdominal Hernia
+  description: |-
+    A defect in the abdominal wall, congenital or caused by trauma, through which abdominal organs or fat protrude beneath the skin, with a risk of trapping and damaging the protruding tissue.
+  source:
+    url: https://www.merckvetmanual.com/digestive-system/congenital-and-inherited-anomalies-involving-the-digestive-system/hernias-in-animals
+    title: Hernias in Animals
+    publisher: Merck Veterinary Manual
+dental-disease:
+  name: Dental Disease
+  description: |-
+    A general term for disorders of the teeth and surrounding tissues, including periodontal disease, tooth fractures, and developmental abnormalities, which can cause pain, tooth loss, and difficulty eating.
+  source:
+    url: https://www.merckvetmanual.com/dog-owners/digestive-disorders-of-dogs/dental-disorders-of-dogs
+    title: Dental Disorders of Dogs
+    publisher: Merck Veterinary Manual
+periodontal-disease:
+  name: Periodontal Disease
+  description: |-
+    Inflammation and infection of the gums and tooth-supporting structures caused by plaque and tartar buildup, leading to bad breath, gum recession, and tooth loss. Small and toy breeds are especially prone.
+  source:
+    url: https://www.merckvetmanual.com/digestive-system/dentistry-in-small-animals/periodontal-disease-in-small-animals
+    title: Periodontal Disease in Small Animals
+    publisher: Merck Veterinary Manual
+dental-abnormalities:
+  name: Dental Abnormalities
+  description: |-
+    A group of developmental abnormalities of the teeth, such as missing teeth, extra teeth, malformed teeth, and malocclusion, which can affect chewing and oral health.
+  source:
+    url: https://www.merckvetmanual.com/digestive-system/dentistry-in-small-animals/developmental-abnormalities-of-the-mouth-and-dentition-in-small-animals
+    title: Developmental Abnormalities of the Mouth and Dentition in Small Animals
+    publisher: Merck Veterinary Manual
+retained-deciduous-teeth:
+  name: Retained Deciduous Teeth
+  description: |-
+    A condition in which baby teeth fail to fall out when the adult teeth erupt, causing crowding, misaligned teeth, and plaque buildup. Common in small and toy breeds.
+  source:
+    url: https://www.merckvetmanual.com/digestive-system/congenital-and-inherited-anomalies-involving-the-digestive-system/congenital-and-inherited-anomalies-of-the-teeth-in-animals
+    title: Congenital and Inherited Anomalies of the Teeth in Animals
+    publisher: Merck Veterinary Manual
+kidney-disease:
+  name: Kidney Disease
+  description: |-
+    A general term for disorders that impair kidney function, including congenital, inflammatory, and age-related conditions, leading to waste buildup, increased thirst and urination, and weight loss.
+  source:
+    url: https://www.merckvetmanual.com/dog-owners/kidney-and-urinary-tract-disorders-of-dogs/chronic-kidney-disease-in-dogs
+    title: Chronic Kidney Disease in Dogs
+    publisher: Merck Veterinary Manual
+renal-dysplasia:
+  name: Renal Dysplasia
+  description: |-
+    A congenital condition in which the kidneys develop abnormally, leading to kidney failure at a young age with increased thirst, poor growth, and vomiting.
+  source:
+    url: https://www.merckvetmanual.com/urinary-system/congenital-and-inherited-anomalies-of-the-urinary-system/renal-anomalies-in-animals
+    title: Renal Anomalies in Animals
+    publisher: Merck Veterinary Manual
+protein-losing-nephropathy:
+  name: Protein-Losing Nephropathy
+  description: |-
+    A kidney disorder, usually involving the glomeruli, in which protein leaks into the urine, lowering blood protein levels and potentially progressing to kidney failure. Soft Coated Wheaten Terriers are notably predisposed.
+  source:
+    url: https://www.merckvetmanual.com/urinary-system/noninfectious-diseases-of-the-urinary-system-in-small-animals/glomerular-disease-in-dogs-and-cats
+    title: Glomerular Disease in Dogs and Cats
+    publisher: Merck Veterinary Manual
+fanconi-syndrome:
+  name: Fanconi Syndrome
+  description: |-
+    A disorder of the kidney tubules in which glucose, electrolytes, and other nutrients are lost in the urine, causing increased thirst, weight loss, and eventual kidney failure. It is best known as an inherited condition in Basenjis.
+  source:
+    url: https://www.merckvetmanual.com/urinary-system/noninfectious-diseases-of-the-urinary-system-in-small-animals/renal-tubular-defects-in-dogs-and-cats
+    title: Renal Tubular Defects in Dogs and Cats
+    publisher: Merck Veterinary Manual
+urolithiasis:
+  name: Urolithiasis
+  description: |-
+    The formation of mineral stones in the kidneys, bladder, or urethra, causing blood in the urine, straining, and potentially life-threatening urinary obstruction. Some breeds are predisposed to specific stone types.
+  source:
+    url: https://www.merckvetmanual.com/urinary-system/urolithiasis-in-small-animals/urolithiasis-in-dogs
+    title: Urolithiasis in Dogs
+    publisher: Merck Veterinary Manual
+cystitis:
+  name: Cystitis
+  description: |-
+    Inflammation of the bladder, most often caused by bacterial infection, resulting in frequent urination, straining, and blood in the urine. Female dogs are more commonly affected.
+  source:
+    url: https://www.merckvetmanual.com/urinary-system/infectious-diseases-of-the-urinary-system-in-small-animals/bacterial-cystitis-in-small-animals
+    title: Bacterial Cystitis in Small Animals
+    publisher: Merck Veterinary Manual
+brachycephalic-obstructive-airway-syndrome:
+  name: Brachycephalic Obstructive Airway Syndrome
+  description: |-
+    A combination of upper airway abnormalities, such as narrow nostrils and an elongated soft palate, that obstructs breathing and causes snoring, exercise intolerance, and heat intolerance. Affects short-nosed breeds.
+  source:
+    url: https://www.acvs.org/small-animal/brachycephalic-syndrome/
+    title: Brachycephalic Syndrome
+    publisher: American College of Veterinary Surgeons
+elongated-soft-palate:
+  name: Elongated Soft Palate
+  description: |-
+    A condition in which the soft palate is too long and partially blocks the entrance to the larynx, causing snoring, noisy breathing, and breathing difficulty. Common in brachycephalic breeds.
+  source:
+    url: https://www.acvs.org/small-animal/brachycephalic-syndrome/
+    title: Brachycephalic Syndrome
+    publisher: American College of Veterinary Surgeons
+stenotic-nares:
+  name: Stenotic Nares
+  description: |-
+    A congenital narrowing of the nostrils that restricts airflow through the nose, forcing mouth breathing and contributing to breathing difficulty. Common in brachycephalic breeds.
+  source:
+    url: https://www.acvs.org/small-animal/brachycephalic-syndrome/
+    title: Brachycephalic Syndrome
+    publisher: American College of Veterinary Surgeons
+tracheal-collapse:
+  name: Tracheal Collapse
+  description: |-
+    A progressive weakening of the cartilage rings of the windpipe that causes the trachea to flatten, producing a characteristic honking cough and breathing difficulty. Common in toy and small breeds.
+  source:
+    url: https://www.acvs.org/small-animal/tracheal-collapse/
+    title: Tracheal Collapse
+    publisher: American College of Veterinary Surgeons
+norwich-terrier-upper-airway-syndrome:
+  name: Norwich Terrier Upper Airway Syndrome
+  description: |-
+    An inherited upper airway disorder of Norwich Terriers involving a narrowed larynx and related abnormalities, causing noisy breathing, exercise intolerance, and breathing difficulty.
+  source:
+    url: https://www.akcchf.org/clinical-corner/recognizing-norwich-terrier/
+    title: Recognizing Norwich Terrier Upper Airway Syndrome
+    publisher: AKC Canine Health Foundation
+respiratory-disease:
+  name: Respiratory Disease
+  description: |-
+    A general term for disorders affecting the airways and lungs, including structural abnormalities, infections, and inflammatory conditions, which can cause coughing, noisy breathing, and breathing difficulty.
+  source:
+    url: https://www.merckvetmanual.com/respiratory-system/respiratory-diseases-of-small-animals/overview-of-respiratory-diseases-of-dogs-and-cats
+    title: Overview of Respiratory Diseases of Dogs and Cats
+    publisher: Merck Veterinary Manual
+allergies:
+  name: Allergies
+  description: |-
+    A general term for excessive immune reactions to substances such as pollen, dust mites, food, or flea saliva, most often causing itchy skin, ear inflammation, and sometimes digestive upset.
+  source:
+    url: https://www.merckvetmanual.com/dog-owners/skin-disorders-of-dogs/allergies-in-dogs
+    title: Allergies in Dogs
+    publisher: Merck Veterinary Manual
+atopic-dermatitis:
+  name: Atopic Dermatitis
+  description: |-
+    A chronic, inherited tendency to develop allergic skin inflammation in response to environmental allergens, causing itching on the face, paws, ears, and underside. Breeds such as Shiba Inu, Labrador Retrievers, and terriers are predisposed.
+  source:
+    url: https://www.merckvetmanual.com/integumentary-system/atopic-skin-conditions-in-dogs-and-cats/atopic-dermatitis-in-dogs
+    title: Atopic Dermatitis in Dogs
+    publisher: Merck Veterinary Manual
+flea-allergy-dermatitis:
+  name: Flea Allergy Dermatitis
+  description: |-
+    An allergic skin reaction to proteins in flea saliva, in which even a few bites cause intense itching, hair loss, and scabs, typically around the lower back and tail base.
+  source:
+    url: https://www.merckvetmanual.com/integumentary-system/fleas-and-flea-allergy-dermatitis/flea-allergy-dermatitis-in-dogs-and-cats
+    title: Flea Allergy Dermatitis in Dogs and Cats
+    publisher: Merck Veterinary Manual
+dermatitis:
+  name: Dermatitis
+  description: |-
+    Inflammation of the skin from causes such as allergies, infection, parasites, or irritants, resulting in redness, itching, hair loss, and lesions.
+  source:
+    url: https://www.merckvetmanual.com/dog-owners/skin-disorders-of-dogs/dermatitis-and-dermatologic-problems-in-dogs
+    title: Dermatitis and Dermatologic Problems in Dogs
+    publisher: Merck Veterinary Manual
+skin-disease:
+  name: Skin Disease
+  description: |-
+    A general term for disorders affecting the skin and coat, including allergic, infectious, parasitic, and hormonal conditions, which commonly cause itching, hair loss, and skin lesions.
+  source:
+    url: https://www.merckvetmanual.com/dog-owners/skin-disorders-of-dogs/dermatitis-and-dermatologic-problems-in-dogs
+    title: Dermatitis and Dermatologic Problems in Dogs
+    publisher: Merck Veterinary Manual
+pyoderma:
+  name: Pyoderma
+  description: |-
+    A bacterial infection of the skin, usually secondary to allergies or other underlying conditions, causing pustules, crusts, circular scaling, and hair loss.
+  source:
+    url: https://www.merckvetmanual.com/integumentary-system/pyoderma/pyoderma-in-dogs-and-cats
+    title: Pyoderma in Dogs and Cats
+    publisher: Merck Veterinary Manual
+skin-fold-dermatitis:
+  name: Skin Fold Dermatitis
+  description: |-
+    Inflammation and infection in deep skin folds where moisture and friction allow bacteria and yeast to thrive, causing redness, odor, and discharge. Common in breeds with facial or body wrinkles.
+  source:
+    url: https://todaysveterinarypractice.com/dermatology/skin-fold-dermatitis-intertrigo-in-dogs/
+    title: Skin Fold Dermatitis (Intertrigo) in Dogs
+    publisher: Today's Veterinary Practice
+demodicosis:
+  name: Demodicosis
+  description: |-
+    A skin disease caused by overgrowth of Demodex mites in the hair follicles, leading to hair loss, scaling, and sometimes secondary infection. Most common in young dogs, often linked to immature or weakened immunity.
+  source:
+    url: https://www.merckvetmanual.com/integumentary-system/mange/mange-in-dogs-and-cats
+    title: Mange in Dogs and Cats
+    publisher: Merck Veterinary Manual
+malassezia-dermatitis:
+  name: Malassezia Dermatitis
+  description: |-
+    Inflammation of the skin caused by overgrowth of Malassezia yeast, producing itching, redness, greasy scaling, and a musty odor. Often develops secondary to allergies or other skin disorders.
+  source:
+    url: https://vetmed.illinois.edu/2019/04/16/malassezia-dermatitis-dogs-cats/
+    title: Malassezia Dermatitis in Dogs and Cats
+    publisher: University of Illinois College of Veterinary Medicine
+seborrhea:
+  name: Seborrhea
+  description: |-
+    A disorder of skin keratinization causing excessive scaling, flaking, or greasy skin and coat, often with odor and secondary infection. It may be inherited or secondary to other diseases.
+  source:
+    url: https://www.merckvetmanual.com/integumentary-system/seborrhea/seborrhea-in-animals
+    title: Seborrhea in Animals
+    publisher: Merck Veterinary Manual
+color-dilution-alopecia:
+  name: Color Dilution Alopecia
+  description: |-
+    An inherited hair follicle disorder in dogs with dilute coat colors such as blue or fawn, causing gradual thinning, hair loss, and scaling in the dilute-colored areas.
+  source:
+    url: https://www.merckvetmanual.com/integumentary-system/congenital-and-inherited-anomalies-of-the-integumentary-system/hereditary-alopecia-and-hypotrichosis-in-animals
+    title: Hereditary Alopecia and Hypotrichosis in Animals
+    publisher: Merck Veterinary Manual
+black-hair-follicular-dysplasia:
+  name: Black Hair Follicular Dysplasia
+  description: |-
+    A rare inherited hair follicle disorder in which hair loss occurs only in the black-haired areas of bicolor or tricolor dogs, usually appearing in early life.
+  source:
+    url: https://www.merckvetmanual.com/integumentary-system/congenital-and-inherited-anomalies-of-the-integumentary-system/hereditary-alopecia-and-hypotrichosis-in-animals
+    title: Hereditary Alopecia and Hypotrichosis in Animals
+    publisher: Merck Veterinary Manual
+alopecia-x:
+  name: Alopecia X
+  description: |-
+    A non-itchy hair cycle disorder causing symmetrical hair loss on the trunk and thighs while the head and legs keep their coat. Most common in Pomeranians and Nordic plush-coated breeds.
+  source:
+    url: https://vcahospitals.com/know-your-pet/alopecia-x-in-dogs
+    title: Alopecia X in Dogs
+    publisher: VCA Animal Hospitals
+seasonal-flank-alopecia:
+  name: Seasonal Flank Alopecia
+  description: |-
+    A non-itchy condition causing well-defined hair loss on both flanks, often with darkened skin, that tends to appear and regrow seasonally. Seen frequently in Boxers, Bulldogs, and Airedale Terriers.
+  source:
+    url: https://vcahospitals.com/know-your-pet/seasonal-flank-alopecia
+    title: Seasonal Flank Alopecia
+    publisher: VCA Animal Hospitals
+ichthyosis:
+  name: Ichthyosis
+  description: |-
+    An inherited disorder of skin keratinization that causes persistent, fish-scale-like flaking and thickening of the skin, usually from a young age. Known in Golden Retrievers and American Bulldogs.
+  source:
+    url: https://www.merckvetmanual.com/integumentary-system/congenital-and-inherited-anomalies-of-the-integumentary-system/hyperplastic-and-seborrheic-syndromes-in-animals
+    title: Hyperplastic and Seborrheic Syndromes in Animals
+    publisher: Merck Veterinary Manual
+hyperkeratosis:
+  name: Hyperkeratosis
+  description: |-
+    Excessive thickening of the outer keratin layer of the skin, typically affecting the nose and footpads, which can become dry, hard, and cracked. It may be inherited or associated with age and other diseases.
+  source:
+    url: https://www.merckvetmanual.com/integumentary-system/congenital-and-inherited-anomalies-of-the-integumentary-system/hyperplastic-and-seborrheic-syndromes-in-animals
+    title: Hyperplastic and Seborrheic Syndromes in Animals
+    publisher: Merck Veterinary Manual
+hyperplastic-dermatosis:
+  name: Hyperplastic Dermatosis
+  description: |-
+    A skin disorder characterized by thickening of the epidermis, causing greasy, darkened, itchy skin often complicated by yeast infection. A hereditary form is recognized in West Highland White Terriers.
+lethal-acrodermatitis:
+  name: Lethal Acrodermatitis
+  description: |-
+    A rare inherited disease causing poor growth, crusting skin lesions on the feet and face, and weakened immunity, usually fatal at a young age. Specific to Bull Terriers.
+  source:
+    url: https://www.merckvetmanual.com/integumentary-system/congenital-and-inherited-anomalies-of-the-integumentary-system/cutaneous-manifestations-of-multisystemic-and-metabolic-defects-in-animals
+    title: Cutaneous Manifestations of Multisystemic and Metabolic Defects in Animals
+    publisher: Merck Veterinary Manual
+ectodermal-dysplasia:
+  name: Ectodermal Dysplasia
+  description: |-
+    A congenital disorder of tissues derived from the ectoderm, causing hair loss or absence and often abnormal or missing teeth. The hairless trait of breeds such as the Chinese Crested is a form of this condition.
+  source:
+    url: https://www.merckvetmanual.com/integumentary-system/congenital-and-inherited-anomalies-of-the-integumentary-system/hereditary-alopecia-and-hypotrichosis-in-animals
+    title: Hereditary Alopecia and Hypotrichosis in Animals
+    publisher: Merck Veterinary Manual
+zinc-responsive-dermatosis:
+  name: Zinc-Responsive Dermatosis
+  description: |-
+    A skin disorder related to zinc deficiency or impaired zinc absorption, causing crusting, scaling, and hair loss mainly around the eyes, mouth, and ears. Common in Siberian Huskies and Alaskan Malamutes.
+  source:
+    url: https://vcahospitals.com/know-your-pet/zinc-responsive-dermatosis-in-dogs
+    title: Zinc-Responsive Dermatosis in Dogs
+    publisher: VCA Animal Hospitals
+solar-dermatitis:
+  name: Solar Dermatitis
+  description: |-
+    Sun-induced inflammation of lightly pigmented, sparsely haired skin, such as the nose or belly, causing redness, scaling, and scarring. Chronic exposure can lead to skin cancer. Common in light-skinned, short-coated dogs.
+  source:
+    url: https://vcahospitals.com/know-your-pet/solar-dermatitis-in-dogs
+    title: Solar Dermatitis in Dogs
+    publisher: VCA Animal Hospitals
+vitiligo:
+  name: Vitiligo
+  description: |-
+    A condition in which pigment-producing cells are lost, causing patches of white skin and hair, typically on the nose, lips, and around the eyes. It is cosmetic and causes no discomfort.
+  source:
+    url: https://www.merckvetmanual.com/dog-owners/skin-disorders-of-dogs/congenital-and-inherited-skin-disorders-in-dogs
+    title: Congenital and Inherited Skin Disorders in Dogs
+    publisher: Merck Veterinary Manual
+dalmatian-bronzing-syndrome:
+  name: Dalmatian Bronzing Syndrome
+  description: |-
+    A skin condition in Dalmatians in which the white coat develops a bronze or reddish-brown discoloration, usually along the back, often accompanied by patchy hair loss and folliculitis.
+follicular-cysts:
+  name: Follicular Cysts
+  description: |-
+    Benign, fluid- or keratin-filled sacs that form within hair follicles, appearing as firm, round lumps in or under the skin. They may rupture and cause local inflammation.
+  source:
+    url: https://www.merckvetmanual.com/integumentary-system/tumors-of-the-skin-and-soft-tissues/epidermal-and-hair-follicle-tumors-in-animals
+    title: Epidermal and Hair Follicle Tumors in Animals
+    publisher: Merck Veterinary Manual
+onychodystrophy:
+  name: Onychodystrophy
+  description: |-
+    Abnormal formation or growth of the claws, causing brittle, misshapen, split, or sloughing nails that may be painful. Inherited and immune-mediated forms occur, notably in German Shepherds and Gordon Setters.
+  source:
+    url: https://vcahospitals.com/know-your-pet/symmetric-lupoid-onychodystrophy-in-dogs
+    title: Symmetric Lupoid Onychodystrophy in Dogs
+    publisher: VCA Animal Hospitals
+spiculosis:
+  name: Spiculosis
+  description: |-
+    A rare hair disorder in which thick, bristle-like spicules of hair form, typically on the hocks or legs. Reported mainly in Kerry Blue Terriers.
+  source:
+    url: https://www.merckvetmanual.com/integumentary-system/congenital-and-inherited-anomalies-of-the-integumentary-system/hereditary-alopecia-and-hypotrichosis-in-animals
+    title: Hereditary Alopecia and Hypotrichosis in Animals
+    publisher: Merck Veterinary Manual
+cutaneous-histiocytoma:
+  name: Cutaneous Histiocytoma
+  description: |-
+    A common benign skin tumor that appears as a small, round, hairless, often red lump, usually on the head, ears, or limbs. It typically regresses on its own. Most common in young dogs.
+  source:
+    url: https://www.merckvetmanual.com/integumentary-system/tumors-of-the-skin-and-soft-tissues/lymphocytic-histiocytic-and-related-cutaneous-tumors-in-animals
+    title: Lymphocytic, Histiocytic, and Related Cutaneous Tumors in Animals
+    publisher: Merck Veterinary Manual
+cancer:
+  name: Cancer
+  description: |-
+    A general term for malignant tumors, in which abnormal cells grow uncontrollably, invade surrounding tissues, and may spread to other organs. It is a leading cause of death in older dogs.
+  source:
+    url: https://www.merckvetmanual.com/special-pet-topics/cancer-and-tumors/introduction-to-cancer-and-tumors-in-animals
+    title: Introduction to Cancer and Tumors in Animals
+    publisher: Merck Veterinary Manual
+osteosarcoma:
+  name: Osteosarcoma
+  description: |-
+    The most common primary bone tumor in dogs, highly aggressive and often metastatic. Typically affects the limb bones of large and giant breeds, causing severe pain and swelling.
+  source:
+    url: https://www.acvs.org/small-animal/bone-tumors-in-cats-and-dogs/
+    title: Bone Tumors in Cats and Dogs
+    publisher: American College of Veterinary Surgeons
+lymphoma:
+  name: Lymphoma
+  description: |-
+    A common cancer originating in lymphocytes, most often presenting as enlarged lymph nodes. Highly treatable with chemotherapy though rarely cured. Affects many breeds.
+  source:
+    url: https://www.merckvetmanual.com/circulatory-system/lymphoma-in-dogs/lymphoma-in-dogs
+    title: Lymphoma in Dogs
+    publisher: Merck Veterinary Manual
+hemangiosarcoma:
+  name: Hemangiosarcoma
+  description: |-
+    A highly aggressive malignant tumor arising from blood vessel cells, commonly affecting the spleen, heart, and liver. Often presents with sudden internal hemorrhage. Common in Golden Retrievers and German Shepherds.
+  source:
+    url: https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/hemangiosarcoma-dogs
+    title: Hemangiosarcoma in dogs
+    publisher: Cornell University College of Veterinary Medicine
+mast-cell-tumor:
+  name: Mast Cell Tumor
+  description: |-
+    The most common malignant skin tumor in dogs arising from mast cells, ranging from benign to highly aggressive. Can release histamine causing systemic signs.
+  source:
+    url: https://www.acvs.org/small-animal/mast-cell-tumors/
+    title: Mast Cell Tumors
+    publisher: American College of Veterinary Surgeons
+melanoma:
+  name: Melanoma
+  description: |-
+    A tumor arising from pigment-producing cells. Those in the mouth or nail bed are usually malignant and prone to spread, while many on haired skin are benign.
+  source:
+    url: https://www.merckvetmanual.com/integumentary-system/tumors-of-the-skin-and-soft-tissues/tumors-of-melanocytic-origin-in-animals
+    title: Tumors of Melanocytic Origin in Animals
+    publisher: Merck Veterinary Manual
+squamous-cell-carcinoma:
+  name: Squamous Cell Carcinoma
+  description: |-
+    A malignant tumor of the squamous cells of the skin or mucous membranes, commonly affecting the mouth, nail beds, and sun-exposed skin. It tends to invade locally, destroying surrounding tissue.
+  source:
+    url: https://www.merckvetmanual.com/integumentary-system/tumors-of-the-skin-and-soft-tissues/epidermal-and-hair-follicle-tumors-in-animals
+    title: Epidermal and Hair Follicle Tumors in Animals
+    publisher: Merck Veterinary Manual
+soft-tissue-sarcoma:
+  name: Soft Tissue Sarcoma
+  description: |-
+    A group of malignant tumors arising from connective tissues such as fat, muscle, nerves, and fibrous tissue. They typically grow as firm masses that invade locally and tend to recur after removal.
+  source:
+    url: https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/soft-tissue-sarcomas-dogs
+    title: Soft tissue sarcomas in dogs
+    publisher: Cornell University College of Veterinary Medicine
+bladder-cancer:
+  name: Bladder Cancer
+  description: |-
+    A malignant tumor of the urinary bladder, most often transitional cell carcinoma, causing blood in the urine, straining, and frequent urination. Scottish Terriers are notably predisposed.
+  source:
+    url: https://www.merckvetmanual.com/urinary-system/noninfectious-diseases-of-the-urinary-system-in-small-animals/neoplasia-of-the-urinary-system-in-dogs-and-cats
+    title: Neoplasia of the Urinary System in Dogs and Cats
+    publisher: Merck Veterinary Manual
+stomach-cancer:
+  name: Stomach Cancer
+  description: |-
+    A malignant tumor of the stomach, most often adenocarcinoma, causing chronic vomiting, weight loss, and loss of appetite. It mainly affects older dogs.
+  source:
+    url: https://www.merckvetmanual.com/digestive-system/neoplasia-of-the-gastrointestinal-tract-in-small-animals/gastrointestinal-neoplasia-in-dogs-and-cats
+    title: Gastrointestinal Neoplasia in Dogs and Cats
+    publisher: Merck Veterinary Manual
+hair-follicle-tumors:
+  name: Hair Follicle Tumors
+  description: |-
+    A group of tumors arising from hair follicle cells, appearing as firm lumps in or under the skin. Most are benign, though some can recur locally.
+  source:
+    url: https://www.merckvetmanual.com/integumentary-system/tumors-of-the-skin-and-soft-tissues/epidermal-and-hair-follicle-tumors-in-animals
+    title: Epidermal and Hair Follicle Tumors in Animals
+    publisher: Merck Veterinary Manual
+cryptorchidism:
+  name: Cryptorchidism
+  description: |-
+    A condition in which one or both testicles fail to descend into the scrotum, remaining in the abdomen or groin. Retained testicles carry a higher risk of tumors and torsion.
+  source:
+    url: https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/cryptorchidism-dogs-retained-testicle
+    title: Cryptorchidism in dogs (retained testicle)
+    publisher: Cornell University College of Veterinary Medicine
+pyometra:
+  name: Pyometra
+  description: |-
+    A potentially life-threatening bacterial infection of the uterus in which pus accumulates, typically developing in the weeks after a heat cycle. It affects unspayed females, especially middle-aged and older dogs.
+  source:
+    url: https://www.acvs.org/small-animal/pyometra/
+    title: Pyometra
+    publisher: American College of Veterinary Surgeons
+dystocia:
+  name: Dystocia
+  description: |-
+    Difficult or obstructed birth, in which a dam is unable to deliver puppies normally due to maternal or fetal factors. Brachycephalic breeds such as Bulldogs are especially prone.
+  source:
+    url: https://www.merckvetmanual.com/reproductive-system/reproductive-diseases-of-the-female-small-animal/dystocia-in-small-animals
+    title: Dystocia in Small Animals
+    publisher: Merck Veterinary Manual
+vaginal-hyperplasia:
+  name: Vaginal Hyperplasia
+  description: |-
+    Excessive swelling of the vaginal lining in response to estrogen during heat, which can protrude from the vulva as a mass. It usually resolves after the heat cycle ends. More common in young large and brachycephalic breeds.
+  source:
+    url: https://www.merckvetmanual.com/reproductive-system/reproductive-diseases-of-the-female-small-animal/vaginal-hyperplasia-in-small-animals
+    title: Vaginal Hyperplasia in Small Animals
+    publisher: Merck Veterinary Manual
+disorders-of-sex-development:
+  name: Disorders of Sex Development
+  description: |-
+    A general term for congenital conditions in which chromosomal, gonadal, or anatomical sex develops atypically, resulting in ambiguous genitalia or reproductive abnormalities.
+  source:
+    url: https://www.merckvetmanual.com/reproductive-system/congenital-and-inherited-anomalies-of-the-reproductive-system/intersex-conditions-of-animals
+    title: Intersex Conditions of Animals
+    publisher: Merck Veterinary Manual
+fetal-anasarca:
+  name: Fetal Anasarca
+  description: |-
+    A congenital condition in which a fetus develops severe generalized fluid accumulation under the skin, often causing difficult birth and usually fatal for the puppy. Seen most often in Bulldogs and other brachycephalic breeds.
+  source:
+    url: https://www.akcchf.org/grant-directory/02193-a/
+    title: "02193-A: Identifying the Genetic Basis of Fetal Anasarca in Bulldogs/Canines"
+    publisher: AKC Canine Health Foundation
+mdr1-gene-mutation:
+  name: MDR1 Gene Mutation
+  description: |-
+    An inherited mutation in the MDR1 (ABCB1) gene that impairs a drug-transport protein, making affected dogs highly sensitive to certain drugs such as ivermectin. Common in Collies, Australian Shepherds, and related herding breeds.
+  source:
+    url: https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/drug-sensitivity-mdr1
+    title: "Drug sensitivity: MDR1"
+    publisher: Cornell University College of Veterinary Medicine
+anesthesia-sensitivity:
+  name: Anesthesia Sensitivity
+  description: |-
+    An increased risk of adverse or prolonged reactions to anesthetic drugs, related to factors such as body composition, drug metabolism, or genetics. Sighthounds such as Greyhounds are a well-known example.
+malignant-hyperthermia:
+  name: Malignant Hyperthermia
+  description: |-
+    A rare inherited muscle disorder in which certain anesthetic gases or stress trigger a rapid, dangerous rise in body temperature, muscle rigidity, and metabolic crisis.
+  source:
+    url: https://www.merckvetmanual.com/musculoskeletal-system/myopathies-in-dogs-and-cats/malignant-hyperthermia-in-dogs-and-cats
+    title: Malignant Hyperthermia in Dogs and Cats
+    publisher: Merck Veterinary Manual
+heatstroke:
+  name: Heatstroke
+  description: |-
+    A life-threatening rise in body temperature caused by hot or humid conditions or exertion, leading to collapse and multiple organ damage. Brachycephalic, thick-coated, and overweight dogs are especially at risk.
+  source:
+    url: https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/heatstroke-medical-emergency
+    title: "Heatstroke: A medical emergency"
+    publisher: Cornell University College of Veterinary Medicine
+obesity:
+  name: Obesity
+  description: |-
+    Excess accumulation of body fat, usually from overfeeding and lack of exercise, which increases the risk of joint disease, diabetes, breathing problems, and shortened lifespan.
+  source:
+    url: https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/obesity-and-weight-loss-dogs
+    title: Obesity and weight loss in dogs
+    publisher: Cornell University College of Veterinary Medicine
+separation-anxiety:
+  name: Separation Anxiety
+  description: |-
+    A behavioral disorder in which a dog shows distress when left alone or separated from its owner, such as excessive barking, destructive behavior, or house soiling.
+  source:
+    url: https://www.merckvetmanual.com/behavior/behavior-of-dogs/behavior-problems-of-dogs
+    title: Behavior Problems of Dogs
+    publisher: Merck Veterinary Manual
+compulsive-disorder:
+  name: Compulsive Disorder
+  description: |-
+    A behavioral disorder in which a dog repeats normal behaviors excessively and out of context, such as tail chasing, flank sucking, or licking, interfering with normal function. Some forms are breed-associated, such as tail chasing in Bull Terriers.
+  source:
+    url: https://www.merckvetmanual.com/behavior/behavior-of-dogs/behavior-problems-of-dogs
+    title: Behavior Problems of Dogs
+    publisher: Merck Veterinary Manual
+double-merle-syndrome:
+  name: Double Merle Syndrome
+  description: |-
+    A condition in puppies that inherit two copies of the merle gene, typically from merle-to-merle breeding, resulting in a mostly white coat and a high risk of deafness and eye defects.
+  source:
+    url: https://ofa.org/diseases/other-phenotypic-evaluations/congenital-deafness/
+    title: Congenital Deafness
+    publisher: Orthopedic Foundation for Animals
+distemper:
+  name: Canine Distemper
+  description: |-
+    A highly contagious viral disease affecting the respiratory, gastrointestinal, and nervous systems, causing fever, coughing, diarrhea, and seizures. It is often fatal and preventable by vaccination.
+  source:
+    url: https://www.merckvetmanual.com/infectious-diseases/canine-distemper/canine-distemper
+    title: Canine Distemper
+    publisher: Merck Veterinary Manual
+ehrlichiosis:
+  name: Ehrlichiosis
+  description: |-
+    A tick-borne bacterial infection caused by Ehrlichia species that attacks white blood cells, causing fever, lethargy, low platelet counts, and bleeding tendencies. It can become chronic.
+  source:
+    url: https://www.merckvetmanual.com/infectious-diseases/rickettsial-diseases-in-dogs/ehrlichiosis-in-dogs
+    title: Ehrlichiosis in Dogs
+    publisher: Merck Veterinary Manual

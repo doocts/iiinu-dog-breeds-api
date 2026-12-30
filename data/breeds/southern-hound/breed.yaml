@@ -1,0 +1,32 @@
+slug: southern-hound
+heightCm: { min: 58, max: 71 }
+weightKg: { min: 25, max: 41 }
+size: large
+breedType: purebred
+status: extinct
+coatType: short
+bodyShape: rectangular
+headShape: dolichocephalic
+legLength: long
+country: united-kingdom
+roles:
+  - hound
+colors:
+  - tan
+  - brown
+  - black
+  - white
+  - other
+patterns:
+  - solid
+  - tan
+  - tricolor
+eyeColors:
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - other
+diseases: []
+recognitions: []
+updatedAt: "2026-12-20"
