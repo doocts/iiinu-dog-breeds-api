@@ -2,7 +2,6 @@ name: Appenzeller Sennenhund
 alternativeNames:
   - Appenzeller Mountain Dog
   - Appenzell Cattle Dog
-  - Appenzener Cattle Dog
   - Bouvier d'Appenzell
   - Appenzeller
 description: |-
@@ -20,4 +19,4 @@ notes: |-
 origin: |-
   Switzerland, Appenzell region
 isHumanReviewed: true
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-31"
