@@ -34,10 +34,10 @@ diseases:
   - disorders-of-sex-development
 recognitions:
   - kennelClub: fci
-    group: group-5-spitz-and-primitive-types
+    group: section-7-primitive-type-hunting-dogs
     status: recognized
     standardNumber: "329"
   - kennelClub: ukc
     group: sighthound-and-pariah
     status: recognized
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-30"

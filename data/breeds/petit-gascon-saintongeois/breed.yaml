@@ -29,10 +29,10 @@ diseases:
   - hip-dysplasia
 recognitions:
   - kennelClub: fci
-    group: group-6-scent-hounds-and-related-breeds
+    group: section-1-scent-hounds
     status: recognized
     standardNumber: "021"
   - kennelClub: ukc
     group: scenthound
     status: recognized
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-30"

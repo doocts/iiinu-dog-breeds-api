@@ -34,10 +34,10 @@ diseases:
   - skin-disease
 recognitions:
   - kennelClub: fci
-    group: group-6-scent-hounds-and-related-breeds
+    group: section-1-scent-hounds
     status: recognized
     standardNumber: "068"
   - kennelClub: ukc
     group: scenthound
     status: recognized
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-30"

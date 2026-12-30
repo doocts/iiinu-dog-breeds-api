@@ -29,7 +29,7 @@ tailTypes:
 diseases: []
 recognitions:
   - kennelClub: fci
-    group: group-6-scent-hounds-and-related-breeds
+    group: section-1-scent-hounds
     status: provisional
     standardNumber: "366"
-updatedAt: "2026-12-17"
+updatedAt: "2026-12-30"

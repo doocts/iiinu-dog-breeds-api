@@ -35,14 +35,10 @@ diseases:
   - cataracts
   - progressive-retinal-atrophy
 recognitions:
-  - kennelClub: fci
-    group: group-1-sheepdogs-and-cattledogs-except-swiss-cattledogs
-    status: recognized
-    standardNumber: "087"
   - kennelClub: kc
     group: pastoral
     status: recognized
   - kennelClub: ukc
     group: herding-dog
     status: recognized
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-30"

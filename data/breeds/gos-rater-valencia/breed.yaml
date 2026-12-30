@@ -29,7 +29,7 @@ tailTypes:
 diseases: []
 recognitions:
   - kennelClub: fci
-    group: group-3-terriers
+    group: section-1-large-and-medium-sized-terriers
     status: provisional
     standardNumber: "370"
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-30"

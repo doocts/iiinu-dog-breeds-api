@@ -40,10 +40,10 @@ recognitions:
     group: herding-dogs
     status: recognized
   - kennelClub: fci
-    group: group-1-sheepdogs-and-cattledogs-except-swiss-cattledogs
+    group: section-1-sheepdogs
     status: recognized
     standardNumber: "093"
   - kennelClub: ukc
     group: herding-dog
     status: recognized
-updatedAt: "2026-12-17"
+updatedAt: "2026-12-30"
