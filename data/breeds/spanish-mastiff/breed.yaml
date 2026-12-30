@@ -1,5 +1,5 @@
 slug: spanish-mastiff
-heightCm: { min: 65, max: 85 }
+heightCm: { min: 72 }
 weightKg: { min: 65, max: 120 }
 lifeExpectancyYears: 10
 size: giant
@@ -55,4 +55,4 @@ recognitions:
   - kennelClub: ukc
     group: guardian-dog
     status: recognized
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-31"

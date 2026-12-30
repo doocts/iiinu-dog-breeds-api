@@ -1,7 +1,7 @@
 slug: south-russian-ovcharka
-heightCm: { min: 65, max: 90 }
-weightKg: { min: 48, max: 75 }
-size: giant
+heightCm: { min: 62 }
+weightKg: { min: 30 }
+size: large
 breedType: purebred
 status: existent
 coatType: double
@@ -37,4 +37,4 @@ recognitions:
   - kennelClub: ukc
     group: herding-dog
     status: recognized
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-31"

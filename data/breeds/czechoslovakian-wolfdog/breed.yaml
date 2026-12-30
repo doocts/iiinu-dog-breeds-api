@@ -1,8 +1,8 @@
 slug: czechoslovakian-wolfdog
-heightCm: { min: 60, max: 65 }
-weightKg: { min: 20, max: 30 }
+heightCm: { min: 60 }
+weightKg: { min: 20 }
 lifeExpectancyYears: 14
-size: large
+size: medium
 kennelClubSize: medium
 breedType: purebred
 status: existent
@@ -49,4 +49,4 @@ recognitions:
   - kennelClub: ukc
     group: herding-dog
     status: recognized
-updatedAt: "2026-12-30"
+updatedAt: "2026-12-31"
