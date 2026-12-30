@@ -1,5 +1,5 @@
 slug: norwegian-lundehund
-heightCm: { min: 30, max: 40 }
+heightCm: { min: 32, max: 38 }
 weightKg: { min: 6, max: 7 }
 lifeExpectancyYears: 15
 size: small
@@ -49,4 +49,4 @@ recognitions:
   - kennelClub: ukc
     group: northern-breed
     status: recognized
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-31"

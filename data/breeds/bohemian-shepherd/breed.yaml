@@ -1,6 +1,6 @@
 slug: bohemian-shepherd
-heightCm: { min: 48, max: 55 }
-weightKg: { min: 15, max: 25 }
+heightCm: { min: 49, max: 55 }
+weightKg: { min: 17, max: 27 }
 lifeExpectancyYears: 13
 size: medium
 kennelClubSize: medium
@@ -35,4 +35,4 @@ recognitions:
     group: section-1-sheepdogs
     status: provisional
     standardNumber: "364"
-updatedAt: "2026-10-02"
+updatedAt: "2026-12-31"

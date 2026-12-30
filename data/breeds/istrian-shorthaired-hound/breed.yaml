@@ -1,5 +1,5 @@
 slug: istrian-shorthaired-hound
-heightCm: { min: 48, max: 56 }
+heightCm: { min: 47, max: 53 }
 weightKg: { min: 16, max: 20 }
 lifeExpectancyYears: 11
 size: medium
@@ -41,4 +41,4 @@ recognitions:
   - kennelClub: ukc
     group: scenthound
     status: recognized
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-31"

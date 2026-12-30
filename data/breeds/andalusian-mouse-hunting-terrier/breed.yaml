@@ -1,8 +1,8 @@
 slug: andalusian-mouse-hunting-terrier
 heightCm: { min: 35, max: 43 }
-weightKg: { min: 6, max: 13 }
+weightKg: { min: 8, max: 12 }
 lifeExpectancyYears: 13
-size: small
+size: medium
 breedType: purebred
 status: existent
 coatType: smooth
@@ -30,4 +30,4 @@ recognitions:
     group: section-1-large-and-medium-sized-terriers
     status: provisional
     standardNumber: "371"
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-31"

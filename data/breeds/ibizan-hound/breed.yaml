@@ -1,5 +1,5 @@
 slug: ibizan-hound
-heightCm: { min: 56, max: 72 }
+heightCm: { min: 60, max: 72 }
 weightKg: { min: 20, max: 25 }
 lifeExpectancyYears: 13
 size: medium
@@ -61,4 +61,4 @@ recognitions:
   - kennelClub: ukc
     group: sighthound-and-pariah
     status: recognized
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-31"

@@ -1,5 +1,5 @@
 slug: petit-basset-griffon-vendeen
-heightCm: { min: 32, max: 38 }
+heightCm: { min: 34, max: 38 }
 weightKg: { min: 11, max: 18 }
 lifeExpectancyYears: 13.7
 size: medium
@@ -65,4 +65,4 @@ recognitions:
   - kennelClub: ukc
     group: scenthound
     status: recognized
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-31"

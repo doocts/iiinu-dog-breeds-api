@@ -1,8 +1,8 @@
 slug: eurasier
 heightCm: { min: 48, max: 60 }
-weightKg: { min: 18, max: 32 }
+weightKg: { min: 18, max: 30 }
 lifeExpectancyYears: 12
-size: large
+size: medium
 kennelClubSize: medium
 breedType: purebred
 status: existent
@@ -62,4 +62,4 @@ recognitions:
   - kennelClub: ukc
     group: northern-breed
     status: recognized
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-31"

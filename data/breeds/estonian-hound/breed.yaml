@@ -1,5 +1,5 @@
 slug: estonian-hound
-heightCm: { min: 46, max: 52 }
+heightCm: { min: 42, max: 52 }
 weightKg: { min: 15, max: 20 }
 size: medium
 breedType: purebred
@@ -32,4 +32,4 @@ recognitions:
     group: section-1-scent-hounds
     status: provisional
     standardNumber: "366"
-updatedAt: "2026-12-30"
+updatedAt: "2026-12-31"

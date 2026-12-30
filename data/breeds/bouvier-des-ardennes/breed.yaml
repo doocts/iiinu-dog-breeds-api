@@ -1,6 +1,6 @@
 slug: bouvier-des-ardennes
-heightCm: { min: 59, max: 63 }
-weightKg: { min: 27, max: 35 }
+heightCm: { min: 52, max: 62 }
+weightKg: { min: 22, max: 35 }
 size: large
 breedType: purebred
 status: rare
@@ -40,4 +40,4 @@ recognitions:
   - kennelClub: ukc
     group: herding-dog
     status: recognized
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-31"

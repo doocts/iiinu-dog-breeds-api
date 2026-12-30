@@ -1,5 +1,5 @@
 slug: lakeland-terrier
-heightCm: { min: 34, max: 38 }
+heightCm: { min: 34, max: 37 }
 weightKg: { min: 7, max: 8 }
 lifeExpectancyYears: 14.2
 size: small
@@ -67,4 +67,4 @@ recognitions:
   - kennelClub: ukc
     group: terrier
     status: recognized
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-31"

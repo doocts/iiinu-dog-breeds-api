@@ -1,5 +1,5 @@
 slug: transylvanian-hound
-heightCm: { min: 56, max: 66 }
+heightCm: { min: 55, max: 65 }
 weightKg: { min: 30, max: 35 }
 lifeExpectancyYears: 13
 size: large
@@ -40,4 +40,4 @@ recognitions:
   - kennelClub: ukc
     group: scenthound
     status: recognized
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-31"

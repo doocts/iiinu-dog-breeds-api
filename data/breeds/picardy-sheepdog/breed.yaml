@@ -1,5 +1,5 @@
 slug: picardy-sheepdog
-heightCm: { min: 54, max: 67 }
+heightCm: { min: 55, max: 65 }
 weightKg: { min: 22, max: 33 }
 lifeExpectancyYears: 13
 size: large
@@ -49,4 +49,4 @@ recognitions:
   - kennelClub: ukc
     group: herding-dog
     status: recognized
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-31"

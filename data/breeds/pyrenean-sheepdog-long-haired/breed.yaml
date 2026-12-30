@@ -1,5 +1,5 @@
 slug: pyrenean-sheepdog-long-haired
-heightCm: { min: 38, max: 48 }
+heightCm: { min: 40, max: 48 }
 weightKg: { min: 8, max: 15 }
 lifeExpectancyYears: 14
 size: medium
@@ -65,4 +65,4 @@ recognitions:
   - kennelClub: ukc
     group: herding-dog
     status: recognized
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-31"

@@ -1,5 +1,5 @@
 slug: akbash
-heightCm: { min: 69, max: 86 }
+heightCm: { min: 71, max: 86 }
 weightKg: { min: 40, max: 64 }
 lifeExpectancyYears: 11
 size: giant
@@ -30,4 +30,4 @@ recognitions:
   - kennelClub: ukc
     group: guardian-dog
     status: recognized
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-31"

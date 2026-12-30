@@ -1,5 +1,5 @@
 slug: small-munsterlander
-heightCm: { min: 48, max: 58 }
+heightCm: { min: 50, max: 56 }
 weightKg: { min: 14, max: 20 }
 lifeExpectancyYears: 12
 size: medium
@@ -55,4 +55,4 @@ recognitions:
   - kennelClub: ukc
     group: gun-dog
     status: recognized
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-31"

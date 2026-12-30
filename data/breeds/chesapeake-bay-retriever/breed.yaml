@@ -1,6 +1,6 @@
 slug: chesapeake-bay-retriever
-heightCm: { min: 56, max: 66 }
-weightKg: { min: 30, max: 45 }
+heightCm: { min: 53, max: 66 }
+weightKg: { min: 25, max: 36 }
 lifeExpectancyYears: 10
 size: large
 kennelClubSize: large
@@ -54,4 +54,4 @@ recognitions:
   - kennelClub: ukc
     group: gun-dog
     status: recognized
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-31"

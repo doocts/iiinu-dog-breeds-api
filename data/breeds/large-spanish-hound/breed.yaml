@@ -30,7 +30,11 @@ tailTypes:
   - brush
 diseases: []
 recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: recognized
+    standardNumber: "204"
   - kennelClub: ukc
     group: scenthound
     status: recognized
-updatedAt: "2026-12-17"
+updatedAt: "2026-12-31"

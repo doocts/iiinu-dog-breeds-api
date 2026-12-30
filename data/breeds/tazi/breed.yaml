@@ -1,5 +1,5 @@
 slug: tazi
-heightCm: { min: 55, max: 72 }
+heightCm: { min: 58, max: 72 }
 weightKg: { min: 20, max: 35 }
 lifeExpectancyYears: 14
 size: large
@@ -38,4 +38,4 @@ recognitions:
     group: section-1-long-haired-or-fringed-sighthounds
     status: provisional
     standardNumber: "372"
-updatedAt: "2026-12-30"
+updatedAt: "2026-12-31"

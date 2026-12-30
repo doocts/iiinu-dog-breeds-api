@@ -1,5 +1,5 @@
 slug: white-swiss-shepherd-dog
-heightCm: { min: 55, max: 66 }
+heightCm: { min: 53, max: 66 }
 weightKg: { min: 25, max: 40 }
 lifeExpectancyYears: 11
 size: large
@@ -43,4 +43,4 @@ recognitions:
   - kennelClub: kc
     group: pastoral
     status: recognized
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-31"

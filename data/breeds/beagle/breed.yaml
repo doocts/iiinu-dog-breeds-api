@@ -1,5 +1,5 @@
 slug: beagle
-heightCm: { min: 33, max: 41 }
+heightCm: { min: 33, max: 40 }
 weightKg: { min: 9, max: 11 }
 lifeExpectancyYears: 13.5
 size: medium
@@ -55,4 +55,4 @@ recognitions:
   - kennelClub: ukc
     group: scenthound
     status: recognized
-updatedAt: "2026-12-17"
+updatedAt: "2026-12-31"

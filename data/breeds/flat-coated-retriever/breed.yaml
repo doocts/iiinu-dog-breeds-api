@@ -1,5 +1,5 @@
 slug: flat-coated-retriever
-heightCm: { min: 56, max: 64 }
+heightCm: { min: 56.5, max: 61.5 }
 weightKg: { min: 25, max: 36 }
 lifeExpectancyYears: 11
 size: large
@@ -63,4 +63,4 @@ recognitions:
   - kennelClub: ukc
     group: gun-dog
     status: recognized
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-31"

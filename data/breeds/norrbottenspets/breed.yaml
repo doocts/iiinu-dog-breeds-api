@@ -6,7 +6,7 @@ kennelClubSize: small
 breedType: purebred
 status: existent
 coatType: short
-bodyShape: square
+bodyShape: rectangular
 headShape: dolichocephalic
 legLength: moderate
 country: sweden
@@ -42,4 +42,4 @@ recognitions:
   - kennelClub: ukc
     group: northern-breed
     status: recognized
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-31"

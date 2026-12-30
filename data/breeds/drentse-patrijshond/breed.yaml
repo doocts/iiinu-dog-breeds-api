@@ -1,6 +1,6 @@
 slug: drentse-patrijshond
 heightCm: { min: 55, max: 63 }
-weightKg: { min: 25, max: 33.1 }
+weightKg: { min: 25, max: 35 }
 size: large
 kennelClubSize: medium
 breedType: purebred
@@ -41,4 +41,4 @@ recognitions:
   - kennelClub: ukc
     group: gun-dog
     status: recognized
-updatedAt: "2026-12-22"
+updatedAt: "2026-12-31"
