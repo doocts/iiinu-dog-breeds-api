@@ -1,4 +1,6 @@
 slug: scottish-terrier
+formerSlugs:
+  - aberdeen-terrier
 heightCm: { min: 25, max: 28 }
 weightKg: { min: 8, max: 10 }
 lifeExpectancyYears: 12
@@ -62,4 +64,4 @@ recognitions:
   - kennelClub: ukc
     group: terrier
     status: recognized
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-31"

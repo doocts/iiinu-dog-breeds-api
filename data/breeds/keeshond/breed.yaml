@@ -1,4 +1,6 @@
 slug: keeshond
+formerSlugs:
+  - german-wolfspitz
 heightCm: { min: 43, max: 46 }
 weightKg: { min: 14, max: 18 }
 lifeExpectancyYears: 14
@@ -59,4 +61,4 @@ recognitions:
   - kennelClub: ukc
     group: northern-breed
     status: recognized
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-31"
