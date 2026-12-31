@@ -1,0 +1,51 @@
+slug: english-toy-terrier
+heightCm: { min: 25, max: 30 }
+weightKg: { min: 2.7, max: 3.6 }
+lifeExpectancyYears: 13.5
+size: toy
+kennelClubSize: small
+breedType: purebred
+status: existent
+coatType: smooth
+headShape: dolichocephalic
+legLength: moderate
+country: united-kingdom
+roles:
+  - terrier
+  - companion
+colors:
+  - black-and-tan
+patterns:
+  - tan
+eyeColors:
+  - dark-brown
+  - black
+earTypes:
+  - candle-flame
+  - prick
+tailTypes:
+  - whip
+diseases:
+  - periodontal-disease
+  - patellar-luxation
+  - demodicosis
+  - dilated-cardiomyopathy
+  - von-willebrand-disease
+recognitions:
+  - kennelClub: ankc
+    group: group-1-toys
+    status: recognized
+  - kennelClub: fci
+    group: section-4-toy-terriers
+    status: recognized
+    standardNumber: "013"
+  - kennelClub: jkc
+    group: group-3-terriers
+    status: recognized
+  - kennelClub: nzkc
+    group: toys
+    status: recognized
+  - kennelClub: kc
+    group: toy
+    status: recognized
+updatedAt: "2027-01-01"
