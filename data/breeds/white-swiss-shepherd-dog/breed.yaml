@@ -43,4 +43,7 @@ recognitions:
   - kennelClub: kc
     group: pastoral
     status: recognized
-updatedAt: "2026-12-31"
+  - kennelClub: ukc
+    group: herding-dog
+    status: recognized
+updatedAt: "2027-01-01"

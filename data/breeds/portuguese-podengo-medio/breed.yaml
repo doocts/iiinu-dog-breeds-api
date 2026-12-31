@@ -42,10 +42,7 @@ recognitions:
   - kennelClub: nzkc
     group: hounds
     status: recognized
-  - kennelClub: kc
-    group: hound
-    status: recognized
   - kennelClub: ukc
     group: sighthound-and-pariah
     status: recognized
-updatedAt: "2026-12-20"
+updatedAt: "2027-01-01"

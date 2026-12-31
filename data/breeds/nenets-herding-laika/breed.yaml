@@ -27,5 +27,8 @@ earTypes:
 tailTypes:
   - sickle
 diseases: []
-recognitions: []
-updatedAt: "2026-12-20"
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+updatedAt: "2027-01-01"

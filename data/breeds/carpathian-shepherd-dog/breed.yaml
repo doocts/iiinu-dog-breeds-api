@@ -33,6 +33,9 @@ tailTypes:
   - saber
 diseases: []
 recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
   - kennelClub: fci
     group: section-1-sheepdogs
     status: recognized
@@ -40,4 +43,4 @@ recognitions:
   - kennelClub: ukc
     group: guardian-dog
     status: recognized
-updatedAt: "2026-12-17"
+updatedAt: "2027-01-01"
