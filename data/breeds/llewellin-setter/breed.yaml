@@ -1,0 +1,47 @@
+slug: llewellin-setter
+heightCm: { min: 61, max: 64 }
+weightKg: { min: 23, max: 32 }
+lifeExpectancyYears: 11
+size: large
+breedType: purebred
+status: existent
+coatType: medium
+headShape: dolichocephalic
+country: united-kingdom
+roles:
+  - setter
+colors:
+  - black-white-and-tan
+  - black-and-white
+  - blue
+  - white-and-lemon
+  - lemon-belton
+  - white-and-orange
+  - orange-belton
+  - liver-and-white
+  - liver-belton
+  - white
+patterns:
+  - ticked
+  - parti
+  - tricolor
+eyeColors:
+  - dark-brown
+earTypes:
+  - drop
+tailTypes:
+  - straight
+  - feathered
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+  - osteochondrosis
+  - neuronal-ceroid-lipofuscinosis
+  - deafness
+  - hypothyroidism
+  - atopic-dermatitis
+recognitions:
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2027-01-01"

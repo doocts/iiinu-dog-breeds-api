@@ -1,0 +1,32 @@
+slug: calupoh
+heightCm: { min: 58, max: 75 }
+weightKg: { min: 32, max: 45 }
+lifeExpectancyYears: 11.5
+size: large
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: square
+legLength: long
+country: mexico
+roles:
+  - companion
+colors:
+  - black
+  - silver
+  - sable
+patterns:
+  - solid
+  - sable
+eyeColors:
+  - yellow
+  - brown
+earTypes:
+  - prick
+tailTypes: []
+diseases: []
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+updatedAt: "2027-01-01"

@@ -1,0 +1,40 @@
+slug: working-kelpie
+heightCm: { min: 48, max: 64 }
+weightKg: { min: 13, max: 27 }
+lifeExpectancyYears: 13.5
+size: medium
+kennelClubSize: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+country: australia
+roles:
+  - herding
+colors:
+  - black
+  - blue
+  - brown
+  - cream
+  - fawn
+  - red
+  - tan
+  - black-and-tan
+  - blue-and-tan
+  - fawn-and-tan
+  - red-and-tan
+patterns:
+  - solid
+  - tan
+eyeColors: []
+earTypes:
+  - prick
+tailTypes:
+  - brush
+diseases:
+  - cerebellar-abiotrophy
+recognitions:
+  - kennelClub: akc
+    group: foundation-stock-service
+    status: foundation-stock
+updatedAt: "2027-01-01"

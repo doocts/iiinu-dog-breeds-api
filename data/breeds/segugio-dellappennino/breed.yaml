@@ -1,0 +1,34 @@
+slug: segugio-dellappennino
+heightCm: { min: 42, max: 50 }
+weightKg: { min: 10, max: 18 }
+size: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: moderate
+country: italy
+roles:
+  - scent
+colors:
+  - fawn
+  - black-and-tan
+  - hare-coat
+patterns:
+  - solid
+  - tan
+  - sable
+eyeColors:
+  - amber
+  - brown
+earTypes:
+  - drop
+tailTypes: []
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: provisional
+    standardNumber: "375"
+updatedAt: "2027-01-01"

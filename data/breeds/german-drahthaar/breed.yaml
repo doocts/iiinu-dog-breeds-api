@@ -1,0 +1,41 @@
+slug: german-drahthaar
+heightCm: { min: 56, max: 66 }
+weightKg: { min: 20, max: 32 }
+size: large
+breedType: purebred
+status: existent
+coatType: wire
+bodyShape: square
+headShape: dolichocephalic
+legLength: moderate
+country: germany
+roles:
+  - pointer
+colors:
+  - liver
+  - liver-and-white
+  - black
+  - black-and-white
+patterns:
+  - solid
+  - roan
+  - spot
+  - ticked
+eyeColors:
+  - dark-brown
+earTypes:
+  - drop
+tailTypes:
+  - dock
+  - saber
+diseases:
+  - hip-dysplasia
+  - osteochondrosis
+  - elbow-dysplasia
+  - hemophilia
+  - von-willebrand-disease
+recognitions:
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2027-01-01"

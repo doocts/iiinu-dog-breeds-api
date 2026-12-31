@@ -1,0 +1,31 @@
+slug: tatransky-duric
+heightCm: { min: 36, max: 42 }
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+legLength: moderate
+country: slovakia
+roles:
+  - scent
+colors:
+  - black-and-tan
+  - red
+patterns:
+  - tan
+  - solid
+eyeColors:
+  - dark-brown
+  - brown
+earTypes:
+  - drop
+tailTypes:
+  - straight
+  - saber
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-2-leash-scent-hounds
+    status: provisional
+    standardNumber: "377"
+updatedAt: "2027-01-01"
