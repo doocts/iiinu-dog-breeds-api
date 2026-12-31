@@ -1,0 +1,44 @@
+slug: australasian-bosdog
+formerSlugs:
+  - australian-bulldog
+heightCm: { min: 44, max: 50 }
+weightKg: { min: 26, max: 35 }
+lifeExpectancyYears: 10.5
+size: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: cobby
+headShape: brachycephalic
+country: australia
+roles:
+  - companion
+colors:
+  - fawn
+  - red
+  - tan
+  - white
+  - brindle
+  - pied
+patterns:
+  - brindle
+  - solid
+  - piebald
+eyeColors: []
+earTypes:
+  - folded
+  - rose
+tailTypes:
+  - crank
+  - straight
+diseases:
+  - hip-dysplasia
+  - elbow-dysplasia
+recognitions:
+  - kennelClub: ankc
+    group: group-7-non-sporting
+    status: recognized
+  - kennelClub: nzkc
+    group: non-sporting
+    status: recognized
+updatedAt: "2027-01-01"
