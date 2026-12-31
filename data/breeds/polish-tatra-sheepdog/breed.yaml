@@ -28,9 +28,6 @@ recognitions:
   - kennelClub: ankc
     group: group-5-working-dogs
     status: recognized
-  - kennelClub: ckc
-    group: herding-dogs
-    status: recognized
   - kennelClub: fci
     group: section-1-sheepdogs
     status: recognized
@@ -41,4 +38,4 @@ recognitions:
   - kennelClub: ukc
     group: guardian-dog
     status: recognized
-updatedAt: "2026-12-20"
+updatedAt: "2027-01-01"

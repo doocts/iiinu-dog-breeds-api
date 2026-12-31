@@ -1,9 +1,7 @@
 name: Brittany Spaniel
 alternativeNames:
   - Brittany
-  - Épagneul Breton
   - Breton Spaniel
-  - French Brittany
   - American Brittany
   - Short-tailed Brittany
 description: |-
@@ -21,4 +19,4 @@ notes: |-
 origin: |-
   Brittany
 isHumanReviewed: true
-updatedAt: "2026-12-20"
+updatedAt: "2027-01-01"

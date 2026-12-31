@@ -1,0 +1,30 @@
+slug: american-feist
+heightCm: { min: 30, max: 46 }
+weightKg: { min: 5.4, max: 13.6 }
+size: small
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: long
+country: usa
+roles:
+  - feist
+colors:
+  - other
+patterns:
+  - other
+eyeColors:
+  - brown
+  - amber
+tailTypes:
+  - straight
+  - bob
+  - dock
+diseases: []
+recognitions:
+  - kennelClub: ukc
+    group: terrier
+    status: recognized
+updatedAt: "2027-01-01"

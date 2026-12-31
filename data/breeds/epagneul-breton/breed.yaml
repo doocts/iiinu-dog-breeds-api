@@ -1,0 +1,35 @@
+slug: epagneul-breton
+heightCm: { min: 47, max: 51 }
+lifeExpectancyYears: 12.6
+breedType: purebred
+status: existent
+coatType: medium
+bodyShape: cobby
+headShape: mesocephalic
+country: france
+roles:
+  - pointer
+colors:
+  - white-and-orange
+  - black-and-white
+  - liver-and-white
+  - tricolor
+patterns:
+  - piebald
+  - roan
+  - ticked
+  - tricolor
+eyeColors:
+  - dark-brown
+earTypes:
+  - drop
+tailTypes:
+  - bob
+  - dock
+diseases:
+  - hip-dysplasia
+recognitions:
+  - kennelClub: ukc
+    group: gun-dog
+    status: recognized
+updatedAt: "2027-01-01"

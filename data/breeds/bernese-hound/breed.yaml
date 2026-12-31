@@ -29,4 +29,7 @@ recognitions:
     group: section-1-scent-hounds
     status: recognized
     standardNumber: "059a"
-updatedAt: "2026-12-17"
+  - kennelClub: ukc
+    group: scenthound
+    status: recognized
+updatedAt: "2027-01-01"

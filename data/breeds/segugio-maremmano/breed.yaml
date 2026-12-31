@@ -1,0 +1,35 @@
+slug: segugio-maremmano
+heightCm: { min: 46, max: 54 }
+weightKg: { min: 13, max: 23 }
+size: medium
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+legLength: moderate
+country: italy
+roles:
+  - scent
+colors:
+  - fawn
+  - tan
+  - black-and-tan
+  - brindle
+patterns:
+  - solid
+  - tan
+  - brindle
+eyeColors:
+  - dark-brown
+earTypes:
+  - drop
+tailTypes:
+  - saber
+  - dock
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-1-scent-hounds
+    status: provisional
+    standardNumber: "361"
+updatedAt: "2027-01-01"

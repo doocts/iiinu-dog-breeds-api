@@ -1,0 +1,35 @@
+slug: macedonian-shepherd-dog-karaman
+heightCm: { min: 62, max: 68 }
+weightKg: { min: 37, max: 45 }
+size: large
+breedType: purebred
+status: existent
+coatType: double
+bodyShape: rectangular
+headShape: mesocephalic
+legLength: long
+country: north-macedonia
+roles:
+  - livestock
+  - guard
+colors:
+  - black
+  - black-and-tan
+patterns:
+  - solid
+  - tan
+eyeColors:
+  - dark-brown
+  - chestnut
+earTypes:
+  - drop
+tailTypes:
+  - sickle
+  - hook
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-2-molossian-type
+    status: provisional
+    standardNumber: "378"
+updatedAt: "2027-01-01"

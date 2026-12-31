@@ -1,0 +1,33 @@
+slug: buldogue-campeiro
+heightCm: { min: 49, max: 58 }
+weightKg: { min: 30, max: 45 }
+size: large
+breedType: purebred
+status: existent
+coatType: short
+bodyShape: rectangular
+headShape: brachycephalic
+legLength: moderate
+country: brazil
+roles:
+  - cattle
+  - guard
+  - companion
+colors: []
+patterns: []
+eyeColors:
+  - black
+  - dark-brown
+  - brown
+earTypes:
+  - drop
+  - rose
+tailTypes:
+  - bob
+diseases: []
+recognitions:
+  - kennelClub: fci
+    group: section-2-molossian-type
+    status: provisional
+    standardNumber: "374"
+updatedAt: "2027-01-01"
